@@ -1,0 +1,1 @@
+{"schema": "gtpdfi-run", "version": 1, "executable": "mutool.exe", "invocations": [{"arguments": ["run", "reference/dump-poc.js", "fixtures/f8-changed-a/source.pdf", "fixtures/f8-changed-a/dump", "0", "all", "1.25.0"], "exitStatus": 0, "stderr": []}], "failedPages": []}

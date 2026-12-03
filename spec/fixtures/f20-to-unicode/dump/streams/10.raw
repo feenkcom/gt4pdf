@@ -1,0 +1,7 @@
+/CIDInit /ProcSet findresource begin 12 dict begin begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /Fixture-Type0-UCS def /CMapType 2 def
+1 begincodespacerange <0000> <FFFF> endcodespacerange
+2 beginbfchar <0003> <0020> <0024> <0041> endbfchar
+1 beginbfrange <0044> <0046> <0061> endbfrange
+endcmap CMapName currentdict /CMap defineresource pop end end

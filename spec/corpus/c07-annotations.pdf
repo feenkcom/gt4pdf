@@ -1,0 +1,178 @@
+%PDF-1.6
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [6 0 R 10 0 R 11 0 R 13 0 R 14 0 R 16 0 R 18 0 R 20 0 R 23 0 R 24 0 R 26 0 R] /SigFlags 3 /DA (/Helv 10 Tf 0 g) /DR << /Font << /Helv 4 0 R /ZaDb 5 0 R >> >> >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 400 480] /Resources << /Font << /F1 4 0 R >> >> /Contents 30 0 R /Annots [28 0 R 29 0 R 8 0 R 10 0 R 11 0 R 13 0 R 14 0 R 16 0 R 18 0 R 20 0 R 23 0 R 24 0 R 26 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /ZapfDingbats >>
+endobj
+6 0 obj
+<< /FT /Tx /T (person) /Kids [8 0 R] >>
+endobj
+7 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 150 20] /Resources << /Font << /Helv 4 0 R >> >> /Length 81 >>
+stream
+/Tx BMC q 1 1 148 18 re W n BT /Helv 10 Tf 0 g 2 6 Td (Example text) Tj ET Q EMC
+
+endstream
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [150 440 300 460] /F 4 /P 3 0 R /Parent 6 0 R /T (first) /V (Example text) /DA (/Helv 10 Tf 0 g) /AP << /N 7 0 R >> >>
+endobj
+9 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 150 20] /Resources << /Font << /Helv 4 0 R >> >> /Length 79 >>
+stream
+/Tx BMC q 1 1 148 18 re W n BT /Helv 10 Tf 0 g 2 6 Td (hidden one) Tj ET Q EMC
+
+endstream
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [150 410 300 430] /F 6 /P 3 0 R /FT /Tx /T (hiddenWithAppearance) /V (hidden one) /DA (/Helv 10 Tf 0 g) /AP << /N 9 0 R >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [150 380 300 400] /F 6 /P 3 0 R /FT /Tx /T (hiddenWithoutAppearance) /V (hidden two) /DA (/Helv 10 Tf 0 g) >>
+endobj
+12 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 150 20] /Resources << /Font << /Helv 4 0 R >> >> /Length 79 >>
+stream
+/Tx BMC q 1 1 148 18 re W n BT /Helv 10 Tf 0 g 2 6 Td (not viewed) Tj ET Q EMC
+
+endstream
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [150 350 300 370] /F 32 /P 3 0 R /FT /Tx /T (noView) /V (not viewed) /DA (/Helv 10 Tf 0 g) /AP << /N 12 0 R >> >>
+endobj
+14 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [150 320 300 340] /F 4 /P 3 0 R /FT /Tx /T (synthesized) /V (Shown without /AP) /DA (/Helv 10 Tf 0 g) >>
+endobj
+15 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 150 20] /Resources << /Font << /Helv 4 0 R >> >> /Length 108 >>
+streamq 1 1 1 rg 0 0 150 20 re f /Tx BMC 1 1 148 18 re W n 0 g BT /Helv 10 Tf 2 6 Td (Crossed blocks) Tj ET Q EMC
+
+endstream
+endobj
+16 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [150 290 300 310] /F 4 /P 3 0 R /FT /Tx /T (crossedBlocks) /V (Crossed blocks) /DA (/Helv 10 Tf 0 g) /AP << /N 15 0 R >> >>
+endobj
+17 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 150 20] /Resources << /Font << /Helv 4 0 R >> >> /Length 91 >>
+streamq 0.92 g 0 0 150 20 re f q 1 1 148 18 re W n BT /Helv 10 Tf 0 g 2 6 Td (Open save) Tj ET Q
+
+endstream
+endobj
+18 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [150 260 300 280] /F 4 /P 3 0 R /FT /Tx /T (openSave) /V (Open save) /DA (/Helv 10 Tf 0 g) /AP << /N 17 0 R >> >>
+endobj
+19 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 150 20] /Resources << /Font << /Helv 4 0 R >> >> /Length 79 >>
+stream
+Q 0 0 1 RG 0.5 0.5 149 19 re S BT /Helv 10 Tf 0 g 2 6 Td (Stray restore) Tj ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [150 230 300 250] /F 4 /P 3 0 R /FT /Tx /T (strayRestore) /V (Stray restore) /DA (/Helv 10 Tf 0 g) /AP << /N 19 0 R >> >>
+endobj
+21 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 14 14] /Resources << /Font << /Helv 4 0 R >> >> /Length 26 >>
+stream
+0 0 0.6 rg 2 2 10 10 re f
+
+endstream
+endobj
+22 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 14 14] /Resources << /Font << /Helv 4 0 R >> >> /Length 21 >>
+stream
+0.5 G 1 1 12 12 re S
+
+endstream
+endobj
+23 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [150 200 164 214] /F 4 /P 3 0 R /FT /Btn /T (agree) /V /Yes /AS /Yes /MK << /CA (4) >> /DA (/ZaDb 0 Tf 0 g) /AP << /N << /Yes 21 0 R /Off 22 0 R >> >> >>
+endobj
+24 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [150 150 300 190] /F 4 /P 3 0 R /FT /Sig /T (signature) >>
+endobj
+25 0 obj
+<< /Type /Sig /Filter /Adobe.PPKLite /SubFilter /adbe.pkcs7.detached /M (D:20260105093000Z) /ByteRange [0 0 0 0] /Contents <00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000> >>
+endobj
+26 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [0 0 0 0] /F 4 /P 3 0 R /FT /Sig /T (invisibleSignature) /V 25 0 R >>
+endobj
+27 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 60 40] /Length 30 >>
+stream
+0 0.5 0 RG 2 w 1 1 58 38 re S
+
+endstream
+endobj
+28 0 obj
+<< /Type /Annot /Subtype /Square /Rect [320 150 380 190] /F 4 /C [0 0.5 0] /Contents (A square annotation with an appearance stream) /P 3 0 R /AP << /N 27 0 R >> >>
+endobj
+29 0 obj
+<< /Type /Annot /Subtype /Link /Rect [30 100 200 115] /Border [0 0 0] /A << /S /URI /URI (https://example.org/forms) >> >>
+endobj
+30 0 obj
+<< /Length 578 >>
+stream
+BT /F1 8 Tf 20 446 Td (First name \(kid of a field\)) Tj ET
+BT /F1 8 Tf 20 416 Td (Hidden, with /AP) Tj ET
+BT /F1 8 Tf 20 386 Td (Hidden, without /AP) Tj ET
+BT /F1 8 Tf 20 356 Td (NoView) Tj ET
+BT /F1 8 Tf 20 326 Td (No /AP: synthesized) Tj ET
+BT /F1 8 Tf 20 296 Td (Crossed q/BMC, stream+CR) Tj ET
+BT /F1 8 Tf 20 266 Td (Unclosed q, stream+CR) Tj ET
+BT /F1 8 Tf 20 236 Td (Stray Q) Tj ET
+BT /F1 8 Tf 20 203 Td (Check box \(/AS\)) Tj ET
+BT /F1 8 Tf 20 166 Td (Signature, no /AP \(and an invisible one\)) Tj ET
+BT /F1 8 Tf 30 104 Td (A link annotation without appearance.) Tj ET
+
+endstream
+endobj
+xref
+0 31
+0000000000 65535 f
+0000000015 00000 n
+0000000246 00000 n
+0000000303 00000 n
+0000000530 00000 n
+0000000627 00000 n
+0000000700 00000 n
+0000000755 00000 n
+0000000976 00000 n
+0000001149 00000 n
+0000001368 00000 n
+0000001549 00000 n
+0000001714 00000 n
+0000001934 00000 n
+0000002103 00000 n
+0000002263 00000 n
+0000002513 00000 n
+0000002692 00000 n
+0000002924 00000 n
+0000003093 00000 n
+0000003313 00000 n
+0000003490 00000 n
+0000003656 00000 n
+0000003817 00000 n
+0000004026 00000 n
+0000004140 00000 n
+0000004413 00000 n
+0000004538 00000 n
+0000004667 00000 n
+0000004848 00000 n
+0000004987 00000 n
+trailer
+<< /Size 31 /Root 1 0 R >>
+startxref
+5617
+%%EOF

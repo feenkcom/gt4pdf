@@ -1,0 +1,76 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.663+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.663+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "PpEFTDqzY0mnG827/Qad+g=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "Editing or writing PDFs; encryption/decryption; filters other than FlateDecode in Smalltalk (the backend decodes everything);\nType3 glyph procedures as separate content sources; transparency group semantics beyond listing the markers; text extraction\nquality; making a PDF generator traceable (a later step); a polished UI beyond the views listed.\nPhase 5 in particular does not: move the operators' behaviour (`interpret:with:`, `addExpectedUnitsOf:to:`, `shownStringsOf:`,\n`explanationOf:`, the block role, the cross-check names) from the operators to the operation types; change how changed operations are\npaired (§8.4.3 stays by operator name, so a `Tj` in A and a `TJ` in B stay a deleted and an inserted operation); give deleted, inserted\nor same operations a class per type; decode text without a backend (no `/ToUnicode` or encoding tables in Smalltalk); render inline\nimages or shadings in a view."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.64+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.64+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "13. Out of scope"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "5f23392c-5637-f74a-bbd9-09dd9ce53e1c"
+	}
+}

@@ -1,0 +1,187 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:07:21.55+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:07:21.55+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "7xpU+5XpS0igxiFhgVeaBA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "What to set up before one of the two runs that start from a prompt: generating GtPdfi from these instructions ([[Agent prompts]], first section), or planning it from scratch ([[Planning prompt]])."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:07:21.679+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:49:49.421+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "wkBOXF4jl02rtoacJG4BTQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Both runs\n- **A Glamorous Toolkit image**, a recent download. It brings mutool in its `libraries-extra` folder; check that the folder has `mutool-<version>/mutool(.exe)`. Run that mutool without arguments: its first line gives the real version, which can differ from the folder name and between platforms. These instructions were checked with mutool 1.25.0 and 1.28.6 (§4.3 item 15).\n- **Its MCP server.** In a playground of the image evaluate `GtLOnDemandMcpServer uniqueInstanceOnPort: 9081`. Use another port if 9081 is taken, and evaluate it again after restarting the image.\n- **Claude Code connected to it.** In the folder where you start Claude Code, put a `.mcp.json` with `{\"mcpServers\": {\"gt\": {\"type\": \"http\", \"url\": \"http://localhost:9081\"}}}`. Check with `/mcp` that the server `gt` is connected and lists tools such as `smalltalkCodeEvaluation` and `exampleMethodRun`. Its name (`gt`) is the `<server name>` of the prompts.\n- **Time.** A run takes hours and many agents. Say in the prompt whether you are away: an unattended run records its questions and goes on."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:07:21.696+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:07:21.696+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "ONALgNW5KEa5b7G3VTUpow=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Generating GtPdfi from these instructions\n- **The repository**, cloned at `<image directory>/pharo-local/iceberg/feenkcom/gt4pdf`, the folder that `GtPdfiFixtures` expects (§11.2). Clone it with Iceberg without loading its packages, or with git.\n- **A clean start.** On a new branch of the clone, remove `src/GtPdfi-*`, `lepiter-gt4pdf/` and `implementation/`: the phase agents write the code into the image, the documentation database into `lepiter-gt4pdf/` (§15.2) and their two files into `implementation/` (§0.4). Keep `spec/` as it is; nothing writes there.\n- **An image without GtPdfi.** Do not load the packages of the repository; the agents create them.\n- **The prompt** of the first section of [[Agent prompts]], with the repository path, the server name, and whether you are away.\n- **Afterwards**: commit the packages with Iceberg, and the Lepiter folder and `implementation/` with them."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:07:21.706+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:07:21.706+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "2O/G24fkL0K3XGhty1X+Xg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Planning from scratch\n- **Nothing from this repository.** Copy the prompt of [[Planning prompt]] beforehand; the run does not need anything else.\n- **A working folder**, empty, for example a new git repository. The plan (`PLAN.md`) and every script and PDF the agent makes go there. Start Claude Code in it, with the `.mcp.json` above.\n- **Python 3** on the `PATH`, for the scripts that generate fixtures and documents.\n- **Samples, optional**: a folder of PDFs whose differences matter to you, ideally pairs of an expected and an actual document. Keep it outside the working folder. The agent only analyses it: it neither copies the files nor quotes them.\n- **The prompt** of [[Planning prompt]], with the server name, the working folder and the sample folder (or `none`).\n- **Afterwards**: review `PLAN.md` and its open questions. The detailed instructions are written from it in the next step."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T22:07:21.344+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T22:07:21.344+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "Preparing a run"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "1ddab6cb-82e8-4644-a2e4-f71d6a078265"
+	}
+}

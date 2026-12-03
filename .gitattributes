@@ -1,0 +1,7 @@
+*.pdf binary
+*.raw binary
+*.decoded binary
+*.png binary
+spec/fixtures/** -text
+spec/corpus/** -text
+showcases/** -text

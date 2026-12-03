@@ -1,0 +1,150 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.586+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.586+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Ss0ixJ9qQkmi01ZZrlPBTA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 11.1 Example classes and style\n- Package `GtPdfi-Examples`, classes subclass `Object`, methods on the instance side with the `<gtExample>` pragma, in protocol `examples`.\n- Every example **answers the object it built** (a document, a page, an operation, a diff, a finding…), so it can later be used in\n  documentation and opened in the inspector. Assert facts with `self assert:` and `self assert: actual equals: expected`; compare\n  floating-point values with a tolerance of 0.001 (`self assert: (actual - expected) abs < 0.001`).\n- Build examples on each other: an example that needs the f2 document calls the example that answers it.\n- Name examples after what they show (e.g. `f2Document`, `f2PageOperations`, `f4XrefDriftFindings`, `f5WidgetAttribution`).\n- Classes: `GtPdfiDumpReaderExamples`, `GtPdfiScanExamples`, `GtPdfiDocumentExamples`, `GtPdfiContentExamples` (phase 2),\n  `GtPdfiAttributionExamples` (phase 3), `GtPdfiDiffExamples` (phase 4), `GtPdfiOperationTypeExamples` (phase 5, §14.7),\n  `GtPdfiCorpusExamples`, `GtPdfiViewsExamples`. Additional instructions may add example classes in their own package."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.59+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T15:24:06.926+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "pRehjPqLZkebDtaFwE4++w=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 11.2 Fixtures on disk\n- `GtPdfiFixtures` (package `GtPdfi-Examples`) answers the spec directory: class-side `specDirectory`, answering the class variable\n  `SpecDirectory` when it was set with `specDirectory:`, and otherwise the `spec` folder of the gt4pdf repository where\n  Metacello clones it next to the image: `FileLocator imageDirectory asFileReference / 'pharo-local' / 'iceberg' / 'feenkcom' /\n  'gt4pdf' / 'spec'`. Examples read files from there and never copy them into methods.\n- A fixture document: `GtPdfiDocument bytes: (fixtures/<name>/source.pdf) binaryContents name: '<name>' backend: aBackend`, where\n  `aBackend` is `GtPdfiDumpBackend source: (GtPdfiDirectoryDumpSource on: fixtures/<name>/dump)`.\n- Fixture names: `GtPdfiFixtures class>>fixtureNames` answers f1–f10 (the earlier examples iterate it), `typedFixtureNames` the f11 pair,\n  and `laterFixtureNames` f12–f22. These twelve were added after phase 5 for further rules: `f12-ligatures` (§7.5),\n  `f13-linearized` (§6 rules 8 and 9, §5.2), `f14-links` (§5.5), `f15-render-modes` (§7.5 text runs), `f16-literal-eols` (§6 rule 3),\n  `f17-direct-annotations` (§4.1, §4.3, §5.5), `f18-object-gaps` (§4.4), `f19-deleted-rows` (§6 rule 9), `f20-to-unicode` and\n  `f21-simple-encodings` (§7.8), and the pair `f22-apostrophe-a`/`f22-apostrophe-b` (§7.8, §14.5). Their facts are the f12–f22\n  sections of `EXPECTED-FACTS.md`.\n- **Corpus**: a corpus is a `GtPdfiCorpus` (abstract, package `GtPdfi-Examples`) answering `keys` (its document keys, sorted by code\n  point), `bytesOf: aKey` (the PDF bytes of a document), `factsFile` (the `FileReference` of its per-document facts file) and `facts`\n  (key → the per-document facts of that file, parsed with `STONJSON`), and `pairFacts` (pair key `A -> B` → all facts of that diff\n  pair, the change categories included). `GtPdfiFileCorpus` (package `GtPdfi-Examples`) is the corpus of\n  `GtPdfiFixtures specDirectory / 'corpus'`: it reads the PDFs from there, its `factsFile` is `corpus-facts.json`, and its `pairFacts`\n  come from `corpus/pair-facts.json`. The phase-4 and phase-5 corpus examples give `pairFacts` to the check (`corpus:phase:pairs:`,\n  §11.3); phase 5 takes the pairs whose facts include `page 1 change categories`, and the check leaves that fact out before phase 5\n  (`expectedPairFactsFrom:`), as it adds the document facts phase by phase. A key is the PDF's file name in `corpus/` (e.g.\n  `c01-graphics.pdf`); `corpus-facts.json` is `{\"backend\", \"note\", \"documents\": {key → facts}}`. `pair-facts.json` is\n  `{\"backend\", \"note\", \"pairs\": {\"A -> B\" → facts}}` with the keys of both documents (e.g. `p1-ragged.pdf -> p1-justified.pdf`); its\n  facts are `objectDifferences` (the count, as a string), `object <path>` (`added`, `removed` or `changed <A> -> <B>`, values printed as\n  GtPdfi prints them), `page 1 operations` and `page 1 top-level blocks` (`<A> -> <B>`), `page 1 moved blocks` (`<first>-<last> ->\n  <first>-<last>` per moved block, 0-based operation indexes, joined by `, `; empty when none), and four count facts (`page 1 changed\n  operations`, `page 1 deleted operations`, `page 1 inserted operations`, `page 1 change categories`) given as JSON objects name →\n  count, which the check formats with `GtPdfiCorpusCheck class>>countsString:` before comparing. The corpus check and its examples use only these five selectors; additional instructions\n  may add another corpus as a subclass in their own package."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.6+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T16:34:54.865+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "wgr1TsipJ0yt2tLtoZNjUw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 11.3 What the examples cover\n- `GtPdfiDumpReaderExamples`: every fixture dump reads; each of the 13 rejection cases of `check_validator_rejects.py` (applied to the f2\n  dump loaded into a `GtPdfiInMemoryDumpSource`) is one example answering the `GtPdfiDumpFormatError` it raised, asserting the path given there.\n- `GtPdfiScanExamples`: the byte-scan facts of f1–f10 in `EXPECTED-FACTS.md`, exactly (segments, offsets, revisions, sections, findings),\n  plus exactly the three synthetic cases listed under \"Synthetic scan cases\" in `EXPECTED-FACTS.md` (built from f2's bytes in the\n  example). The corpus covers the other scan rules (19-byte rows, `stream` + CR, wrong `/Length`, indirect `/Length`, drift, startxref\n  mismatch): 19-byte rows in `c09-cr-line-endings.pdf` (2 sections) and `c10-scan-anomalies.pdf` (one section of 19-byte and one of\n  21-byte rows); `stream` + CR in `c07-annotations.pdf` (2), `c09` (4) and `c10` (1); wrong `/Length` in `c09` (4, too long after the\n  line-end conversion) and `c10` (too short, too long and missing: 3); indirect `/Length` in `c10` (defined before and after the stream,\n  no finding); drift in `c09` (12) and `c10` (1); startxref mismatch in `c09` (3) and `c10` (1). Both are repaired by the backend.\n- `GtPdfiDocumentExamples`: backend facts and joined findings of f1–f10 (e.g. f4: repaired + messages + drift; f5: annotation and\n  appearance; f6: compressed objects present in both layers with ranges in the decoded object stream; f9: the scan's decode failure\n  and the backend's empty stream with its two messages).\n- `GtPdfiContentExamples` (phase 2): operation sequences, blocks, codespace (including the mixed-width CMap built in the example),\n  the graphics-state facts of f2 and f5 in `EXPECTED-FACTS.md`, the f10 inline-image operations, cross-check.\n- `GtPdfiAttributionExamples` (phase 3): owners per fixture as listed in `EXPECTED-FACTS.md`; the f2 glyph area of §7.7; a point query.\n- `GtPdfiDiffExamples` (phase 4): f7, f8 (object diff, content diff, and the pixel diff with raster scale 1), f2→f3 object diff. The\n  pixel-diff examples build the documents with `GtPdfiMutoolBackend rasterScale: 1`; without mutool they answer the\n  `GtPdfiNoPixelDiff` and assert nothing about cells.\n- f12–f14 (§11.2): `GtPdfiScanExamples` their byte-scan facts (for f13: one revision, `isLinearized`, the first-page trailer, no\n  findings); `GtPdfiDumpReaderExamples` their dumps (empty stderr) and f12's ten glyphs with its two character continuations;\n  `GtPdfiDocumentExamples` f13 (also without a backend layer: one page) and f14 (its two annotations, with and without a backend\n  layer); `GtPdfiAttributionExamples` f12's owners; `GtPdfiViewsExamples` the views of the three documents and of a character continuation.\n- f15–f19 (§11.2): `GtPdfiScanExamples` their byte-scan facts (f19: one `GtPdfiZeroOffsetXrefEntryFinding`, no drift);\n  `GtPdfiDumpReaderExamples` their dumps (f17: the direct annotation source, `objectNum` 0, `annotsIndex` 1; f18: four stderr lines);\n  `GtPdfiDocumentExamples` f17 (three annotations, two of them direct) and f18 (no findings); `GtPdfiAttributionExamples` the owners\n  of f15, f16 and f17's Square appearance; `GtPdfiContentExamples` an operation that spans two streams (no finding) and one\n  unbalanced-block finding for a source with two unbalanced closers.\n- `GtPdfiMemoryExamples` (§7.9): the parts of f2 (dump backend) add up to one walk of the document without stops; the estimate of a\n  document of at most 8 pages equals its measurement; a page's measurement has no Document part; the Rasters part is empty at raster\n  scale 0 and holds the PNG bytes at raster scale 1 (only with mutool); the f8 diff has a Diff part and `A: `/`B: ` parts.\n- f20–f22 (§11.2): `GtPdfiScanExamples` their byte-scan facts; `GtPdfiDumpReaderExamples` their dumps (f20: one stderr line).\n  `GtPdfiTextExamples` (new, phase-2 style, no backend):\n  - the text of every code of f20 and f21 from the fonts alone, with its origin, and the `codeTexts` of their fonts;\n  - the tables of `GtPdfiTextEncodings` equal to `text-encodings.json`;\n  - the f22 diff without a backend layer: its categories, and the character changes with their texts.\n  `GtPdfiTextExamples` also has the agreement of §7.8 over the fixtures (dump backend) and over the corpus\n  (`GtPdfiMutoolBackend rasterScale: 0`; without mutool it asserts nothing). `GtPdfiViewsExamples` covers the views of the text maps\n  and code texts.\n- `GtPdfiCorpusExamples`: one example per phase (`corpusPhase1` … `corpusPhase4`; `corpusPhase5` in §14.7), each answering a\n  `GtPdfiCorpusCheck` of `GtPdfiFileCorpus` and asserting that it has no mismatches. `GtPdfiCorpusCheck`, `GtPdfiCorpusEntry` and\n  `GtPdfiCorpusMismatch` (package `GtPdfi-Examples`) work on any `GtPdfiCorpus` (§11.2) and on nothing else. The check is created with\n  `GtPdfiCorpusCheck corpus: aCorpus phase: aNumber keys: aCollection` (phases 1–3, per document) or `GtPdfiCorpusCheck corpus: aCorpus\n  phase: aNumber pairs: aDictionary` (phases 4 and 5, pair key → expected facts). The check holds, per\n  document key (or pair key), the expected facts, the actual facts and the mismatches; its views are Documents (key, status, mismatch\n  count) and Mismatches (key, fact, expected, actual). Documents are built with `GtPdfiMutoolBackend rasterScale: 0`. If the mutool\n  executable does not exist, the check answers itself in a \"backend unavailable\" state, asserts nothing, and says so in its view.\n  Facts per phase: phase 1 — `byteSize` (equal to both the manifest value and the scanned file size), `pdfVersion` (backend layer, the\n  manifest value), `pageCount`, `repaired`, `objectCount`, `scanFindings` (count per class of the five scan checks); phase 2 — no\n  `GtPdfiOperatorCrossCheckFinding`; phase 3 — `eventCounts`, `glyphCount`, `unattributedUnits` for every source; phase 4 — the pair\n  facts of the corpus (`pairFacts`, keys `A -> B`): object diff and content diff of page 1 (e.g. pair key\n  `p1-ragged.pdf -> p1-justified.pdf`). Extracting all 22 corpus documents takes about 4 s outside the image. If a corpus example takes longer than 40 s in the\n  image, split it into examples `corpusPhase<N>Part1`, `corpusPhase<N>Part2`, …, each covering about 15 consecutive keys in sorted\n  order, so that no single MCP call runs longer.\n- `GtPdfiViewsExamples` — **selective, not exhaustive** (decided by the user, answering D-014). Every view must still be created as §10\n  says, and **every `<gtView>` method must be exercised**, but not on every object of every fixture. `assertObjectPhlowViewsFor:` costs\n  a noticeable time per object (most of it in GT's own Meta view, more during a full GC), so choose few objects:\n  1. **Document views for every fixture**: the `GtPdfiDocument` of each fixture (f1–f10, both documents of the f7 and f8 pairs; from\n     phase 5 on also both documents of the f11 pair) passes `assertObjectPhlowViewsFor:`. These are the main views and must be checked on\n     every fixture.\n  2. **One representative per class**: for every other GtPdfi class that defines a `<gtView>` method, at least one instance with real\n     content passes `assertObjectPhlowViewsFor:` — pick the fixture where the class is most interesting (e.g. a compressed xref entry\n     from f6, a widget annotation from f5, an undecoded stream from f9, an inline-image operation from f10). Add a second instance only\n     where a view behaves differently (e.g. a page with and without raster, a stream with text and with binary content).\n  3. **Null objects**: for each class whose views can meet a null object (no backend, no raster, no range, no appearance), one instance\n     in that state, e.g. a document built with `GtPdfiNoBackend`.\n  4. **Coverage guard**: one example, `viewClassesCovered`, collects the GtPdfi classes that define `<gtView>` methods (in the packages\n     `GtPdfi-Model`, `GtPdfi-Mutool` and `GtPdfi-Examples`) and asserts that each of them is represented by at least one object checked in 2.; it answers the list of classes with\n     the object used for each.\n\n  Group the checked objects into examples that each run well under 40 s (about 12 objects per example); each example answers the\n  objects it checked. Later phases add representatives for their new classes (phase 2 content sources, operations and blocks; phase 3\n  renderings, glyphs, attributions, a point query; phase 4 the diffs). The representatives of `GtPdfiCorpusCheck` and\n  `GtPdfiCorpusEntry` come from `GtPdfiFileCorpus`, and the `GtPdfiMissingPageDiff` representative from the corpus pair in which a page\n  exists on one side only (no fixture has two pages): the check representative is a phase-1 check of `c01-graphics.pdf`, and the pair\n  is `p3-update-once.pdf -> p3-update-twice.pdf` (page 3 exists only in B). The phase-1 split into 51 parts (D-012, D-014) is replaced by\n  this rule: restructure those examples accordingly.\n- **Crash fallback**: the runner's `document` + `page:<n>` fallback and `failedPages` are exercised with a test double,\n  `GtPdfiCrashingMutoolBackend` (package `GtPdfi-Examples`, a `GtPdfiMutoolBackend` whose script throws a JavaScript error for every\n  invocation except `document`), because no fixture or corpus PDF crashes the extractor any more (D-011)."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.58+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.58+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "11. Examples"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "7c8528ab-5400-7641-ae40-db435abc7625"
+	}
+}

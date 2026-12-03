@@ -1,0 +1,76 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.488+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:49:40.796+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "4hLKhyUf5k+DuhyTVNK94g=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "`GtPdfiScanner` works on the bytes alone and never fails: whatever it cannot recognize becomes a segment and a finding.\nIt is a **sequential** scan: it reads the file from start to end and recognizes one top-level construct at a time, so nothing inside an\nobject (in particular nothing inside stream data) is ever taken for a header, an `xref` or a `%%EOF`. `reference/anatomy.py` implements\nrules 1–10, with these simplifications (none of them matters for any fixture): it parses dictionaries with regular\nexpressions instead of a COS parser, it has no `/XRefStm` handling, it does not detect malformed objects, and it does not treat\n`stream` without an EOL as a stream. On all fixtures its segments cover every byte exactly once; f6 and f9 exercise rules 6, 7 and the\ncompressed-entry check. None of the simplifications matters for any corpus document either (none has `/XRefStm`, a malformed object\nor `stream` without an EOL), and on all 22 corpus PDFs the segments cover every byte exactly once. Three corpus documents use object\nstreams and xref streams: `c08-xref-streams.pdf` (two revisions of xref streams, 7 + 1 compressed entries, a free entry and missing\nobject numbers) and `p2-watermark-background.pdf` / `p2-watermark-foreground.pdf` (6 compressed entries each); all 20 compressed\nentries are consistent, so the corpus exercises rules 6, 7 and the compressed-entry check over several revisions.\n\nWhitespace below means the PDF whitespace bytes (space, tab, CR, LF, FF, NUL); an end-of-line (EOL) is CRLF, LF or CR.\n\n1. **Header**: `%PDF-x.y` at offset 0. If found later within the first 1024 bytes, the bytes before it are an unrecognized segment\n   (+ `GtPdfiUnrecognizedBytesFinding`). If not found, the version is `GtPdfiNoVersion`, the scan reports `GtPdfiMissingHeaderFinding`,\n   and scanning starts at offset 0 with rule 2. The **header segment** runs from `%PDF` to the end of its line including the EOL, plus\n   every directly following comment line (a line starting with `%` that is not `%%EOF`) with its EOL.\n2. **Top-level loop** — at the current position, the first rule that applies:\n   - whitespace or a comment (`%` to the end of the line, not `%%EOF`) → a **whitespace segment** covering the maximal run of\n     whitespace and comments (comments are whitespace in PDF syntax);\n   - `%%EOF` → an **EOF segment** of exactly those 5 bytes;\n   - `<num> <gen> obj` followed by whitespace or a delimiter → an **object segment** from the first digit to the end of the `endobj`\n     keyword (rule 3);\n   - `xref` followed by whitespace → an **xref table segment** from `xref` to the end of the EOL of its last row (rule 4);\n   - `trailer` → a **trailer segment** from `trailer` to the end of the dictionary's closing `>>`;\n   - `startxref`, whitespace, digits → a **startxref segment** from `startxref` to the end of the digits;\n   - anything else → an **unrecognized segment** (+ `GtPdfiUnrecognizedBytesFinding`) up to the next line start (a position right after\n     CR or LF) where an object header, `xref`, `trailer`, `startxref` or `%%EOF` begins, or to the end of the file. Whitespace and\n     comments do not end it.\n3. **Objects**: parse the value with `GtPdfiObjectParser` (full COS syntax: comments, literal strings with escapes and nesting (an unescaped EOL stays as written: CR LF is two bytes, as MuPDF 1.25 reads it (§4.3 item 15), although\n   PDF 32000-1 §7.3.4.2 reads CR and CR LF as one LF; f16), hex strings\n   with whitespace and odd digit count, names with `#xx` escapes, numbers like `-.5` and `4.`, arrays, dictionaries, `R` references,\n   `true`/`false`/`null`). Streams: after the dictionary, `stream` followed by CRLF or LF (CR alone, or no EOL at all, is accepted with\n   `GtPdfiNonStandardStreamEolFinding`); the data starts after that EOL and its length is `/Length`. An indirect `/Length` is resolved\n   to the definition of that object nearest **before** the stream object in the file, or, if there is none, the first one after it.\n   After the data, optional whitespace and then `endstream` must follow; otherwise use the **first `endstream` after the start of the\n   data** (not after start + `/Length`: in a file whose line ends were all converted to CR, `/Length` is too long) as the end of the data — without\n   the one EOL (CRLF, LF or CR) directly before that `endstream` — and report `GtPdfiStreamLengthFinding`. A missing or unresolvable `/Length` is handled the same way. After the value (or\n   `endstream`), optional whitespace and `endobj` end the object. Malformed objects (`GtPdfiMalformedObjectFinding`, subject the\n   object segment): bytes other than whitespace between the value and `endobj` are kept inside the object segment; if no `endobj`\n   comes before the next line start where another top-level construct begins, the object segment ends after its value (or after\n   `endstream`).\n4. **Xref tables**: after `xref`, subsections `first count` (each on its own line), then rows: 10 digits, space, 5 digits, space, `n` or `f`,\n   then an EOL, matched **longest first**: `\" \\r\\n\"`, then `\" \\r\"`, `\" \\n\"`, `\"\\r\\n\"`, then `\"\\r\"`, `\"\\n\"`. Standard (20-byte rows):\n   `\" \\r\"`, `\" \\n\"`, `\"\\r\\n\"`; the others are accepted with one `GtPdfiNonStandardXrefRowFinding` per section. A trailer `/XRefStm`\n   offset: read that xref stream as part of the same revision (no finding).\n5. **Stream decoding**: the scanner decodes **every** stream whose `/Filter` is absent, `/FlateDecode`, or a one-element array\n   `[/FlateDecode]` (`(ZLibReadStream on: aByteArray) upToEnd`, Pharo's Compression package). `/DecodeParms` (a dictionary, or a one-element array holding one) with `/Predictor` 1 (none)\n   or 10–15 (PNG: every row starts with its filter type — 0 None, 1 Sub, 2 Up, 3 Average, 4 Paeth) using `/Columns`, `/Colors`,\n   `/BitsPerComponent` (defaults 1, 1, 8; bytes per pixel = max(1, colors × bits / 8), row length = ⌈columns × colors × bits / 8⌉).\n   Other filters, filter chains of two or more, and other predictor values (2–9, above 15) give `GtPdfiUndecodedStream` with the reason\n   and one `GtPdfiUnsupportedFeatureFinding` per document and filter name (or predictor value). A Flate failure (any `Error` signalled\n   while decoding, e.g. `Unknown compression method` for data that is not zlib, and also the resumable `CRCError` signalled for a\n   missing or wrong Adler-32 checksum — do not resume it) gives `GtPdfiUndecodedStream` and `GtPdfiStreamDecodeFailedFinding`.\n6. **Xref streams**: object segments whose dictionary has `/Type /XRef`: decode (rule 5), use `/W`, `/Index` (default `[0 /Size]`),\n   `/Size`, `/Prev`. A field of width 0 takes its default: field 1 (type) = 1, fields 2 and 3 = 0.\n7. **Object streams**: objects with `/Type /ObjStm`: decode, read `/N` pairs `num offset` from the start, objects start at\n   `/First + offset`. Their ranges are in the `GtPdfiDecodedStream` of the object stream, from `/First + offset` to the start of the next\n   object (or the end of the decoded data), without trailing whitespace; they belong to the revision of the object stream.\n   They are objects but not segments.\n8. **Revisions**: revision *i* covers the segments after the previous EOF segment (or from offset 0) up to and including the *i*-th EOF\n   segment; segments after the last EOF segment belong to no revision. A file without any EOF segment is one revision covering the whole\n   file, with `GtPdfiMissingEofFinding`.\n   **Linearized files** (ISO 32000-1 Annex F): a file is linearized when its first object segment in file order has a dictionary with the\n   key `/Linearized`. Its first EOF segment ends the first-page section (the linearization dictionary, the first-page xref and its\n   trailer), not a revision: revision 1 goes on to the next EOF segment. Later EOF segments end revisions as usual (an incremental\n   update of a linearized file). f13.\n9. **Checks** — \"object header\" means an object segment found by the sequential scan (rule 2), in any revision:\n   - an in-use entry's declared offset must be the start of an object segment with the same number and generation → otherwise\n     `GtPdfiXrefOffsetDriftFinding` (subject: the entry; it reports the declared offset and the offsets of that object's segments);\n   - an in-use entry at offset 0 (`0000000000 65536 n`: iText 2 writes deleted objects so, and MuPDF lists them as missing) is free\n     and is not checked; each section with such entries raises one `GtPdfiZeroOffsetXrefEntryFinding` (subject the section, f19);\n   - a compressed entry's object stream must exist and contain that object at the given index → otherwise `GtPdfiXrefOffsetDriftFinding`;\n   - each `startxref` value and each `/Prev` must be the start of an xref table segment or of an xref stream object segment →\n     otherwise `GtPdfiStartxrefMismatchFinding` (one per bad `startxref`, subject the startxref segment; one per bad `/Prev`, subject the section).\n     In a linearized file the first `startxref`, the first-page section's, is not checked: readers ignore it and writers often write 0 (f13).\n   The same object number defined in two revisions is normal (f3) and is not a finding.\n10. **Effective scanned table**: built from the object segments and object-stream objects (not from xref offsets, which may be wrong):\n    for each object number, the last definition in revision order (within a revision, in file order; objects in an object stream take the\n    position of the object stream; objects after the last `%%EOF`, which belong to no revision, come after all revisions). A number whose\n    most recent xref entry (in the latest revision whose xref mentions it) is free is removed; within a revision, xref stream entries\n    override xref table entries (in hybrid files the table marks compressed objects free and the `/XRefStm` stream gives them).\n11. If the trailer has `/Encrypt`, do not decode streams other than xref streams (they are never encrypted, PDF 32000-1 §7.6.1); report\n    `GtPdfiUnsupportedFeatureFinding` (encryption)."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.474+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.474+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "6. Byte scan rules (phase 1)"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "4748b63e-6f6b-624a-8b03-896b5654bbcb"
+	}
+}

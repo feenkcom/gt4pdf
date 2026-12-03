@@ -1,0 +1,399 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gtpdfi-dump-v1",
+  "title": "GtPdfi backend dump, version 1",
+  "description": "A dump is a directory. manifest.json is validated against #/$defs/manifest, objects.json against #/$defs/objectsFile, every pages/NNNN.json against #/$defs/pageFile, run.json against #/$defs/runFile. Geometry is in device space at scale 1: the space of page.run(device, identity) in MuPDF terms, unit = 1 point, origin at the top-left of the page bounds, y grows downwards. Raster pixel coordinates = device coordinates * raster.scale.",
+  "$ref": "#/$defs/manifest",
+  "$defs": {
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "version", "backend", "source", "document", "trailer", "objects", "pages"],
+      "properties": {
+        "schema": { "const": "gtpdfi-dump" },
+        "version": { "const": 1 },
+        "backend": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "version": { "type": "string", "minLength": 1 }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fileName", "byteSize"],
+          "properties": {
+            "fileName": { "type": "string", "minLength": 1 },
+            "byteSize": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "document": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pdfVersion", "pageCount", "repaired", "needsPassword"],
+          "properties": {
+            "pdfVersion": { "type": ["string", "null"] },
+            "pageCount": { "type": "integer", "minimum": 0 },
+            "repaired": { "type": "boolean" },
+            "needsPassword": { "type": "boolean" }
+          }
+        },
+        "trailer": { "$ref": "#/$defs/dictValue" },
+        "objects": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["file", "count"],
+          "properties": {
+            "file": { "const": "objects.json" },
+            "count": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["number", "file"],
+            "properties": {
+              "number": { "type": "integer", "minimum": 1 },
+              "file": { "type": "string", "pattern": "^pages/[0-9]{4}\\.json$" }
+            }
+          }
+        }
+      }
+    },
+
+    "objectsFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["objects"],
+      "properties": {
+        "objects": { "type": "array", "items": { "$ref": "#/$defs/objectEntry" } }
+      }
+    },
+    "objectEntry": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "num", "value"],
+          "properties": {
+            "kind": { "const": "object" },
+            "num": { "type": "integer", "minimum": 1 },
+            "value": { "$ref": "#/$defs/value" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "num", "value", "stream"],
+          "properties": {
+            "kind": { "const": "stream" },
+            "num": { "type": "integer", "minimum": 1 },
+            "value": { "$ref": "#/$defs/dictValue" },
+            "stream": { "$ref": "#/$defs/streamData" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "num"],
+          "properties": {
+            "kind": { "const": "missing" },
+            "num": { "type": "integer", "minimum": 1 }
+          }
+        }
+      ]
+    },
+    "streamData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rawFile", "rawLength", "decodedFile", "decodedLength", "decodeError"],
+      "properties": {
+        "rawFile": { "type": "string", "pattern": "^streams/[0-9]+\\.raw$" },
+        "rawLength": { "type": "integer", "minimum": 0 },
+        "decodedFile": { "type": ["string", "null"], "pattern": "^streams/[0-9]+\\.decoded$" },
+        "decodedLength": { "type": ["integer", "null"], "minimum": 0 },
+        "decodeError": { "type": ["string", "null"] }
+      }
+    },
+
+    "value": {
+      "oneOf": [
+        { "$ref": "#/$defs/nullValue" },
+        { "$ref": "#/$defs/boolValue" },
+        { "$ref": "#/$defs/intValue" },
+        { "$ref": "#/$defs/realValue" },
+        { "$ref": "#/$defs/nameValue" },
+        { "$ref": "#/$defs/stringValue" },
+        { "$ref": "#/$defs/arrayValue" },
+        { "$ref": "#/$defs/dictValue" },
+        { "$ref": "#/$defs/refValue" }
+      ]
+    },
+    "nullValue": { "type": "object", "additionalProperties": false, "required": ["kind"], "properties": { "kind": { "const": "null" } } },
+    "boolValue": { "type": "object", "additionalProperties": false, "required": ["kind", "value"], "properties": { "kind": { "const": "bool" }, "value": { "type": "boolean" } } },
+    "intValue": { "type": "object", "additionalProperties": false, "required": ["kind", "value"], "properties": { "kind": { "const": "int" }, "value": { "type": "integer" } } },
+    "realValue": { "type": "object", "additionalProperties": false, "required": ["kind", "value"], "properties": { "kind": { "const": "real" }, "value": { "type": "number" } } },
+    "nameValue": { "type": "object", "additionalProperties": false, "required": ["kind", "value"], "properties": { "kind": { "const": "name" }, "value": { "type": "string" } } },
+    "stringValue": { "type": "object", "additionalProperties": false, "required": ["kind", "hex"], "properties": { "kind": { "const": "string" }, "hex": { "type": "string", "pattern": "^([0-9a-f]{2})*$" } } },
+    "arrayValue": { "type": "object", "additionalProperties": false, "required": ["kind", "items"], "properties": { "kind": { "const": "array" }, "items": { "type": "array", "items": { "$ref": "#/$defs/value" } } } },
+    "dictValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "entries"],
+      "properties": {
+        "kind": { "const": "dict" },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "value"],
+            "properties": { "key": { "type": "string" }, "value": { "$ref": "#/$defs/value" } }
+          }
+        }
+      }
+    },
+    "refValue": { "type": "object", "additionalProperties": false, "required": ["kind", "num"], "properties": { "kind": { "const": "ref" }, "num": { "type": "integer", "minimum": 0 } } },
+
+    "pageFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "objectNum", "bounds", "userToDevice", "raster", "sources"],
+      "properties": {
+        "number": { "type": "integer", "minimum": 1 },
+        "objectNum": { "type": "integer", "minimum": 1 },
+        "bounds": { "$ref": "#/$defs/rect" },
+        "userToDevice": { "$ref": "#/$defs/matrix" },
+        "raster": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["file", "scale", "width", "height"],
+              "properties": {
+                "file": { "type": "string", "pattern": "^pages/[0-9]{4}\\.png$" },
+                "scale": { "type": "number", "exclusiveMinimum": 0 },
+                "width": { "type": "integer", "minimum": 1 },
+                "height": { "type": "integer", "minimum": 1 }
+              }
+            }
+          ]
+        },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "objectNum", "annotsIndex", "annotationType", "appearanceObjectNum", "operatorNames", "events"],
+      "properties": {
+        "kind": { "enum": ["pageContents", "annotation", "widget"] },
+        "objectNum": { "type": "integer", "minimum": 0 },
+        "annotsIndex": { "type": ["integer", "null"], "minimum": 0 },
+        "annotationType": { "type": ["string", "null"] },
+        "appearanceObjectNum": { "type": ["integer", "null"], "minimum": 1 },
+        "operatorNames": { "type": "array", "items": { "$ref": "#/$defs/operatorName" } },
+        "events": { "type": "array", "items": { "$ref": "#/$defs/event" } }
+      }
+    },
+    "operatorName": {
+      "enum": ["w", "J", "j", "M", "d", "ri", "i", "q", "Q", "cm",
+               "m", "l", "c", "v", "y", "h", "re",
+               "S", "s", "f", "F", "f*", "B", "B*", "b", "b*", "n", "W", "W*",
+               "BT", "ET", "Tc", "Tw", "Tz", "TL", "Tf", "Tr", "Ts", "Td", "TD", "Tm", "T*",
+               "Tj", "TJ", "'", "\"", "d0", "d1",
+               "CS", "cs", "SCN", "scn", "G", "g", "RG", "rg", "K", "k",
+               "sh", "Do", "MP", "DP", "BMC", "BDC", "EMC", "BX", "EX"]
+    },
+
+    "event": {
+      "oneOf": [
+        { "$ref": "#/$defs/fillPathEvent" },
+        { "$ref": "#/$defs/strokePathEvent" },
+        { "$ref": "#/$defs/clipPathEvent" },
+        { "$ref": "#/$defs/clipStrokePathEvent" },
+        { "$ref": "#/$defs/textEvent" },
+        { "$ref": "#/$defs/imageEvent" },
+        { "$ref": "#/$defs/imageMaskEvent" },
+        { "$ref": "#/$defs/clipImageMaskEvent" },
+        { "$ref": "#/$defs/shadingEvent" },
+        { "$ref": "#/$defs/markerEvent" }
+      ]
+    },
+    "fillPathEvent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "evenOdd", "path", "bbox", "colorSpace", "color", "alpha"],
+      "properties": {
+        "kind": { "const": "fillPath" },
+        "evenOdd": { "type": "boolean" },
+        "path": { "$ref": "#/$defs/path" },
+        "bbox": { "$ref": "#/$defs/optionalRect" },
+        "colorSpace": { "type": "string" },
+        "color": { "$ref": "#/$defs/color" },
+        "alpha": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "strokePathEvent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "path", "bbox", "lineWidth", "colorSpace", "color", "alpha"],
+      "properties": {
+        "kind": { "const": "strokePath" },
+        "path": { "$ref": "#/$defs/path" },
+        "bbox": { "$ref": "#/$defs/optionalRect" },
+        "lineWidth": { "type": "number", "minimum": 0 },
+        "colorSpace": { "type": "string" },
+        "color": { "$ref": "#/$defs/color" },
+        "alpha": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "clipPathEvent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "evenOdd", "path", "bbox"],
+      "properties": {
+        "kind": { "const": "clipPath" },
+        "evenOdd": { "type": "boolean" },
+        "path": { "$ref": "#/$defs/path" },
+        "bbox": { "$ref": "#/$defs/optionalRect" }
+      }
+    },
+    "clipStrokePathEvent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "path", "bbox", "lineWidth"],
+      "properties": {
+        "kind": { "const": "clipStrokePath" },
+        "path": { "$ref": "#/$defs/path" },
+        "bbox": { "$ref": "#/$defs/optionalRect" },
+        "lineWidth": { "type": "number", "minimum": 0 }
+      }
+    },
+    "textEvent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "mode", "glyphs", "colorSpace", "color", "alpha"],
+      "properties": {
+        "kind": { "const": "text" },
+        "mode": { "enum": ["fill", "stroke", "clip", "clipStroke", "invisible"] },
+        "glyphs": { "type": "array", "items": { "$ref": "#/$defs/glyph" } },
+        "colorSpace": { "type": ["string", "null"] },
+        "color": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/color" }] },
+        "alpha": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+      }
+    },
+    "glyph": {
+      "type": "object", "additionalProperties": false,
+      "required": ["gid", "unicode", "font", "origin", "size", "trm", "advance"],
+      "properties": {
+        "gid": { "type": "integer" },
+        "unicode": { "type": "integer", "minimum": -1 },
+        "font": { "type": "string" },
+        "origin": { "$ref": "#/$defs/point" },
+        "size": { "type": "number" },
+        "trm": { "$ref": "#/$defs/matrix" },
+        "advance": { "type": "number" }
+      }
+    },
+    "imageEvent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "ctm", "bbox", "width", "height", "alpha"],
+      "properties": {
+        "kind": { "const": "image" },
+        "ctm": { "$ref": "#/$defs/matrix" },
+        "bbox": { "$ref": "#/$defs/rect" },
+        "width": { "type": "integer", "minimum": 0 },
+        "height": { "type": "integer", "minimum": 0 },
+        "alpha": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "imageMaskEvent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "ctm", "bbox", "width", "height", "colorSpace", "color", "alpha"],
+      "properties": {
+        "kind": { "const": "imageMask" },
+        "ctm": { "$ref": "#/$defs/matrix" },
+        "bbox": { "$ref": "#/$defs/rect" },
+        "width": { "type": "integer", "minimum": 0 },
+        "height": { "type": "integer", "minimum": 0 },
+        "colorSpace": { "type": "string" },
+        "color": { "$ref": "#/$defs/color" },
+        "alpha": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "clipImageMaskEvent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "ctm", "bbox", "width", "height"],
+      "properties": {
+        "kind": { "const": "clipImageMask" },
+        "ctm": { "$ref": "#/$defs/matrix" },
+        "bbox": { "$ref": "#/$defs/rect" },
+        "width": { "type": "integer", "minimum": 0 },
+        "height": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "shadingEvent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "ctm", "alpha"],
+      "properties": {
+        "kind": { "const": "shading" },
+        "ctm": { "$ref": "#/$defs/matrix" },
+        "alpha": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "markerEvent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "marker", "label"],
+      "properties": {
+        "kind": { "const": "marker" },
+        "marker": { "enum": ["popClip", "beginGroup", "endGroup", "beginMask", "endMask", "beginTile", "endTile",
+                             "beginLayer", "endLayer", "beginStructure", "endStructure", "beginMetatext", "endMetatext"] },
+        "label": { "type": ["string", "null"] }
+      }
+    },
+
+    "path": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["op", "points"],
+        "properties": {
+          "op": { "enum": ["moveTo", "lineTo", "curveTo", "closePath"] },
+          "points": { "type": "array", "items": { "type": "number" } }
+        }
+      }
+    },
+    "color": { "type": "array", "items": { "type": "number" } },
+    "point": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "rect": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+    "optionalRect": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/rect" }] },
+    "matrix": { "type": "array", "items": { "type": "number" }, "minItems": 6, "maxItems": 6 },
+
+    "runFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "version", "executable", "invocations", "failedPages"],
+      "properties": {
+        "schema": { "const": "gtpdfi-run" },
+        "version": { "const": 1 },
+        "executable": { "type": "string" },
+        "invocations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["arguments", "exitStatus", "stderr"],
+            "properties": {
+              "arguments": { "type": "array", "items": { "type": "string" } },
+              "exitStatus": { "type": "integer" },
+              "stderr": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "failedPages": { "type": "array", "items": { "type": "integer", "minimum": 1 } }
+      }
+    }
+  }
+}

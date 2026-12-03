@@ -1,0 +1,298 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.496+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T13:40:25.761+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "rUaT/1rEV0qQWylvZ6IVuw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 7.1 Tokenizer (phase 2)\n- Input: decoded bytes of a content source. Page contents with several streams: concatenate the decoded streams with one LF\n  between them; every operation range maps back to its stream object and offset (an operation spanning two streams belongs to\n  the first and raises no finding: PDF 32000-1 §7.8.2 lets a page split its contents at any token boundary).\n- An operation's range runs from the start of its first operand (or of the operator when it has none) to the end of the operator\n  token; for `BI` to the end of `EI`. Bytes that cannot be parsed (an unterminated string, a stray `)`) give one\n  `GtPdfiContentSyntaxFinding` (subject: the content source) and are skipped up to the position where parsing failed (at least one\n  byte); pending operands are kept (D-018).\n- Tokens as in §6.3 plus operators: any other regular-character sequence. Operands accumulate until an operator. `true`, `false`\n  and `null` are operands; content streams have no references, so `R` is an operator token (an unknown operator).\n- Inline images: `BI` <dictionary entries> `ID` <one whitespace byte> <binary data> <whitespace> `EI`, where `EI` must be preceded by\n  whitespace and followed by whitespace or the end of the data. The whole `BI…EI` is one operation `BI` whose operands are the\n  dictionary entries in order (keys as names, values as values) followed by the binary data as a `GtPdfiString`. Fixture f10 has an\n  inline image and an inline image mask; corpus `c05-images.pdf` has inline images whose values are arrays (`/D [1 0]`,\n  `/F [/A85 /Fl]`), an array holding `null` and a dictionary (`/DP`), and an array holding a hex string (`/CS [/I /RGB 1 <…>]`).\n- Operands left over at the end of a source → `GtPdfiContentSyntaxFinding`.\n- Resources: page contents use the page's (inherited) `/Resources`; a form uses its own `/Resources`, or the invoker's if absent;\n  an appearance uses its own `/Resources` or none."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.499+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.499+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "1kj2AR8z4USc16uvjGDSlA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 7.2 Operator families (phase 2)\nOne class per family; operators of a family share the family's parameters. **Where operators differ in behaviour (their effect on the\ngraphics state, e.g. `q`, `Q` and `cm`), that difference is expressed by polymorphism** — a subclass of the family per operator with a\ndifferent effect (e.g. `GtPdfiSaveOperator`, `GtPdfiRestoreOperator`, `GtPdfiConcatenateMatrixOperator` under the special graphics\nstate family), or an effect strategy object per operator. Never store a selector to `perform:` or a block as an operator's behaviour. The vocabulary is the schema's\n`operatorName` enum plus `SC`, `sc`, `gs` and `BI` (operators MuPDF never reports). Families: general graphics state (`w J j M d ri i gs`), special graphics state (`q Q cm`),\npath construction (`m l c v y h re`), path painting (`S s f F f* B B* b b* n`; parameters: fills, strokes, even-odd, closes),\nclipping (`W W*`), text object (`BT ET`), text state (`Tc Tw Tz TL Tf Tr Ts`), text positioning (`Td TD Tm T*`),\ntext showing (`Tj TJ ' \"`), Type3 (`d0 d1`), colour (`CS cs SC SCN sc scn G g RG rg K k`), shading (`sh`), inline image (`BI`),\nXObject (`Do`), marked content (`MP DP BMC BDC EMC`), compatibility (`BX EX`). Anything else → `GtPdfiUnknownOperator`."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.504+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.504+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "yQM9ea5CX0eVVsPsXAZLKg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 7.3 Codespace (phase 2)\n- Simple fonts: one byte per code.\n- Type0 fonts: `/Encoding` `Identity-H`/`Identity-V` → one 2-byte range `<0000>-<FFFF>`; another predefined name → same range plus\n  `GtPdfiUnsupportedFeatureFinding`; an embedded CMap stream → the `<lo> <hi>` pairs between `begincodespacerange` and\n  `endcodespacerange` (there may be several blocks and **mixed widths**, e.g. `<20>-<7F>` and `<0000>-<1FFF>` in one CMap).\n- Splitting a string into codes (PDF 32000-1 §9.7.6.2): at each position try code lengths in increasing order; a code of length n\n  matches a range of length n when every byte lies between the range's low and high byte at that position; the first match wins.\n  If nothing matches, consume one byte as one code.\n- An embedded CMap without any codespace range → the 2-byte range `<0000>-<FFFF>` plus `GtPdfiUnsupportedFeatureFinding`.\n- Missing font resource, or a show operator before any `Tf` → treat as a simple font (one byte per code) and report one\n  `GtPdfiUnresolvedResourceFinding` per source."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.51+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.51+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "J4cbc02XrEC5sjQahkUzbg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 7.4 Graphics state (phase 2)\n`GtPdfiContentInterpreter` answers the state before and after every operation: CTM, line width/cap/join/miter/dash, stroke and fill\ncolour space and colour, font and size, text matrix and line matrix, character and word spacing, horizontal scaling, leading,\nrise, render mode, and clip depth. `q` saves and `Q` restores the whole state, including font and render mode. `gs` updates the fields\nits ExtGState sets (`/LW`, `/LC`, `/LJ`, `/ML`, `/D`, `/Font`) and ignores the others. A form starts with the invoker's state at the `Do`\n(CTM = form `/Matrix` × invoker CTM), and the invoker's state is unchanged after it. An appearance starts from the initial state with the\nCTM of PDF 32000-1 §12.5.5 (the appearance `/BBox`, transformed by its `/Matrix`, mapped onto the annotation `/Rect`).\nText-matrix advance after a show operator uses glyph widths (`/Widths` with `/FirstChar`; Type0 `/W` and `/DW` of its descendant,\ndefault 1000). When a width is unknown (e.g. standard-14 fonts without `/Widths`), that glyph advances by 0 and the state after the\noperation is marked approximate (`isApproximate`); later states stay approximate until `BT` or `Tm` sets the text matrix again."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.517+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T13:40:25.771+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "fg9XAxITgUKMnid6cEBtZQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 7.5 Attribution (phase 3)\nAttribution matches **expected units** (from our operations) with **actual units** (from the backend events) per source.\n\nExpected units — walk the operations of the source in order, with the §7.4 state and a stack of clip counters (one per `q` level,\nstarting with one):\n- `q`: push a counter 0. `Q`: pop it and expect that many `popClip` units, owned by the `Q`. A `Q` with no matching `q` (only the base\n  counter left) expects nothing (the block structure of phase 2 has already reported it with `GtPdfiUnbalancedBlockFinding`).\n- `W`, `W*`: mark a pending clip.\n- painting: `f F f*` → `fillPath`; `S s` → `strokePath`; `B B* b b*` → `fillPath` then `strokePath`; `n` → nothing. Then, if a clip\n  is pending: one `clipPath` unit (same owner), increment the current counter, clear the pending clip.\n- `Tj TJ ' \"`: for each string operand (`TJ`: the strings of its array; `'` and `\"`: the last operand), one glyph per code (§7.3,\n  with the current font), added to the current **text run** with the current render mode. MuPDF paints the glyphs of a run together.\n  A run ends at `ET`, at a `Tr` that changes the render mode (one that keeps it keeps the run), before every other operation except\n  `Tj TJ ' \" Td TD Tm T* Tc Tw Tz TL Tf Ts q i`, and at the end of the source. An ended run expects, for each paint of its render\n  mode in this order, one glyph unit per glyph, owned by the operation that showed it: 0 fill; 1 stroke; 2 fill, stroke;\n  3 invisible; 4 fill, clip; 5 stroke, clip; 6 fill, stroke, clip; 7 clip. A run with a clip (modes 4–7) increments the current\n  counter once (f15).\n- `sh` → `shading`. `BI` → `imageMask` if its dictionary has `/IM true` or `/ImageMask true`, else `image`.\n- `Do`: resolve the XObject. Image → `imageMask` if `/ImageMask true`, else `image`; a **masked image** — its `/SMask` is a stream,\n  or its `/Mask` is a stream (a stencil mask) — expects `clipImageMask`, then that `image` (or `imageMask`), then `popClip`, all\n  three owned by the `Do` (MuPDF clips by the mask first); a `/Mask` array (colour-key masking) stays one `image` unit (`c05`).\n  Form → a `clipPath` unit owned by the `Do`,\n  then the form's expected units (recursively, with the inherited state, through the phase-2 form invocations; a `Do` that phase 2 did\n  not expand gives nothing), then a `popClip` owned by the `Do`. Missing XObject → nothing (phase 2 has reported it).\n- At the end of the source: one `popClip` per clip still counted **on any level** — clips set outside any `q` (the base counter) and\n  clips of unbalanced `q`s — owned by the source (as `reference/attribute.py` does).\n- **Page contents**: if the page's (inherited) `/CropBox` exists and differs numerically from `/MediaBox`, add a `clipPath` before\n  everything and a `popClip` after everything, both owned by the page contents source.\n- **Annotation or widget sources**: if the annotation is hidden (`/F` has bit 2 = Hidden or bit 6 = NoView, values 2 and 32) → no\n  units (its `GtPdfiHiddenAnnotationFinding` already exists from phase 1). Else if `appearanceObjectNum` is not null → the appearance is invoked like a form:\n  `clipPath`, the appearance's units, `popClip` — clip units owned by the appearance source. Else → no expected units; every actual\n  unit of this source is unattributed, and **if the source has at least one event** the annotation gets\n  `GtPdfiSynthesizedAppearanceFinding` (Info) — an annotation without appearance and without events renders nothing and gets no\n  finding.\n\nActual units — walk the events in order: a text event gives one unit per glyph, kind `glyph` + its mode, except for glyphs with gid −1\n(`GtPdfiCharacterContinuation`s): when `/ToUnicode` maps one code to several characters, MuPDF reports the code as one glyph and one\ngid −1 glyph per extra character, at the same origin. Such a glyph continues the text of the glyph before it, has no area and is no unit\n(f12; counting it would shift the owners of every later glyph); a `popClip` marker gives\n`popClip`; other markers give no unit (they still appear in views); every other event gives one unit of its kind.\n\nAlignment — run Myers (§8.3) on the two sequences of unit kinds. Matched pairs give each actual unit its owner. Unmatched actual units\nare unattributed (`GtPdfiUnattributedEventsFinding`, one per source with a count); unmatched expected units are unrendered\n(`GtPdfiUnrenderedOperationsFinding`, one per source with a count).\n\nFacts this must reproduce: every fixture fully attributed; the `unattributedUnits` of every corpus source in `corpus/corpus-facts.json`.\nCorpus totals (the 22 documents of `corpus-facts.json`): 8 098 actual units, 0 unrendered, 28 unattributed in two sources, both\nsynthesized appearances — `c07-annotations.pdf` widget 14 (a text field without `/AP`) 21 and widget 24 (an unsigned signature\nwithout `/AP`; MuPDF draws a \"SIGN\" tag) 7. `reference/attribute.py` implements exactly these rules."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.522+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.522+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "eayyiPziz0WQFcZIVwLoVg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 7.6 Operator cross-check (phase 2)\nFor every page: take the tokenized page-contents operations (not forms); rename `SC`→`SCN`, `sc`→`scn`; replace a `gs` by one `d`\nwhen its ExtGState has `/D` as a two-item array (the §7.4 test), and drop every other `gs`; drop `\"` (§4.3: the extractor never\nreports it); drop operators not in the schema's `operatorName` enum (this drops `BI` and unknown operators); drop `Do` whose XObject\nis not an image. The resulting names must equal the dump's `operatorNames`; otherwise `GtPdfiOperatorCrossCheckFinding` with the index\nof the first difference. Fact: 0 differences on all fixtures and on all 33 corpus pages (`c13-double-quote.pdf` has `\"`,\n`c14-extgstate.pdf` has two ExtGStates with `/D` and one with only `/Font`)."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.527+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:04:51.438+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "J2DP/HmHpkGcdKDPhXUx3w=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 7.7 Areas (phase 3)\n- Path events, image events, image-mask events: their `bbox`.\n- A glyph: the glyph-space rectangle x ∈ [0, `advance`], y ∈ [−0.2, 0.8], transformed by its `trm`; the area is the bounding box of the\n  four transformed corners. Example: f2's `H` (`trm` [12 0 0 −12 20 50], advance 0.722) → [20, 40.4, 28.664, 52.4].\n- A text event: the union of its glyph areas. A shading event: the page `bounds` (MuPDF does not report the shaded area).\n- Markers have no area. The area of an owner = union of the areas of the actual units matched to it.\n- Point query: only matched units count (an unattributed unit has no owner to answer, D-029); a unit is hit when its area contains the point; owners are listed topmost first (last emitted unit first), each once.\n\n### 7.8 Text from fonts (phase 7)\nThe text of a shown code comes from its font alone (PDF 32000-1 §9.10.2), so that changed text can be read without a backend. The\nrules are what mutool 1.25.0 does; `reference/text.py` implements them, and `text-encodings.json` holds their tables.\n1. **`/ToUnicode`** (any font, when the entry is a stream): tokenize its decoded bytes with `GtPdfiContentTokenizer`, as for codespace\n   ranges (§7.3). Read the operands of every `endbfchar` operation in pairs `<source> <destination>`, and of every `endbfrange`\n   operation in triples `<low> <high> <destination>`. Other operators (`usecmap`, `begincidrange`, …) are ignored.\n   - A source is matched by its **value**: its bytes read as an unsigned big-endian integer, whatever their number. So `<0045>` maps\n     the 1-byte code `45` (f20). A later entry replaces an earlier one with the same value.\n   - A destination is UTF-16BE: two bytes per unit, a surrogate pair is one character, an unpaired surrogate is U+FFFD. It can hold\n     several characters (`<00660069>` gives `fi`). An empty destination, or one with an odd number of bytes, is no entry: the code\n     falls through to rule 2 (f20 `<44>`).\n   - `endbfrange` with a string destination: the code `low + k` maps to the destination whose **last unit** is increased by k, modulo\n     65536 (`<70> <72> <00FE>` gives U+00FE, U+00FF, U+0100). With an array destination: the k-th string of the array; none when the\n     array is shorter or that item is not a string. A range of more than 65 536 codes is ignored.\n2. **Encoding** (simple fonts only, for a 1-byte code that rule 1 does not map):\n   - The **base encoding** is the one that `/Encoding` names, or that the `/BaseEncoding` of an `/Encoding` dictionary names:\n     `WinAnsiEncoding`, `MacRomanEncoding` or `StandardEncoding`. Any other name is no base encoding. Without either entry (no\n     `/Encoding`, or a dictionary without `/BaseEncoding`), a Type1 or MMType1 font whose `/BaseFont`, after a subset prefix such as\n     `ABCDEF+`, is not `Symbol` or `ZapfDingbats` uses `StandardEncoding`. Every other font has no base encoding: TrueType and Type3\n     fonts, and Symbol and ZapfDingbats, keep their built-in encodings in the font program (f21 `/F5`, `/F6`).\n   - The texts of the base encodings are the tables `encodings` of `text-encodings.json`: 256 entries each, `null` for no text. They\n     are PDF 32000-1 Annex D as MuPDF applies it. WinAnsi gives `•` for its unused codes 7F, 81, 8D, 8F, 90 and 9D, and a space and a\n     hyphen for A0 and AD. MacRoman gives the StandardEncoding text for the codes Annex D leaves free in MacRoman. Codes below 20 have no\n     text.\n   - `/Differences` (an array of integers and names) change the base encoding. An integer sets the next code; each name maps that\n     code, and the code after it comes next. A name is read up to its first `.` (`eacute.sc` is `eacute`). Its text is the one in the\n     table `names` of `text-encodings.json` (the 229 names of the standard Latin character set). A name `uniXXXX` or `uXXXX`, with\n     exactly four hex digits in either case and not a surrogate, gives that character. Any other name leaves the code **without\n     text**, also when the base encoding had one (f21 `f_i`, `square`).\n3. A Type0 font uses only rule 1: a code its CMap does not map has no text (f20 `<0047>`). A missing font (§7.3) gives no text.\n\nModel: every font answers its `textMap`, built when the font is created:\n- `GtPdfiCMapTextMap` (rule 1);\n- `GtPdfiEncodingTextMap` (rule 2);\n- `GtPdfiFallbackTextMap` (rule 1, then rule 2, for a simple font with `/ToUnicode`);\n- the null object `GtPdfiNoTextMap`.\n\nA text map answers `textOf: aCode` with a `GtPdfiCodeText` or the null object `GtPdfiNoCodeText`. A `GtPdfiCodeText` holds the code\nvalue, the text as a `String` and its origin: `ToUnicode`, the name of the base encoding, or `Differences`. A text map also answers\n`codeTexts`, all its entries sorted by code value. The tables are literal class-side methods of `GtPdfiTextEncodings`; the image never\nreads `text-encodings.json`, and an example checks that the two are equal.\n\n**Agreement with MuPDF.** Wherever a font gives a code a text and the code's glyph unit is matched to a glyph (§7.5), the text equals\nMuPDF's: the glyph's `unicode`, followed by those of its character continuations. `GtPdfiDocument>>textAgreement` checks this: it\nanswers a `GtPdfiTextAgreement`, which counts the matched glyph units it compared and holds a `GtPdfiTextMismatch` (the expected\nglyph unit, the font's text, MuPDF's text) for each difference. Both have Summary views, the agreement also a Mismatches view. Facts (`reference/text.py`): 0 differences over the\nfixtures (195 codes compared) and over the 22 corpus documents (7 785 compared; 8 codes without text, in the CID fonts of\n`c02-text.pdf`, which have no `/ToUnicode`).\n\n### 7.9 Memory (phase 7)\nHow big the object graph of a document, a page or a diff is, and where the space goes. A deep-traversal library is too slow for\nthis: DeepTraverser's `DTObjectGraphTraversal` walks only about 11 000 objects per second, and a document of a few hundred\npages with a mutool backend has millions of objects.\n\n**The walk** (`GtPdfiMemoryWalk`):\n- It is depth-first, with an explicit stack and one `IdentitySet` of visited objects. Nothing else is kept per object.\n- It counts every object it reaches once, with `sizeInMemory`, per class. It does not count immediates, `nil`, `true`, `false`,\n  classes and symbols, which the image shares.\n- It enters an object (reads its slots with `instVarAt:` and its indexed fields with `basicAt:`) only when its class is in a package\n  whose name starts with `GtPdfi`, or is one of `Array`, `OrderedCollection`, `SortedCollection`, `Dictionary`, `IdentityDictionary`,\n  `Set`, `IdentitySet`, `Bag`, `Association`, `Point`, `Rectangle`, `Interval`. Other objects (a `FileReference`, a string, a byte\n  array, a number) are counted but not entered.\n- A walk may be given **stops**: objects that it neither counts nor enters, because another part counts them.\n\n**Parts**, walked in this order with one shared visited set, so that each object is counted in the first part that reaches it. The\n**boundaries** of a document are its pages, page dumps, renderings with their source renderings, rasters and its dump; every walk stops at the boundaries that\nare not its own roots.\n\n| Part | Source | Roots |\n|---|---|---|\n| Document | object model | the document (scan, object tables, structure, fonts, findings) |\n| Rasters | PNG rasters | the raster of every page dump (`GtPdfiRaster` and its PNG bytes) |\n| Backend objects | other mutool data | the dump (manifest, backend object table, streams) |\n| Page contents | object model | each page (contents, operations, graphics states, annotations) |\n| Glyphs | mutool glyphs | the events with glyphs of each page dump (text events, glyphs, their matrices and strings) |\n| Other backend events | other mutool data | each page dump (sources, path, image and marker events) |\n| Attribution | other mutool data | each page rendering (units, matches, areas) |\n\nWithout a backend the mutool parts and the rasters hold only their null objects.\n\n**Measurement** (`GtPdfiMemoryMeasurement`): the parts, walked completely (about 190 000 objects per second, so a document with millions of objects takes\nless than a minute). The measurement of a page first walks its document's Document and Backend objects parts without counting them, and then\nshows the page's own Rasters, Page contents, Glyphs, Other backend events and Attribution parts.\n\n**Estimate** (`GtPdfiMemoryEstimate`):\n- **Walked completely:** the Document, Rasters and Backend objects parts. They have few objects, and the rasters are exact this way.\n- **Walked on a sample:** the four page parts. The sample is every page when there are at most 8. Otherwise it is 8 pages spread\n  evenly, the first and the last included: index `1 + (i × (n − 1) / 7) rounded` for i from 0 to 7.\n- **Scaled:** each sampled page part, class counts included, by its total weight / its sampled weight. The weights of a page are\n  collection sizes, so no walk: Page contents operations + 1; Glyphs events with glyphs + glyphs + 1; Other backend events the\n  other events + sources + 1; Attribution glyphs + events + 1.\n- **Accuracy:** on a document of a few hundred pages with a mutool backend, the estimate took less than a second, its totals\n  were within 3 % of the measurement and each part within 8 %; the measurement took less than a minute.\n\n**Diff**:\n- The documents A and B contribute the parts of their estimate (or measurement), prefixed `A: ` and `B: `.\n- A part Diff (source `diff`) holds the diff's own objects: object diff, page diffs, diff blocks, operation changes, change categories\n  and pixel diffs.\n- The Diff part is walked after a walk that does not count both documents' Document parts. It stops at both documents, their\n  boundaries, their pages' content sources and their pages' operations.\n\n**API:** `memoryEstimate` and `memoryMeasurement` on `GtPdfiDocument`, `GtPdfiPage` (both answer the page's measurement) and\n`GtPdfiDocumentDiff`."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.491+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.491+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "7. Content, attribution and areas"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "5726bf18-cd14-6b42-95ae-6aaf2e534aa3"
+	}
+}

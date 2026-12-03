@@ -1,0 +1,446 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.408+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.408+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Zuo0BUkBgU+SoPtJkoS5HA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "\"Range\" = `GtPdfiByteRange` (source + start + stop, 0-based, stop exclusive). Null objects are listed with their family."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.411+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.411+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "7urULC2YnkCj1H2PrsG1/w=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 5.1 Bytes\n- `GtPdfiByteSource` (abstract): `GtPdfiFile` (the PDF bytes and name), `GtPdfiDecodedStream` (decoded bytes of one stream object).\n- `GtPdfiByteRange`; null object `GtPdfiNoRange`."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.417+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T12:17:13.769+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "QmpZbsPbjk2PaPrABfjwfA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 5.2 As-written layer (§6)\n- `GtPdfiScanner` → `GtPdfiScan` (header version — a `GtPdfiVersion` with major and minor — or `GtPdfiNoVersion`, revisions,\n  segments in file order, scanned object table, findings).\n- `GtPdfiRevision` (index, range, its objects, its xref sections — usually one, two with a `/XRefStm` hybrid —, its trailer, its\n  `startxref`, its `%%EOF`; the last three may be `GtPdfiNoTrailer`, `GtPdfiNoStartxref`, `GtPdfiNoEof`). `GtPdfiTrailer` wraps a\n  trailer dictionary and its range: the dictionary of a trailer segment, or — in a revision without a trailer segment that has an xref\n  stream (f6, f9) — the xref stream's dictionary with the range of that object segment. Only a revision with neither has `GtPdfiNoTrailer`.\n  The first revision of a linearized file (§6 rule 8) has two trailers: its trailer is the first-page trailer, which holds the document\n  trailer's entries (the main trailer has only `/Size`, ISO 32000-1 Annex F), and its `%%EOF` is the last one of the revision (f13).\n  `GtPdfiScan>>isLinearized` answers whether the file is linearized.\n- Segments (abstract `GtPdfiSegment`, each with a range): `GtPdfiHeaderSegment`, `GtPdfiObjectSegment`, `GtPdfiXrefTableSegment`,\n  `GtPdfiTrailerSegment`, `GtPdfiStartxrefSegment`, `GtPdfiEofSegment`, `GtPdfiWhitespaceSegment`, `GtPdfiUnrecognizedSegment`.\n- `GtPdfiXrefSection` (abstract): `GtPdfiXrefTable`, `GtPdfiXrefStream`. Entries (abstract `GtPdfiXrefEntry`): `GtPdfiInUseXrefEntry`\n  (declared offset), `GtPdfiFreeXrefEntry`, `GtPdfiCompressedXrefEntry` (object stream number, index).\n  Each entry answers what it points at: an in-use entry the object segment at its offset, a compressed entry the object found in\n  that object stream at that index (an indirect object, not a segment), or `GtPdfiNoTarget`.\n- `GtPdfiObjectParser`: parses COS syntax into values with ranges."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.423+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.423+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "I2t7yXjgjE2X10+ToEpOgA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 5.3 Values and objects (shared by both layers)\n- `GtPdfiValue` (abstract): `GtPdfiNull`, `GtPdfiBoolean`, `GtPdfiInteger`, `GtPdfiReal`, `GtPdfiName`, `GtPdfiString`\n  (subclasses `GtPdfiLiteralString`, `GtPdfiHexString` — the scan knows the form; backend values are plain `GtPdfiString`),\n  `GtPdfiArray`, `GtPdfiDictionary` (ordered key/value pairs; lookup by key), `GtPdfiReference` (number, generation; backend\n  references have generation 0).\n- `GtPdfiIndirectObject` (number, generation, value, range, owning revision or `GtPdfiNoRevision`, location).\n  Locations: `GtPdfiFileLocation` (offset in the file) and `GtPdfiObjectStreamLocation` (object stream number, index); `GtPdfiNoLocation` for backend-only objects.\n- `GtPdfiStream`: the value of a stream object (a `GtPdfiValue` subclass holding its dictionary, its raw bytes, and its decoded bytes as\n  `GtPdfiDecodedStream` or `GtPdfiUndecodedStream` with the reason). A stream is always the value of a `GtPdfiIndirectObject`.\n- `GtPdfiObjectTable` (number → object; `resolve:` answers the object or `GtPdfiMissingObject`; `referrersOf:`).\n- **How references resolve** (no re-binding after construction): every value knows its **owner** — the indirect object it is part of,\n  or the trailer it is part of — and every owner knows its table. Owners from the scan (scanned objects of every revision, scan\n  trailers) use the scan's effective scanned table (§6.10); the scanner builds that table at the end of the scan and gives it to them.\n  Owners of the document (the objects of the effective table, §5.5, which are new `GtPdfiIndirectObject`s, and the dump trailer) use\n  the document's effective table. A reference resolves in its owner's table; views open the referenced object and list referrers\n  through it. Queries across the document (e.g. the pages using a font) are answered by `GtPdfiDocument`."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.427+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T13:40:25.623+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "eFeEcfCbiU2XwI4+q7GJ1A=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 5.4 Backend layer (phase 1, including everything the dump contains)\n- `GtPdfiBackend` (abstract): `GtPdfiMutoolBackend`, `GtPdfiDumpBackend`, `GtPdfiNoBackend`.\n- `GtPdfiDumpSource` (abstract): `GtPdfiDirectoryDumpSource`, `GtPdfiInMemoryDumpSource`. `GtPdfiDumpReader`, `GtPdfiDumpFormatError`.\n- `GtPdfiDump` (manifest facts, backend object table, page dumps, run record); `GtPdfiRunRecord` / `GtPdfiNoRunRecord`.\n- `GtPdfiPageDump` (number, objectNum, bounds, userToDevice, raster, source dumps) and `GtPdfiFailedPageDump` (a page in `failedPages`);\n  `GtPdfiSourceDump` (kind as data, objectNum, annotsIndex or none, annotationType, appearanceObjectNum or none, operatorNames, events).\n- Events (one class per schema event kind, holding exactly the schema fields; the schema's `marker` kind is split into\n  `GtPdfiPopClipEvent` and `GtPdfiStructureMarkerEvent`, so 11 classes for 10 kinds): `GtPdfiFillPathEvent`, `GtPdfiStrokePathEvent`,\n  `GtPdfiClipPathEvent`, `GtPdfiClipStrokePathEvent`, `GtPdfiTextEvent`, `GtPdfiImageEvent`, `GtPdfiImageMaskEvent`,\n  `GtPdfiClipImageMaskEvent`, `GtPdfiShadingEvent`, `GtPdfiPopClipEvent`, `GtPdfiStructureMarkerEvent` (all other markers; marker\n  name kept as data). Text modes as classes: `GtPdfiFillTextMode`, `GtPdfiStrokeTextMode`, `GtPdfiClipTextMode`,\n  `GtPdfiClipStrokeTextMode`, `GtPdfiInvisibleTextMode`. `GtPdfiGlyph` and its subclass `GtPdfiCharacterContinuation` (a glyph with gid −1, §7.5), `GtPdfiPath` (segments).\n- `GtPdfiRaster` (PNG bytes, scale, size; answers a `Form` via `PNGReadWriter formFromStream:` each time it is asked) / `GtPdfiNoRaster`.\n  The phase-1 Raster view of a page uses the raster of its page dump."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.433+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T15:24:06.693+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "+zJjS2XoPUSNxffWJUcoiQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 5.5 Document structure\n- `GtPdfiDocument` (file, scan, dump or `GtPdfiNoDump`, effective object table, pages, findings).\n- **Effective object table**: with a backend layer, one entry per backend object (entries of kind `missing` are not objects), whose\n  value is the backend value and whose range, revision and location come from the scanned object with the same number in the\n  effective scanned table (§6.10) — or null objects when the scan has no such object. An object present in only one of the two\n  tables gives `GtPdfiObjectMismatchFinding`. Without a backend layer, the effective table is the effective scanned table.\n  Stream decoded bytes come from the backend when it has them, otherwise from the scan (§6.5). Ranges of objects that live in an object\n  stream point into the scan's `GtPdfiDecodedStream` of that object stream (f6), even when the effective value of the object stream\n  itself comes from the backend.\n- **Trailer and pages**: with a backend layer, the trailer is the manifest trailer and the pages are the manifest pages in order — page N\n  is the manifest's `pages[N-1].file` (`pages/NNNN.json`), its object is that file's `objectNum`. Without a backend layer, the trailer is the trailer of the last revision (the\n  xref stream dictionary when that revision uses one; `/Prev` trailers are not merged) and the pages are found by walking `/Root /Pages\n  /Kids` depth-first in the effective table. The \"Object tree\" view starts at that trailer. A page in `failedPages` is a `GtPdfiPage`\n  whose object is the page found at that index by the page-tree walk (or `GtPdfiMissingObject`), with no sources and a `GtPdfiBackendFailedFinding`.\n- **Inheritable page attributes** (PDF 32000-1 §7.7.3.4): `/Resources`, `/MediaBox`, `/CropBox`, `/Rotate` — a page uses its own value,\n  or the nearest ancestor's in the page tree; `/CropBox` defaults to the media box, `/Rotate` to 0.\n- **Annotations**: the page's annotations are its `/Annots` entries in order, with or without a backend layer. A reference gives the\n  referenced object (a reference to a missing object gives nothing); a dictionary written directly in the array gives a\n  `GtPdfiDirectAnnotation`, which has no object of its own: its object is the page's and its range is the dictionary's (f17); other\n  values give nothing. Each annotation knows its position in `/Annots` (`annotsIndex`). MuPDF does not report every annotation (it\n  lists no links, f14), so the dump only adds what it rendered: an annotation with the `annotsIndex` of an `annotation` or `widget`\n  source of the page dump takes its kind and appearance from that source (`appearanceObjectNum`). Any other annotation has the kind\n  `widget` for `/Subtype /Widget` and `annotation` otherwise, and its appearance is chosen as in §4.1. A page whose dump failed takes its\n  annotations the same way. Each annotation or widget source is rendered with the page's annotation of the same `annotsIndex` (§7.5).\n- `GtPdfiPage` (number, object, boxes as `GtPdfiRect`s, rotation, resources, annotations, page dump, rendering or `GtPdfiNoRendering`;\n  content sources from phase 2).\n- `GtPdfiResources` (fonts, XObjects, ExtGStates, colour spaces, patterns, shadings, properties); it knows which page-tree node supplied\n  the `/Resources` dictionary (PDF inherits it as a whole, not entry by entry).\n- Fonts: `GtPdfiFont` (abstract) → `GtPdfiSimpleFont` (`/Subtype` Type1, TrueType, MMType1, Type3 kept as data), `GtPdfiType0Font`,\n  `GtPdfiCIDFont` (a descendant font of a Type0 font, `/Subtype` CIDFontType0 or CIDFontType2 kept as data; a Type0 font knows its\n  descendant); null object `GtPdfiMissingFont`. In phase 2 simple and Type0 fonts answer their `GtPdfiCodespace` (§7.3); a Type0\n  font takes its widths (`/W`, `/DW`) from its descendant; a CIDFont is never used directly by `Tf`. Every font also answers its\n  text map (§7.8).\n- XObjects: `GtPdfiImageXObject`, `GtPdfiFormXObject`; null object `GtPdfiMissingXObject`.\n- `GtPdfiAnnotation` (object, dictionary, annotsIndex, subtype as data, flags, rect, appearance `GtPdfiFormXObject` or\n  `GtPdfiNoAppearance`, `isHidden`) and its subclass `GtPdfiDirectAnnotation` (a dictionary written directly in `/Annots`).\n- Geometry values (phase 1): `GtPdfiRect`, `GtPdfiMatrix`, `GtPdfiPoint` (or Pharo `Point`, your choice)."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.439+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T13:40:25.721+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "5/lT/7Yt8keSFihwkBw+DQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 5.6 Content (phase 2)\n- `GtPdfiContentSource` (abstract): `GtPdfiPageContents`, `GtPdfiFormContents`, `GtPdfiAppearanceContents`.\n  Each has decoded bytes, resources, operations, block tree.\n- `GtPdfiContentTokenizer`; `GtPdfiOperation` (index, operator, operands as `GtPdfiValue`s, range, source). From phase 5 on, every\n  operation is an instance of the operation type its operator names (§14.2); `GtPdfiOperation` stays the superclass of all of them and\n  the class of the generic operations.\n- Operators (§7.2): abstract `GtPdfiOperator` with one subclass per family; `GtPdfiUnknownOperator` for tokens not in the vocabulary.\n- Blocks: `GtPdfiBlock` (abstract) → `GtPdfiSaveBlock` (q…Q), `GtPdfiTextBlock` (BT…ET), `GtPdfiMarkedContentBlock` (BMC/BDC…EMC),\n  `GtPdfiCompatibilityBlock` (BX…EX); `GtPdfiFormInvocation` (a `Do` of a form: the operation plus the nested `GtPdfiFormContents`).\n  Blocks must nest. A closer that does not match the innermost open block (e.g. `EMC` inside `q` in `BDC q EMC Q`), or that has no open\n  block at all, stays a plain operation in the tree; blocks still open at the end of a source are closed there. A source with such\n  closers or open blocks raises one `GtPdfiUnbalancedBlockFinding` with their count, subject the first of them (real files interleave\n  marked content and `q`…`Q` thousands of times). Form invocations nest at most 10 levels deep: a deeper `Do` (e.g. a form that invokes\n  itself) is not expanded and raises `GtPdfiUnsupportedFeatureFinding`. A `Do` that names a missing XObject raises\n  `GtPdfiUnresolvedResourceFinding` here.\n- `GtPdfiCodespace`; `GtPdfiGraphicsState` and `GtPdfiContentInterpreter` (§7.4)."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.445+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.445+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Tl5uPGCtFUedG3y46tL2fg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 5.7 Rendering and attribution (phase 3)\nThe events, glyphs, paths and rasters already exist from phase 1 (§5.4); phase 3 relates them to operations.\n- `GtPdfiRendering` (page, backend name and version, raster of the page dump, source renderings).\n- `GtPdfiSourceRendering` (its `GtPdfiSourceDump`, the content source or annotation, the attribution).\n- `GtPdfiUnitKind` (value object compared by equality, holding one name from the fixed set `fillPath`, `strokePath`, `clipPath`,\n  `clipStrokePath`, `glyph:fill`, `glyph:stroke`, `glyph:clip`, `glyph:clipStroke`, `glyph:invisible`, `image`, `imageMask`,\n  `clipImageMask`, `shading`, `popClip`; one class-side constructor per name), `GtPdfiExpectedUnit` (kind, owner), `GtPdfiActualUnit` (kind, event, glyph or none),\n  `GtPdfiAttribution` (matched pairs, unattributed actual units, unrendered expected units).\n- Owners: a `GtPdfiOperation`, or a `GtPdfiContentSource` (page crop clip, appearance invocation, unbalanced `q`); `GtPdfiNoOwner` for unattributed units.\n- `GtPdfiArea` (union of rects in device space) and `GtPdfiNoArea` — used here for unit areas (§7.7) and in phase 4.\n- `GtPdfiPointQuery` (the answer to \"what is at this point\": owners of units whose area contains it, topmost — last drawn — first)."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.453+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.453+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "JTqwBUWBaUekTJM2/REqsA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 5.8 Diff (phase 4)\n- `GtPdfiDocumentDiff` (documents, noise rules, object diff, page diffs).\n- `GtPdfiNoiseRule` (abstract) with one subclass per rule in §8.1; `GtPdfiNoiseRule defaultRules`.\n- `GtPdfiObjectDiff` with `GtPdfiPathDifference` entries (path, `GtPdfiAddedValue`/`GtPdfiRemovedValue`/`GtPdfiChangedValue`).\n- `GtPdfiPageDiff`; `GtPdfiMissingPageDiff` when a page exists on one side only.\n- `GtPdfiContentDiff` with block changes: `GtPdfiSameBlock`, `GtPdfiMovedBlock`, `GtPdfiDeletedBlock`, `GtPdfiInsertedBlock`,\n  `GtPdfiChangedBlock` (with operation changes `GtPdfiSameOperation`, `GtPdfiDeletedOperation`, `GtPdfiInsertedOperation`, `GtPdfiChangedOperation`).\n- `GtPdfiPixelDiff` (differing cells) and `GtPdfiNoPixelDiff`."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.461+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.461+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "3nOz0p3JbUy9KhegMDkQEQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 5.10 Operation types and typed changes (phase 5)\nThe classes of §14: the operation types of §14.2; `GtPdfiShownCharacter`; the typed changes `GtPdfiChangedTextShowingOperation`,\n`GtPdfiChangedTextPositioningOperation`, `GtPdfiChangedColorOperation`, `GtPdfiChangedFontOperation`; `GtPdfiCharacterChange`;\n`GtPdfiChangeCategory`; the null object `GtPdfiNoBlock` (new) and `GtPdfiNoFormInvocation` (exists since phase 3, D-028; phase 5 gives\nit the explanatory view of §14.4 and uses it also for image and missing-XObject `Do`s, D-047)."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.469+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.469+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "2LW8sJUArkq4lUfvBL5fAg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 5.9 Findings (§9)\n- `GtPdfiFinding` (abstract: severity, subject object, range or `GtPdfiNoRange`, description) and one subclass per catalog entry.\n- Severities as classes: `GtPdfiError`, `GtPdfiWarning`, `GtPdfiInfo`."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.403+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.403+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "5. Domain model (public classes)"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "8163b661-7eb3-7d4d-905a-facda4dee9ac"
+	}
+}

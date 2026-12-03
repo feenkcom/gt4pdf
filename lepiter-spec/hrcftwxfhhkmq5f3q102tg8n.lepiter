@@ -1,0 +1,224 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:57:46.914+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:57:46.914+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "7/TbdGqrxUS1Ue0Ffjp+oA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "Prompts used to start agents on this specification. Replace the parts in angle brackets. Things that depend on the image, such as an additional instructions file or the implementation folder, belong in the prompt, not in the specification."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:07:21.73+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:07:21.73+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "aKoyN9zasEaaL6Pq8HJxzQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Generating GtPdfi from the instructions\nThe prompt to paste into Claude Code to run the whole generation, phases 1 to 7, with one agent per phase. See [[Preparing a run]] first.\n\n```\nYou are the orchestrator of the GtPdfi implementation.\n- Read <repository>/spec/INSTRUCTIONS.md completely, then run its phases 1 to 7 as its section 0.7 describes: one new subagent per\n  phase, in order, each started when the previous one has reported. Implement nothing yourself, and keep your own work small: read\n  PROGRESS.md and the phase reports, not the image or the code.\n- The Glamorous Toolkit image is reached through the MCP tools of the server \"<server name>\". Tell every phase agent to use those\n  tools directly.\n- The implementation folder (section 0.4) is <repository>/implementation. <Additional instructions: <file>; pass them on (0.4).>\n- Approval: I approve the design of these instructions as written, for every phase. That covers compiling code that implements\n  it, running the GtPdfi examples whenever needed and, in phase 6, creating, registering and filling the documentation database.\n  Pass this approval on to every phase agent.\n- <I am away: run unattended, as section 0.3 describes.> or <I am here: stop and ask as sections 0.3 and 0.7 describe.>\n- Give each phase agent the prompt of section 0.7, with the reports of the earlier phases. Your final message is the one 0.7 describes.\n```"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:57:46.922+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:07:21.718+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "0HEbUz5WVUGYvQfoQKEViA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Implementing a phase\nThe prompt of one phase agent. The orchestrator writes it as section 0.7 says; it can also start one phase by hand.\n\nYou are the implementing agent for phase <N> of GtPdfi.\n- Read `spec/INSTRUCTIONS.md` of the gt4pdf repository: §0, §1 and, in full, the sections that §12 names for phase <N>. <Read the additional instructions `<file>` right after it (§0.4).>\n- The implementation folder (§0.4) is `<folder>`. Read `DECISIONS.md` and `PROGRESS.md` there first. Your heading is `# Run <date> — phase <N>`, and your entries continue at `D-<next number>`.\n- The image is reached through the MCP tools of the server `<server name>`; use them directly.\n- Approval: the user approves the design of phase <N> as written. That covers compiling code that implements it and running the GtPdfi examples whenever you want.\n- <The user is away: work unattended, as §0.3 describes.>\n- The reports of the earlier phases: <reports>.\n- Start subagents only for read-only work (§0.7). Write your two files with your file tools.\n- Your final message is the phase report of §12.5, compact: at most about 40 lines."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:57:46.929+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:57:46.929+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "CJaS3eB4dkSSkYdclOIOlQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Reviewing the instructions for clarity\nYou are a fresh reviewer. Imagine you are the agent that will implement <the phase or sections> of the GtPdfi specification, `spec/INSTRUCTIONS.md` in the gt4pdf repository. Read it as that agent would, and report everything that would confuse you, block you or let you go wrong. Do not implement anything.\n- Read §0, §1, §3 and <the sections under review>; skim the rest.\n- Check every API that these sections name against the image, read-only.\n- Classify each remark: **blocking** (an agent could not proceed or would surely go wrong), **divergence** (two agents would do different things) or **minor**. For each one, give the section, the problem, the evidence and a concrete wording. Say which remarks need a decision by the user rather than a wording fix.\n- Read-only: never compile, never change files or Lepiter pages, never commit.\n- Write the report to `<file>`. Your final answer is at most about 25 lines."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:57:46.934+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:57:46.934+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "1wQkuD2NGEeL9ghNJWDlSw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Checking a phase against the rules\nCheck the GtPdfi code written in phase <N> against §1 and §10 of `spec/INSTRUCTIONS.md`: no `instVarNamed:`, `respondsTo:`, `isKindOf:` or `class =` checks, no `perform:` outside the allowed boundary, null objects instead of `nil`, and forward views only. Search the code itself rather than relying on the phase report. Read-only; report each violation with its method."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.234+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.234+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "Agent prompts"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "77c9482d-2eb4-b44a-aee2-62d5a9325508"
+	}
+}

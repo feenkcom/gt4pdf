@@ -1,0 +1,178 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:57:14.471+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:57:14.471+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "jotwSFpvFU+f//ACcyezew=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "Builds `spec/INSTRUCTIONS.md` from the [[Instructions]] pages, in the order of the links on that page. It writes the first snippet of Instructions (title and introduction), then, for each linked page, a `---` separator, `## <page title>` and the page's snippets. Text snippets are written as they are, and Pharo snippets as `pharo` code blocks.\n\nRun the snippets in order: the first builds the text, the second compares it with the file, and the third writes the file when it differs."
+			},
+			{
+				"__type" : "pharoSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:57:14.558+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:57:14.558+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Xiw6RX0CnEmTsfurpPgn+w=="
+				},
+				"code" : "| repository database instructions export |\nrepository := IceRepository registry detect: [:each | each name = 'gt4pdf'].\ndatabase := LeDatabasesRegistry defaultLogicalDatabase databaseNamed: 'gt4pdf Spec'.\ninstructions := database pageNamed: 'Instructions'.\nexport := [:content | (GtLLepiterContentExporter new startHeaderLevel: 0; strictMode: false; content: content; export) withUnixLineEndings trimRight].\ninstructionsFile := (repository repositoryDirectory / 'spec' / 'INSTRUCTIONS.md') asFileReference.\ninstructionsText := String streamContents: [:stream |\n\tstream nextPutAll: '<!-- Generated from the Lepiter database \"gt4pdf Spec\" (lepiter-spec/). Edit the pages there and export them with the page \"Export INSTRUCTIONS.md\". -->'; lf; lf.\n\tstream nextPutAll: (export value: instructions children first).\n\tinstructions allOutgoingTextualLinks do: [:link | | page |\n\t\tpage := database pageNamed: link targetPageTitle.\n\t\tstream lf; lf; nextPutAll: '---'; lf; lf; nextPutAll: '## '; nextPutAll: page title; lf; lf; nextPutAll: (export value: page)].\n\tstream lf]"
+			},
+			{
+				"__type" : "pharoSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:57:14.567+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:57:14.567+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "myhRNCuuNEOaXZd49M/Teg=="
+				},
+				"code" : "instructionsText = instructionsFile contents withUnixLineEndings\n\tifTrue: ['INSTRUCTIONS.md is up to date']\n\tifFalse: [GtDiffBuilder\n\t\tcomputeDifferencesFrom: instructionsFile contents withUnixLineEndings\n\t\tto: instructionsText\n\t\tusing: GtLineDiffSplitter new]"
+			},
+			{
+				"__type" : "pharoSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:57:14.577+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:57:14.577+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "PqOx479vJ0GIxQCzTIQZ5w=="
+				},
+				"code" : "instructionsText = instructionsFile contents withUnixLineEndings ifFalse: [\n\tinstructionsFile ensureDelete; writeStreamDo: [:stream | stream nextPutAll: instructionsText]].\ninstructionsFile"
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.226+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.226+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "Export INSTRUCTIONS.md"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "ae69507e-4517-9f4a-9567-5933812a39f3"
+	}
+}

@@ -1,0 +1,261 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.255+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:04:51.081+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "HKlWLjwC50WQAiqGeFhI5Q=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 0.1 Scope and phases\nThe work has seven phases (§12). Phase 5 (operation types and typed changes, §14) was added after phases 1–4 had been implemented: it\nstarts from that implementation. Phase 6 (the documentation database, §15) starts from the phase-5 implementation and documents it;\nit changes no model code. Phase 7 implements the two sections marked \"phase 7\", text from fonts (§7.8) and memory (§7.9), on top of\nphase 6. **Each phase is done by one agent, which stops and reports at the end of its phase** (§12.5); the orchestrator then starts\nthe next one (§0.7). A phase agent may also start in the middle of a phase, continuing earlier work: then it reads `PROGRESS.md` and\n`DECISIONS.md` (§0.5, §0.6) and the existing GtPdfi code first, and picks up at the first milestone not yet reached."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.262+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.262+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "nDH/oiDyvUC36IQxg6r8Uw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 0.2 What is fixed and what you decide\nFixed (do not change, do not extend):\n- the dump format: `gtpdfi-dump.schema.json` (§4);\n- the public classes listed in §5, their names and responsibilities;\n- the rules in §6 (byte scan), §7 (content and attribution), §8 (diff), the findings catalog in §9, the views in §10, the operation types,\n  effect operations, typed changes, categories and their views in §14;\n- the examples and facts in §11 and `fixtures/EXPECTED-FACTS.md`.\n\nYou decide:\n- method names and internal structure, beyond the entry points named here;\n- private helper classes, if they are prefixed `GtPdfi` and listed in your phase report — this includes null objects\n  (`GtPdfiNo…`, `GtPdfiMissing…`) for absent values that §5 does not name;\n- the JavaScript of the mutool extractor (§4.3), as long as its output conforms to the schema and passes the examples;\n- the visual details of views (colours, layout), within §10.\n\nRecord the decisions you make in these areas, and your interpretations of unclear rules, in the decision log (§0.5)."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.269+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.269+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "kkaXy5ESfUO0QtvBaMX98g=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 0.3 When to stop and ask\nStop and ask the user, instead of choosing yourself, when:\n- a rule here seems wrong, or contradicts another rule or a fact in `fixtures/EXPECTED-FACTS.md`, in the corpus facts\n  (`corpus/corpus-facts.json`, `corpus/pair-facts.json`) or in the facts files of additional instructions (§0.4);\n- the schema cannot express something you need;\n- you would need a public class not in §5, a new external dependency, or a change outside the `GtPdfi-*` packages;\n- the MCP tools to run examples (`exampleMethodRun`, `examplesInClassesRun`) are not available to you;\n- a fact does not hold and you cannot find the cause in your own code within a reasonable effort.\n\nNever \"fix\" a fact or the schema to make your code pass.\n\n**Unattended runs.** When the kickoff message says the user is away, you cannot ask. Then, instead of stopping: record the question as\na `question` entry in `DECISIONS.md` with the option you take and why, mark it under \"Blocked / waiting\" in `PROGRESS.md`, and continue\nwith the option that stays closest to these instructions — never changing the design, the schema or a fact. If a question blocks\neverything that remains, finish what you can and report. The user reviews those entries afterwards."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.276+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T15:24:06.671+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "WKVorb3YJUG9gHTyEO58lA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 0.4 Files you are given (the `spec/` folder of the gt4pdf repository)\n| File | What it is | Normative? |\n|---|---|---|\n| `INSTRUCTIONS.md` | this document | yes |\n| `gtpdfi-dump.schema.json` | the dump format (JSON Schema 2020-12 subset) | yes |\n| `text-encodings.json` | the texts of the codes of the three base encodings and of the glyph names of the standard Latin character set (§7.8) | yes |\n| `fixtures/EXPECTED-FACTS.md` | expected facts for the fixtures and the corpus | yes |\n| `fixtures/<name>/source.pdf`, `fixtures/<name>/dump/` | 26 fixture PDFs (f1–f22; f7, f8, f11 and f22 are pairs; f11 is used from phase 5 on; f12–f22 were added after phase 5, §11.2) and their mutool dumps (raster scale 0) | yes |\n| `corpus/` | the corpus (§11.2): its PDFs, `corpus-facts.json` (per-document and per-page facts), `pair-facts.json` (facts of the diff pairs), `COVERAGE.md` (which rules each document exercises) and `make_corpus.py` (the generator). 22 PDFs, all in `corpus-facts.json`: `c01`–`c14` and the 4 diff pairs `p1`–`p4` | yes (PDFs and facts) |\n| `check_validator_rejects.py` | the 13 rejection cases your reader must reject, each with the exact expected path | yes (cases and paths) |\n| `validate_dump.py` | strict validator: the reference for every check and path rule of your reader | reference |\n| `reference/dump-poc.js` | working proof-of-concept extractor for mutool 1.25.0 | no — you may start from it |\n| `reference/run_extractor.py` | reference runner: directories, version probe, fallback, `run.json` | no |\n| `reference/anatomy.py` (§6), `attribute.py` (§7.5), `text.py` (§7.8), `crosscheck.py` (§7.6), `diffcheck.py` (§8.4), `objectdiff.py` (§8.2), `pixeldiff.py` (§8.4.5), `optypes.py` (§14: types, effect operations, categories) | reference implementations that produced the facts | no — read them when a rule is unclear; the prose wins if they differ, and then tell the user |\n| `make_fixtures.py`, `summarize_dump.py` | tooling that produced the fixtures | no |\n\nDo not modify anything in `spec/`. Do not call the Python files from the image. The repository's `showcases/` folder holds\ncomparison pairs for people to look at. It is not part of this specification; phase 6 documents it (§15.5). The only files you\nwrite outside the image are the two you maintain in the implementation folder — `implementation/` in the repository, next to `spec/`,\nunless the message that hands you these instructions names another folder: the decision log `DECISIONS.md` (§0.5) and the progress\nfile `PROGRESS.md` (§0.6). In phase 6, the image's Lepiter store also writes the documentation database into the repository folder\n`lepiter-gt4pdf/` (§15.2).\n\n**Additional instructions.** The message that hands you these instructions may name an additional instructions file for the image\nyou work in. Read it right after this document. It may add rules of the image, a package that extends GtPdfi (§3), more facts and\nmore examples; it changes a rule of this document only where it says so explicitly. Without such a file, this document is complete."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.286+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:04:51.221+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "hM9JDrrv3kSkhSlKbULSKg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 0.5 Decision log\nMaintain `DECISIONS.md` in the implementation folder (§0.4) while you implement. It records the important decisions of the\nimplementation so that the user can refine these instructions for later runs. It is read by people and by the next agent, so keep\nentries short and factual.\n\n**File rules**\n- Create the file (and the `implementation` directory) if it does not exist. Write it with your file tools (Write/Edit), not through the image.\n- Append only: never delete or rewrite earlier entries, also not those of earlier runs. If a decision replaces an earlier one, add a new\n  entry that says `Supersedes D-007` and why.\n- Each phase agent starts its work with a heading `# Run <date> — phase <N>`. Entry numbers (`D-001`, `D-002`, …) continue across\n  phases, agents and runs.\n\n**When**: write the entry when you make the decision, before or together with the code that depends on it — not only at the end of the\nphase. Before the phase report, check that every decision of the phase is logged.\n\n**What to log** (always):\n1. **Interpretation** — a rule you found unclear, or that could reasonably be read another way, and how you read it.\n2. **Choice** — a decision in an area §0.2 leaves to you that shapes more than one method: a private helper class, a data\n   representation, an algorithm, a performance trade-off, how a view is organised.\n3. **Question** — every §0.3 stop: your question, the user's answer, and what you did. (The log does not replace §0.3: a deviation\n   from these instructions still needs the user's answer first.)\n4. **Discovery** — something about the environment that these instructions do not say or get wrong: an image API that behaves\n   differently, a mutool behaviour, a PDF case no rule covers, a fact that only held after unexpected work.\n5. **Deviation** — anything the user allowed you to do differently from these instructions.\n\nDo not log method names, routine refactorings, or decisions these instructions already make.\n\n**Entry format** (Markdown, exactly these fields; omit a field only where marked optional):\n```\n## D-012 — Indirect /Length resolved before the stream object is parsed\n- Phase: 1 · Date: 2026-11-03 · Kind: interpretation | choice | question | discovery | deviation\n- Sections: §6.3; EXPECTED-FACTS, corpus facts\n- Context: what made a decision necessary (1–3 sentences).\n- Decision: what you did.\n- Alternatives: what else was possible and why you did not take it. (optional for discoveries)\n- Evidence: the example, fact or Class>>method that shows it. (optional)\n- Suggested change to the instructions: concrete wording to add or change, or \"none\".\n```"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.294+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:04:51.296+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "CgLdFHOgk0GI69klAGjWoQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 0.6 Progress file\nMaintain `PROGRESS.md` in the implementation folder (§0.4): a brief status of the implementation that the user can read at any time.\nWrite it with your file tools, like the decision log. Update it **after every milestone below** (and when you stop to ask, §0.3).\n\n**Format** (Markdown, keep the whole file short — a status, not a diary):\n```\n# GtPdfi progress\n\n## Current status            ← replace this section on every update\n- Updated: 2026-11-03 14:20 · Phase 1 · Last milestone: 1.3 Scan complete\n- Examples: GtPdfiScanExamples 24/24 passed; GtPdfiDumpReaderExamples not started\n- Next: 1.4 Dump reader\n- Blocked / waiting for the user: none (or the open question, with its decision-log number)\n\n## Milestones                ← append one line per milestone reached, never edit earlier lines\n- 2026-11-03 11:05 · 1.1 Bytes, values, parser — 9 classes; GtPdfiScanExamples 12/12 (parser examples so far)\n- 2026-11-03 14:20 · 1.3 Scan complete — f1–f10 + S1–S3 facts hold; decisions D-003…D-006\n```\n\n**Milestones** (in order; one line in the Milestones list each, with one sentence of result and the example counts):\n\n| Phase | Milestones |\n|---|---|\n| 1 | 1.1 Bytes, values and object parser · 1.2 Sequential scan: segments and revisions · 1.3 Scan complete: xref tables and streams, stream decoding, object streams, checks, effective scanned table (`GtPdfiScanExamples` pass) · 1.4 Dump reader (`GtPdfiDumpReaderExamples` pass) · 1.5 Document structure from the fixture dumps (`GtPdfiDocumentExamples` pass) · 1.6 Mutool extractor and runner (`corpusPhase1` passes) · 1.7 Phase-1 views (`GtPdfiViewsExamples` pass) · 1.8 Phase report · 1.9 Views examples restructured to the selective rule of §11.3, and every view that calls another object's view method replaced by a `forward` view (§10) — both done at the start of phase 2 |\n| 2 | 2.1 Tokenizer and operations · 2.2 Operator families, blocks, form invocations · 2.3 Codespace and graphics state · 2.4 Cross-check (`corpusPhase2` passes) · 2.5 Phase-2 views · 2.6 Phase report · 2.7 Rule conformance (done at the start of phase 3): every view that calls another object's view method replaced by a `forward` view (§10; milestone 1.9 did not do it), and operator effects expressed by polymorphism instead of the stored `effect` selector of D-016 (§7.2, §1); all examples still pass |\n| 3 | 3.1 Expected and actual units, alignment · 3.2 Areas and point query · 3.3 Rendered views · 3.4 `corpusPhase3` passes · 3.5 Phase report |\n| 4 | 4.1 Object diff · 4.2 Content diff · 4.3 Pixel diff · 4.4 Diff views · 4.5 `corpusPhase4` passes · 4.6 Phase report |\n| 5 | 5.1 Operation types: every operation has the class of §14.2, all earlier examples still pass · 5.2 Effect operations and effect areas (§14.3) · 5.3 Operation-type views (§14.4) · 5.4 Typed changes and their views (§14.5) · 5.5 Change categories and the diff-view changes (§14.6) · 5.6 Phase-5 examples, view representatives and `corpusPhase5` pass (§14.7) · 5.7 Phase report |\n| 6 | 6.1 Database created, named and registered (§15.2) · 6.2 Every page created with its title, and the start page with every link resolving · 6.3 What gt4pdf shows, Getting started and gt4pdf architecture · 6.4 The pages under the architecture, then Exploring with the views, Examples, fixtures and corpus, and Design decisions, with their live snippets · 6.5 `GtPdfiShowcaseExamples` and the showcase pages (§15.5) · 6.6 The checks of §15.7 pass · 6.7 Phase report |\n| 7 | 7.1 Text maps of the fonts, and the font text of shown characters (§7.8, §14.4) · 7.2 Agreement with MuPDF over the fixtures and the corpus (`GtPdfiTextExamples` pass) · 7.3 Memory walk, parts, measurement and estimate (§7.9, `GtPdfiMemoryExamples` pass) · 7.4 Text-map and memory views (§10) and their view examples · 7.5 Phase report |\n\nIf a milestone cannot be reached as described (e.g. examples still fail), record it as reached only when it is; otherwise put the\nreason under \"Blocked / waiting\" in the current status.\n\n### 0.7 Agents\nThe Claude instance that the user hands these instructions to is the **orchestrator**. It implements nothing itself: it runs the\nphases in order, each in one new subagent, the **phase agent**.\n- **Before a phase**, the orchestrator reads `PROGRESS.md`. It skips a phase whose phase-report milestone is recorded, and starts the\n  agent of the first phase that is not complete; that agent continues where the earlier work stopped (§0.1).\n- **The prompt of a phase agent** says which phase to implement and gives: the paths of this document, of the `spec/` folder and of the\n  implementation folder; the additional instructions file, if any (§0.4); that the user approved the design (§1, Approval) and whether\n  the user is away (§0.3); and the phase reports of the earlier phases (§12.5), as their agents gave them. It tells the agent to read\n  this document completely before it starts. It does not repeat, summarise or change the rules of this document.\n- **A phase agent** implements its phase only. While it runs, it alone changes the image, `DECISIONS.md` and `PROGRESS.md`: the\n  orchestrator never runs two phase agents at the same time. A phase agent may start subagents of its own for read-only work (exploring\n  the image, reading the reference scripts, checking a fact against a dump); they compile nothing, run no examples and write no files.\n- **After a phase report**, the orchestrator checks it against `PROGRESS.md` and continues with the next phase without asking, unless\n  the report has an open question that needs the user's answer (§0.3), examples of this or an earlier phase fail, the report lists a\n  deviation from this document, or the phase-report milestone is not recorded. Then it stops and reports to the user: the phase report\n  and what it is waiting for. In an unattended run (§0.3) the recorded `question` entries do not stop it; it lists them at the end.\n- **A correction** to a phase that has reported is made by a new agent for that phase, with the problem in its prompt. The orchestrator\n  sends no further messages to a phase agent that has finished.\n- **The final message** of the orchestrator, after phase 7 or when it stops: one line per phase (the milestones reached and the example\n  counts), the open questions, and the decision-log entries that suggest a change to these instructions."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.244+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.244+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "0. How to work"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "29c4827d-9b1f-5a45-a4a7-1c12d2083a1a"
+	}
+}

@@ -1,0 +1,187 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.374+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T21:14:44.094+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "S8ocs6sjWUmhrnGT+ExxsQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 4.1 Format\nA dump is a set of files (a directory, or in memory):\n`manifest.json`, `objects.json`, `pages/NNNN.json` (4 digits, 1-based), `pages/NNNN.png` (optional), `streams/<num>.raw`,\n`streams/<num>.decoded`, and `run.json` (written by the runner; optional).\nThe JSON files must validate against `gtpdfi-dump.schema.json` (`manifest` = root, `objects.json` = `#/$defs/objectsFile`,\npages = `#/$defs/pageFile`, `run.json` = `#/$defs/runFile`). `validate_dump.py` shows the extra cross-file checks.\n\nSemantics the schema cannot express:\n- **Device space**: all geometry is in MuPDF device space at scale 1 (unit = 1 point, origin top-left of the page bounds,\n  y downwards). `userToDevice` converts PDF user space to device space. Raster pixel = device coordinate × `raster.scale`.\n- `bbox` of a path event = bounds of its transformed points (control points included), not widened by the line width.\n- Glyphs: `trm` is the glyph matrix (glyph space → device space; glyph space unit = 1 em); `origin` = (`trm[4]`, `trm[5]`);\n  `size` = √(trm[2]² + trm[3]²); `advance` = the glyph's horizontal advance in em (e.g. Helvetica `H` = 0.722).\n- Values: references carry only the object number (MuPDF does not expose generations). Strings are bytes as lowercase hex.\n  Dictionary entries keep the backend's order; never rely on that order.\n- `objects.json` lists every object number from 1 to `count − 1`; a free or missing object is `{\"kind\": \"missing\"}`.\n  `manifest.objects.count` includes object 0.\n- `sources` of a page: first `pageContents`, then every annotation (`getAnnotations` order), then every widget (`getWidgets` order).\n  Events are in emission order, one list per source. `annotsIndex` is the 0-based position of the source's annotation or widget\n  in the page's `/Annots` array (`null` for `pageContents`); it identifies the annotation. `objectNum` is the annotation's object\n  number, or 0 when the `/Annots` entry is a dictionary written directly in the array (f17).\n- `operatorNames` (only for `pageContents`; annotations and widgets have `[]`) is the sequence MuPDF's processor reports for the\n  page content streams. It never contains `gs`, `BI` (inline images), `\"` (the extractor cannot install `op_dquote`, §4.3) or `Do` of\n  form XObjects, never contains unknown operators, and uses `SCN`/`scn` for both `SC`/`SCN` and `sc`/`scn` (MuPDF cannot distinguish\n  them). MuPDF reports a `d` for a `gs` whose ExtGState has `/D` (it applies the dash through its `d` callback). It is only used for\n  the cross-check (§7.6).\n- `appearanceObjectNum`: the appearance stream the backend used: `/AP /N` if it is a stream; if `/AP /N` is a dictionary,\n  the stream selected by `/AS`; otherwise `null` (MuPDF then synthesizes an appearance, or renders nothing).\n- `manifest.source.fileName` is informational (the runner names the file `input.pdf`); the document name comes from the caller.\n- `run.json`: `stderr` keeps every line the backend printed; `failedPages` lists pages whose extraction crashed. A page listed in\n  `failedPages` has no `pages/NNNN.json`; that is the only case where a page file named in the manifest may be missing.\n  The reference runner records `executable` by its file name only and runs mutool in `spec/`, so that the arguments name the\n  files inside `spec/` relative to it (with `/`): the committed dumps carry no paths of the machine that made them."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.382+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.382+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "vQQsbpo6mkGi5xhEhQ9NQg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 4.2 The strict reader (`GtPdfiDumpReader`)\n- Reads a `GtPdfiDumpSource`: `GtPdfiDirectoryDumpSource` on a `FileReference`, or `GtPdfiInMemoryDumpSource` on a dictionary\n  file name → bytes (used by the rejection examples, which load the f2 dump into memory and mutate it).\n- Read file bytes, decode them as UTF-8 (`utf8Decoded`), parse with `STONJSON fromString:`; write `run.json` with `STONJSON toString:`.\n  Known `STONJSON` limits you do not need to work around: a duplicate key keeps its last value, trailing text after the JSON is ignored,\n  and STON syntax beyond JSON is also accepted.\n- The reader is **hand-coded**, one check method per schema definition; it does not read `gtpdfi-dump.schema.json` at run time (the\n  model must not depend on `spec/`). It enforces **every** constraint of the schema (types, required and unexpected keys, `const`,\n  `enum`, `pattern`, `minimum`/`maximum`/`exclusiveMinimum`, `minLength`, `minItems`/`maxItems`) and the cross-file checks of\n  `validate_dump.py`: object entries numbered exactly 1, 2, 3, … without gaps; `objects.count` = entries + 1; every\n  `rawFile`/`decodedFile` exists and `rawLength` = raw file size; manifest pages numbered `1..pageCount` in order and exactly\n  `pageCount` entries; every page file exists unless the page is in `run.json` `failedPages`; a page file's `number` equals the\n  manifest's; a raster file exists.\n- Errors are `GtPdfiDumpFormatError`s answering `path` and `messageText`. **Path rule**: the file name, then `.key` for an object\n  member and `[i]` for an array item (e.g. `pages/0001.json.sources[0].events[3]`). A missing or unexpected key is reported at\n  `<container>.<key>`. A tagged union (value, object entry, event — the schema `oneOf`s whose alternatives all have a constant\n  `kind`) is dispatched on its `kind`: a missing or unknown `kind` is reported at `<union>.kind`; otherwise errors inside are reported\n  at their own path. Other `oneOf`s (nullable values) report at the value's path. A missing or unparseable JSON file is reported at the\n  bare file name (e.g. `objects.json`). Within one JSON object, check missing required keys\n  (in schema order), then unexpected keys (in sorted order **by code point**, compared explicitly code point by code point), then\n  the members (in schema order). The reader stops at the first error,\n  checking in this order (as `validate_dump.py` does): `manifest.json`; `run.json` if present (its `failedPages` is needed below);\n  `objects.json`; the stream files of each object entry in order; object numbering; `objects.count`; the manifest page list; then for\n  each page in order its file's existence, its content, its `number` and its raster file. `check_validator_rejects.py` lists 13 cases\n  (applied to the f2 dump) with the exact expected path of each.\n- A rejected dump never produces a backend layer. With `GtPdfiDumpBackend` the error is signalled. With `GtPdfiMutoolBackend`\n  the document is built from the scan only and gets a `GtPdfiBackendFailedFinding` carrying the error message."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.389+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:49:40.771+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "uPEiDVxO+0iR0iEI/K9ftg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 4.3 The mutool extractor (you write it)\n`GtPdfiMutoolBackend` stores the extractor JavaScript in methods and writes it, with LF line endings (`withUnixLineEndings`), to a\ntemporary file before each run. It must produce exactly the schema. Keep the script in several short class-side methods (e.g. one per\nJavaScript function, each answering a string literal of a few hundred characters) and answer their concatenation from one method, so\nthat every part can be read and fixed on its own. `reference/dump-poc.js` is a working\nversion for mutool 1.25.0 and 1.28.6 (item 15 below); you may start from it, but you own the result. Invocation contract:\n`mutool run <script> <pdf> <outDir> <rasterScale> <what> <backendVersion>` where `what` is `all`, `document` (manifest and objects\nonly) or `page:<n>`.\n\nVerified mutool 1.25.0 behaviours you must respect (each one cost time in the prototype):\n1. Installing an `op_Do_form` or an `op_BI` processor callback **crashes** mutool (`op_Do_form` on a page whose contents invoke a form\n   XObject, `op_BI` on fixture f10). Never install either. Installing `op_dquote` makes `PDFPage.process` throw \"TypeError: number is\n   not callable\" on every page with a `\"` (corpus `c13-double-quote.pdf`); do not install it either, so `operatorNames` never contains\n   `\"` (MuPDF then reports nothing for it, not even its word and character spacing).\n2. MuPDF does not call `op_gs_*` reliably; do not report `gs`. For an ExtGState with `/D` it calls `op_d` (reported as `d` at the\n   position of the `gs`); `/LW`, `/LC`, `/LJ`, `/ML`, `/RI`, `/FL` and `/Font` report nothing (corpus `c01`, `c14-extgstate.pdf`).\n3. `op_Tj` and friends receive a reused, untruncated buffer as the string; never use processor string arguments.\n4. `PDFObject.get(key)` and `resolve()` answer a JavaScript `null` (not a PDF null) when absent — guard before calling methods.\n5. `isStream()` is true on the indirect reference and false on its `resolve()`d value; read streams from the indirect object.\n6. `annotation.process()` only reports the wrapper `q cm Q`; do not use it (annotation `operatorNames` is `[]`).\n7. Widgets are not included in `runPageAnnots`; use `page.getWidgets()` and `widget.run(device, matrix)`.\n8. `strokeText(text, stroke, ctm, …)` and `clipStrokeText(text, stroke, ctm)` take the stroke state second.\n9. `Path.rect(x0, y0, x1, y1)` takes corners, not width and height.\n10. mujs (MuPDF's JavaScript) has no `Proxy`, no `String.prototype.substr`; `fn.apply` with a few hundred arguments overflows its stack;\n    building strings with `s += c` exhausts memory. Write output through `Buffer` (`write`, `save`), not one big JS string.\n11. mujs cannot create directories: the runner creates `<outDir>`, `<outDir>/streams` and `<outDir>/pages` first.\n12. There is no version API in JS: the runner runs the mutool executable **with no arguments at all** and takes the version from the\n    line `mutool version X.Y.Z` (look in stdout and stderr), then passes it as the last argument.\n13. `readFile(path).length` is the file size; `doc.getVersion()` answers `{major, minor}`; colour spaces print as their name;\n    `font.advanceGlyph(gid, 0)` answers the advance in em. Never ask it for a glyph with gid \u22121 (\u00a77.5): write advance 0 for such a\n    glyph. Asking prints `FT_Get_Advance(\u2026,-1): invalid glyph index` on stderr and answers a meaningless value. `strokePath` receives\n    `undefined` as the colour space of the Lab colour of corpus `c01`: guard before calling `getName` on a colour space\n    (`colorSpaceName` then writes `String(cs)`).\n14. Neither `getAnnotations()` nor `getWidgets()` answers the position in `/Annots`. Find it (`annotsIndex`, §4.1) in the page's\n    `/Annots` array: an indirect entry matches when its `asIndirect()` equals the annotation object's, a direct entry when\n    `entry.compare(object)` is false (`compare` answers 0 for equal objects; it is not an equality test). A direct annotation has no\n    object number (`isIndirect()` is false): write `objectNum` 0. f17.\n15. **Later versions** (checked with 1.28.6, the mutool of Glamorous Toolkit on macOS). Three calls answer differently from 1.26 on;\n    the extractor reads each through whichever form exists:\n    - the stroke state of `strokePath`, `clipStrokePath`, `strokeText` and `clipStrokeText` is a `StrokeState`: its width is\n      `getLineWidth()`, and `stroke.lineWidth` is undefined (the key would be missing, and the dump rejected);\n    - `doc.getVersion()` answers one number (`14` for PDF 1.4) instead of `{major, minor}`;\n    - a colour space prints as `[ColorSpace DeviceRGB]`; its name is `getName()`, which 1.25 does not have.\n    Two behaviours change as well, which the facts (made with 1.25.0) do not cover: from 1.26 an unescaped CR LF in a literal string\n    is one LF, as PDF 32000-1 reads it, so the glyphs of such a string no longer match §6 rule 3 (f16); from 1.28 the glyphs of\n    clip-mode text (`7 Tr`) come in one `clipText` at `ET`, in another order (f15). The corpus facts and the text agreement over the\n    corpus hold on 1.28.6."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.398+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T13:40:25.593+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "yxyKndWM002nzrWN33FR2Q=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### 4.4 The runner (`GtPdfiMutoolRunner`)\n- Executable: `GtPdfiMutoolLocation executable` answers a `FileReference`, or outside Windows a command on the `PATH` (lookup below). `GtPdfiMutoolBackend>>isAvailable` is\n  `executable exists`. Never test the existence through a string: `asString` of a `FileReference` is `'File @ …'` and of a\n  `FileLocator` `'{imageDirectory}\\…'`, so such a test is always false and every mutool example would pass vacuously through its\n  availability guard. If the executable does not exist, there is no backend layer: the document is built from the scan only with a\n  `GtPdfiBackendFailedFinding`.\n- **Mutool locations** (package `GtPdfi-Mutool`). `GtPdfiMutoolLocation` is abstract; each concrete subclass is one place where mutool\n  may be installed and answers `executable` (a `FileReference`) and `priority` (lower is tried first). The class side\n  `GtPdfiMutoolLocation executable` instantiates every subclass, sorts them by `priority`, and answers the executable of the first whose\n  `executable exists`; when none exists, the executable of the first one, so that the \"not available\" finding names where mutool was\n  expected. Keep the hierarchy one level deep (only concrete leaves under the abstract root), so that `subclasses` is exactly the list of\n  locations; no `perform:`, no class-name checks. The main package has two locations:\n  - `GtPdfiImageDirectoryMutoolLocation`, priority 1: `FileLocator imageDirectory asFileReference / 'libraries-extra' /\n    'mutool-1.24.2' / 'mutool.exe'`, where a GT install on Windows has it;\n  - `GtPdfiPathMutoolLocation`, priority 2: outside Windows, mutool is assumed to be on the `PATH` (the user adds it there), so this\n    location is present when `OSPlatform current isWindows` is false, and only then (it overrides the testing method of the root).\n    Its executable is a `GtPdfiExecutableOnPath` named `mutool`: a small private class that answers the part of the `FileReference`\n    protocol that GtPdfi uses on an executable: `exists` (always true), `fullName` (the name, which the process API looks up on the\n    `PATH`) and `printOn:` (the name).\n\n  Additional instructions may add a location in their own package. `GtPdfiMutoolBackend executable:rasterScale:` bypasses the lookup.\n- Run commands with GT's process API: `GtExternalProcessBuilder new command: executable fullName; args: anArrayOfStrings; pipeStdout;\n  pipeStderr; output` answers a `GtNativeExternalProcessOutput` with `stdout` and `stderr` (strings, empty when nothing was printed)\n  and `status`. The exit status is `status code` when `status hasCode`; a process that did not start (e.g. a missing executable) has\n  `status hasCode` false — record exit status −1 for it. There is no timeout; accept that.\n- The version probe (executable with no arguments, §4.3.12) runs once when the backend is created; it is not recorded in `run.json`.\n- Work in a fresh directory `FileLocator temp / 'gtpdfi' / UUID new asString`. Write the PDF bytes as `input.pdf` and the script there.\n- `stderr` lines: split the `stderr` string at CRLF, LF or CR and drop empty lines. If no `mutool version` line is found, the version is `unknown`.\n  Reading an object number that is in no xref section makes MuPDF print `format error: cannot find object in xref (N 0 R)` and\n  `warning: cannot load object (N 0 R) into cache`. The extractor reads every number from 1 to `count − 1`, so these lines come from\n  the extractor, not from the file: `run.json` keeps them, but such a line that names a number the dump lists as `missing` raises no\n  finding (f18).\n- Run `all`. If the exit status is not 0: run `document`; if that succeeds, run `page:<n>` for every page, record every page whose run\n  fails in `failedPages` and delete its partial files. Write `run.json` with every invocation (arguments, exit status, stderr lines).\n- If `document` fails too, or the strict reader rejects the result, there is no backend layer: the document is built from the scan only,\n  with a `GtPdfiBackendFailedFinding`.\n- Read the directory with the strict reader into memory, then delete the directory."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.367+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.367+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "4. The dump contract"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "9078d5cb-df20-ed46-a34d-c74b5764d2fa"
+	}
+}

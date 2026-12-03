@@ -1,0 +1,76 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.31+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:04:51.348+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "TUMjn7A2hUip2vkajnVQtQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "These are the rules for GtPdfi. They are complete: apply no other coding conventions, unless additional instructions (§0.4) add\nthem explicitly.\n\n**Coding conventions**:\n- no `instVarNamed:`, no `respondsTo:`, no `isKindOf:`/`class =` checks to choose behaviour — use polymorphism;\n- variants are classes, not symbols or strings — except values that are PDF data (an operator token, a name, a font name, a marker name);\n- no `perform:` with a stored selector and no stored block to choose behaviour (Pluggable Selector / Pluggable Block): use\n  polymorphism. The only allowed `perform:` is a conversion at a boundary: `GtPdfiDumpReader` mapping a JSON `kind` string to its\n  check/convert method;\n- absent concepts are null objects (§5 names, or your `GtPdfiNo…`/`GtPdfiMissing…` helpers), never `nil`;\n- class-side factory methods with private `set…` initializers; eager initialization (no lazy initialization in accessors);\n- temporaries in the innermost scope; `^cond ifTrue: [a] ifFalse: [b]` as one expression;\n- **comments**: allowed only to state intent (why something is done, which PDF rule it implements, e.g. `\"PDF 32000-1 §7.5.4: xref rows are 20 bytes\"`).\n  Never write comments that paraphrase what the code does. Keep them short and rare;\n- classes subclass `Object`, or the GT or Pharo class their role needs (`Error` for an error, a Bloc element for an element); the\n  class prefix is `GtPdfi`; an abstract class needs no special prefix, and a concrete class may have subclasses (`GtPdfiString` has);\n- files through `FileReference` and `FileLocator`; JSON through `STONJSON` (§4.2); the `{}` brace array syntax is allowed;\n- `printString`, `gtDisplayString` and `printOn:` may be used anywhere to display values (e.g. in view labels, descriptions and\n  finding messages); never parse their output;\n- the three packages of §3 use only classes and methods of plain GT and Pharo (and their own). Where an order of strings is a fact\n  (§4.2, §14.6), compare by code point explicitly; do not rely on the default string comparison, which an image may change.\n\n**Tools**: use the image's MCP tools directly (no HTTP); batch reads and compiles; never compile code through `smalltalkCodeEvaluation`.\nCreate classes with the image's class-creation tool, in the package of §3, with all their instance variables when you can: the first\ninstance-variable change of an existing class can be slow. `smalltalkCodeEvaluation` may be used for read-only\ndiagnostics (inspecting objects your code built, trying a snippet) — never to compile, and never to create or delete files outside\n`FileLocator temp / 'gtpdfi'` — except in phase 6, where evaluations create, register and fill the documentation database through the\nLepiter API (§15.1 rule 6). The only files you write outside the image and that temporary directory are the decision log (§0.5) and\nthe progress file (§0.6); the Lepiter store writes the database files.\n\n**Agents**:\n- Start subagents only as §0.7 says. Everything a phase agent needs is in this document, the spec files, the image and the reports\n  of the earlier phases.\n- When §0.3 says stop and ask, stop and ask, also where other guidance tells you to keep trying without asking. The decision log\n  (§0.5), the progress file (§0.6) and the phase reports (§12.5) are the only records the agents write, and in phase 6 the\n  documentation database (§15).\n\n**Approval**: the user approves this design in the message that hands you these instructions; that approval covers compiling\ncode that implements it, running the GtPdfi examples and, in phase 6, creating, registering and filling the documentation database. The orchestrator passes this approval on to every phase agent (§0.7). If\nthe user's message does not give it, ask before compiling. §0.3 lists when you must stop anyway.\n\n**Examples instead of tests**: GtPdfi is verified with **GT examples** (`<gtExample>` methods), not SUnit tests (§11).\nRun them **whenever you want, as often as you want** — while developing, not only at the end — with the MCP tools\n`exampleMethodRun` (one example) and `examplesInClassesRun` (all examples of the given classes).\n\n**Intended exceptions** to the conventions above:\n- inside `GtPdfiDumpReader` (and only there), the parsed JSON values are foreign objects (`Dictionary`, `Array`, `String`, `SmallInteger`,\n  `Float`, `Boolean`, `nil` from `STONJSON`); the reader may check them with Pharo's existing testing messages (`isDictionary`,\n  `isArray`, `isString`, `isInteger`, `isFloat`, `isNumber`, `isBoolean`, `isNil`) — conversion at the boundary. Do not add extension\n  methods to these classes;\n- `GtPdfiUnitKind` is a value object compared by equality (it is the alignment key of §7.5);\n- `GtPdfiFixtures class>>specDirectory` answers the default when nothing was set (class-side configuration, §11.2);\n- the memory walk (§7.9) is reflection by nature: `GtPdfiMemoryWalk` reads slots with `instVarAt:` and `basicAt:`, measures with\n  `sizeInMemory`, leaves out classes and symbols with `isBehavior` and `isSymbol`, and decides which objects to enter by the name of\n  their class's package and a fixed list of Pharo collection classes;\n- the colour swatch (§14.4) checks the colour components of a `GtPdfiGraphicsState` with `isNumber`: they are numbers or, for pattern\n  names, strings (D-019), and an invalid colour (wrong count, non-numbers) shows no swatch (D-045)."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.299+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.299+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "1. Rules for this work"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "ea82d1ae-6ffd-9948-b2af-e62cd10fe281"
+	}
+}

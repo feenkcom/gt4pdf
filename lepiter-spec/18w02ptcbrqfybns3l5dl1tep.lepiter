@@ -1,0 +1,113 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:07:21.192+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:07:21.192+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "fU+gXeXDWU+A/PsZqTPWGQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "The prompt to plan a PDF inspector and differ from scratch, without these instructions and without this repository. It gives the goal in general terms and asks for a plan, the first step towards detailed instructions like the ones in [[Instructions]]. It runs in Claude Code against a plain Glamorous Toolkit image. See [[Preparing a run]] for what to set up, and copy the prompt before you start: the planning run needs nothing else from this repository."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:07:21.335+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T22:24:15.632+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "AsyNXte320eQM2ZQTxoWOQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "```\nYou are planning a new Glamorous Toolkit tool: a PDF inspector and differ. Do not implement it. Your result is a plan from which\ndetailed implementation instructions can be written, phase by phase, for agents that will implement them later.\n\nWhat we want\n- A tool in Glamorous Toolkit (Pharo) that reads any PDF at the level of its file format: the bytes, the objects, cross-reference\n  tables and streams, incremental updates, object streams, the page tree, resources, fonts, images, annotations and content\n  streams. Every part can be explored in the inspector through views, down to a single operation of a content stream.\n- The main use case is to diff two PDF documents fast and find what changed at the level of the PDF operations, and to describe\n  for each changed operation what changed: a text changed or moved, an image or a transform replaced, a font or colour changed,\n  only metadata touched. Typical inputs are two versions of one generated document, such as the expected and the actual output of\n  a document-generation test. Fast means that two documents of a few hundred pages are opened and diffed without mutool in seconds.\n- Whatever can be read from the bytes alone works without external tools, including the text of shown strings, decoded from the\n  fonts (/ToUnicode and encodings). MuPDF's mutool, which ships with Glamorous Toolkit in the image's libraries-extra folder, is an\n  optional backend for renderings, for linking the glyphs it renders to the operations that drew them (mutool does not link them\n  itself) and for pixel differences. Expensive backend data is computed per page and only when needed. The mutool that comes with\n  Glamorous Toolkit differs between platforms and releases, and its folder name need not match the version of the binary: the tool\n  reads the version from the binary and keeps working on other versions, or says clearly what it cannot do.\n- It never fails on a broken or unusual PDF: what it cannot understand becomes a finding that it reports. Encryption, form logic,\n  signatures and JavaScript are out of scope beyond showing their structure and a finding.\n- Its explanations work for people and for an LLM. That includes a compact textual description of the differences by page in which\n  invisible differences show: exact characters, escaped when they are not plain ASCII, with their codes and fonts. A no-break space\n  typed as an ordinary space, or a character the font cannot show, must be visible there.\n- It shows its own cost: how large the object graph of a document, a page or a diff is and where the memory goes (the object model,\n  rasters, data from the backend), with a fast estimate and a precise measurement on request.\n- It comes with a documentation database (Lepiter) for people, and with showcases: pairs of realistic documents with typical\n  differences (a signature image replaced, a typographic apostrophe, a lost no-break space, a typo fixed, figures changed, a paragraph\n  pushed to the next page, a document re-saved compressed, a font subset changed, only metadata changed, ...), each documented with\n  the views that explain it.\n- It is verified with GT examples (<gtExample> methods) that can be run at any time.\n- Code style: polymorphism instead of type checks, classes for variants, null objects instead of nil, comments only for intent.\n  Nothing in it names or depends on a particular organisation, customer or person.\n\nSamples to analyse\n- Create your own: small hand-written PDFs that each isolate one rule (fixtures) and a generated corpus of realistic documents and\n  diff pairs, written deterministically by scripts. Dump them with mutool to see what MuPDF sees.\n- Sample folder: <folder with sample PDFs, or \"none\">. If there is one, analyse it with subagents, read-only: which writers produced\n  the files, which PDF features and quirks they use, and which kinds of differences occur between the pairs. Never copy the samples,\n  quote their text or name their origin in anything you write; generic facts about them (the features they use, the kinds of\n  differences) may go into the plan. Reproduce what you learn with fresh, invented data. Samples are often few and from one writer:\n  cover the rest of the format with invented fixtures.\n- PDFs from the internet may be analysed the same way; never copy them either.\n- Ship only fonts and data whose licence allows it. Glamorous Toolkit comes with SIL OFL fonts (Source Sans Pro, Source Code Pro) in\n  its gt-extra folder; avoid tables with an unclear licence.\n- Python (standard library) is only a tool to write and check the fixtures and the corpus: neither the tool nor its examples need it.\n\nHow to work\n- The Glamorous Toolkit image is reached through the MCP tools of the server \"<server name>\". Explore it read-only: never compile,\n  never create classes, never change Lepiter pages. Find what it offers for this tool: running external processes, the mutool\n  executable and its JavaScript API, files, JSON, views (Phlow, Bloc), GT examples, diffing support, Lepiter.\n- Use subagents for independent pieces of exploration (the image, mutool, the samples), each with a narrow brief.\n- Write files only in <working folder>: the plan, and the scripts and PDFs you make while exploring.\n\nThe plan: <working folder>/PLAN.md\n1. The goal and the main use cases in your own words, and what is out of scope.\n2. The architecture: the layers (from the bytes to the object model, the optional backend layer, the content operations, the link\n   between rendered glyphs and operations, the diff), the packages, and the main classes with their responsibilities.\n3. The contract with mutool: how its data is extracted and stored, and what the tool does when mutool is not there.\n4. The phases: each one a part that one agent can implement and verify on its own, with its milestones, the examples that prove it\n   and what it depends on. Order them so that a diff without mutool is usable early.\n5. Verification: the fixtures, the corpus, their expected facts, and reference scripts that compute those facts independently of\n   the Smalltalk code.\n6. The views of the main objects, and the descriptions of differences for people and for an LLM.\n7. Risks, and open questions for the user, each with your recommendation.\n8. How to turn this plan into detailed instructions: which documents, in which order, and how an orchestrating agent with one agent\n   per phase would run them. There is one image, so the phase agents run one at a time and only the phase agent changes the image.\n   The run continues on its own unless there is an open question or examples fail, and every agent records its decisions and its\n   progress in files, so that the instructions can be refined after the run.\nKeep the plan to the decisions that matter: it is not the specification yet. Your final message is a summary of the plan in at\nmost 30 lines, followed by the open questions.\n```"
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T22:07:21.109+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T22:07:21.109+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "Planning prompt"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "2164cfba-797c-074f-9a30-def364d80f15"
+	}
+}

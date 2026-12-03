@@ -1,0 +1,76 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.575+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T17:06:03.358+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "bkKYiVNpDEmxAjabED9q/w=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "Every model object must be inspectable in detail. Rules for all views:\n- list items open (spawn) the model object they show;\n- every object that has a range (segments, indirect objects, values from the scan, operations, findings) has a **Source** view: the bytes\n  of its range's source with that range highlighted and scrolled into view; `GtPdfiByteRange` itself has the same view. `GtPdfiFile`\n  and `GtPdfiDecodedStream` show their whole content without highlight;\n- views never fail on null objects: they show an empty or explanatory view instead;\n- **when an object should show a view of another object, use a `forward` view** (e.g. a segment showing its range's Source, a page\n  showing its page dump's events). This is the only allowed way: never duplicate the other object's view code, and never call the\n  other object's view method directly (e.g. `^(range gtSourceFor: aView) priority: 20` is not allowed) — a direct call loses the\n  information that one view was created from another object's view. `forward` views are filled asynchronously and cost about 1 s each\n  in the view tester (D-012); that is acceptable because views are tested selectively (§11.3);\n- every view declares the question it answers with `question:` (`GtPhlowView>>question:`): one short, concrete question\n  about the inspected object, e.g. `question: 'Which objects does this PDF contain?'`; agents read it to know what the view is\n  for. A `forward` view states the question its target view answers for this object;\n- every class below has the listed views (`<gtView>` methods) by the end of the phase given; add more only if useful.\n\n| Object | Phase 1 | Phase 2 | Phase 3 | Phase 4 |\n|---|---|---|---|---|\n| `GtPdfiDocument` | Memory (§7.9, forward to the estimate's Parts, with the actions Estimate (inspects the estimate) and Precise (computes the measurement in a background process and inspects it when it is ready)); Summary (name, size, version, backend, page/object/revision counts, whether the file is linearized, findings by severity); Anatomy (segments in file order: offset, length, kind, revision); Revisions; Objects (number, kind, size, range, revision, referrer count); Object tree from the trailer; Pages (raster thumbnails when rasters exist); Fonts; Images; Findings | | | |\n| `GtPdfiFile`, `GtPdfiDecodedStream` | Hex (offset, hex, ASCII); Text (latin-1) | | | |\n| `GtPdfiByteRange` | Source (its source's bytes with the range highlighted) | | | |\n| `GtPdfiScan`, `GtPdfiRevision` | Segments; Xref; Trailer; Findings | | | |\n| `GtPdfiXrefSection`, entries | Entries (number, kind, declared, target, drift) | | | |\n| `GtPdfiIndirectObject` | Value tree (references open the referenced object); Source (bytes of the range, highlighted); Referrers; Location | | | |\n| `GtPdfiValue` (direct values) | Value tree; Source (when the value has a range) | | | |\n| `GtPdfiStream` | Raw; Decoded (text or hex); Filters; Image (only for `DCTDecode`: the raw bytes through `ImageReadWriter formFromStream:`; otherwise an explanatory text) | | | |\n| `GtPdfiPage` | Summary; Memory (§7.9, forward to the measurement's Parts, with the action Measurement that inspects it); Raster (the backend raster, no overlays); Resources (with inheritance); Boxes (drawn as rectangles); Annotations; Findings | Operations; Structure (block tree, form invocations nested) | Rendered (raster with toggleable overlays per event kind; click → `GtPdfiPointQuery`); Text (glyphs with owner) | |\n| `GtPdfiFont` | Summary (subtype, base font, encoding as data, embedded or not); Used by (pages) | Codespace; Widths; Text map (§7.8: one row per entry of `codeTexts`: code, text, Unicode, origin) | Glyphs used (code, unicode, count) | |\n| `GtPdfiImageXObject`, `GtPdfiFormXObject`, `GtPdfiAnnotation` | Summary; Used by / appearance | Form: Operations | | |\n| `GtPdfiContentSource`, blocks | | Operations (index, offset, operator, operands, family); Source text with operation highlight; Blocks | | |\n| `GtPdfiOperation` | | Source (in context, highlighted); Graphics state (before/after); Explanation (one sentence from operator and operands, e.g. \"re 85 808 312 25: rectangle at …\") | Rendered (its units highlighted, zoomed to its area); Events | |\n| `GtPdfiPageDump`, `GtPdfiSourceDump` | Summary (all fields); Events (index, kind, bbox, details); Operator names (source dumps) | | | |\n| Events, `GtPdfiGlyph` | Geometry (all fields; text events list their glyphs) | | Rendered (highlight); Owner | |\n| `GtPdfiRendering`, `GtPdfiAttribution` | | | Raster; Events; Matched pairs; Unattributed; Unrendered | |\n| `GtPdfiPointQuery` | | | Owners, topmost first | |\n| `GtPdfiDocumentDiff` | | | | Summary; Memory (§7.9, forward to the estimate's Parts, with the actions Estimate (inspects the estimate) and Precise (computes the measurement in a background process and inspects it when it is ready)); Objects (path differences); Pages; Page changes (priority 31, one row per page diff: page; operations `<A count> -> <B count>`; the non-zero counts of changed, deleted and inserted operations and moved blocks, or `no change`; the change categories `<name> <count>` joined by `, `; the first three changed text-showing operations as `<A text> -> <B text>` joined by `; `, then `; … (<count>)` when there are more; a page in only one document shows its description under operations); Noise rules |\n| `GtPdfiMemoryEstimate`, `GtPdfiMemoryMeasurement` | | | | Summary (objects, size, bytes; for an estimate the pages sampled); Parts (part, source, objects, size, % of the bytes; items spawn the part); By source (objects, size, % per source); Classes (class, instances, size, %, merged over the parts); an estimate also Precise (forward to the measurement's Parts, computed when it is opened, with the action Measurement that computes the measurement in a background process and inspects it) |\n| `GtPdfiMemoryPart` | | | | Classes (class, instances, size, %). Sizes are KiB below 1 MiB and MiB above, with one decimal |\n| `GtPdfiPageDiff`, `GtPdfiContentDiff` | | | | Side by side (both rasters with changed areas highlighted; from phase 5 scaled to fit, with a toggle per kind of difference and actions to open each page or the full-size panes, §14.6 D-058); Side by side (operations) (the same without the pixel cells, D-039; from phase 5 one layer per change category, §14.6 D-060); Block changes; Operation changes; Pixel cells |\n| `GtPdfiFinding` | Description; Subject; Source (range highlighted) | | | |\n\nPhase 5 adds the views of §14.4 (operation types), §14.5 (typed changes) and §14.6 (categories); they follow every rule above.\n\nColumn meanings: in the document's Objects view, *kind* is the value's kind (dictionary, stream, array, …) and *size* the length of its\nrange (empty when it has none). The Fonts view lists every font dictionary (`/Type /Font`, CIDFonts included, shown with their Type0\nparent) and the Images view every image XObject (`/Subtype /Image`) of the effective table, each with the pages that use it. In phase 1\n\"uses\" means reachable from the page's `/Resources`, directly or through the `/Resources` of form XObjects in them (no content\nstream is read); from phase 2 on it is still the same reachability rule.\n\nRendered and Raster views: the raster `Form` from `GtPdfiRaster`; overlays at area × `raster.scale`. Spawn objects from elements with\n`anElement phlow spawnObject: anObject`. Without a raster (e.g. fixtures, scale 0), draw the geometry (paths, glyph areas) on a blank\npage of the page `bounds`."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.569+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.569+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "10. Views"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "46254406-b636-974f-bd0a-cc5b47cdef80"
+	}
+}

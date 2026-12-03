@@ -1,0 +1,76 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T10:56:25.566+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-02T13:40:25.831+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "DvC4MZBFBkeYE3sxL90gbA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "| Class | Severity | Raised by |\n|---|---|---|\n| `GtPdfiXrefOffsetDriftFinding` | Error | §6.9 |\n| `GtPdfiStartxrefMismatchFinding` | Error | §6.9 |\n| `GtPdfiMissingHeaderFinding` | Error | §6.1 |\n| `GtPdfiMissingEofFinding` | Warning | §6.8 |\n| `GtPdfiNonStandardXrefRowFinding` | Warning | §6.4 |\n| `GtPdfiZeroOffsetXrefEntryFinding` | Info | §6.9 (one per xref section with in-use entries at offset 0) |\n| `GtPdfiNonStandardStreamEolFinding` | Warning | §6.3 |\n| `GtPdfiStreamLengthFinding` | Warning | §6.3 |\n| `GtPdfiMalformedObjectFinding` | Warning | §6.3 |\n| `GtPdfiUnrecognizedBytesFinding` | Warning | §6.1, §6.2 (one per unrecognized segment) |\n| `GtPdfiBackendRepairedFinding` | Warning | dump `repaired` true |\n| `GtPdfiBackendMessageFinding` | Info | one per distinct `run.json` stderr line (first occurrence; lines split as in §4.4), except the lines about a number the dump lists as missing (§4.4) |\n| `GtPdfiBackendFailedFinding` | Error | §4.2, §4.4 (failed or rejected extraction, and one per entry of `failedPages`) |\n| `GtPdfiObjectMismatchFinding` | Warning | an object only in the scan, only in the backend, or a stream in one layer and not in the other |\n| `GtPdfiStreamDecodeFailedFinding` | Warning | dump `decodeError`, or a Flate failure in the scan (§6.5) |\n| `GtPdfiUnbalancedBlockFinding` | Warning | §5.6 blocks (phase 2; one per source, with the count; includes a `Q` with no matching `q`) |\n| `GtPdfiContentSyntaxFinding` | Warning | §7.1 |\n| `GtPdfiOperatorCrossCheckFinding` | Error | §7.6 |\n| `GtPdfiUnresolvedResourceFinding` | Warning | §7.3 (fonts), §5.6 (a `Do` naming a missing XObject) — both phase 2 |\n| `GtPdfiUnattributedEventsFinding` | Warning | §7.5 |\n| `GtPdfiUnrenderedOperationsFinding` | Warning | §7.5 |\n| `GtPdfiSynthesizedAppearanceFinding` | Info | §7.5 |\n| `GtPdfiHiddenAnnotationFinding` | Info | raised once per hidden annotation by `GtPdfiDocument` (phase 1); §7.5 uses the same fact but raises nothing more |\n| `GtPdfiUnsupportedFeatureFinding` | Info | §6.5, §6.11, §5.6 (form depth), §7.3 |\n\n**Each finding is raised once**: for a given class and subject, only the phase that first detects it raises it; later phases reuse\nthat fact and raise nothing again (e.g. a missing XObject found while building form invocations in phase 2 is not raised again by\nattribution in phase 3).\n\nEvery finding answers its subject (a model object the views can open) and a range where one exists. Subjects: scan findings → the\nsegment, xref entry or section concerned; backend findings → the document (or the page for failed pages); object findings → the\nindirect object; content findings → the operation or content source; attribution findings → the source rendering; hidden/synthesized\nappearance → the annotation."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.559+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-02T10:56:25.559+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "9. Findings catalog"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "e3031e14-76bb-1640-b27c-3a7963ec7176"
+	}
+}

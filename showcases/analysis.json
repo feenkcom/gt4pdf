@@ -1,0 +1,590 @@
+{
+ "01-signature-replaced": {
+  "pages": "1 -> 1",
+  "objectDifferences": 7,
+  "objectPaths": [
+   "changed trailer/Root/Pages/Kids[0]/Resources/XObject/Sig#stream",
+   "changed trailer/Root/Pages/Kids[0]/Resources/XObject/Sig/ColorSpace[2]",
+   "changed trailer/Root/Pages/Kids[0]/Resources/XObject/Sig/ColorSpace[3]#stream",
+   "changed trailer/Root/Pages/Kids[0]/Resources/XObject/Sig/ColorSpace[3]/Length",
+   "changed trailer/Root/Pages/Kids[0]/Resources/XObject/Sig/Height",
+   "changed trailer/Root/Pages/Kids[0]/Resources/XObject/Sig/Length",
+   "changed trailer/Root/Pages/Kids[0]/Resources/XObject/Sig/Width"
+  ],
+  "objectDifferencesWithoutNoiseRules": 9,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "80 -> 80",
+    "blocks": "11 -> 11",
+    "movedBlocks": [],
+    "changed": {
+     "cm": 1
+    },
+    "deleted": {},
+    "inserted": {},
+    "categories": {
+     "transform changed": 1
+    },
+    "pixelCells": 27,
+    "pixelCellBounds": [
+     3,
+     23,
+     11,
+     25
+    ]
+   }
+  ]
+ },
+ "02-typographic-apostrophe": {
+  "pages": "1 -> 1",
+  "objectDifferences": 0,
+  "objectPaths": [],
+  "objectDifferencesWithoutNoiseRules": 2,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "228 -> 228",
+    "blocks": "2 -> 2",
+    "movedBlocks": [],
+    "changed": {
+     "TJ": 23,
+     "Tm": 80
+    },
+    "deleted": {},
+    "inserted": {},
+    "categories": {
+     "text moved": 80,
+     "text changed": 23
+    },
+    "pixelCells": 166,
+    "pixelCellBounds": [
+     3,
+     3,
+     23,
+     15
+    ]
+   }
+  ]
+ },
+ "03-no-break-space": {
+  "pages": "1 -> 1",
+  "objectDifferences": 0,
+  "objectPaths": [],
+  "objectDifferencesWithoutNoiseRules": 2,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "192 -> 188",
+    "blocks": "2 -> 2",
+    "movedBlocks": [],
+    "changed": {
+     "TJ": 1,
+     "Tm": 8
+    },
+    "deleted": {
+     "'": 1,
+     "TJ": 2,
+     "Tm": 1
+    },
+    "inserted": {},
+    "categories": {
+     "text moved": 8,
+     "text deleted": 3,
+     "text changed": 1,
+     "text position deleted": 1
+    },
+    "pixelCells": 9,
+    "pixelCellBounds": [
+     8,
+     6,
+     19,
+     6
+    ]
+   }
+  ]
+ },
+ "04-typo-fix": {
+  "pages": "1 -> 1",
+  "objectDifferences": 0,
+  "objectPaths": [],
+  "objectDifferencesWithoutNoiseRules": 2,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "76 -> 76",
+    "blocks": "10 -> 10",
+    "movedBlocks": [],
+    "changed": {
+     "Tj": 1
+    },
+    "deleted": {},
+    "inserted": {},
+    "categories": {
+     "text changed": 1
+    },
+    "pixelCells": 4,
+    "pixelCellBounds": [
+     12,
+     18,
+     13,
+     19
+    ]
+   }
+  ]
+ },
+ "05-statement-figures": {
+  "pages": "1 -> 1",
+  "objectDifferences": 0,
+  "objectPaths": [],
+  "objectDifferencesWithoutNoiseRules": 3,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "91 -> 91",
+    "blocks": "7 -> 7",
+    "movedBlocks": [],
+    "changed": {
+     "Tj": 17,
+     "Tm": 3
+    },
+    "deleted": {},
+    "inserted": {},
+    "categories": {
+     "text changed": 17,
+     "text moved": 3
+    },
+    "pixelCells": 60,
+    "pixelCellBounds": [
+     3,
+     2,
+     22,
+     15
+    ]
+   }
+  ]
+ },
+ "06-paragraph-new-page": {
+  "pages": "1 -> 2",
+  "objectDifferences": 3,
+  "objectPaths": [
+   "changed trailer/Root/Pages/Count",
+   "added trailer/Root/Pages/Kids[1]",
+   "changed trailer/Size"
+  ],
+  "objectDifferencesWithoutNoiseRules": 5,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "86 -> 88",
+    "blocks": "9 -> 9",
+    "movedBlocks": [],
+    "changed": {
+     "Td": 3,
+     "Tj": 15
+    },
+    "deleted": {
+     "T*": 1,
+     "Tj": 1
+    },
+    "inserted": {
+     "T*": 2,
+     "Tj": 2
+    },
+    "categories": {
+     "text changed": 15,
+     "text moved": 3,
+     "text inserted": 2,
+     "text position inserted": 2,
+     "text deleted": 1,
+     "text position deleted": 1
+    },
+    "pixelCells": 357,
+    "pixelCellBounds": [
+     3,
+     13,
+     23,
+     35
+    ]
+   },
+   {
+    "page": 2,
+    "missing": "only in B"
+   }
+  ]
+ },
+ "07-list-item-removed": {
+  "pages": "1 -> 1",
+  "objectDifferences": 0,
+  "objectPaths": [],
+  "objectDifferencesWithoutNoiseRules": 2,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "72 -> 62",
+    "blocks": "14 -> 12",
+    "movedBlocks": [],
+    "changed": {
+     "Tj": 3
+    },
+    "deleted": {
+     "BT": 2,
+     "ET": 2,
+     "Td": 2,
+     "Tf": 2,
+     "Tj": 2
+    },
+    "inserted": {},
+    "categories": {
+     "structure deleted": 4,
+     "text changed": 3,
+     "text deleted": 2,
+     "text position deleted": 2,
+     "text style deleted": 2
+    },
+    "pixelCells": 83,
+    "pixelCellBounds": [
+     3,
+     9,
+     20,
+     13
+    ]
+   }
+  ]
+ },
+ "08-rebranding": {
+  "pages": "1 -> 1",
+  "objectDifferences": 6,
+  "objectPaths": [
+   "added trailer/Root/Pages/Kids[0]/Resources/Font/F3",
+   "changed trailer/Root/Pages/Kids[0]/Resources/XObject/Logo#stream",
+   "changed trailer/Root/Pages/Kids[0]/Resources/XObject/Logo/Height",
+   "changed trailer/Root/Pages/Kids[0]/Resources/XObject/Logo/Length",
+   "changed trailer/Root/Pages/Kids[0]/Resources/XObject/Logo/Width",
+   "changed trailer/Size"
+  ],
+  "objectDifferencesWithoutNoiseRules": 8,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "79 -> 79",
+    "blocks": "11 -> 11",
+    "movedBlocks": [],
+    "changed": {
+     "Tf": 5,
+     "cm": 1,
+     "rg": 5
+    },
+    "deleted": {},
+    "inserted": {},
+    "categories": {
+     "colour changed": 5,
+     "text style changed": 5,
+     "transform changed": 1
+    },
+    "pixelCells": 59,
+    "pixelCellBounds": [
+     3,
+     1,
+     18,
+     13
+    ]
+   }
+  ]
+ },
+ "09-address-moved": {
+  "pages": "1 -> 1",
+  "objectDifferences": 0,
+  "objectPaths": [],
+  "objectDifferencesWithoutNoiseRules": 2,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "89 -> 89",
+    "blocks": "12 -> 12",
+    "movedBlocks": [
+     "76-82 -> 0-6",
+     "83-88 -> 7-12"
+    ],
+    "changed": {
+     "Td": 1
+    },
+    "deleted": {},
+    "inserted": {},
+    "categories": {
+     "text moved": 1
+    },
+    "pixelCells": 27,
+    "pixelCellBounds": [
+     3,
+     6,
+     19,
+     9
+    ]
+   }
+  ]
+ },
+ "10-resaved-compressed": {
+  "pages": "1 -> 1",
+  "objectDifferences": 7,
+  "objectPaths": [
+   "added trailer/DecodeParms",
+   "added trailer/Filter",
+   "added trailer/Index",
+   "added trailer/Length",
+   "changed trailer/Size",
+   "added trailer/Type",
+   "added trailer/W"
+  ],
+  "objectDifferencesWithoutNoiseRules": 7,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "39 -> 39",
+    "blocks": "5 -> 5",
+    "movedBlocks": [],
+    "changed": {},
+    "deleted": {},
+    "inserted": {},
+    "categories": {},
+    "pixelCells": 0,
+    "pixelCellBounds": null
+   }
+  ]
+ },
+ "11-kerning-tj": {
+  "pages": "1 -> 1",
+  "objectDifferences": 0,
+  "objectPaths": [],
+  "objectDifferencesWithoutNoiseRules": 1,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "17 -> 17",
+    "blocks": "2 -> 2",
+    "movedBlocks": [],
+    "changed": {},
+    "deleted": {
+     "Tj": 4
+    },
+    "inserted": {
+     "TJ": 4
+    },
+    "categories": {
+     "text deleted": 4,
+     "text inserted": 4
+    },
+    "pixelCells": 75,
+    "pixelCellBounds": [
+     3,
+     4,
+     20,
+     8
+    ]
+   }
+  ]
+ },
+ "12-font-subset": {
+  "pages": "1 -> 1",
+  "objectDifferences": 10,
+  "objectPaths": [
+   "changed trailer/Root/Pages/Kids[0]/Resources/Font/F1/BaseFont",
+   "added trailer/Root/Pages/Kids[0]/Resources/Font/F1/DescendantFonts",
+   "changed trailer/Root/Pages/Kids[0]/Resources/Font/F1/Encoding",
+   "removed trailer/Root/Pages/Kids[0]/Resources/Font/F1/FirstChar",
+   "removed trailer/Root/Pages/Kids[0]/Resources/Font/F1/FontDescriptor",
+   "removed trailer/Root/Pages/Kids[0]/Resources/Font/F1/LastChar",
+   "changed trailer/Root/Pages/Kids[0]/Resources/Font/F1/Subtype",
+   "added trailer/Root/Pages/Kids[0]/Resources/Font/F1/ToUnicode",
+   "removed trailer/Root/Pages/Kids[0]/Resources/Font/F1/Widths",
+   "changed trailer/Size"
+  ],
+  "objectDifferencesWithoutNoiseRules": 11,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "23 -> 23",
+    "blocks": "3 -> 3",
+    "movedBlocks": [],
+    "changed": {
+     "Tj": 6
+    },
+    "deleted": {},
+    "inserted": {},
+    "categories": {
+     "text changed": 6
+    },
+    "pixelCells": 0,
+    "pixelCellBounds": null
+   }
+  ]
+ },
+ "13-number-precision": {
+  "pages": "1 -> 1",
+  "objectDifferences": 0,
+  "objectPaths": [],
+  "objectDifferencesWithoutNoiseRules": 1,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "53 -> 53",
+    "blocks": "7 -> 7",
+    "movedBlocks": [],
+    "changed": {
+     "Td": 4,
+     "Tw": 2,
+     "re": 1
+    },
+    "deleted": {},
+    "inserted": {},
+    "categories": {
+     "text moved": 4,
+     "text style changed": 2,
+     "geometry changed": 1
+    },
+    "pixelCells": 14,
+    "pixelCellBounds": [
+     12,
+     11,
+     21,
+     13
+    ]
+   }
+  ]
+ },
+ "14-metadata-only": {
+  "pages": "1 -> 1",
+  "objectDifferences": 1,
+  "objectPaths": [
+   "changed trailer/Root/Metadata/Length"
+  ],
+  "objectDifferencesWithoutNoiseRules": 5,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "39 -> 39",
+    "blocks": "5 -> 5",
+    "movedBlocks": [],
+    "changed": {},
+    "deleted": {},
+    "inserted": {},
+    "categories": {},
+    "pixelCells": 0,
+    "pixelCellBounds": null
+   }
+  ]
+ },
+ "15-colour-space": {
+  "pages": "1 -> 1",
+  "objectDifferences": 2,
+  "objectPaths": [
+   "added trailer/Root/Pages/Kids[0]/Resources/ColorSpace",
+   "changed trailer/Size"
+  ],
+  "objectDifferencesWithoutNoiseRules": 3,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "43 -> 44",
+    "blocks": "5 -> 5",
+    "movedBlocks": [],
+    "changed": {},
+    "deleted": {
+     "RG": 1,
+     "rg": 4
+    },
+    "inserted": {
+     "G": 1,
+     "cs": 1,
+     "g": 3,
+     "sc": 1
+    },
+    "categories": {
+     "colour inserted": 6,
+     "colour deleted": 5
+    },
+    "pixelCells": 0,
+    "pixelCellBounds": null
+   }
+  ]
+ },
+ "16-other-writer": {
+  "pages": "1 -> 1",
+  "objectDifferences": 14,
+  "objectPaths": [
+   "removed trailer/Info",
+   "added trailer/Root/Pages/Kids[0]/Resources/Font/F0",
+   "changed trailer/Root/Pages/Kids[0]/Resources/Font/F1/BaseFont",
+   "added trailer/Root/Pages/Kids[0]/Resources/Font/F1/DescendantFonts",
+   "changed trailer/Root/Pages/Kids[0]/Resources/Font/F1/Encoding",
+   "removed trailer/Root/Pages/Kids[0]/Resources/Font/F1/FirstChar",
+   "removed trailer/Root/Pages/Kids[0]/Resources/Font/F1/FontDescriptor",
+   "removed trailer/Root/Pages/Kids[0]/Resources/Font/F1/LastChar",
+   "changed trailer/Root/Pages/Kids[0]/Resources/Font/F1/Subtype",
+   "added trailer/Root/Pages/Kids[0]/Resources/Font/F1/ToUnicode",
+   "removed trailer/Root/Pages/Kids[0]/Resources/Font/F1/Widths",
+   "removed trailer/Root/Pages/Kids[0]/Resources/Font/F2",
+   "added trailer/Root/Pages/Kids[0]/Rotate",
+   "changed trailer/Size"
+  ],
+  "objectDifferencesWithoutNoiseRules": 15,
+  "pageDiffs": [
+   {
+    "page": 1,
+    "operations": "30 -> 29",
+    "blocks": "3 -> 2",
+    "movedBlocks": [],
+    "changed": {},
+    "deleted": {
+     "BT": 3,
+     "ET": 3,
+     "T*": 3,
+     "TL": 2,
+     "Td": 3,
+     "Tf": 3,
+     "Tj": 6,
+     "Tw": 7
+    },
+    "inserted": {
+     "BT": 1,
+     "ET": 1,
+     "Q": 1,
+     "TJ": 7,
+     "Td": 4,
+     "Tf": 2,
+     "Tm": 3,
+     "W": 1,
+     "cm": 1,
+     "h": 1,
+     "l": 3,
+     "m": 1,
+     "n": 1,
+     "q": 1,
+     "rg": 1
+    },
+    "categories": {
+     "text style deleted": 12,
+     "text inserted": 7,
+     "text position inserted": 7,
+     "structure deleted": 6,
+     "text deleted": 6,
+     "text position deleted": 6,
+     "geometry inserted": 5,
+     "structure inserted": 4,
+     "text style inserted": 2,
+     "clip inserted": 1,
+     "colour inserted": 1,
+     "painting inserted": 1,
+     "transform inserted": 1
+    },
+    "pixelCells": 137,
+    "pixelCellBounds": [
+     3,
+     3,
+     23,
+     10
+    ]
+   }
+  ]
+ }
+}

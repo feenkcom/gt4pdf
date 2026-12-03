@@ -1,0 +1,6 @@
+q 1 0 0 1 10 10 cm 2 w [2 1] 0 d 0 0 1 RG 1 0 0 rg 10 10 60 40 re B Q
+BT /F1 12 Tf 0 Tc 20 150 Td (Hello) Tj 0 -16 Td (world) Tj ET
+q /GS1 gs 100 20 40 40 re S Q
+q 30 0 0 30 150 150 cm /Im1 Do Q
+q 120 100 60 40 re W n /Sh1 sh Q
+/Span << /MCID 0 >> BDC BT /F1 8 Tf 150 70 Td (tag) Tj ET EMC
