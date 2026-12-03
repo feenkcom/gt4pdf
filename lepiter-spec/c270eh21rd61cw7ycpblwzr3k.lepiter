@@ -29,7 +29,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:57:14.587+01:00"
+						"dateAndTimeString" : "2026-12-03T20:58:03.024+01:00"
 					}
 				},
 				"uid" : {
@@ -39,7 +39,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "Read-only checks of the [[Instructions]] pages. Run them after editing; both answer an empty collection when everything is fine. Whether the file is up to date is the second snippet of [[Export INSTRUCTIONS.md]]."
+				"string" : "Read-only checks of the pages of [[Common instructions]], [[Instructions]] and [[Writer instructions]]. Run them after editing; both answer an empty collection when everything is fine. Whether the files are up to date is the second snippet of [[Export the instructions]]."
 			},
 			{
 				"__type" : "textSnippet",
@@ -103,14 +103,14 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:57:14.599+01:00"
+						"dateAndTimeString" : "2026-12-03T20:58:03.028+01:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
 					"uidString" : "pmieRDMuiUey4fibGv4AvA=="
 				},
-				"code" : "| database |\ndatabase := LeDatabasesRegistry defaultLogicalDatabase databaseNamed: 'gt4pdf Spec'.\n(database pageNamed: 'Instructions') allOutgoingTextualLinks flatCollect: [:link | | page |\n\tpage := database pageNamed: link targetPageTitle.\n\t((page allChildrenDepthFirst select: [:snippet | snippet isTextSnippet]) select: [:snippet | | broken |\n\t\tbroken := false.\n\t\tsnippet ast withAllNodesDo: [:node | node isErrorNode ifTrue: [broken := true]].\n\t\tbroken]) collect: [:snippet | page title -> snippet contentAsString lines first]]"
+				"code" : "| database |\ndatabase := LeDatabasesRegistry defaultLogicalDatabase databaseNamed: 'gt4pdf Spec'.\n#('Common instructions' 'Instructions' 'Writer instructions') flatCollect: [:indexTitle |\n\t((database pageNamed: indexTitle) allOutgoingTextualLinks collect: [:link | database pageNamed: link targetPageTitle])\n\t\tflatCollect: [:page |\n\t\t\t((page allChildrenDepthFirst select: [:snippet | snippet isTextSnippet]) select: [:snippet | | broken |\n\t\t\t\tbroken := false.\n\t\t\t\tsnippet ast withAllNodesDo: [:node | node isErrorNode ifTrue: [broken := true]].\n\t\t\t\tbroken]) collect: [:snippet | page title -> snippet contentAsString lines first]]]"
 			},
 			{
 				"__type" : "textSnippet",
@@ -204,12 +204,12 @@
 		"__type" : "time",
 		"time" : {
 			"__type" : "dateAndTime",
-			"dateAndTimeString" : "2026-11-02T10:56:25.23+01:00"
+			"dateAndTimeString" : "2026-12-03T20:58:03.01+01:00"
 		}
 	},
 	"pageType" : {
 		"__type" : "namedPage",
-		"title" : "Check INSTRUCTIONS.md"
+		"title" : "Check the instructions"
 	},
 	"uid" : {
 		"__type" : "uuid",

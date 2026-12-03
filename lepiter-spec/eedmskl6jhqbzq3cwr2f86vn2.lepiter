@@ -29,7 +29,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:57:14.471+01:00"
+						"dateAndTimeString" : "2026-12-03T20:58:02.995+01:00"
 					}
 				},
 				"uid" : {
@@ -39,7 +39,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "Builds `spec/INSTRUCTIONS.md` from the [[Instructions]] pages, in the order of the links on that page. It writes the first snippet of Instructions (title and introduction), then, for each linked page, a `---` separator, `## <page title>` and the page's snippets. Text snippets are written as they are, and Pharo snippets as `pharo` code blocks.\n\nRun the snippets in order: the first builds the text, the second compares it with the file, and the third writes the file when it differs."
+				"string" : "Builds `spec/COMMON.md`, `spec/INSTRUCTIONS.md` and `spec/WRITER.md` from the pages of [[Common instructions]], [[Instructions]] and [[Writer instructions]], each in the order of the links on its index page. For each file it writes the first snippet of the index page (title and introduction), then, for each linked page, a `---` separator, `## <page title>` and the page's snippets. Text snippets are written as they are, and Pharo snippets as `pharo` code blocks.\n\nRun the snippets in order: the first builds the three texts, the second compares them with the files, and the third writes the files that differ."
 			},
 			{
 				"__type" : "pharoSnippet",
@@ -66,14 +66,14 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:57:14.558+01:00"
+						"dateAndTimeString" : "2026-12-03T20:58:02.999+01:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
 					"uidString" : "Xiw6RX0CnEmTsfurpPgn+w=="
 				},
-				"code" : "| repository database instructions export |\nrepository := IceRepository registry detect: [:each | each name = 'gt4pdf'].\ndatabase := LeDatabasesRegistry defaultLogicalDatabase databaseNamed: 'gt4pdf Spec'.\ninstructions := database pageNamed: 'Instructions'.\nexport := [:content | (GtLLepiterContentExporter new startHeaderLevel: 0; strictMode: false; content: content; export) withUnixLineEndings trimRight].\ninstructionsFile := (repository repositoryDirectory / 'spec' / 'INSTRUCTIONS.md') asFileReference.\ninstructionsText := String streamContents: [:stream |\n\tstream nextPutAll: '<!-- Generated from the Lepiter database \"gt4pdf Spec\" (lepiter-spec/). Edit the pages there and export them with the page \"Export INSTRUCTIONS.md\". -->'; lf; lf.\n\tstream nextPutAll: (export value: instructions children first).\n\tinstructions allOutgoingTextualLinks do: [:link | | page |\n\t\tpage := database pageNamed: link targetPageTitle.\n\t\tstream lf; lf; nextPutAll: '---'; lf; lf; nextPutAll: '## '; nextPutAll: page title; lf; lf; nextPutAll: (export value: page)].\n\tstream lf]"
+				"code" : "| repository database export build |\nrepository := IceRepository registry detect: [:each | each name = 'gt4pdf'].\ndatabase := LeDatabasesRegistry defaultLogicalDatabase databaseNamed: 'gt4pdf Spec'.\nexport := [:content | (GtLLepiterContentExporter new startHeaderLevel: 0; strictMode: false; content: content; export) withUnixLineEndings trimRight].\nbuild := [:indexTitle | | index |\n\tindex := database pageNamed: indexTitle.\n\tString streamContents: [:stream |\n\t\tstream nextPutAll: '<!-- Generated from the Lepiter database \"gt4pdf Spec\" (lepiter-spec/). Edit the pages there and export them with the page \"Export the instructions\". -->'; lf; lf.\n\t\tstream nextPutAll: (export value: index children first).\n\t\tindex allOutgoingTextualLinks do: [:link | | page |\n\t\t\tpage := database pageNamed: link targetPageTitle.\n\t\t\tstream lf; lf; nextPutAll: '---'; lf; lf; nextPutAll: '## '; nextPutAll: page title; lf; lf; nextPutAll: (export value: page)].\n\t\tstream lf]].\nspecFolder := (repository repositoryDirectory / 'spec') asFileReference.\nexported := OrderedDictionary new.\nexported\n\tat: 'COMMON.md' put: (build value: 'Common instructions');\n\tat: 'INSTRUCTIONS.md' put: (build value: 'Instructions');\n\tat: 'WRITER.md' put: (build value: 'Writer instructions').\nexported"
 			},
 			{
 				"__type" : "pharoSnippet",
@@ -100,14 +100,14 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:57:14.567+01:00"
+						"dateAndTimeString" : "2026-12-03T20:58:03.003+01:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
 					"uidString" : "myhRNCuuNEOaXZd49M/Teg=="
 				},
-				"code" : "instructionsText = instructionsFile contents withUnixLineEndings\n\tifTrue: ['INSTRUCTIONS.md is up to date']\n\tifFalse: [GtDiffBuilder\n\t\tcomputeDifferencesFrom: instructionsFile contents withUnixLineEndings\n\t\tto: instructionsText\n\t\tusing: GtLineDiffSplitter new]"
+				"code" : "exported associations collect: [:each | | file |\n\tfile := specFolder / each key.\n\teach key -> (file exists\n\t\tifFalse: ['missing']\n\t\tifTrue: [file contents withUnixLineEndings = each value\n\t\t\tifTrue: ['up to date']\n\t\t\tifFalse: [GtDiffBuilder\n\t\t\t\tcomputeDifferencesFrom: file contents withUnixLineEndings\n\t\t\t\tto: each value\n\t\t\t\tusing: GtLineDiffSplitter new]])]"
 			},
 			{
 				"__type" : "pharoSnippet",
@@ -134,14 +134,14 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:57:14.577+01:00"
+						"dateAndTimeString" : "2026-12-03T20:58:03.007+01:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
 					"uidString" : "PqOx479vJ0GIxQCzTIQZ5w=="
 				},
-				"code" : "instructionsText = instructionsFile contents withUnixLineEndings ifFalse: [\n\tinstructionsFile ensureDelete; writeStreamDo: [:stream | stream nextPutAll: instructionsText]].\ninstructionsFile"
+				"code" : "exported keysAndValuesDo: [:name :text | | file |\n\tfile := specFolder / name.\n\t(file exists and: [file contents withUnixLineEndings = text]) ifFalse: [\n\t\tfile ensureDelete; writeStreamDo: [:stream | stream nextPutAll: text]]].\nspecFolder"
 			}
 		]
 	},
@@ -164,12 +164,12 @@
 		"__type" : "time",
 		"time" : {
 			"__type" : "dateAndTime",
-			"dateAndTimeString" : "2026-11-02T10:56:25.226+01:00"
+			"dateAndTimeString" : "2026-12-03T20:58:02.976+01:00"
 		}
 	},
 	"pageType" : {
 		"__type" : "namedPage",
-		"title" : "Export INSTRUCTIONS.md"
+		"title" : "Export the instructions"
 	},
 	"uid" : {
 		"__type" : "uuid",

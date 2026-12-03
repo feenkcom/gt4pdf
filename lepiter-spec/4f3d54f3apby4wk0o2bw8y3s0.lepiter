@@ -1,0 +1,76 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.137+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.137+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "n4SuDDr0bEivKLERmFmwZg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "Kerning, ligatures and complex-script shaping; right-to-left text; hyphenation and justification; fallback fonts (missing glyphs are\n`.notdef` boxes with copyable text and a problem); fonts other than TrueType outlines (CFF, Type 1, Type 3, collections, variable fonts) and\nthe Standard 14 fonts; colour spaces other than DeviceRGB and DeviceGray; blend modes, transparency groups, gradients and shadings;\nencryption, signatures, AcroForms, JavaScript; tagged PDF and PDF/A; object streams, xref streams, linearization, incremental updates;\nediting or importing existing PDFs; downloads by the exporter (examples run as they are); vector capture of editor paragraphs, shadows,\ngradients, filters and translucent layers (raster fallback)."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:30.135+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:30.135+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "W16. Out of scope"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "a0ff832c-d5d4-4645-bc83-127dc48ba54a"
+	}
+}

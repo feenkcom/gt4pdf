@@ -12,8 +12,10 @@ the image) and 72 differing pixel cells at raster scale 2, all around the signat
 
 ## Generated from a specification
 The code in `src/` is generated from the specification, not written by hand. The specification is the Lepiter database
-"gt4pdf Spec" (`lepiter-spec/`), exported to `spec/INSTRUCTIONS.md` together with its fixtures, schema and reference
-scripts in `spec/`. A change starts in the specification; the code follows it.
+"gt4pdf Spec" (`lepiter-spec/`), exported to `spec/COMMON.md` (the rules shared by both parts), `spec/INSTRUCTIONS.md`
+(Part A, GtPdfi) and `spec/WRITER.md` (Part B, GtPdfw: a PDF writer whose every step can be explored, and an exporter of
+Lepiter pages and databases as PDF books; specified, not implemented yet), together with their fixtures, facts, schema and
+reference scripts in `spec/`. A change starts in the specification; the code follows it.
 
 ## Repository
 - `src/`: the packages `GtPdfi-Model` (scanner, object model, diff), `GtPdfi-Mutool` (the mutool backend) and

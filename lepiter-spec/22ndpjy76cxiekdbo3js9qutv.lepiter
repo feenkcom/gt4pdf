@@ -1,0 +1,150 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.416+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.416+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "lrDAtyakQkCOmjNotoPX/w=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W3.1 Layers\n\n```\nLepiter page / database ──► GtPdfwLepiterExport (GtPdfw-Lepiter) ──► chapters of blocks, built on demand (GtPdfwChapterSource)\n                                                                        │\nFlow level:    GtPdfwFlowBuilder ──► blocks ──► GtPdfwLayout ───────────┤ laid-out pages (boxes that know their blocks)\n                                                                        ▼\nDrawing level: GtPdfwPageBuilder ──────────────────────────► commands (GtPdfwCommand), from a GtPdfwCommandSource\n                                                                        │\n                                   GtPdfwExecution runs them one at a time on a target, with a recording policy:\n                                      GtPdfwPdfTarget ─► GtPdfwDocumentWriter ─► GtPdfwFileWriter ─► bytes\n                                      GtPdfwPreviewTarget ─► GtPdfwPagePreview (drawn by a Bloc element)\n                                      records ─► GtPdfwPageRecord / GtPdfwCommandRecord (provenance)\nBloc elements ──► GtPdfwElementFigure (GtPdfw-Bloc) ──► a raster image, or a form of commands (vector)\n```\n\n1. **Objects** (§W4): PDF values, indirect objects, streams, and the streaming file writer that numbers them and writes xref and trailer.\n2. **Document** (§W5): the domain objects of a PDF — pages, fonts, images, forms, graphics states, link annotations, destinations,\n   outline, page labels, information — each of which knows the objects it writes. `GtPdfwDocumentWriter` owns them while a document is\n   written.\n3. **Commands** (§W6): immutable steps with absolute state, executed on a target; the PDF target turns them into operators and objects.\n4. **Fonts** (§W7): TrueType files, faces, glyph runs, codes and subsets.\n5. **Layout** (§W8): blocks laid out into pages, producing commands.\n6. **Tools** (§W10): preview, player, PDF of the current page, debugger, link to the inspector.\n7. **Lepiter export** (§W11): Lepiter pages and databases as chapters of blocks, with figures from Bloc elements.\n\nBoth models the user asked to compare are present, at different levels: the **domain objects** of §W5 are the nouns of a PDF (what it\nconsists of); the **commands** of §W6 are the verbs (the steps that build it). Commands are what you see before and while writing; domain\nobjects are what you explore while and after writing. A text command refers to a font face; the font resource keeps which codes the\ncommands used."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.423+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.423+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "/4CupaaxdkmjA0cVCqJxDg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W3.2 Packages\n\n| Package | Contains | May use |\n|---|---|---|\n| `GtPdfw-Model` | layers 1–5, executions and recording, the preview, the command player, the debugger halt (`GtPdfwCommandHalt`) with its debugger views and actions (§W10.5), all their views | Pharo, GT (Bloc, Brick, Phlow, Sparta-Core API, the GT debugger) |\n| `GtPdfw-Bloc` | element figures: raster capture (W7) and the recording Sparta canvas (W8) | GtPdfw-Model, Bloc, Sparta, Skia |\n| `GtPdfw-Lepiter` | layer 7 | GtPdfw-Model, GtPdfw-Bloc, Lepiter (`Lepiter-Core`, `Lepiter-Export`, `Lepiter-HTML` for `LeHtmlTextLine`), GT coder (`GtPharoStyler`, `GtPharoSnippetCoder`, `GtPharoMethodCoder`), GT (Bloc, Brick, Phlow, Presenter) |\n| `GtPdfw-Tools` | the inspector link, the views and actions that run GtPdfi or mutool | GtPdfw-Model, GtPdfi-Model, GtPdfi-Mutool |\n| `GtPdfw-Examples` | all examples, the oracle (§W14.2), the Lepiter fixtures (§W14.4) | all of the above |\n\n`BaselineOfGt4PDF` loads them after the GtPdfi packages, in the order of the table; each phase adds the packages it creates (§W0.3).\nNothing in GtPdfi refers to GtPdfw."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.427+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.427+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "YfALPL4Ld0Gx5mAX8mV71w=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W3.3 Entry points (exact selectors)\n\n```pharo\n\"Drawing level\"\nscript := GtPdfwScript new.\nscript page: GtPdfwPageSize a4 do: [:page | page ... ].   \"page is a GtPdfwPageBuilder (§W6.5)\"\nscript commands.                                          \"the commands, before anything is written\"\nscript pdfBytes.                                          \"readable mode, no recording; a ByteArray\"\nscript pdfBytesIn: aWriteMode.                            \"GtPdfwReadableMode new or GtPdfwCompactMode new\"\nscript execution.                                         \"a finished GtPdfwExecution, readable mode, GtPdfwRecordAll (examples use it)\"\nscript writeTo: aFileReference.                           \"compact mode, no recording\"\nGtPdfwPageSource                                          \"abstract: pages produced on demand for long drawing-level documents (§W6.5)\"\n\n\"Flow level\"\ndocument := GtPdfwFlowDocument new.\ndocument title: 'A small book'.\ndocument chapter: 'Getting started' do: [:flow | flow ... ].   \"flow is a GtPdfwFlowBuilder (§W8.2); evaluated at once\"\ndocument chapters: aChapterSource.                         \"chapters built on demand (§W8.6)\"\ndocument commands.                                         \"a GtPdfwLayoutCommandSource: lays out lazily\"\ndocument pdfBytes. document execution. document writeTo: aFileReference.\ndocument chapterAt: 3.                                     \"a flow document with chapter 3 alone (§W10.7)\"\n\n\"Executing, stepping, inspecting (§W6.6, §W10)\"\nexecution := GtPdfwExecution source: aCommandSource target: aTarget recording: aRecordingPolicy.\nexecution step. execution run. execution runToEndOfPage. execution runTo: anIndex.\nGtPdfwPlayer on: script.  GtPdfwPlayer on: (document chapterAt: 3).\nexecution debug.                                           \"opens the GT debugger on a new process (§W10.5)\"\nexecution inspection.                                      \"GtPdfw-Tools: the written bytes in GtPdfi, mapped to commands (§W10.4)\"\n\n\"Lepiter (§W11)\"\nexport := GtPdfwLepiterExport page: aLePage.\nexport := GtPdfwLepiterExport pages: aCollectionOfLePages title: aString.\nexport := GtPdfwLepiterExport database: aLeDatabase.\nexport flowDocument.                                       \"the flow document, before anything is built\"\nexport exportToBytes.                                      \"a GtPdfwLepiterExportResult with its bytes\"\nexport exportTo: aFileReference.                           \"a GtPdfwLepiterExportResult with its file\"\n\n\"Any GT element as a figure (§W11.7)\"\nGtPdfwElementFigure element: anElement width: aNumber policy: aFigurePolicy\n                                                           \"answers a GtPdfwFigure: its image or form, natural size and problems\"\n```"
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.411+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.411+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "W3. Architecture"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "93a720b3-88cf-a64e-9ec6-ab5153890623"
+	}
+}

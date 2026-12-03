@@ -1,0 +1,187 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.043+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.043+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "G5CTv64zZUaLn+DvS9U+mg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W14.1 Classes and style\nAll rules of §C4 apply. Package `GtPdfw-Examples`: `GtPdfwValueExamples` (W1), `GtPdfwFileWriterExamples` (W1), `GtPdfwDrawingExamples`\n(W2), `GtPdfwExecutionExamples` (W2, W5), `GtPdfwFontExamples` (W3), `GtPdfwTextExamples` (W3), `GtPdfwImageExamples` (W4),\n`GtPdfwNavigationExamples` (W4), `GtPdfwPlayerExamples` (W5), `GtPdfwLayoutExamples` (W6), `GtPdfwFlowExamples` (W6),\n`GtPdfwLepiterExamples` (W7), `GtPdfwFigureExamples` (W7, W8), `GtPdfwBookExamples` (W9), `GtPdfwViewsExamples` (every phase, §C4.3)."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.051+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.051+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "lrWoj6wTnk65TelhxIV6+A=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W14.2 The oracle\n`GtPdfwOracle` (package `GtPdfw-Examples`) checks written bytes with Part A. `GtPdfwOracle check: aByteArray pageCount: n` runs checks 1\nand 2; `GtPdfwOracle check: aFinishedExecution` runs checks 1–4 on the execution's `bytes`, with its `pageCount` and records;\n`checkWithMutool:` adds check 5, and `checkWithMutool: anExecution pages: anInterval` runs check 5 on those pages only. Checks 1–4 need no\nmutool and are fast; check 5 is used by a few examples per phase (the \"mutool examples\", §C5.3). It answers a `GtPdfwOracleResult`\n(views Checks and Mismatches) whose `isSuccess` holds when:\n1. `GtPdfiDocument bytes: aByteArray name: 'GtPdfw' backend: GtPdfiNoBackend new` has no findings, except `GtPdfiUnsupportedFeatureFinding`s\n   for the filter `/DCTDecode` (Part A decodes only Flate in Smalltalk);\n2. its page count is n;\n3. on every recorded page, the operator names of its operations (`page operations collect: [:each | each name]`) equal the concatenation\n   of the `operators` of its command records; the same for every form drawn on it, against the form record;\n4. for every text-showing operation on a recorded page or its forms, the texts of its codes (for each of `shownStrings`, the codes of\n   `stateBefore font codespace codesOf:`, each through `font textMap textOf:`) equal, in order, the texts of the glyph-run entries of the\n   command record that contains the operation (§W10.4's rule);\n5. when mutool is available (`(GtPdfiMutoolBackend rasterScale: 0) isAvailable`): the document read with that backend is not repaired\n   (`backendRepaired`), its dump has no stderr lines, it has no findings beyond those of check 1, and every source rendering of every page\n   has no unattributed units. Without mutool check 5 answers \"not run\" and does not fail.\nEvery example that writes a PDF passes checks 1–4, then answers the object it is about. **Geometry check** (`GtPdfw-Tools`, from W5 on,\nin a few mutool examples): the pages are `GtPdfwPageSize width: 320 height: 320`; the preview is drawn on a canvas of `320 @ 320`\n(`pixelsPerPoint: 1`), the PDF is rasterized with `GtPdfiMutoolBackend rasterScale: 1` (320 × 320 pixels); both rasters are cut into cells\nof 16 × 16 pixels (the cell layout of `GtPdfiPixelDiff`), each cell reduced to the mean of each channel, and a cell differs when a\nchannel mean differs by more than 24/255. The example pages are made of fills whose edges lie on multiples of 16 points and of text no\nlarger than one cell row; no cell may differ. Without mutool, \"not run\"."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.066+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.066+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "m9S+Tz3czEyM2+CrnVbRYg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W14.3 Facts\n- **W1–W6**: `spec/writer/EXPECTED-FACTS.md` gives them, computed by `spec/writer/check/ref_writer.py` from the rules of this document.\n  Compressed bytes depend on the Flate implementation (`ZLibWriteStream` writes `78 5E…`, Python's zlib `78 9C…`), so whole-file bytes and\n  `/ID`s are given only for documents without compressed streams; other facts are on decoded data. The file gives: the values of §W4.2;\n  the empty-page document (bytes and `/ID`); the same document written twice; a two-page tree; the content stream of a page with each\n  content command alone; the **shapes** page (a script of W2 commands only, defined in the file) with its command records; the state\n  tracker's facts (two fills of one colour write one `rg`; a fill inside a group with another colour, then a fill after the group with the\n  first colour, writes no `rg` for the last fill, because `Q` restored it); the faces' facts for sansRegular, sansItalic, sansBold,\n  sansBoldItalic, monoRegular and monoBold (PostScript names, glyph counts, the glyphs of `Hello, World`); codes in first-use order for\n  `Hello, World`; the subset of `Hello, World` (its tables, glyph count 10, size, MD5 of the uncompressed bytes, tag); `Ä` (composite,\n  glyph 58 in those faces) closing over its components; the ToUnicode CMap of `Hello`; a three-level outline with its `/Count`s; page\n  labels i, ii, 1, 2; a 1×1 JPEG and its image dictionary; the line breaks of fixed paragraphs at fixed widths; table-of-contents page\n  counts. Each example asserts exactly those values; the facts of the bullets below are asserted from the rules.\n- **Errors**: a reserved number left unwritten and a number written twice raise `GtPdfwWriterError`; a content command outside a page and\n  an unbalanced group raise `GtPdfwCommandError`.\n- **W4**: an RGBA form gives a soft mask, an opaque one none; a JPEG (the 1×1 JPEG whose bytes the facts file gives) passes through with\n  the same bytes; the same image drawn on two pages is one object; a form used twice is one object; deferred pages whose content names\n  the labels of later pages.\n- **W2** (from the rules): links to a defined destination, to a URI with a non-ASCII character (percent-encoded) and to an undefined\n  destination (problem).\n- **W5**: the preview element of the shapes page draws headless without error and has the page's ratio; stepping the shapes page to k and\n  back once gives records equal, by index, description, byte interval, operators and object numbers, to those of `runTo: k − 1`;\n  `currentPagePdfBytes` passes the oracle after every step from the first begin page on; the inspection maps every operation of the\n  shapes page to its command; the debugger example of §W10.5; one geometry-check example (§W14.2).\n- **W6**: one example per pagination rule of §W8.4 (split with 2/2 lines, heading with next, code split, table split with header\n  repeated, figure moved, overfull row, page break at the top of a frame); a three-chapter document's table of contents, outline and labels;\n  **streaming**: a `GtPdfwGeneratedChapterSource` of 50 chapters of 2 pages each, written with `GtPdfwNoRecording`: `retainedState` grows\n  by one page reference per page, one destination per chapter and per heading, one outline item per chapter and per heading of level\n  2–3, nothing else (a smaller variant of 5 chapters, `streamingFiveChapters`, is fast enough for documentation), and\n  after `Smalltalk garbageCollect` no chapter built before the current one is alive (the source keeps a weak collection of the chapters it\n  built).\n- **W7** (facts added by W7 to `EXPECTED-FACTS.md`, checked independently): the fixture database of §W14.4 exported with raster figures:\n  its chapters, blocks per snippet, links, problems and appendix exactly; a highlighted Pharo snippet in which `self` and a literal have\n  colours other than black; a raster figure of a 200×100 element with a red background (`Color red`) is 400×200 pixels, red at the centre,\n  and its natural size is 200 × frame width / 600 points wide.\n- **W8**: vector figures of a `BlTextElement` (text commands whose glyph ids equal those of `(GtPdfwFonts sansRegular) glyphRunFor:`), of\n  nested transformed and clipped elements (groups), of a translucent fill (a graphics state), and of an element with a shadow (raster\n  fallback and its problem); the oracle passes on each, including check 4 inside the forms.\n- **W9**: `GtPdfwBookExamples` exports, with `GtPdfwNoFigures`, the first 20 pages of the Glamorous Toolkit Book in table-of-contents\n  order that have at least one text snippet and no more than 40 snippets (record the titles found), within 30 s, and asserts its counts.\n  The whole book is exported by phase W9 (§W15.9), not by an example."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.072+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.072+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "RGHJardFtEK4M3br7wiACw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W14.4 Lepiter fixtures\n`GtPdfwLepiterFixtures` (package `GtPdfw-Examples`) builds, in memory (`LeDatabase new`, pages, snippets), a database with: one page per row\nof the two mapping tables of §W11.4 that plain GT can build without network or special packages (text with every node kind, a table, code\nblocks with each language case, every annotation kind with and without label and expanded, a Pharo snippet, an example snippet in each\ncombination of `noCode`, `codeExpanded`, `previewExpanded`, an element snippet with and without visible code, a slideshow made of a\n`GtPdfwExamplesSlideshow` class in the examples package, a picture whose PNG file is written under `FileLocator temp / 'gtpdfw'`), nested\nsnippets five and six deep, pages linking to each other, to a page outside the export and to a missing page, and a table of contents."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:30.039+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:30.039+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "W14. Examples"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "5b9baa0c-50a6-bf49-b349-5031cd9c377f"
+	}
+}

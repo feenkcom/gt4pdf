@@ -66,7 +66,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T22:07:21.73+01:00"
+						"dateAndTimeString" : "2026-12-03T20:58:03.078+01:00"
 					}
 				},
 				"uid" : {
@@ -76,7 +76,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Generating GtPdfi from the instructions\nThe prompt to paste into Claude Code to run the whole generation, phases 1 to 7, with one agent per phase. See [[Preparing a run]] first.\n\n```\nYou are the orchestrator of the GtPdfi implementation.\n- Read <repository>/spec/INSTRUCTIONS.md completely, then run its phases 1 to 7 as its section 0.7 describes: one new subagent per\n  phase, in order, each started when the previous one has reported. Implement nothing yourself, and keep your own work small: read\n  PROGRESS.md and the phase reports, not the image or the code.\n- The Glamorous Toolkit image is reached through the MCP tools of the server \"<server name>\". Tell every phase agent to use those\n  tools directly.\n- The implementation folder (section 0.4) is <repository>/implementation. <Additional instructions: <file>; pass them on (0.4).>\n- Approval: I approve the design of these instructions as written, for every phase. That covers compiling code that implements\n  it, running the GtPdfi examples whenever needed and, in phase 6, creating, registering and filling the documentation database.\n  Pass this approval on to every phase agent.\n- <I am away: run unattended, as section 0.3 describes.> or <I am here: stop and ask as sections 0.3 and 0.7 describe.>\n- Give each phase agent the prompt of section 0.7, with the reports of the earlier phases. Your final message is the one 0.7 describes.\n```"
+				"string" : "## Generating GtPdfi from the instructions\nThe prompt to paste into Claude Code to run the whole generation, phases 1 to 7, with one agent per phase. See [[Preparing a run]] first.\n\n```\nYou are the orchestrator of the GtPdfi implementation.\n- Read <repository>/spec/COMMON.md and <repository>/spec/INSTRUCTIONS.md completely, then run the phases 1 to 7 of INSTRUCTIONS.md as COMMON.md section C0.7 describes: one new subagent per\n  phase, in order, each started when the previous one has reported. Implement nothing yourself, and keep your own work small: read\n  PROGRESS.md and the phase reports, not the image or the code.\n- The Glamorous Toolkit image is reached through the MCP tools of the server \"<server name>\". Tell every phase agent to use those\n  tools directly.\n- The implementation folder (INSTRUCTIONS.md section 0.4) is <repository>/implementation. <Additional instructions: <file>; pass them on (C0.4).>\n- Approval: I approve the design of these instructions as written, for every phase. That covers compiling code that implements\n  it, running the GtPdfi examples whenever needed and, in phase 6, creating, registering and filling the documentation database.\n  Pass this approval on to every phase agent.\n- <I am away: run unattended, as section C0.3 describes.> or <I am here: stop and ask as sections C0.3 and C0.7 describe.>\n- Give each phase agent the prompt of section C0.7, with the reports of the earlier phases. Your final message is the one C0.7 describes.\n```"
 			},
 			{
 				"__type" : "textSnippet",
@@ -103,7 +103,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T22:07:21.718+01:00"
+						"dateAndTimeString" : "2026-12-03T20:58:03.091+01:00"
 					}
 				},
 				"uid" : {
@@ -113,7 +113,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Implementing a phase\nThe prompt of one phase agent. The orchestrator writes it as section 0.7 says; it can also start one phase by hand.\n\nYou are the implementing agent for phase <N> of GtPdfi.\n- Read `spec/INSTRUCTIONS.md` of the gt4pdf repository: §0, §1 and, in full, the sections that §12 names for phase <N>. <Read the additional instructions `<file>` right after it (§0.4).>\n- The implementation folder (§0.4) is `<folder>`. Read `DECISIONS.md` and `PROGRESS.md` there first. Your heading is `# Run <date> — phase <N>`, and your entries continue at `D-<next number>`.\n- The image is reached through the MCP tools of the server `<server name>`; use them directly.\n- Approval: the user approves the design of phase <N> as written. That covers compiling code that implements it and running the GtPdfi examples whenever you want.\n- <The user is away: work unattended, as §0.3 describes.>\n- The reports of the earlier phases: <reports>.\n- Start subagents only for read-only work (§0.7). Write your two files with your file tools.\n- Your final message is the phase report of §12.5, compact: at most about 40 lines."
+				"string" : "## Implementing a phase\nThe prompt of one phase agent. The orchestrator writes it as section 0.7 says; it can also start one phase by hand.\n\nYou are the implementing agent for phase <N> of GtPdfi.\n- Read `spec/COMMON.md` and `spec/INSTRUCTIONS.md` of the gt4pdf repository completely; §12 names the sections of phase <N>. <Read the additional instructions `<file>` right after it (§0.4).>\n- The implementation folder (§0.4) is `<folder>`. Read `DECISIONS.md` and `PROGRESS.md` there first. Your heading is `# Run <date> — phase <N>`, and your entries continue at `D-<next number>`.\n- The image is reached through the MCP tools of the server `<server name>`; use them directly.\n- Approval: the user approves the design of phase <N> as written. That covers compiling code that implements it and running the GtPdfi examples whenever you want.\n- <The user is away: work unattended, as §0.3 describes.>\n- The reports of the earlier phases: <reports>.\n- Start subagents only for read-only work (§0.7). Write your two files with your file tools.\n- Your final message is the phase report of §C0.8, compact: at most about 40 lines."
 			},
 			{
 				"__type" : "textSnippet",
@@ -140,7 +140,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:57:46.929+01:00"
+						"dateAndTimeString" : "2026-12-03T20:58:03.098+01:00"
 					}
 				},
 				"uid" : {
@@ -150,7 +150,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Reviewing the instructions for clarity\nYou are a fresh reviewer. Imagine you are the agent that will implement <the phase or sections> of the GtPdfi specification, `spec/INSTRUCTIONS.md` in the gt4pdf repository. Read it as that agent would, and report everything that would confuse you, block you or let you go wrong. Do not implement anything.\n- Read §0, §1, §3 and <the sections under review>; skim the rest.\n- Check every API that these sections name against the image, read-only.\n- Classify each remark: **blocking** (an agent could not proceed or would surely go wrong), **divergence** (two agents would do different things) or **minor**. For each one, give the section, the problem, the evidence and a concrete wording. Say which remarks need a decision by the user rather than a wording fix.\n- Read-only: never compile, never change files or Lepiter pages, never commit.\n- Write the report to `<file>`. Your final answer is at most about 25 lines."
+				"string" : "## Reviewing the instructions for clarity\nYou are a fresh reviewer. Imagine you are the agent that will implement <the phase or sections> of the GtPdfi specification, `spec/INSTRUCTIONS.md` in the gt4pdf repository. Read it as that agent would, and report everything that would confuse you, block you or let you go wrong. Do not implement anything.\n- Read `spec/COMMON.md`, §0, §1, §3 and <the sections under review>; skim the rest.\n- Check every API that these sections name against the image, read-only.\n- Classify each remark: **blocking** (an agent could not proceed or would surely go wrong), **divergence** (two agents would do different things) or **minor**. For each one, give the section, the problem, the evidence and a concrete wording. Say which remarks need a decision by the user rather than a wording fix.\n- Read-only: never compile, never change files or Lepiter pages, never commit.\n- Write the report to `<file>`. Your final answer is at most about 25 lines."
 			},
 			{
 				"__type" : "textSnippet",
@@ -177,7 +177,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:57:46.934+01:00"
+						"dateAndTimeString" : "2026-12-03T20:58:03.105+01:00"
 					}
 				},
 				"uid" : {
@@ -187,7 +187,118 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Checking a phase against the rules\nCheck the GtPdfi code written in phase <N> against §1 and §10 of `spec/INSTRUCTIONS.md`: no `instVarNamed:`, `respondsTo:`, `isKindOf:` or `class =` checks, no `perform:` outside the allowed boundary, null objects instead of `nil`, and forward views only. Search the code itself rather than relying on the phase report. Read-only; report each violation with its method."
+				"string" : "## Checking a phase against the rules\nCheck the GtPdfi code written in phase <N> against §C1, §C3 of `spec/COMMON.md` and §1, §10 of `spec/INSTRUCTIONS.md`: no `instVarNamed:`, `respondsTo:`, `isKindOf:` or `class =` checks, no `perform:` outside the allowed boundary, null objects instead of `nil`, and forward views only. Search the code itself rather than relying on the phase report. Read-only; report each violation with its method."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:58:03.112+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:58:03.112+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "N3GE6hDCQkaVDIsnq0QLyQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Generating GtPdfw from the instructions\nThe prompt to paste into Claude Code to run the whole generation of Part B, phases W1 to W10, with one agent per phase. See [[Preparing a run]] first.\n\n```\nYou are the orchestrator of the GtPdfw implementation (Part B of gt4pdf).\n- Read <repository>/spec/COMMON.md and <repository>/spec/WRITER.md completely, then run the phases W1 to W10 of WRITER.md as\n  COMMON.md section C0.7 describes: one new subagent per phase, in order, each started when the previous one has reported. Implement\n  nothing yourself, and keep your own work small: read PROGRESS.md and the phase reports, not the image or the code.\n- The Glamorous Toolkit image is reached through the MCP tools of the server \"<server name>\". Tell every phase agent to use those\n  tools directly.\n- The implementation folder (WRITER.md section W0.3) is <folder>; the work folder (W0.3) is <work folder>. <Additional instructions:\n  <file>; pass them on (C0.4).>\n- Approval: I approve the design of these instructions as written, for every phase. That covers compiling code that implements it,\n  running the GtPdfw and GtPdfi examples whenever needed, saving the packages into src/ without committing and the plain-GT checks in\n  the work folder (W0.3), and, in phase W10, adding pages to the documentation database. Pass this approval on to every phase agent.\n- <I am away: run unattended, as section C0.3 describes.> or <I am here: stop and ask as sections C0.3 and C0.7 describe.>\n- Give each phase agent the prompt of section C0.7, with the reports of the earlier phases. Your final message is the one C0.7 describes.\n```"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:58:03.12+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:58:03.12+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Rb7MnkA6NkC/aY36BJctqQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Implementing a phase of GtPdfw\nThe prompt of one Part B phase agent. The orchestrator writes it as COMMON.md §C0.7 says; it can also start one phase by hand.\n\nYou are the implementing agent for phase <W-number> of GtPdfw.\n- Read `spec/COMMON.md` and `spec/WRITER.md` of the gt4pdf repository completely; §W15 names the sections of your phase. <Read the additional instructions `<file>` right after them (§C0.4).>\n- The implementation folder (§W0.3) is `<folder>`, the work folder `<work folder>`. Read `DECISIONS.md` and `PROGRESS.md` there first. Your heading is `# Run <date> — phase <W-number>`, and your entries continue at `W-<next number>`.\n- The image is reached through the MCP tools of the server `<server name>`; use them directly.\n- Approval: the user approves the design of phase <W-number> as written. That covers compiling code that implements it, running the examples whenever you want, and what §W0.3 allows outside the image.\n- <The user is away: work unattended, as §C0.3 describes.>\n- The reports of the earlier phases: <reports>.\n- Start subagents only for read-only work (§C0.7). Write your two files with your file tools.\n- Your final message is the phase report of §C0.8, compact: at most about 40 lines."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:58:03.127+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:58:03.127+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "o8SaEq2vB0qXB4cIY11dvg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Reviewing the writer instructions for clarity\nYou are a fresh reviewer. Imagine you are the agent that will implement <the phase or sections> of the GtPdfw specification, `spec/WRITER.md` with `spec/COMMON.md` in the gt4pdf repository. Read them as that agent would, and report everything that would confuse you, block you or let you go wrong. Do not implement anything.\n- Read `spec/COMMON.md`, §W0, §W1, §W3 and <the sections under review>; skim the rest.\n- Check every API that these sections name against the image, read-only; recompute a fact of `spec/writer/EXPECTED-FACTS.md` that the sections assert when in doubt (`spec/writer/check/ref_writer.py`).\n- Classify each remark: **blocking**, **divergence** or **minor**, with the section, the problem, the evidence and a concrete wording. Say which remarks need a decision by the user.\n- Read-only: never compile, never change files or Lepiter pages, never commit.\n- Write the report to `<file>`. Your final answer is at most about 25 lines."
 			}
 		]
 	},

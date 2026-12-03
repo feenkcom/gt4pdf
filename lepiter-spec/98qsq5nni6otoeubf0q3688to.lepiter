@@ -1,0 +1,446 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.082+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.082+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "fVHlFVan7ECyCO/EtjkeVA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W15.1 Phase W1 — objects and the file writer\n§W4, §W5.1–5.2, `GtPdfwRetainedState`, their views, the oracle with checks 1, 2 and 5, the W1 facts, the plain GT check."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.085+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.085+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "mBOtXPas00atx9iUo+aEHg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W15.2 Phase W2 — commands, targets, execution\n§W5.3, §W5.6, §W6 except the text, image, form, outline, label, information and deferred-pages commands and their builder messages;\nrecording and records; problems (§W12, the classes and the writer's collection); oracle check 3; their views and facts."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.088+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.088+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "yCYTD3ixbkWOXy5YlHgsdw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W15.3 Phase W3 — fonts and text\n§W7, text commands and builder messages, oracle check 4, views and facts, the plain GT check."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.092+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.092+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "IWsQDpl93k2MyaftB5+E6Q=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W15.4 Phase W4 — images, forms and navigation\n§W5.4, §W5.5, §W5.7–5.10, their commands and builder messages, form records, views and facts."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.095+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.095+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "ITskmYaLAkS2tF0kNiL3kw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W15.5 Phase W5 — seeing how a PDF is written\n§W10.1–10.6, the Preview views of §W13, the W5 examples. Starts with the debugger probe (milestone W5.1)."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.099+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.099+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "m5hYi2IVeECNJHooKrN9cQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W15.6 Phase W6 — layout and flow documents\n§W8, §W9, their views and facts, the plain GT check."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.103+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.103+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "t4z2OV2W80GV8xTORmcs5w=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W15.7 Phase W7 — Lepiter export with raster figures\n§W11 except §W11.8, §W12's Lepiter problems, the fixtures, the W7 views and facts."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.107+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.107+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Xn2ysG+jbkunB2nKv7eMpg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W15.8 Phase W8 — vector figures\n§W11.8 and the W8 examples; raster figures stay the fallback."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.117+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.117+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "/GDHz447Ck+kTC81iBHvmg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W15.9 Phase W9 — the Glamorous Toolkit Book and plain GT\n1. Save the packages into the repository (§W0.3). In a **throw-away copy** of a plain GT image with gt4pdf loaded as §C6 says (item\n   5's load), headless (§C6 scripts), export the Glamorous Toolkit\n   Book: `GtPdfwLepiterExport database: (LeDatabasesRegistry defaultLogicalDatabase databaseNamed: 'Glamorous Toolkit Book')` with vector\n   figures, a figure cache in `FileLocator temp / 'gtpdfw' / 'figures'`, `publicBaseUrl: 'https://book.gtoolkit.com/'`,\n   `measuringMemory: true`, `figureLog:` a file in the work folder, to `FileLocator temp / 'gtpdfw' / 'gt-book.pdf'`; the script writes\n   the result summary to `FileLocator temp / 'gtpdfw' / 'gt-book-summary.txt'`. When the image dies, the last logged line names the\n   snippet (and example): add it to `skippedSnippets` (or the example to `skippedExamples`), log it in the decision log, and run again. Start with `skippedExamples:\n   #('PatternScripterExamples>>moldableDataWrapperWrappedGitHubOrganizationDataScript')`. These settings are the class-side method\n   `GtPdfwLepiterExport class>>gtBook` (answers the configured export, runs nothing); the script sends it `exportTo:`.\n2. The oracle on the book file: checks 1 and 2 on the whole document (`GtPdfiNoBackend`); checks 3 and 4 on 10 recorded pages in the\n   middle (`(n // 2 - 4) to: (n // 2 + 5)`, an export with `GtPdfwRecordPages`); check 5 on those pages only\n   (`checkWithMutool:pages:`); in the same headless copy. If the mutool backend cannot read the book file in reasonable time, log it and\n   run check 5 on the PDF of those pages alone.\n3. Measurements, from the result (§W11.9): total time, time of the figures, PDF size, pages, figures by kind, problems by kind, the retained\n   state at the end, and memory: after `Smalltalk garbageCollect`, `Smalltalk vm` old-space size and free old space before the export,\n   after each chapter (the chapter source records them; report the largest, with its chapter) and after it; then the same export again with\n   the filled cache. One milestone line in `PROGRESS.md` with the key numbers; the full list in the phase report.\n4. Stepping: the player on the book chapter with the most PDF pages (from item 1's result), with the cache: time to the first step, the mean\n   time per step over the first 100 steps, the time of one `stepBack` after 100 steps; and the inspection of the 10 recorded pages of item 2.\n   In the development image, any long run is forked at priority 20 (below the MCP server's request processes) and yields between figures.\n5. **Plain GT**: in a fresh plain Glamorous Toolkit image (the kickoff message names its folder), §C6: load, run every example of both parts\n   with and without mutool, and repeat items 1 and 2 there. The phase is complete only when they pass there."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.122+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.122+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "w/nGSmwLeUyZ/C6dl5v0UQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W15.10 Phase W10 — documentation\n§W17, after W9."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.126+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:30.126+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "tfTQpWLXdEaaCGO6fGyU9A=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W15.11 Phase report\n§C0.8, for every phase; W9's report has the measurements of §W15.9 item 3 and 4."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:30.08+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:30.08+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "W15. Phases"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "ac309281-d6a0-024a-ab0d-791970a91f9c"
+	}
+}

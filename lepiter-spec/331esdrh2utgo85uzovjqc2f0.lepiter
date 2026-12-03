@@ -1,0 +1,76 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.211+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.211+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "oHiuvICLa0+RcA/vr/Mdng=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "A PDF has four layers: (1) **file syntax** — header, numbered objects, cross-reference (xref) tables or streams, trailers,\n`startxref`, `%%EOF`; incremental updates append new revisions; (2) **document structure** — catalog, page tree, pages with\nresources, annotations, outlines, destinations; (3) **content streams** — a postfix operator language (`q`, `cm`, `re`, `f`, `BT`, `Tf`,\n`Tj`, `Do`…) executed in order; (4) **fonts** — the bytes shown by `Tj` are codes; the font's encoding or CMap splits them into\nglyphs, and its `/ToUnicode` gives their text. Part A reads all four; Part B writes all four, and uses Part A to check what it wrote.\n\nMuPDF's `mutool` is found as Part A §4.4 says: in the image's `libraries-extra` folder where GT distributions ship it (Windows), and\notherwise as `mutool` on the `PATH`. Both parts use it only as an optional backend or check: everything works without it, and examples\nthat need it assert nothing about its results when it is missing."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.207+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.207+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "C2. PDF in brief"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "3c0d81e1-71db-2d4a-9559-2ad0d27e1934"
+	}
+}

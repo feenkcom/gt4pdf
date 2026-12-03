@@ -1,0 +1,76 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.79+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.79+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "pCjOa5WyuUa136qzRWOtaw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "| | Drawing level | Flow level |\n|---|---|---|\n| Author writes | `GtPdfwScript` or a `GtPdfwPageSource`, with `GtPdfwPageBuilder` (§W6.5) | `GtPdfwFlowDocument` with `GtPdfwFlowBuilder` (§W8.2) or a chapter source |\n| Before writing, explore | the commands | the chapters and their blocks, then the laid-out pages and their commands |\n| Positions | given by the author, PDF coordinates (y up) | computed by the layout (top-down, converted) |\n| Memory | a script: all its commands; a page source: one page | one chapter at a time |\n\nBoth produce commands; everything from §W6.3 on is shared. `aFlowDocument asScript` collects all its commands into a script (small\ndocuments only)."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.786+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.786+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "W9. The two APIs at a glance"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "dfd3707f-093f-1a4f-8c32-d45ce80e78c3"
+	}
+}

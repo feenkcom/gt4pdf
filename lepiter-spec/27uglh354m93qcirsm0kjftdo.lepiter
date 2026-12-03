@@ -29,7 +29,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:56:25.586+01:00"
+						"dateAndTimeString" : "2026-12-03T20:56:30.226+01:00"
 					}
 				},
 				"uid" : {
@@ -39,7 +39,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### 11.1 Example classes and style\n- Package `GtPdfi-Examples`, classes subclass `Object`, methods on the instance side with the `<gtExample>` pragma, in protocol `examples`.\n- Every example **answers the object it built** (a document, a page, an operation, a diff, a finding…), so it can later be used in\n  documentation and opened in the inspector. Assert facts with `self assert:` and `self assert: actual equals: expected`; compare\n  floating-point values with a tolerance of 0.001 (`self assert: (actual - expected) abs < 0.001`).\n- Build examples on each other: an example that needs the f2 document calls the example that answers it.\n- Name examples after what they show (e.g. `f2Document`, `f2PageOperations`, `f4XrefDriftFindings`, `f5WidgetAttribution`).\n- Classes: `GtPdfiDumpReaderExamples`, `GtPdfiScanExamples`, `GtPdfiDocumentExamples`, `GtPdfiContentExamples` (phase 2),\n  `GtPdfiAttributionExamples` (phase 3), `GtPdfiDiffExamples` (phase 4), `GtPdfiOperationTypeExamples` (phase 5, §14.7),\n  `GtPdfiCorpusExamples`, `GtPdfiViewsExamples`. Additional instructions may add example classes in their own package."
+				"string" : "### 11.1 Example classes and style\n§C4.1 applies. For GtPdfi:\n- package `GtPdfi-Examples`; examples answer the object they built (a document, a page, an operation, a diff, a finding…);\n- build examples on each other: an example that needs the f2 document calls the example that answers it;\n- name examples after what they show (e.g. `f2Document`, `f2PageOperations`, `f4XrefDriftFindings`, `f5WidgetAttribution`);\n- classes: `GtPdfiDumpReaderExamples`, `GtPdfiScanExamples`, `GtPdfiDocumentExamples`, `GtPdfiContentExamples` (phase 2),\n  `GtPdfiAttributionExamples` (phase 3), `GtPdfiDiffExamples` (phase 4), `GtPdfiOperationTypeExamples` (phase 5, §14.7),\n  `GtPdfiCorpusExamples`, `GtPdfiViewsExamples`. Additional instructions may add example classes in their own package."
 			},
 			{
 				"__type" : "textSnippet",

@@ -1,0 +1,446 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.497+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.497+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "x6onxXeZx06XWHBZH5BU3g=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "`GtPdfwDocumentWriter on: aFileWriter` writes one document. It owns: the page references, the current page (a `GtPdfwPage`), the font\nresources (§W7.4), the image, form and graphics-state registries, the destinations (§W5.6), the outline (§W5.7), the page labels (§W5.8),\nthe information (§W5.9), the deferred pages (§W5.10) and the problems (§W12). It answers `labelTextOfPageIndex: anInteger` (the page's\nlabel as shown, e.g. `ii` or `3`, by `GtPdfwPageLabel>>textOfPageIndex:`; the page number when there are no labels) and\n`destinationPageIndexOf: aName`. Commands reach it only through the PDF target (§W6.3)."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.502+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.502+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "aeuCMtd9g0G8SDQStEe6vQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W5.1 Pages (phase W1)\n`GtPdfwPage`: its size (`GtPdfwPageSize`, a value with `width` and `height` in points: `a4` is exactly `5952756/10000` ×\n`8418898/10000` (written 595.2756 × 841.8898), `letter` 612 × 792, `width:height:`), index (1-based), reference, content bytes so far,\nresource names, link annotations. The page object is\n`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 w h] /Resources <<…>> /Contents r >>` plus `/Annots [ … ]` when it has links. `/Resources`\nlists only what the page uses: `/ExtGState << /GS1 r … >>`, `/Font << /F1 r … >>`, `/XObject << /Im1 r /Fm1 r … >>`, in this key order,\neach in first-use order; a page that uses nothing has `/Resources << >>`. An empty page has an empty content stream.\n\n**Resource names**: font names are document-wide (`/F1`, `/F2`, … in the document's first-use order), also inside forms. Image, form and\ngraphics-state names are per content stream (a page's or a form's): `/Im1`, `/Fm1`, `/GS1`, … in first-use order within that stream."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.507+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.507+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "jIZF7nKeLkeQdpjwtECw+A=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W5.2 Page tree and catalog (phase W1)\nObject 2 is `<< /Type /Pages /Kids [ … ] /Count n >>` with every page reference in order. The catalog is\n`<< /Type /Catalog /Pages 2 0 R >>`, plus, in this order and only when present: `/PageLabels <<…>>`, `/Outlines r` and\n`/PageMode /UseOutlines`, `/Names << /Dests r >>`. A document without pages raises `GtPdfwWriterError`.\n\n**The empty-page fact.** An A4 document with one empty page, written in readable mode, is exactly the 523 bytes given in\n`spec/writer/EXPECTED-FACTS.md` (W1), with its `/ID`."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.512+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.512+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "7po6t2iy0EqRBpRdrJ38HQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W5.3 Graphics states (phase W2)\nAlpha is set through graphics states `<< /Type /ExtGState /ca a >>` (fill) and `<< /Type /ExtGState /CA a >>` (stroke), one object\nper distinct (kind, alpha) used in the document — alpha 1 included, used when the alpha in effect must go back to 1 — with the alpha by\nthe real rule. Pharo keeps alpha in 8 bits: `Color red alpha: 0.5` has alpha 127/255 and is written `/ca 0.498`. In PDF the fill alpha\nalso applies to images and forms; the state tracker sets fill alpha 1 before drawing them (§W6.4)."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.521+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.521+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "qN9wuwVa4EKp39QTMtcozQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W5.4 Images (phase W4)\n`GtPdfwImage` (abstract): `GtPdfwRasterImage` and `GtPdfwJpegImage`.\n- `GtPdfwRasterImage form: aForm` (32-bit, non-premultiplied ARGB, as `PNGReadWriter` answers), `pngBytes: aByteArray` (read with\n  `PNGReadWriter formFromStream:`) and `rgb: aByteArray width: w height: h` (3 bytes per pixel, rows top to bottom, opaque). Written as\n  `<< /Type /XObject /Subtype /Image /Width w /Height h /ColorSpace /DeviceRGB /BitsPerComponent 8 /SMask r /Length n /Filter\n  /FlateDecode >>` with the RGB samples (`/SMask r` only when a pixel is not fully opaque); the soft mask is `<< /Type /XObject /Subtype\n  /Image /Width w /Height h /ColorSpace /DeviceGray /BitsPerComponent 8 /Length n /Filter /FlateDecode >>` with the alpha samples.\n- `GtPdfwJpegImage bytes: aByteArray`: `<< /Type /XObject /Subtype /Image /Width w /Height h /ColorSpace c /BitsPerComponent 8 /Length n\n  /Filter /DCTDecode >>` with the bytes as they are; width, height and component count from the first SOF0–SOF2 marker: 1 →\n  `/DeviceGray`, 3 → `/DeviceRGB`; other counts raise `GtPdfwWriterError`.\n- Identity: the MD5 of the image's kind name, width, height and source bytes (the PNG or JPEG bytes, the RGB samples, or the form's\n  `bits asByteArray`). The same picture drawn twice is one object. Figures (§W11.7) give their images the figure-cache key as identity\n  instead (`GtPdfwRasterImage rgb:width:height:identity:`), so no MD5 runs over their samples."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.527+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.527+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "xnGdNdm2R02wgpLKK3Ft1w=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W5.5 Form XObjects (phase W4)\n`GtPdfwForm bounds: aRectangle commands: aCollection`: reusable content, `<< /Type /XObject /Subtype /Form /BBox [..] /Resources <<…>>\n/Length n >>` and a content stream written by the rules of §W6.4 in its own content-stream resource names (§W5.1). A form may contain\nfills, strokes, text, images and groups, not forms, links or destinations. A form is identified by identity (`==`). Its commands are\nexecuted when its first form command executes (their images, graphics states and fonts are first used then, and their font codes\nassigned then); its comment lines carry the 1-based index within the form; the form object is written when that page ends. Vector\nfigures (§W11.8) are forms."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.533+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.533+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "uyHLMaRtqUSibJmCKFNGEg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W5.6 Destinations and links (phase W2)\n- A destination is a name (a `String`) defined on the current page at a top y. Defining records `name → (page reference, top)`. Names\n  are unique: a second definition is a problem (`GtPdfwDuplicateDestination`) and keeps the first. At finish the name tree is one object\n  `<< /Names [ (name) [page /XYZ 0 top 0] … ] >>`, names sorted by their UTF-8 bytes.\n- A link is a rectangle in page coordinates (never transformed by an enclosing group) and a target: `GtPdfwUriTarget uri: aString`\n  (`/A << /S /URI /URI (…) >>`) or `GtPdfwDestinationTarget name: aString` (`/Dest (name)`). The annotation is\n  `<< /Type /Annot /Subtype /Link /Rect [x1 y1 x2 y2] /Border [0 0 0] /F 4 /A … >>` or `… /F 4 /Dest (…) >>`. The writer keeps the set of\n  destination names that links referred to; at finish each one never defined is a problem (`GtPdfwUndefinedDestination`); the annotation\n  stays."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.539+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.539+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "7j55laynTkCTnIp2isFYLA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W5.7 Outline (phase W4)\n`GtPdfwOutlineItem` (title, destination name, children), kept in memory (titles and names only) and written at finish. Items are added\nby level: an item of level n becomes the last child of the last item of level n − 1; level 1 items are roots; a skipped level attaches to\nthe last available ancestor. Level-1 items are open, all others closed. The outline dictionary is\n`<< /Type /Outlines /First r /Last r /Count n >>` with n = the number of level-1 items plus the visible descendants of open items (in this\nversion: their children). Each item: `/Title /Parent /Prev /Next /First /Last /Count /Dest`, in this order, keys absent when they do not\napply; an item without children has no `/Count`; an open item's `/Count` is the number of its visible descendants; a closed item's is\nminus the number of its children."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.545+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.545+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "mUJT2MbckkqS4RmuwyYPQw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W5.8 Page labels (phase W4)\n`GtPdfwPageLabel` (abstract): `GtPdfwDecimalLabel`, `GtPdfwLowerRomanLabel`, with an optional prefix and a start (default 1). A label\nstarts at the next page and holds until the next one; a second label for the same page replaces the first. Written as `/PageLabels\n<< /Nums [ 0 << /S /r >> 4 << /S /D >> ] >>` (0-based page indexes; `/S`, then `/P (prefix)` when given, then `/St n` only when not 1).\nWhen the first label starts after page index 0, the array starts with `0 << /S /D >>`. A document without label commands has no\n`/PageLabels`."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.55+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.55+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "4WPU6gqna0i3+tcpuhSZJQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W5.9 Information (phase W4)\n`GtPdfwDocumentInformation` (title, author, subject, keywords, all optional; `creationDate:` a `DateAndTime`). Without an information\ncommand a document has no `/Info`. With one, the information dictionary holds the given entries in the order Title, Author, Subject,\nKeywords, CreationDate, then always `/Producer (GtPdfw)`. Text strings by §W4.2 rule 6; the date as `D:YYYYMMDDHHmmSS+HH'mm` (or `Z` for\nUTC)."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.558+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.558+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "SsjE/gK+rkm98uDxIGyLYg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W5.10 Deferred pages (phase W4)\n`GtPdfwDeferredPagesCommand count: n size: aPageSize content: aDeferredContent` adds n pages whose content is known only at finish (the\ntable of contents, §W8.7). The content is an immutable value. At the command, the target reserves and writes the page objects (§W4.5\nitem 5) with `/Resources r /Contents r /Annots r`. At finish, before the fonts, the execution asks, for k = 1…n, `aDeferredContent\ncommandsForPage: k context: aDeferredContext` — the context answers `destinationPageIndexOf: aName` and `labelTextOfPageIndex:` from the\ndocument writer; the execution gets it from its target (`aTarget deferredContext`: the PDF target's comes from its document writer, the\nvalidating target answers `GtPdfwNoDeferredContext`, page index 0, empty label) — and runs for page k a `GtPdfwResumeDeferredPageCommand` (made by the execution; description `resume deferred page k`),\nthe answered content commands, and an end page. They are recorded and stepped like any other commands (§W6.6), and write the reserved\ncontent stream, annotation array (`[]` without links) and resource dictionary."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.493+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.493+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "W5. Document objects (phases W1–W4)"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "ef051d28-2fd9-ee42-8510-22eae30453af"
+	}
+}

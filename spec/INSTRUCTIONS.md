@@ -1,4 +1,4 @@
-<!-- Generated from the Lepiter database "gt4pdf Spec" (lepiter-spec/). Edit the pages there and export them with the page "Export INSTRUCTIONS.md". -->
+<!-- Generated from the Lepiter database "gt4pdf Spec" (lepiter-spec/). Edit the pages there and export them with the page "Export the instructions". -->
 
 # GtPdfi — instructions for the implementing agent
 
@@ -6,20 +6,21 @@ You will build **GtPdfi**, a Glamorous Toolkit tool that inspects any PDF at the
 These instructions are the specification. They were written after a working prototype: every rule below was checked
 against a generated corpus and 26 hand-made fixture PDFs. Follow them literally. Where they leave something open, they say so.
 
+This document is Part A of the gt4pdf specification. Read `spec/COMMON.md` first: it holds the rules that Part A and Part B share, in the sections §C0–§C6 that this document refers to. Part B, the PDF writer, is specified in `spec/WRITER.md`; Part A does not depend on it.
+
 ---
 
 ## 0. How to work
 
 ### 0.1 Scope and phases
-The work has seven phases (§12). Phase 5 (operation types and typed changes, §14) was added after phases 1–4 had been implemented: it
-starts from that implementation. Phase 6 (the documentation database, §15) starts from the phase-5 implementation and documents it;
-it changes no model code. Phase 7 implements the two sections marked "phase 7", text from fonts (§7.8) and memory (§7.9), on top of
-phase 6. **Each phase is done by one agent, which stops and reports at the end of its phase** (§12.5); the orchestrator then starts
-the next one (§0.7). A phase agent may also start in the middle of a phase, continuing earlier work: then it reads `PROGRESS.md` and
-`DECISIONS.md` (§0.5, §0.6) and the existing GtPdfi code first, and picks up at the first milestone not yet reached.
+§C0.1 applies. The work has seven phases (§12). Phase 5 (operation types and typed changes, §14) was added after phases 1–4 had been
+implemented: it starts from that implementation. Phase 6 (the documentation database, §15) starts from the phase-5 implementation and
+documents it; it changes no model code. Phase 7 implements the two sections marked "phase 7", text from fonts (§7.8) and memory (§7.9),
+on top of phase 6. A phase agent that continues earlier work reads `PROGRESS.md` and `DECISIONS.md` (§0.5, §0.6) and the existing GtPdfi
+code first.
 
 ### 0.2 What is fixed and what you decide
-Fixed (do not change, do not extend):
+§C0.2 applies. Fixed (do not change, do not extend):
 - the dump format: `gtpdfi-dump.schema.json` (§4);
 - the public classes listed in §5, their names and responsibilities;
 - the rules in §6 (byte scan), §7 (content and attribution), §8 (diff), the findings catalog in §9, the views in §10, the operation types,
@@ -33,27 +34,15 @@ You decide:
 - the JavaScript of the mutool extractor (§4.3), as long as its output conforms to the schema and passes the examples;
 - the visual details of views (colours, layout), within §10.
 
-Record the decisions you make in these areas, and your interpretations of unclear rules, in the decision log (§0.5).
-
 ### 0.3 When to stop and ask
-Stop and ask the user, instead of choosing yourself, when:
-- a rule here seems wrong, or contradicts another rule or a fact in `fixtures/EXPECTED-FACTS.md`, in the corpus facts
-  (`corpus/corpus-facts.json`, `corpus/pair-facts.json`) or in the facts files of additional instructions (§0.4);
-- the schema cannot express something you need;
-- you would need a public class not in §5, a new external dependency, or a change outside the `GtPdfi-*` packages;
-- the MCP tools to run examples (`exampleMethodRun`, `examplesInClassesRun`) are not available to you;
-- a fact does not hold and you cannot find the cause in your own code within a reasonable effort.
-
-Never "fix" a fact or the schema to make your code pass.
-
-**Unattended runs.** When the kickoff message says the user is away, you cannot ask. Then, instead of stopping: record the question as
-a `question` entry in `DECISIONS.md` with the option you take and why, mark it under "Blocked / waiting" in `PROGRESS.md`, and continue
-with the option that stays closest to these instructions — never changing the design, the schema or a fact. If a question blocks
-everything that remains, finish what you can and report. The user reviews those entries afterwards.
+§C0.3 applies. For GtPdfi the facts files are `fixtures/EXPECTED-FACTS.md`, the corpus facts (`corpus/corpus-facts.json`,
+`corpus/pair-facts.json`) and the facts files of additional instructions (§0.4); also stop when the schema cannot express something you
+need. Never "fix" a fact or the schema to make your code pass.
 
 ### 0.4 Files you are given (the `spec/` folder of the gt4pdf repository)
 | File | What it is | Normative? |
 |---|---|---|
+| `COMMON.md` | the rules both parts share | yes |
 | `INSTRUCTIONS.md` | this document | yes |
 | `gtpdfi-dump.schema.json` | the dump format (JSON Schema 2020-12 subset) | yes |
 | `text-encodings.json` | the texts of the codes of the three base encodings and of the glyph names of the standard Latin character set (§7.8) | yes |
@@ -67,74 +56,18 @@ everything that remains, finish what you can and report. The user reviews those 
 | `reference/anatomy.py` (§6), `attribute.py` (§7.5), `text.py` (§7.8), `crosscheck.py` (§7.6), `diffcheck.py` (§8.4), `objectdiff.py` (§8.2), `pixeldiff.py` (§8.4.5), `optypes.py` (§14: types, effect operations, categories) | reference implementations that produced the facts | no — read them when a rule is unclear; the prose wins if they differ, and then tell the user |
 | `make_fixtures.py`, `summarize_dump.py` | tooling that produced the fixtures | no |
 
-Do not modify anything in `spec/`. Do not call the Python files from the image. The repository's `showcases/` folder holds
-comparison pairs for people to look at. It is not part of this specification; phase 6 documents it (§15.5). The only files you
-write outside the image are the two you maintain in the implementation folder — `implementation/` in the repository, next to `spec/`,
-unless the message that hands you these instructions names another folder: the decision log `DECISIONS.md` (§0.5) and the progress
-file `PROGRESS.md` (§0.6). In phase 6, the image's Lepiter store also writes the documentation database into the repository folder
-`lepiter-gt4pdf/` (§15.2).
-
-**Additional instructions.** The message that hands you these instructions may name an additional instructions file for the image
-you work in. Read it right after this document. It may add rules of the image, a package that extends GtPdfi (§3), more facts and
-more examples; it changes a rule of this document only where it says so explicitly. Without such a file, this document is complete.
+`WRITER.md` and `spec/writer/` belong to Part B; GtPdfi does not use them. Do not modify anything in `spec/`. Do not call the Python files
+from the image. The repository's `showcases/` folder holds comparison pairs for people to look at. It is not part of this specification;
+phase 6 documents it (§15.5). The implementation folder of Part A (§C0.4) is `implementation/` in the repository, next to `spec/`, unless
+the message that hands you these instructions names another folder. In phase 6, the image's Lepiter store also writes the documentation
+database into the repository folder `lepiter-gt4pdf/` (§15.2). Additional instructions (§C0.4) may add a package that extends GtPdfi
+(§3), more facts and more examples.
 
 ### 0.5 Decision log
-Maintain `DECISIONS.md` in the implementation folder (§0.4) while you implement. It records the important decisions of the
-implementation so that the user can refine these instructions for later runs. It is read by people and by the next agent, so keep
-entries short and factual.
-
-**File rules**
-- Create the file (and the `implementation` directory) if it does not exist. Write it with your file tools (Write/Edit), not through the image.
-- Append only: never delete or rewrite earlier entries, also not those of earlier runs. If a decision replaces an earlier one, add a new
-  entry that says `Supersedes D-007` and why.
-- Each phase agent starts its work with a heading `# Run <date> — phase <N>`. Entry numbers (`D-001`, `D-002`, …) continue across
-  phases, agents and runs.
-
-**When**: write the entry when you make the decision, before or together with the code that depends on it — not only at the end of the
-phase. Before the phase report, check that every decision of the phase is logged.
-
-**What to log** (always):
-1. **Interpretation** — a rule you found unclear, or that could reasonably be read another way, and how you read it.
-2. **Choice** — a decision in an area §0.2 leaves to you that shapes more than one method: a private helper class, a data
-   representation, an algorithm, a performance trade-off, how a view is organised.
-3. **Question** — every §0.3 stop: your question, the user's answer, and what you did. (The log does not replace §0.3: a deviation
-   from these instructions still needs the user's answer first.)
-4. **Discovery** — something about the environment that these instructions do not say or get wrong: an image API that behaves
-   differently, a mutool behaviour, a PDF case no rule covers, a fact that only held after unexpected work.
-5. **Deviation** — anything the user allowed you to do differently from these instructions.
-
-Do not log method names, routine refactorings, or decisions these instructions already make.
-
-**Entry format** (Markdown, exactly these fields; omit a field only where marked optional):
-```
-## D-012 — Indirect /Length resolved before the stream object is parsed
-- Phase: 1 · Date: 2026-11-03 · Kind: interpretation | choice | question | discovery | deviation
-- Sections: §6.3; EXPECTED-FACTS, corpus facts
-- Context: what made a decision necessary (1–3 sentences).
-- Decision: what you did.
-- Alternatives: what else was possible and why you did not take it. (optional for discoveries)
-- Evidence: the example, fact or Class>>method that shows it. (optional)
-- Suggested change to the instructions: concrete wording to add or change, or "none".
-```
+§C0.5 applies, with entries `D-001`, `D-002`, … (the format example there uses Part B's prefix; GtPdfi uses `D-`).
 
 ### 0.6 Progress file
-Maintain `PROGRESS.md` in the implementation folder (§0.4): a brief status of the implementation that the user can read at any time.
-Write it with your file tools, like the decision log. Update it **after every milestone below** (and when you stop to ask, §0.3).
-
-**Format** (Markdown, keep the whole file short — a status, not a diary):
-```
-# GtPdfi progress
-
-## Current status            ← replace this section on every update
-- Updated: 2026-11-03 14:20 · Phase 1 · Last milestone: 1.3 Scan complete
-- Examples: GtPdfiScanExamples 24/24 passed; GtPdfiDumpReaderExamples not started
-- Next: 1.4 Dump reader
-- Blocked / waiting for the user: none (or the open question, with its decision-log number)
-
-## Milestones                ← append one line per milestone reached, never edit earlier lines
-- 2026-11-03 11:05 · 1.1 Bytes, values, parser — 9 classes; GtPdfiScanExamples 12/12 (parser examples so far)
-- 2026-11-03 14:20 · 1.3 Scan complete — f1–f10 + S1–S3 facts hold; decisions D-003…D-006
-```
+§C0.6 applies; the file's heading is `# GtPdfi progress`.
 
 **Milestones** (in order; one line in the Milestones list each, with one sentence of result and the example counts):
 
@@ -148,80 +81,23 @@ Write it with your file tools, like the decision log. Update it **after every mi
 | 6 | 6.1 Database created, named and registered (§15.2) · 6.2 Every page created with its title, and the start page with every link resolving · 6.3 What gt4pdf shows, Getting started and gt4pdf architecture · 6.4 The pages under the architecture, then Exploring with the views, Examples, fixtures and corpus, and Design decisions, with their live snippets · 6.5 `GtPdfiShowcaseExamples` and the showcase pages (§15.5) · 6.6 The checks of §15.7 pass · 6.7 Phase report |
 | 7 | 7.1 Text maps of the fonts, and the font text of shown characters (§7.8, §14.4) · 7.2 Agreement with MuPDF over the fixtures and the corpus (`GtPdfiTextExamples` pass) · 7.3 Memory walk, parts, measurement and estimate (§7.9, `GtPdfiMemoryExamples` pass) · 7.4 Text-map and memory views (§10) and their view examples · 7.5 Phase report |
 
-If a milestone cannot be reached as described (e.g. examples still fail), record it as reached only when it is; otherwise put the
-reason under "Blocked / waiting" in the current status.
-
 ### 0.7 Agents
-The Claude instance that the user hands these instructions to is the **orchestrator**. It implements nothing itself: it runs the
-phases in order, each in one new subagent, the **phase agent**.
-- **Before a phase**, the orchestrator reads `PROGRESS.md`. It skips a phase whose phase-report milestone is recorded, and starts the
-  agent of the first phase that is not complete; that agent continues where the earlier work stopped (§0.1).
-- **The prompt of a phase agent** says which phase to implement and gives: the paths of this document, of the `spec/` folder and of the
-  implementation folder; the additional instructions file, if any (§0.4); that the user approved the design (§1, Approval) and whether
-  the user is away (§0.3); and the phase reports of the earlier phases (§12.5), as their agents gave them. It tells the agent to read
-  this document completely before it starts. It does not repeat, summarise or change the rules of this document.
-- **A phase agent** implements its phase only. While it runs, it alone changes the image, `DECISIONS.md` and `PROGRESS.md`: the
-  orchestrator never runs two phase agents at the same time. A phase agent may start subagents of its own for read-only work (exploring
-  the image, reading the reference scripts, checking a fact against a dump); they compile nothing, run no examples and write no files.
-- **After a phase report**, the orchestrator checks it against `PROGRESS.md` and continues with the next phase without asking, unless
-  the report has an open question that needs the user's answer (§0.3), examples of this or an earlier phase fail, the report lists a
-  deviation from this document, or the phase-report milestone is not recorded. Then it stops and reports to the user: the phase report
-  and what it is waiting for. In an unattended run (§0.3) the recorded `question` entries do not stop it; it lists them at the end.
-- **A correction** to a phase that has reported is made by a new agent for that phase, with the problem in its prompt. The orchestrator
-  sends no further messages to a phase agent that has finished.
-- **The final message** of the orchestrator, after phase 7 or when it stops: one line per phase (the milestones reached and the example
-  counts), the open questions, and the decision-log entries that suggest a change to these instructions.
+§C0.7 applies, for phases 1 to 7; the prompt of a phase agent names `COMMON.md` and this document.
 
 ---
 
 ## 1. Rules for this work
 
-These are the rules for GtPdfi. They are complete: apply no other coding conventions, unless additional instructions (§0.4) add
-them explicitly.
+§C1 applies. For GtPdfi:
+- the class prefix is `GtPdfi`; the three packages of §3 use only classes and methods of plain GT and Pharo (and their own);
+- the only allowed `perform:` is a conversion at a boundary: `GtPdfiDumpReader` mapping a JSON `kind` string to its check/convert method;
+- absent concepts are the null objects that §5 names, or your `GtPdfiNo…`/`GtPdfiMissing…` helpers;
+- where an order of strings is a fact (§4.2, §14.6), compare by code point explicitly;
+- evaluations may create and delete files only in `FileLocator temp / 'gtpdfi'`; phase 6 is the documentation phase of §C1 (§15);
+- run the examples with the MCP tools `exampleMethodRun` (one example) and `examplesInClassesRun` (all examples of the given classes),
+  or as additional instructions (§0.4) say.
 
-**Coding conventions**:
-- no `instVarNamed:`, no `respondsTo:`, no `isKindOf:`/`class =` checks to choose behaviour — use polymorphism;
-- variants are classes, not symbols or strings — except values that are PDF data (an operator token, a name, a font name, a marker name);
-- no `perform:` with a stored selector and no stored block to choose behaviour (Pluggable Selector / Pluggable Block): use
-  polymorphism. The only allowed `perform:` is a conversion at a boundary: `GtPdfiDumpReader` mapping a JSON `kind` string to its
-  check/convert method;
-- absent concepts are null objects (§5 names, or your `GtPdfiNo…`/`GtPdfiMissing…` helpers), never `nil`;
-- class-side factory methods with private `set…` initializers; eager initialization (no lazy initialization in accessors);
-- temporaries in the innermost scope; `^cond ifTrue: [a] ifFalse: [b]` as one expression;
-- **comments**: allowed only to state intent (why something is done, which PDF rule it implements, e.g. `"PDF 32000-1 §7.5.4: xref rows are 20 bytes"`).
-  Never write comments that paraphrase what the code does. Keep them short and rare;
-- classes subclass `Object`, or the GT or Pharo class their role needs (`Error` for an error, a Bloc element for an element); the
-  class prefix is `GtPdfi`; an abstract class needs no special prefix, and a concrete class may have subclasses (`GtPdfiString` has);
-- files through `FileReference` and `FileLocator`; JSON through `STONJSON` (§4.2); the `{}` brace array syntax is allowed;
-- `printString`, `gtDisplayString` and `printOn:` may be used anywhere to display values (e.g. in view labels, descriptions and
-  finding messages); never parse their output;
-- the three packages of §3 use only classes and methods of plain GT and Pharo (and their own). Where an order of strings is a fact
-  (§4.2, §14.6), compare by code point explicitly; do not rely on the default string comparison, which an image may change.
-
-**Tools**: use the image's MCP tools directly (no HTTP); batch reads and compiles; never compile code through `smalltalkCodeEvaluation`.
-Create classes with the image's class-creation tool, in the package of §3, with all their instance variables when you can: the first
-instance-variable change of an existing class can be slow. `smalltalkCodeEvaluation` may be used for read-only
-diagnostics (inspecting objects your code built, trying a snippet) — never to compile, and never to create or delete files outside
-`FileLocator temp / 'gtpdfi'` — except in phase 6, where evaluations create, register and fill the documentation database through the
-Lepiter API (§15.1 rule 6). The only files you write outside the image and that temporary directory are the decision log (§0.5) and
-the progress file (§0.6); the Lepiter store writes the database files.
-
-**Agents**:
-- Start subagents only as §0.7 says. Everything a phase agent needs is in this document, the spec files, the image and the reports
-  of the earlier phases.
-- When §0.3 says stop and ask, stop and ask, also where other guidance tells you to keep trying without asking. The decision log
-  (§0.5), the progress file (§0.6) and the phase reports (§12.5) are the only records the agents write, and in phase 6 the
-  documentation database (§15).
-
-**Approval**: the user approves this design in the message that hands you these instructions; that approval covers compiling
-code that implements it, running the GtPdfi examples and, in phase 6, creating, registering and filling the documentation database. The orchestrator passes this approval on to every phase agent (§0.7). If
-the user's message does not give it, ask before compiling. §0.3 lists when you must stop anyway.
-
-**Examples instead of tests**: GtPdfi is verified with **GT examples** (`<gtExample>` methods), not SUnit tests (§11).
-Run them **whenever you want, as often as you want** — while developing, not only at the end — with the MCP tools
-`exampleMethodRun` (one example) and `examplesInClassesRun` (all examples of the given classes).
-
-**Intended exceptions** to the conventions above:
+**Intended exceptions** to the conventions:
 - inside `GtPdfiDumpReader` (and only there), the parsed JSON values are foreign objects (`Dictionary`, `Array`, `String`, `SmallInteger`,
   `Float`, `Boolean`, `nil` from `STONJSON`); the reader may check them with Pharo's existing testing messages (`isDictionary`,
   `isArray`, `isString`, `isInteger`, `isFloat`, `isNumber`, `isBoolean`, `isNil`) — conversion at the boundary. Do not add extension
@@ -1007,25 +883,15 @@ appearance → the annotation.
 
 ## 10. Views
 
-Every model object must be inspectable in detail. Rules for all views:
-- list items open (spawn) the model object they show;
+§C3 applies (spawning, null objects, `forward` views, `question:`). For GtPdfi in addition:
 - every object that has a range (segments, indirect objects, values from the scan, operations, findings) has a **Source** view: the bytes
   of its range's source with that range highlighted and scrolled into view; `GtPdfiByteRange` itself has the same view. `GtPdfiFile`
   and `GtPdfiDecodedStream` show their whole content without highlight;
-- views never fail on null objects: they show an empty or explanatory view instead;
-- **when an object should show a view of another object, use a `forward` view** (e.g. a segment showing its range's Source, a page
-  showing its page dump's events). This is the only allowed way: never duplicate the other object's view code, and never call the
-  other object's view method directly (e.g. `^(range gtSourceFor: aView) priority: 20` is not allowed) — a direct call loses the
-  information that one view was created from another object's view. `forward` views are filled asynchronously and cost about 1 s each
-  in the view tester (D-012); that is acceptable because views are tested selectively (§11.3);
-- every view declares the question it answers with `question:` (`GtPhlowView>>question:`): one short, concrete question
-  about the inspected object, e.g. `question: 'Which objects does this PDF contain?'`; agents read it to know what the view is
-  for. A `forward` view states the question its target view answers for this object;
 - every class below has the listed views (`<gtView>` methods) by the end of the phase given; add more only if useful.
 
 | Object | Phase 1 | Phase 2 | Phase 3 | Phase 4 |
 |---|---|---|---|---|
-| `GtPdfiDocument` | Memory (§7.9, forward to the estimate's Parts, with the actions Estimate (inspects the estimate) and Precise (computes the measurement in a background process and inspects it when it is ready)); Summary (name, size, version, backend, page/object/revision counts, whether the file is linearized, findings by severity); Anatomy (segments in file order: offset, length, kind, revision); Revisions; Objects (number, kind, size, range, revision, referrer count); Object tree from the trailer; Pages (raster thumbnails when rasters exist); Fonts; Images; Findings | | | |
+| `GtPdfiDocument` | Memory (§7.9, forward to the estimate's Parts, with the actions Estimate, which inspects the estimate, and Precise, which computes the measurement in a background process and inspects it when it is ready); Summary (name, size, version, backend, page/object/revision counts, whether the file is linearized, findings by severity); Anatomy (segments in file order: offset, length, kind, revision); Revisions; Objects (number, kind, size, range, revision, referrer count); Object tree from the trailer; Pages (raster thumbnails when rasters exist); Fonts; Images; Findings | | | |
 | `GtPdfiFile`, `GtPdfiDecodedStream` | Hex (offset, hex, ASCII); Text (latin-1) | | | |
 | `GtPdfiByteRange` | Source (its source's bytes with the range highlighted) | | | |
 | `GtPdfiScan`, `GtPdfiRevision` | Segments; Xref; Trailer; Findings | | | |
@@ -1042,7 +908,7 @@ Every model object must be inspectable in detail. Rules for all views:
 | Events, `GtPdfiGlyph` | Geometry (all fields; text events list their glyphs) | | Rendered (highlight); Owner | |
 | `GtPdfiRendering`, `GtPdfiAttribution` | | | Raster; Events; Matched pairs; Unattributed; Unrendered | |
 | `GtPdfiPointQuery` | | | Owners, topmost first | |
-| `GtPdfiDocumentDiff` | | | | Summary; Memory (§7.9, forward to the estimate's Parts, with the actions Estimate (inspects the estimate) and Precise (computes the measurement in a background process and inspects it when it is ready)); Objects (path differences); Pages; Page changes (priority 31, one row per page diff: page; operations `<A count> -> <B count>`; the non-zero counts of changed, deleted and inserted operations and moved blocks, or `no change`; the change categories `<name> <count>` joined by `, `; the first three changed text-showing operations as `<A text> -> <B text>` joined by `; `, then `; … (<count>)` when there are more; a page in only one document shows its description under operations); Noise rules |
+| `GtPdfiDocumentDiff` | | | | Summary; Memory (§7.9, forward to the estimate's Parts, with the actions Estimate, which inspects the estimate, and Precise, which computes the measurement in a background process and inspects it when it is ready); Objects (path differences); Pages; Page changes (priority 31, one row per page diff: page; operations `<A count> -> <B count>`; the non-zero counts of changed, deleted and inserted operations and moved blocks, or `no change`; the change categories `<name> <count>` joined by `, `; the first three changed text-showing operations as `<A text> -> <B text>` joined by `; `, then `; … (<count>)` when there are more; a page in only one document shows its description under operations); Noise rules |
 | `GtPdfiMemoryEstimate`, `GtPdfiMemoryMeasurement` | | | | Summary (objects, size, bytes; for an estimate the pages sampled); Parts (part, source, objects, size, % of the bytes; items spawn the part); By source (objects, size, % per source); Classes (class, instances, size, %, merged over the parts); an estimate also Precise (forward to the measurement's Parts, computed when it is opened, with the action Measurement that computes the measurement in a background process and inspects it) |
 | `GtPdfiMemoryPart` | | | | Classes (class, instances, size, %). Sizes are KiB below 1 MiB and MiB above, with one decimal |
 | `GtPdfiPageDiff`, `GtPdfiContentDiff` | | | | Side by side (both rasters with changed areas highlighted; from phase 5 scaled to fit, with a toggle per kind of difference and actions to open each page or the full-size panes, §14.6 D-058); Side by side (operations) (the same without the pixel cells, D-039; from phase 5 one layer per change category, §14.6 D-060); Block changes; Operation changes; Pixel cells |
@@ -1065,13 +931,11 @@ page of the page `bounds`.
 ## 11. Examples
 
 ### 11.1 Example classes and style
-- Package `GtPdfi-Examples`, classes subclass `Object`, methods on the instance side with the `<gtExample>` pragma, in protocol `examples`.
-- Every example **answers the object it built** (a document, a page, an operation, a diff, a finding…), so it can later be used in
-  documentation and opened in the inspector. Assert facts with `self assert:` and `self assert: actual equals: expected`; compare
-  floating-point values with a tolerance of 0.001 (`self assert: (actual - expected) abs < 0.001`).
-- Build examples on each other: an example that needs the f2 document calls the example that answers it.
-- Name examples after what they show (e.g. `f2Document`, `f2PageOperations`, `f4XrefDriftFindings`, `f5WidgetAttribution`).
-- Classes: `GtPdfiDumpReaderExamples`, `GtPdfiScanExamples`, `GtPdfiDocumentExamples`, `GtPdfiContentExamples` (phase 2),
+§C4.1 applies. For GtPdfi:
+- package `GtPdfi-Examples`; examples answer the object they built (a document, a page, an operation, a diff, a finding…);
+- build examples on each other: an example that needs the f2 document calls the example that answers it;
+- name examples after what they show (e.g. `f2Document`, `f2PageOperations`, `f4XrefDriftFindings`, `f5WidgetAttribution`);
+- classes: `GtPdfiDumpReaderExamples`, `GtPdfiScanExamples`, `GtPdfiDocumentExamples`, `GtPdfiContentExamples` (phase 2),
   `GtPdfiAttributionExamples` (phase 3), `GtPdfiDiffExamples` (phase 4), `GtPdfiOperationTypeExamples` (phase 5, §14.7),
   `GtPdfiCorpusExamples`, `GtPdfiViewsExamples`. Additional instructions may add example classes in their own package.
 
@@ -1204,12 +1068,7 @@ phase-1 examples of §11.
 §5.8, §8, phase-4 views and examples.
 
 ### 12.5 Phase report (when you stop)
-(This section applies to every phase, including phases 5–7 below.)
-List: classes created (public and private helpers), the result of `examplesInClassesRun` on all `GtPdfi*Examples` classes (passed/failed,
-failing examples with reasons), any deviation from this document and why, and open questions. Then list the decision-log entries
-added in this phase (number and title), and separately those with a suggested change to the instructions. Update `PROGRESS.md` with
-the phase-report milestone before you send the report. Do not start the next phase: the orchestrator does (§0.7). The report goes in
-your final message, which is what the orchestrator receives.
+§C0.8 applies, for every phase, including phases 5–7 below; the examples it reports are those of all `GtPdfi*Examples` classes.
 
 ### 12.6 Phase 5 — operation types and typed changes
 §5.10 and §14 complete, on top of the phase-4 implementation; the phase-5 examples of §14.7; every example of phases 1–4 still passes.
@@ -1662,70 +1521,13 @@ live views of the objects that the examples build.
 they are the sources of the pages.
 
 ### 15.1 Rules
-1. **Audience and tone.** The pages are for people, not for an agent. They are neutral and factual, in the present tense, and give no
-   instructions to the reader beyond how to open things. No phases, milestones, decision numbers or rule-by-rule detail, and no fact
-   file is named: the corpus check "compares with facts produced by reference scripts". The start page says once that the full
-   specification is `spec/INSTRUCTIONS.md` in the repository.
-2. **Only what the code and this specification support.** Every statement is true of the code in the image and consistent with this
-   document, `fixtures/EXPECTED-FACTS.md` and `showcases/README.md`. No plans, no comparisons with other tools, no performance claims.
-3. **Nothing project-internal or tied to one organisation.** No names of companies, customers or people, and no e-mail addresses. No
-   machine paths such as drive letters or user folders: paths are relative to the repository, or `FileLocator` expressions. No image,
-   package or class that plain GT and the three packages of §3 do not have. If additional instructions (§0.4) add a package, the pages
-   do not mention it.
-4. **Write, do not copy.**
-   - No sequence of 12 or more consecutive words from `spec/` or `showcases/README.md`.
-   - No copied code, JSON or tables: refer to examples, classes and methods instead (§15.4).
-   - A number appears only where a live snippet next to it shows it, as an inline example value, or where it describes the invented
-     content of a fixture or showcase.
-5. **Short.** The sizes of §15.3 are upper bounds. One idea per text snippet.
-6. **Tools.**
-   - Create pages and text snippets with the image's Lepiter MCP tools: `createLepiterPage`, `createLepiterSnippets` (with
-     `parentSnippetUid` for nesting), `editLepiterSnippet` and `getLepiterPageContents`. Remove what turns out wrong with
-     `removeLepiterSnippets` and `removeLepiterPage`.
-   - `createLepiterPage` and `getLepiterPageContents` take a `databaseId`: the database's `uuidString`. The snippet tools find the page
-     by its uid in the registered databases, so they work only after the registration of §15.2.
-   - In this phase, `smalltalkCodeEvaluation` may:
-     - create and register the database (§15.2), and set its name and table of contents;
-     - create pages;
-     - add example snippets with their properties, which the MCP tool cannot set (§15.4);
-     - run the checks of §15.7.
-   - Never write, rename or delete files of the database with file tools. Never change another database, and never set a user e-mail.
+§C5.1 applies. For GtPdfi: the pages say, for instance, that the corpus check "compares with facts produced by reference scripts" (rule
+1); they are consistent with `fixtures/EXPECTED-FACTS.md` and `showcases/README.md` (rule 2); the start page names the specification in
+`spec/`.
 
 ### 15.2 The database
-- Folder `lepiter-gt4pdf/` at the root of the gt4pdf repository (next to `spec/`), database name `gt4pdf`. It is a
-  new database with its own uuid: never copy files from another Lepiter folder (other Lepiter folders of the repository are unrelated).
-- Create it through the Lepiter store, which writes `lepiter.properties` (schema and a new uuid) and `attachments/` itself. Name it at
-  once: without a name, Lepiter derives one from the path. Then register it with the logical database and reload. The repository is
-  found through Iceberg, as GT projects do:
-
-```pharo
-| folder created logical database |
-folder := (IceRepository registry detect: [:each | each name = 'gt4pdf']) repositoryDirectory / 'lepiter-gt4pdf'.
-created := LeLocalStoreLoad current loadAndMonitorFrom: folder.
-created databaseName: 'gt4pdf'.
-created monitor stopMonitoring.
-logical := LeDatabasesRegistry defaultLogicalDatabase.
-logical properties addRegisteredDirectory: folder.
-logical reload.
-database := logical databaseNamed: 'gt4pdf'.
-database monitor saveDelay: Duration zero.
-database uuidString
-```
-
-  Run it once. If the folder already exists:
-  - its `lepiter.properties` names the database `gt4pdf`: an earlier session created it. Run the same expression without the
-    three lines that use `created`; Lepiter ignores a directory that is already registered;
-  - otherwise, stop and ask (§0.3).
-- `repositoryDirectory` answers a `FileLocator`. Keep the expression exactly as it is, and always register the folder with it. Another
-  form of the same folder, such as its `asFileReference`, is another URL and registers the database twice.
-- The comment of `addRegisteredDirectory:` calls it deprecated. It is what GT projects use; do not look for a replacement.
-- `saveDelay: Duration zero` makes this session write every change at once, instead of after 30 seconds. Run that line again after
-  every `reload`.
-- Pages: `createLepiterPage`, or `database pageBuilder title: aString; add`. Titles are unique in a database. Once the start page
-  exists, run `database tableOfContentsPageID: startPage uid`.
-- Lepiter writes `<page uid>.bak` whenever it rewrites a page file. The repository's `.gitignore` excludes them; leave them.
-- In some images, `LeDatabasesRegistry defaultLogicalDatabase properties localFile` is `nil`, and then the registration lives only in
-  memory. That is enough for this phase: check 2 of §15.7 shows that the files alone make the database.
+§C5.2 applies: this phase creates the database `gt4pdf` in `lepiter-gt4pdf/` and registers it with the expression given there, sets its
+table of contents to the start page, and runs `database monitor saveDelay: Duration zero` again after every `reload`.
 
 ### 15.3 Pages
 The page tree, with exactly these titles:
@@ -1799,50 +1601,10 @@ that answer them.
   (`GtPdfiFixtures specDirectory parent / 'showcases' / '04-typo-fix-a.pdf'`).
 
 ### 15.4 Snippets
-- **Live objects are example snippets** on existing examples that answer a GtPdfi object. Each one is nested under the text snippet
-  that introduces it, and has:
-  - `noCode: true`, so the page shows the view and not the example's code;
-  - `previewShowSelector:` naming one `<gtView>` method of the object that the example answers;
-  - `previewHeight:` between 250 and 450, so that the view fits.
-
-  At most two snippets per page are `previewExpanded: true`. Expanded snippets use only examples that do not build a
-  `GtPdfiMutoolBackend`. The exceptions: a showcase page, whose first snippet is expanded, and Showcases at a glance, whose 16
-  snippets are all expanded (the page says that opening it builds every pair). `createLepiterSnippets` creates an example
-  snippet without these properties, so add example snippets with an evaluation instead:
-
-```pharo
-aParentSnippet := (aPage allChildrenSnippetsMatching: [:each | each uid uidString = aSnippetUidString]) anyOne.
-aParentSnippet addSnippet: (LeExampleSnippet new
-    exampleBehaviorName: 'GtPdfiDiffExamples';
-    exampleSelector: #f7ContentDiff;
-    noCode: true;
-    previewShowSelector: #gtBlockChangesFor:;
-    previewHeight: 300;
-    previewExpanded: true;
-    yourself)
-```
-
-  `aSnippetUidString` is the `snippetUid` that `createLepiterSnippets` answered. The class and selectors here are illustrations: use the
-  examples and views of your implementation.
-- **Mutool examples.** An example that builds a `GtPdfiMutoolBackend` answers an object of another class when mutool is missing: e.g. a
-  pixel diff answers the null pixel diff.
-  - Its preview selector must be a view of both answers. Otherwise the snippet stays collapsed, and the text says what is seen without
-    mutool.
-  - To see the answers without mutool, build the same objects in a read-only evaluation, with
-    `GtPdfiMutoolBackend executable: aFileReference rasterScale: 1` on a file that does not exist.
-- **Slow examples.** Never preview the corpus examples or the views examples, since they take seconds to minutes. Name them with a
-  `{{gtClass:…}}` or `{{gtMethod:…}}` annotation instead.
-- **In text**, use annotations instead of copies:
-  - `{{gtClass:GtPdfiDocument}}` for a class;
-  - `{{gtMethod:GtPdfiPageDiff>>#gtChangeCategoriesFor:|label=#selector}}` for a view or method;
-  - `{{gtExample:Class>>#selector|label=#aUnarySelector}}` for a value of an example's result. This runs the example when the page
-    renders, so use it only on examples that do not build a `GtPdfiMutoolBackend`, and never on corpus or views examples.
-
-  `[[Page title]]` links only to pages of this database. Lepiter renders headings (`#`, `##`), `**bold**`, `` `code` `` and `- ` lists
-  inside a snippet. It does not render tables: put tabular content as nested snippets, one per row.
-- **Pharo snippets** only where no example answers the object to show, or as the last snippet of a showcase page (§15.5). They have
-  no side effects: they build and answer an object, write no files and register nothing. At most three lines, except on showcase pages.
-- No pictures and no attachments: the views are the pictures.
+§C5.3 applies, with these exceptions for GtPdfi: a showcase page's first example snippet is expanded, and all 16 snippets of
+Showcases at a glance are expanded (the page says that opening it builds every pair); a Pharo snippet may be the last snippet of a
+showcase page (§15.5), and Pharo snippets on showcase pages may be longer than three lines. The mutool examples of §C5.3 are those that
+build a `GtPdfiMutoolBackend` (e.g. a pixel diff answers the null pixel diff without mutool).
 
 ### 15.5 Showcases
 Each pair of `showcases/` has one page. It is titled `Showcase NN: Title` after the pair's heading in `showcases/README.md`, without
@@ -1911,49 +1673,13 @@ The backend and Findings pages link to no showcase.
 - The class adds no view, so the coverage guard of §11.3 is not affected.
 
 ### 15.6 Registration after loading
-A fresh image that loads the project through Metacello does not know the database until it is registered. Do not change the baseline,
-the README, or anything else outside `lepiter-gt4pdf/` and the GtPdfi packages. The phase report gives the expression that
-registers the database for a reader: the repository lookup and `addRegisteredDirectory:` of §15.2, followed by
-`LeDatabasesRegistry defaultLogicalDatabase reload`. It adds what the expression needs: the repository is cloned by Metacello, so that
-Iceberg knows it as `gt4pdf`.
+§C5.2 "Registration after loading" applies: the phase report gives `BaselineOfGt4PDF loadLepiter` as the expression for a reader.
 
 ### 15.7 Checks (milestone 6.6)
-Run them as read-only evaluations after the last change, and report each result.
-1. **Saved**: `database monitor hasChanges` is false. The folder holds `lepiter.properties` and one `.lepiter` file per page.
-2. **Loads from the files alone**: `LeLocalStoreLoad current onlyLoadReadOnlyFrom: folder` answers a database with the same page count,
-   the name `gt4pdf` and the table of contents set. This is what a fresh clone sees.
-3. **Links**: every textual link has its page. This expression answers an empty collection:
-   `database pages flatCollect: [:page | (page allOutgoingTextualLinks reject: [:link | link isExistingPage]) collect: [:link | page title -> link targetPageTitle]]`.
-
-   Every page is also reached from the start page by following links: walk `allOutgoingTextualLinks` breadth-first and resolve each
-   `targetPageTitle` with `database pageNamed:`.
-4. **Code references**: `(LeMissingCodeReferencesModelVisitor new missingReferencesInPage: page) isNotEmpty` is false for every page,
-   with a new visitor for each page. It checks that the classes, methods and examples named in annotations exist.
-5. **Example snippets**: check each example snippet (`page allChildrenDepthFirst`):
-   - `doesReferenceExist` is true and `noCode` is true;
-   - the example runs without error and answers an instance of a GtPdfi class;
-   - its preview selector is a `<gtView>` method of that class (for mutool examples, of both answers, unless the snippet stays collapsed, §15.4).
-6. **Pharo snippets**: each evaluates without error and answers an object.
-7. **Rendering**: each page renders in a `BlScripter`, as GT's own Lepiter examples render pages
-   (`LePictureByScripterExamples>>scripterWithPage:`). Set `extent: 1000 @ 4000` on the scripter before `element:`, so that the page's
-   snippets are laid out, then `pulse`.
-   - There is no error.
-   - The number of `LeExampleSnippetElement`s equals the number of example snippets of the page. If a page is taller, raise the
-     height.
-
-   Do not build the element in a plain `BlSpace` from an evaluation: the text editor then fails with `BrEditorWrongThreadError`.
-8. **Not copied**: no sequence of 12 consecutive words of any text snippet occurs in `spec/INSTRUCTIONS.md`,
-   `spec/fixtures/EXPECTED-FACTS.md` or `showcases/README.md`. Compare in lower case, splitting on whitespace and punctuation.
-9. **Neutral**:
-   - no text snippet contains an e-mail address, a drive letter or `pharo-local`, or names a company, customer or person;
-   - every class named in an annotation or an example snippet is in the three packages of §3 or in plain GT;
-   - `lepiter.properties` has no `userEmail`, and every e-mail field of the page files is `<unknown>` (read the files; do not change them).
-10. **Examples**: every example of phases 1–5 still passes.
-    - Run `examplesInClassesRun` on each fast example class separately.
-    - Run the corpus examples and the views examples one by one with `exampleMethodRun`, because one call over them exceeds the
-      tools' time limit.
-    - Leave out `GtPdfiShowcaseExamples`.
-    - Additional instructions (§0.4) say whether their example classes count.
+§C5.4 applies. For GtPdfi, check 8 compares with `spec/INSTRUCTIONS.md`, `spec/fixtures/EXPECTED-FACTS.md` and `showcases/README.md`
+among the Markdown files; check 9's classes are those of the three packages of §3 or plain GT; check 10 covers every example of phases
+1–5: run `examplesInClassesRun` on each fast example class separately, the corpus examples and the views examples one by one with
+`exampleMethodRun`, leave out `GtPdfiShowcaseExamples`; additional instructions (§0.4) say whether their example classes count.
 
 ### 15.8 Order of work
 Follow milestones 6.1–6.7 of §0.6:

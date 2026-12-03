@@ -66,7 +66,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:56:25.819+01:00"
+						"dateAndTimeString" : "2026-12-03T20:56:30.24+01:00"
 					}
 				},
 				"uid" : {
@@ -76,7 +76,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### 15.1 Rules\n1. **Audience and tone.** The pages are for people, not for an agent. They are neutral and factual, in the present tense, and give no\n   instructions to the reader beyond how to open things. No phases, milestones, decision numbers or rule-by-rule detail, and no fact\n   file is named: the corpus check \"compares with facts produced by reference scripts\". The start page says once that the full\n   specification is `spec/INSTRUCTIONS.md` in the repository.\n2. **Only what the code and this specification support.** Every statement is true of the code in the image and consistent with this\n   document, `fixtures/EXPECTED-FACTS.md` and `showcases/README.md`. No plans, no comparisons with other tools, no performance claims.\n3. **Nothing project-internal or tied to one organisation.** No names of companies, customers or people, and no e-mail addresses. No\n   machine paths such as drive letters or user folders: paths are relative to the repository, or `FileLocator` expressions. No image,\n   package or class that plain GT and the three packages of §3 do not have. If additional instructions (§0.4) add a package, the pages\n   do not mention it.\n4. **Write, do not copy.**\n   - No sequence of 12 or more consecutive words from `spec/` or `showcases/README.md`.\n   - No copied code, JSON or tables: refer to examples, classes and methods instead (§15.4).\n   - A number appears only where a live snippet next to it shows it, as an inline example value, or where it describes the invented\n     content of a fixture or showcase.\n5. **Short.** The sizes of §15.3 are upper bounds. One idea per text snippet.\n6. **Tools.**\n   - Create pages and text snippets with the image's Lepiter MCP tools: `createLepiterPage`, `createLepiterSnippets` (with\n     `parentSnippetUid` for nesting), `editLepiterSnippet` and `getLepiterPageContents`. Remove what turns out wrong with\n     `removeLepiterSnippets` and `removeLepiterPage`.\n   - `createLepiterPage` and `getLepiterPageContents` take a `databaseId`: the database's `uuidString`. The snippet tools find the page\n     by its uid in the registered databases, so they work only after the registration of §15.2.\n   - In this phase, `smalltalkCodeEvaluation` may:\n     - create and register the database (§15.2), and set its name and table of contents;\n     - create pages;\n     - add example snippets with their properties, which the MCP tool cannot set (§15.4);\n     - run the checks of §15.7.\n   - Never write, rename or delete files of the database with file tools. Never change another database, and never set a user e-mail."
+				"string" : "### 15.1 Rules\n§C5.1 applies. For GtPdfi: the pages say, for instance, that the corpus check \"compares with facts produced by reference scripts\" (rule\n1); they are consistent with `fixtures/EXPECTED-FACTS.md` and `showcases/README.md` (rule 2); the start page names the specification in\n`spec/`."
 			},
 			{
 				"__type" : "textSnippet",
@@ -103,7 +103,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:56:25.827+01:00"
+						"dateAndTimeString" : "2026-12-03T20:56:30.246+01:00"
 					}
 				},
 				"uid" : {
@@ -113,78 +113,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### 15.2 The database\n- Folder `lepiter-gt4pdf/` at the root of the gt4pdf repository (next to `spec/`), database name `gt4pdf`. It is a\n  new database with its own uuid: never copy files from another Lepiter folder (other Lepiter folders of the repository are unrelated).\n- Create it through the Lepiter store, which writes `lepiter.properties` (schema and a new uuid) and `attachments/` itself. Name it at\n  once: without a name, Lepiter derives one from the path. Then register it with the logical database and reload. The repository is\n  found through Iceberg, as GT projects do:"
-			},
-			{
-				"__type" : "pharoSnippet",
-				"children" : {
-					"__type" : "snippets",
-					"items" : [ ]
-				},
-				"createEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"createTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:56:25.832+01:00"
-					}
-				},
-				"editEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"editTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:56:25.832+01:00"
-					}
-				},
-				"uid" : {
-					"__type" : "uid",
-					"uidString" : "VBtDMEz+EkS7YPCInZhkfQ=="
-				},
-				"code" : "| folder created logical database |\nfolder := (IceRepository registry detect: [:each | each name = 'gt4pdf']) repositoryDirectory / 'lepiter-gt4pdf'.\ncreated := LeLocalStoreLoad current loadAndMonitorFrom: folder.\ncreated databaseName: 'gt4pdf'.\ncreated monitor stopMonitoring.\nlogical := LeDatabasesRegistry defaultLogicalDatabase.\nlogical properties addRegisteredDirectory: folder.\nlogical reload.\ndatabase := logical databaseNamed: 'gt4pdf'.\ndatabase monitor saveDelay: Duration zero.\ndatabase uuidString"
-			},
-			{
-				"__type" : "textSnippet",
-				"children" : {
-					"__type" : "snippets",
-					"items" : [ ]
-				},
-				"createEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"createTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:56:25.838+01:00"
-					}
-				},
-				"editEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"editTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:56:25.838+01:00"
-					}
-				},
-				"uid" : {
-					"__type" : "uid",
-					"uidString" : "SKEGF6CNAESrS+TDVInszg=="
-				},
-				"paragraphStyle" : {
-					"__type" : "textStyle"
-				},
-				"string" : "  Run it once. If the folder already exists:\n  - its `lepiter.properties` names the database `gt4pdf`: an earlier session created it. Run the same expression without the\n    three lines that use `created`; Lepiter ignores a directory that is already registered;\n  - otherwise, stop and ask (§0.3).\n- `repositoryDirectory` answers a `FileLocator`. Keep the expression exactly as it is, and always register the folder with it. Another\n  form of the same folder, such as its `asFileReference`, is another URL and registers the database twice.\n- The comment of `addRegisteredDirectory:` calls it deprecated. It is what GT projects use; do not look for a replacement.\n- `saveDelay: Duration zero` makes this session write every change at once, instead of after 30 seconds. Run that line again after\n  every `reload`.\n- Pages: `createLepiterPage`, or `database pageBuilder title: aString; add`. Titles are unique in a database. Once the start page\n  exists, run `database tableOfContentsPageID: startPage uid`.\n- Lepiter writes `<page uid>.bak` whenever it rewrites a page file. The repository's `.gitignore` excludes them; leave them.\n- In some images, `LeDatabasesRegistry defaultLogicalDatabase properties localFile` is `nil`, and then the registration lives only in\n  memory. That is enough for this phase: check 2 of §15.7 shows that the files alone make the database."
+				"string" : "### 15.2 The database\n§C5.2 applies: this phase creates the database `gt4pdf` in `lepiter-gt4pdf/` and registers it with the expression given there, sets its\ntable of contents to the start page, and runs `database monitor saveDelay: Duration zero` again after every `reload`."
 			},
 			{
 				"__type" : "textSnippet",
@@ -248,7 +177,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:56:25.863+01:00"
+						"dateAndTimeString" : "2026-12-03T20:56:30.267+01:00"
 					}
 				},
 				"uid" : {
@@ -258,78 +187,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### 15.4 Snippets\n- **Live objects are example snippets** on existing examples that answer a GtPdfi object. Each one is nested under the text snippet\n  that introduces it, and has:\n  - `noCode: true`, so the page shows the view and not the example's code;\n  - `previewShowSelector:` naming one `<gtView>` method of the object that the example answers;\n  - `previewHeight:` between 250 and 450, so that the view fits.\n\n  At most two snippets per page are `previewExpanded: true`. Expanded snippets use only examples that do not build a\n  `GtPdfiMutoolBackend`. The exceptions: a showcase page, whose first snippet is expanded, and Showcases at a glance, whose 16\n  snippets are all expanded (the page says that opening it builds every pair). `createLepiterSnippets` creates an example\n  snippet without these properties, so add example snippets with an evaluation instead:"
-			},
-			{
-				"__type" : "pharoSnippet",
-				"children" : {
-					"__type" : "snippets",
-					"items" : [ ]
-				},
-				"createEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"createTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:56:25.87+01:00"
-					}
-				},
-				"editEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"editTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:56:25.87+01:00"
-					}
-				},
-				"uid" : {
-					"__type" : "uid",
-					"uidString" : "UdGm7hVtQk6YP4kRygT9lg=="
-				},
-				"code" : "aParentSnippet := (aPage allChildrenSnippetsMatching: [:each | each uid uidString = aSnippetUidString]) anyOne.\naParentSnippet addSnippet: (LeExampleSnippet new\n    exampleBehaviorName: 'GtPdfiDiffExamples';\n    exampleSelector: #f7ContentDiff;\n    noCode: true;\n    previewShowSelector: #gtBlockChangesFor:;\n    previewHeight: 300;\n    previewExpanded: true;\n    yourself)"
-			},
-			{
-				"__type" : "textSnippet",
-				"children" : {
-					"__type" : "snippets",
-					"items" : [ ]
-				},
-				"createEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"createTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:56:25.878+01:00"
-					}
-				},
-				"editEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"editTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:56:25.878+01:00"
-					}
-				},
-				"uid" : {
-					"__type" : "uid",
-					"uidString" : "jL/aUCRhwkmGVkRJoP3X+g=="
-				},
-				"paragraphStyle" : {
-					"__type" : "textStyle"
-				},
-				"string" : "  `aSnippetUidString` is the `snippetUid` that `createLepiterSnippets` answered. The class and selectors here are illustrations: use the\n  examples and views of your implementation.\n- **Mutool examples.** An example that builds a `GtPdfiMutoolBackend` answers an object of another class when mutool is missing: e.g. a\n  pixel diff answers the null pixel diff.\n  - Its preview selector must be a view of both answers. Otherwise the snippet stays collapsed, and the text says what is seen without\n    mutool.\n  - To see the answers without mutool, build the same objects in a read-only evaluation, with\n    `GtPdfiMutoolBackend executable: aFileReference rasterScale: 1` on a file that does not exist.\n- **Slow examples.** Never preview the corpus examples or the views examples, since they take seconds to minutes. Name them with a\n  `{{gtClass:…}}` or `{{gtMethod:…}}` annotation instead.\n- **In text**, use annotations instead of copies:\n  - `{{gtClass:GtPdfiDocument}}` for a class;\n  - `{{gtMethod:GtPdfiPageDiff>>#gtChangeCategoriesFor:|label=#selector}}` for a view or method;\n  - `{{gtExample:Class>>#selector|label=#aUnarySelector}}` for a value of an example's result. This runs the example when the page\n    renders, so use it only on examples that do not build a `GtPdfiMutoolBackend`, and never on corpus or views examples.\n\n  `[[Page title]]` links only to pages of this database. Lepiter renders headings (`#`, `##`), `**bold**`, `` `code` `` and `- ` lists\n  inside a snippet. It does not render tables: put tabular content as nested snippets, one per row.\n- **Pharo snippets** only where no example answers the object to show, or as the last snippet of a showcase page (§15.5). They have\n  no side effects: they build and answer an object, write no files and register nothing. At most three lines, except on showcase pages.\n- No pictures and no attachments: the views are the pictures."
+				"string" : "### 15.4 Snippets\n§C5.3 applies, with these exceptions for GtPdfi: a showcase page's first example snippet is expanded, and all 16 snippets of\nShowcases at a glance are expanded (the page says that opening it builds every pair); a Pharo snippet may be the last snippet of a\nshowcase page (§15.5), and Pharo snippets on showcase pages may be longer than three lines. The mutool examples of §C5.3 are those that\nbuild a `GtPdfiMutoolBackend` (e.g. a pixel diff answers the null pixel diff without mutool)."
 			},
 			{
 				"__type" : "textSnippet",
@@ -393,7 +251,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:56:25.893+01:00"
+						"dateAndTimeString" : "2026-12-03T20:56:30.284+01:00"
 					}
 				},
 				"uid" : {
@@ -403,7 +261,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### 15.6 Registration after loading\nA fresh image that loads the project through Metacello does not know the database until it is registered. Do not change the baseline,\nthe README, or anything else outside `lepiter-gt4pdf/` and the GtPdfi packages. The phase report gives the expression that\nregisters the database for a reader: the repository lookup and `addRegisteredDirectory:` of §15.2, followed by\n`LeDatabasesRegistry defaultLogicalDatabase reload`. It adds what the expression needs: the repository is cloned by Metacello, so that\nIceberg knows it as `gt4pdf`."
+				"string" : "### 15.6 Registration after loading\n§C5.2 \"Registration after loading\" applies: the phase report gives `BaselineOfGt4PDF loadLepiter` as the expression for a reader."
 			},
 			{
 				"__type" : "textSnippet",
@@ -430,7 +288,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T10:56:25.902+01:00"
+						"dateAndTimeString" : "2026-12-03T20:56:30.29+01:00"
 					}
 				},
 				"uid" : {
@@ -440,7 +298,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### 15.7 Checks (milestone 6.6)\nRun them as read-only evaluations after the last change, and report each result.\n1. **Saved**: `database monitor hasChanges` is false. The folder holds `lepiter.properties` and one `.lepiter` file per page.\n2. **Loads from the files alone**: `LeLocalStoreLoad current onlyLoadReadOnlyFrom: folder` answers a database with the same page count,\n   the name `gt4pdf` and the table of contents set. This is what a fresh clone sees.\n3. **Links**: every textual link has its page. This expression answers an empty collection:\n   `database pages flatCollect: [:page | (page allOutgoingTextualLinks reject: [:link | link isExistingPage]) collect: [:link | page title -> link targetPageTitle]]`.\n\n   Every page is also reached from the start page by following links: walk `allOutgoingTextualLinks` breadth-first and resolve each\n   `targetPageTitle` with `database pageNamed:`.\n4. **Code references**: `(LeMissingCodeReferencesModelVisitor new missingReferencesInPage: page) isNotEmpty` is false for every page,\n   with a new visitor for each page. It checks that the classes, methods and examples named in annotations exist.\n5. **Example snippets**: check each example snippet (`page allChildrenDepthFirst`):\n   - `doesReferenceExist` is true and `noCode` is true;\n   - the example runs without error and answers an instance of a GtPdfi class;\n   - its preview selector is a `<gtView>` method of that class (for mutool examples, of both answers, unless the snippet stays collapsed, §15.4).\n6. **Pharo snippets**: each evaluates without error and answers an object.\n7. **Rendering**: each page renders in a `BlScripter`, as GT's own Lepiter examples render pages\n   (`LePictureByScripterExamples>>scripterWithPage:`). Set `extent: 1000 @ 4000` on the scripter before `element:`, so that the page's\n   snippets are laid out, then `pulse`.\n   - There is no error.\n   - The number of `LeExampleSnippetElement`s equals the number of example snippets of the page. If a page is taller, raise the\n     height.\n\n   Do not build the element in a plain `BlSpace` from an evaluation: the text editor then fails with `BrEditorWrongThreadError`.\n8. **Not copied**: no sequence of 12 consecutive words of any text snippet occurs in `spec/INSTRUCTIONS.md`,\n   `spec/fixtures/EXPECTED-FACTS.md` or `showcases/README.md`. Compare in lower case, splitting on whitespace and punctuation.\n9. **Neutral**:\n   - no text snippet contains an e-mail address, a drive letter or `pharo-local`, or names a company, customer or person;\n   - every class named in an annotation or an example snippet is in the three packages of §3 or in plain GT;\n   - `lepiter.properties` has no `userEmail`, and every e-mail field of the page files is `<unknown>` (read the files; do not change them).\n10. **Examples**: every example of phases 1–5 still passes.\n    - Run `examplesInClassesRun` on each fast example class separately.\n    - Run the corpus examples and the views examples one by one with `exampleMethodRun`, because one call over them exceeds the\n      tools' time limit.\n    - Leave out `GtPdfiShowcaseExamples`.\n    - Additional instructions (§0.4) say whether their example classes count."
+				"string" : "### 15.7 Checks (milestone 6.6)\n§C5.4 applies. For GtPdfi, check 8 compares with `spec/INSTRUCTIONS.md`, `spec/fixtures/EXPECTED-FACTS.md` and `showcases/README.md`\namong the Markdown files; check 9's classes are those of the three packages of §3 or plain GT; check 10 covers every example of phases\n1–5: run `examplesInClassesRun` on each fast example class separately, the corpus examples and the views examples one by one with\n`exampleMethodRun`, leave out `GtPdfiShowcaseExamples`; additional instructions (§0.4) say whether their example classes count."
 			},
 			{
 				"__type" : "textSnippet",

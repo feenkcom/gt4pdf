@@ -1,0 +1,298 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.802+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.802+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "iAocBrXoVkmynmL9qfk9Ag=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W10.1 Preview\n`GtPdfwPagePreview` holds a page size and content commands; `GtPdfwPreviewTarget page: aPageSize` executes a script's or a record's content\ncommands into one. Page preview views build their preview from the current page record's content commands. `GtPdfwPagePreviewElement` (a\n`BlElement`; height = width × page height / page width, default width 400; `pixelsPerPoint:` sets the scale) draws it on its Sparta canvas\n(Sparta-Core API: `aCanvas path`, `moveTo:`, `lineTo:`, `curveVia:to:` (quadratic), `curveVia:and:to:` (cubic; note the end point comes\nlast there), `close`, `finish`; `aCanvas fill paint:; path:; draw`; `aCanvas stroke paint:; path:; width:; draw` with caps, joins and\ndashes; `aCanvas transform by: [:t | …] during:`; `aCanvas clip by: aPath during:`): a white page; fills and strokes with their colours\nand alpha; text as the glyph outlines of §W7.7, scaled by `size / unitsPerEm`, placed along the advances; raster images as their form\n(JPEG images decoded with `ImageReadWriter formFromStream:`, a gray box when that fails), drawn under a local flip so they are upright;\nforms by replaying their commands under their transform, clipped to their bounds; groups as transforms and clips. Everything is drawn\nunder one flip (y down) and a scale that fits the page into the element. Link rectangles and destination markers are an overlay that can\nbe toggled. A highlighted command has its `bounds` outlined in red under the transforms of the groups open at that point. The preview\nnever needs the PDF bytes; examples draw it headless with `Bloc preferableSpartaCanvas extent:` and `fullDrawOnSpartaCanvas:`."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.806+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.806+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "D8+nPAaNbEOx0qcbdHnTSg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W10.2 The PDF of the current page\n`anExecution currentPageExecution` answers a new, finished execution (memory sink, readable mode, `GtPdfwRecordAll`) of: a begin page\nof the current page's size, the page's recorded content commands so far, one end group per open group, and an end page. `currentPagePdfBytes`\nanswers its bytes. Outside a page they use the last ended page; before the first page, or when the page is not recorded, they answer\n`GtPdfwNoPageExecution` (its views say why). The running execution is not changed. Font codes and object numbers differ from the real\ndocument's; the command records of the running execution give the real bytes."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.827+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.827+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "3a1G1MUkYUmsURB06rnWzQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W10.3 The command player\n`GtPdfwPlayer on: aScript` (or a page source, or a flow document) materializes the commands **once** into a list (for a flow document,\n`asScript` of it: so use it on a chapter, §W10.7, not on a whole book) and keeps its current execution (memory sink, readable mode,\n`GtPdfwRecordAll`, PDF target) over that list. Messages: `step`, `stepBack` (a new execution `runTo: nextIndex − 2`; nothing at\n`nextIndex = 1`; after the end it goes back to the last command), `runToEndOfPage`, `runTo:`, `restart`, `execution`. Stepping back gives\nexactly the earlier state, because the list and the writer are deterministic. The player has an `announcer` and announces\n`GtPdfwPlayerStepped` after every change; its views are forward views to its current execution's views with `updateWhen: GtPdfwPlayerStepped\nin: self announcer` (verify that forward views update; if not, the player's views are its own views over the current execution, and you log\nthe decision). Actions: Step, Back, End of page, Restart; `GtPdfw-Tools` adds Render with mutool (the current page's PDF through\n`GtPdfiDocument bytes:name:backend:` with `GtPdfiMutoolBackend rasterScale: 1`, then its page's raster view; without mutool the action\nsays so) and Inspect PDF (§W10.4 on the current page's execution)."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.833+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.833+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "tp160fQAA0S+GRo2qHXN5Q=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W10.4 The inspector link (GtPdfw-Tools)\n`GtPdfwInspection execution: aFinishedExecution` builds `GtPdfiDocument bytes: anExecution bytes name: 'GtPdfw' backend: GtPdfiNoBackend\nnew` (or a mutool backend when asked and available) and maps each `GtPdfiOperation` of a recorded page to the `GtPdfwCommandRecord` whose\nbyte interval contains the operation's range in the decoded content stream, and each operation of a form drawn on a recorded page to the\nform record's command record. It answers, per command record, its operations, and per operation, its command record. Views: Commands\n(index, command, operators written, operations found) and Pages (forward to the document's Pages view). `anExecution inspection` answers\nit."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.844+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.844+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "UMkPEU832USl/dwb3bKDfw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W10.5 The debugger\n**Design** (the standard GT debugger, one window, live). `anExecution debug` sets `GtPdfwHaltBeforeFirstCommand` and runs the execution\nin a new process at the priority of the calling process minus 1 (`debug` answers the process). Before its first command the execution\nsignals `GtPdfwCommandHalt` (a subclass of `Halt`, so that GT captures it when stepping). The halt is signalled by a method of\n`GtPdfwExecution` (the policy only answers whether to halt), so that the context the debugger selects first (the halt's\n`signalerContext`) has the execution as its receiver; the halt knows its execution. The standard GT debugger opens, with the real stack\nand its Into, Over and Through. Next to the stack it shows the `<gtContextView>` views of the selected context's receiver\n(`GtAbstractExpandableDebuggerElement>>collectContextDebuggingViewsIn:`): `GtPdfwExecution`'s views Next command, Page preview (the next\ncommand highlighted), Content bytes (the last command's bytes highlighted) and Graphics state carry both `<gtView>` and\n`<gtContextView>` (one method each, the views of §W13). The halt has `<gtStackAction>` methods of the form `gtXFor: anAction inContext:\naPhlowActionContext` (the session is `aPhlowActionContext currentDebuggingSession`), which the debugger adds to its main toolbar\n(`collectTargetDebuggingActions`; e.g. `ConnectionTimedOut>>gtZincActionContinueWaitingFor:inContext:`). They call the halt's\n`nextCommandIn: aDebugSession` and `endOfPageIn: aDebugSession`:\n- **Next command**: repeat `aDebugSession stepOver:` on the execution's `step`/`run` context until the execution's `nextIndex` has\n  increased, then let the debugger update (the sends run at full speed; exceptions are still captured);\n- **End of page**: the same until a `GtPdfwEndPageCommand` has been executed.\nRun is the debugger's Resume. The views and actions apply only to sessions on a `GtPdfwCommandHalt`; an error raised inside an execution\nopens the ordinary debugger, where the context views still show the execution's state.\n\n**Probe first (milestone W5.1).** Before building anything else in W5, check this design against the image's GT debugger: that\n`<gtContextView>` views of a context's receiver show next to the stack, that `<gtStackAction>` methods of the halt appear, and that\nrepeated `stepOver:` reaches the next command and refreshes the views. If it cannot be built as described, stop and ask (§C0.3) with what\nyou found.\n\n**Example without a window.** `anExecution runHalting` runs in the current process with the halt policy; the example catches the halt with\n`on: GtPdfwCommandHalt do:`, builds a debug session for it (`GtDebugSession forExceptionFromExampleFor: aHalt`), checks that the\nexecution answers its `<gtContextView>` views and the halt its `<gtStackAction>` actions, sends `aHalt nextCommandIn: aSession` and\nchecks that `nextIndex` increased, then drops the session **without terminating it** (terminating a session made by\n`forExceptionFromExampleFor:` runs the ensure blocks of the copied stack, which belong to the running example; see\n`GtDebuggerSessionForTestsExamples>>testExplicitSessionTerminationNotNeeded`), and answers the execution."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.85+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.85+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "pPg8QSHxrU+OYlhCLAJWtw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W10.6 What stays in memory while writing\nPer document: the file writer's offsets, MD5s and kinds (§W4.3); page references; per font resource the codes (glyph, text, first command\nindex); image identities and form and graphics-state references; destinations (name → page reference, top) and the set of names links\nreferred to; outline items (title, destination name, level); page labels; problems (with origin summaries). Per open page: its content\nbytes, resource names and link annotations. Per chapter being laid out: its blocks, figures and laid-out pages. Records belong to the\nexecution and only exist for recorded pages. Nothing else grows with the document. `aDocumentWriter retainedState` answers a\n`GtPdfwRetainedState` with the count of each kind above."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.854+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.854+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Iz+VNFoSHEm656VDbxSdug=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W10.7 Stepping a whole book\nA book is stepped chapter by chapter: `GtPdfwPlayer on: (aFlowDocument chapterAt: n)` materializes that chapter alone (its figures are\nbuilt once), so stepping does not depend on the size of the book. To see how chapter n was written inside the real file, export with\n`GtPdfwRecordPages pages: anInterval`: the result keeps those page records with the real bytes, codes and object numbers, and the\ninspection (§W10.4) maps them into the real file. Phase W9 measures both (§W15.9)."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.797+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.797+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "W10. Seeing how a PDF is written (phase W5)"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "28b1a9ae-c292-144e-ad44-9ac4ed95ad61"
+	}
+}

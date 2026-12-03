@@ -1,0 +1,76 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.404+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.404+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "kzSzuUikIU+wcbJuhcP81w=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "A PDF is written as numbered objects: dictionaries, arrays, streams. Pages point to content streams, which hold postfix drawing operators\n(`q`, `cm`, `re`, `f`, `BT`, `Tf`, `Tj`, `Do`…), and to resources: fonts, images, forms and graphics states. At the end come the\ncross-reference table, which gives the byte offset of every object, and the trailer (§C2).\n\nThe user must be able to see, for any PDF that GtPdfw writes:\n- **before it is written**: the commands that will write it, at the level the author chose — a flow of chapters, headings and paragraphs,\n  or drawing commands on pages — each one explorable;\n- **while it is written**: execute the commands one by one in a player or in the debugger, and see after each one the page so far, the\n  operators and bytes the command wrote, the objects written and the graphics state;\n- **after it is written**: for every operator, the command that wrote it, and for every command, the block and the Lepiter snippet it came\n  from; and the written file, opened in the inspector of Part A, with the same chain.\n\nAnd the writer must scale: the whole Glamorous Toolkit Book (690 Lepiter pages, 12,074 snippets) is exported to one PDF without keeping\nit in memory (§W10.6).\n\nVerified facts this design rests on (measured in plain GT 1.1.725):\n- GT ships Source Sans Pro (12 faces) and Source Code Pro (14 faces) as TrueType files (`glyf` outlines, units per em 1000, fsType 0, OFL\n  licence), readable as bytes through `BrGlamorousFonts fontSpecifications` (`BrGlamorousFontSpecification>>familyName`, `weight`,\n  `isItalic`, `bytes`).\n- `ZLibWriteStream` writes zlib data (header `78 5E`, Adler-32), which `/FlateDecode` reads. `MD5 hashMessage:` is pure Smalltalk\n  (about 4 MB/s).\n- Bloc cannot export an element as vector PDF (`BlSpartaSkiaCanvasBuilder class>>pdf:extent:` is `shouldBeImplemented`), but it draws\n  every element through the abstract Sparta canvas protocol, so a canvas of our own can record an element's drawing as commands\n  (§W11.8); text elements reach it as glyph runs of the GT fonts, with the same glyph ids and advances as their files.\n- Lepiter's export framework (`Lepiter-Export`) builds snippet elements and settles them with a `BlScripter`; `GtPharoStyler`\n  highlights Pharo code headless (§W11).\n- `mutool draw` of one page costs about 175 ms, mostly process start: fine for checking, too slow for live stepping. Live previews are\n  drawn by GtPdfw itself (§W10.1); mutool is the independent check."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.397+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.397+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "W2. What the writer is for (short background)"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "cde34b13-8671-c14e-8fcb-1dd3b40c2eef"
+	}
+}

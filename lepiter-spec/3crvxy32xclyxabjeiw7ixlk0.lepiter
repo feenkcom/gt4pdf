@@ -1,0 +1,261 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.439+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.439+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "JdWgQy3MTUe+bqwx8/kqrQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W4.1 Values and objects\nAbstract `GtPdfwValue`; concrete: `GtPdfwNull` (`GtPdfwNull value`), `GtPdfwBoolean` (`GtPdfwBoolean true`, `false`), `GtPdfwInteger`,\n`GtPdfwReal`, `GtPdfwName`, `GtPdfwLiteralString`, `GtPdfwHexString`, `GtPdfwArray`, `GtPdfwDictionary`, `GtPdfwReference`. Also\n`GtPdfwStream` (a dictionary and its data; only ever the value of an indirect object) and `GtPdfwIndirectObject` (a reference and a\nvalue). Each value answers `pdfBytes` (a `ByteArray`) and writes itself with `writeOn: aGtPdfwByteSink`. Values are immutable except\n`GtPdfwArray` and `GtPdfwDictionary`, which are filled while an object is built; writing marks them written, and a later change raises\n`GtPdfwWriterError`."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.456+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.456+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "cLy0oQEM6Emrz3buA/VTIQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W4.2 Serialization rules (exact; the facts assert them byte for byte)\n1. **Integers**: decimal, `-` for negatives.\n2. **Reals** (`GtPdfwReal value: aNumber`): `n := (aNumber * 10000) rounded`, computed on the exact value (a `Float` is first converted\n   with `asTrueFraction`; NaN and infinities raise `GtPdfwWriterError`); `rounded` rounds half away from zero. If `n = 0`, write `0`.\n   Otherwise write `-` when `n < 0`, then `n abs // 10000`, and when `n abs \\\\ 10000 ~= 0`, `.` and that remainder as four digits\n   zero-padded on the left, with trailing zeros removed. Examples: `0.5` → `0.5`, `1/3` → `0.3333`, `2/3` → `0.6667`, `0.05` → `0.05`,\n   `-0.5` → `-0.5`, `-0.00004` → `0`, `-0.00005` → `-0.0001`, `12.0` → `12`, `-1.25` → `-1.25`. A decimal literal such as `0.00015` is a\n   `Float` slightly below the decimal value and gives `0.0001`; the layout therefore computes with integers and Fractions (§W8).\n3. **Names** (`GtPdfwName named: aString`): `/`, then the UTF-8 bytes of the string, every byte outside `16r21`–`16r7E` and every byte of\n   `#()<>[]{}/%` written `#` and two uppercase hex digits: `GtPdfwName named: 'A B'` → `/A#20B`. An empty name raises `GtPdfwWriterError`.\n4. **Literal strings**: `(`, the bytes with `\\` → `\\\\`, `(` → `\\(`, `)` → `\\)`, bytes below `16r20` and above `16r7E` → `\\` and three\n   octal digits, `)`. A destination name is the literal string of its UTF-8 bytes (everywhere it is written). A URI is the literal string\n   of its bytes after every character outside `16r21`–`16r7E` has been percent-encoded from its UTF-8 bytes.\n5. **Hex strings**: `<`, two uppercase hex digits per byte, `>`. Used for glyph codes (§W7.4) and `/ID`.\n6. **Text strings** (outline titles, information, §W5): `GtPdfwLiteralString textString: aString` — when every character is in\n   `16r20`–`16r7E`, those bytes; otherwise `FE FF` followed by UTF-16BE (surrogate pairs above `16rFFFF`).\n7. **Arrays**: `[`, elements separated by one space, `]`; empty `[]`. **Dictionaries**: `<<`, a space, the `/Key value` pairs separated\n   by one space, a space, `>>`; empty `<< >>`. Keys in insertion order; adding an existing key replaces its value in place. In readable\n   mode (§W4.4) a dictionary with more than 4 entries is written `<<` LF, one `/Key value` LF per entry, `>>`, without indentation; a\n   nested dictionary follows the same rule by its own entry count. Arrays always stay on one line.\n8. **References**: `N 0 R`. The generation is always 0.\n9. **Indirect objects**: `N 0 obj` LF, the value, LF, `endobj` LF.\n10. **Streams**: the dictionary, LF, `stream` LF, the data, LF, `endstream`. The dictionary holds the keys this document lists for it,\n    in that order, then `/Length` (the byte count of the written data, always a direct integer: a stream's data is complete before it is\n    written), then `/Filter /FlateDecode` when compressed (`/Filter /DCTDecode` for JPEG data). Examples here that show `/Length` or\n    `/Filter` elsewhere only list the keys.\n11. Line ends are LF everywhere.\n12. `null`, `true`, `false`."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.467+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.467+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "kA7kOa8m2UmQfhXc4v3h7Q=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W4.3 The file writer\n`GtPdfwFileWriter on: aGtPdfwByteSink mode: aWriteMode` writes one file:\n- **Header**: `%PDF-1.7` LF, then `%` and the bytes `16rE2 16rE3 16rCF 16rD3`, LF.\n- **Numbers**: `reserve` answers a `GtPdfwReference` with the next object number (1, 2, 3, …). `write: aValue as: aReference kind:\n  aString` writes the indirect object at the current offset and records the offset, the MD5 of the object's bytes (from the `N` of\n  `N 0 obj` to the LF after `endobj`, inclusive) and the kind (a short name: `Catalog`, `Pages`, `Page`, `Content`, `Font`, `CIDFont`,\n  `FontDescriptor`, `FontFile`, `ToUnicode`, `Image`, `SoftMask`, `Form`, `ExtGState`, `Annotation`, `Outlines`, `OutlineItem`,\n  `Names`, `Info`, `Resources`, `AnnotationArray`). Writing a number twice, or finishing with a reserved number not written, raises\n  `GtPdfwWriterError`.\n- **Finish** (`finishWithRoot: aReference info: aReferenceOrNoInfo`): `xref` LF, `0 <size>` LF, `0000000000 65535 f` and then one entry\n  per object in object-number order, `<offset, 10 digits> 00000 n`, each entry followed by a space and LF (20 bytes); then `trailer` LF,\n  the trailer dictionary, always on one line whatever the mode, `<< /Size <size> /Root <ref> /Info <ref> /ID [<id> <id>] >>` (no\n  `/Info` without an information dictionary) LF,\n  `startxref` LF, the offset of `xref` LF, `%%EOF` LF.\n- **`/ID`**: the MD5 of the concatenation of the per-object MD5s, in writing order, written twice as hex strings.\n- It keeps per object only its offset, its MD5 (16 bytes) and its kind; never the written bytes.\n\n`GtPdfwByteSink` (abstract): `GtPdfwMemorySink` (a `ByteArray` write stream, `contents`) and `GtPdfwFileSink` (`on: aFileReference`: a\nbinary write stream on `<name>.part`, renamed to the target name by `finish`, so a failed export never leaves a file under the real\nname). Both count the position."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.473+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.473+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "16daTsN8x0Sy53Y9xI7jig=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W4.4 Write modes\n`GtPdfwWriteMode` (abstract): `GtPdfwReadableMode` and `GtPdfwCompactMode`.\n- **Readable** (default of `pdfBytes`, `execution`, the player and the debugger): content streams uncompressed, each content command\n  preceded by its comment line (§W6.4), dictionaries by rule 7.\n- **Compact** (default of `writeTo:` and of Lepiter exports): content streams compressed, no comment lines, dictionaries on one line.\n- In both modes, font files, ToUnicode CMaps, raster image samples and soft masks are compressed; JPEG data is passed through. An\n  empty content stream is written empty (not compressed) in both modes.\n- Compression: the bytes `ZLibWriteStream` writes for the whole data at its default level."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.48+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.48+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "eD+TftNRpEuLbddwssMpkw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W4.5 Order of reserving and writing (streaming)\n1. Header. Reserve the catalog (object 1) and the page-tree root (object 2).\n2. When a page begins: reserve its page object, then its content stream.\n3. On first use in the document: reserve an image (then its soft mask, when it has one), a form, a graphics state, a font's five objects\n   (Type0, CIDFont, descriptor, font file, ToUnicode, in this order). A form's own images, graphics states and fonts are first used when\n   the form's commands run (§W5.5).\n4. When a page ends: reserve its link annotations in order; write its content stream; then every form, image (followed by its soft mask)\n   and graphics state first used on it, interleaved in first-use order; then its link annotations; then the page object. Then drop the\n   page's content bytes.\n5. At a deferred-pages command: for each of its pages in order, reserve the page object, its resource dictionary, its content stream and\n   its annotation array, in this order, and write the page object (§W5.10).\n6. At finish: the deferred pages' content (§W5.10: per page its content stream, the forms, images and graphics states first used on it,\n   its link annotations, its annotation array, its resource dictionary); then the fonts in first-use order, each in the order of item 3;\n   the page tree; the outline (reserve and write the outline dictionary, then its items in pre-order); the name tree (reserved and\n   written now); the information dictionary (reserved and written now); the catalog; xref and trailer."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.485+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.485+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "vC+9Ehd7e0aDzct+wvk2gA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W4.6 Bytes and files\n`pdfBytes` and `execution` use a `GtPdfwMemorySink`; `writeTo:` uses a `GtPdfwFileSink`."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.435+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.435+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "W4. Objects and the file writer (phase W1)"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "60390cf1-ff2a-b54f-a0a9-b54b40dfaa38"
+	}
+}

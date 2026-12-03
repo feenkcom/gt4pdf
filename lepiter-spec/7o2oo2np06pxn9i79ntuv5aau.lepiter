@@ -1,0 +1,335 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.127+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.127+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "0dlRkx2D6EikhUfLGCuVXw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### C0.1 Phases\nEach part is divided into phases, listed in its document. **Each phase is done by one agent, which stops and reports at the end of\nits phase** (§C0.8); the orchestrator then starts the next one (§C0.7). A phase agent may also start in the middle of a phase,\ncontinuing earlier work: then it reads the progress file and the decision log of its part (§C0.5, §C0.6) and the existing code first,\nand picks up at the first milestone not yet reached."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.13+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.13+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "aaPUncIyO02g4RYtYXGXqA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### C0.2 What is fixed and what you decide\nEach part's document lists what it fixes (formats, public classes, rules, facts, views, examples) and what it leaves to you. Record\nthe decisions you make in those areas, and your interpretations of unclear rules, in the decision log (§C0.5)."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.135+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.135+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "W3n1Khn3fkmBV4DlaSoFcQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### C0.3 When to stop and ask\nStop and ask the user, instead of choosing yourself, when:\n- a rule seems wrong, or contradicts another rule or a fact of your part's facts files or of the facts files of additional\n  instructions (§C0.4);\n- a format cannot express something you need;\n- you would need a public class your part does not name, a new external dependency, or a change outside the packages of your part;\n- the tools to run examples (§C4.2) are not available to you;\n- a fact does not hold and you cannot find the cause in your own code within a reasonable effort.\n\nNever \"fix\" a fact, a schema or a facts file to make your code pass.\n\n**Unattended runs.** When the kickoff message says the user is away, you cannot ask. Then, instead of stopping: record the question as\na `question` entry in the decision log with the option you take and why, mark it under \"Blocked / waiting\" in the progress file, and\ncontinue with the option that stays closest to the instructions — never changing the design, a format or a fact. If a question blocks\neverything that remains, finish what you can and report. The user reviews those entries afterwards."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.155+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.155+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "mhzSZlGDgUWTuo/RXmXnXg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### C0.4 Files\nEach part's document lists its files in `spec/`, which are normative where it says so. `COMMON.md`, `INSTRUCTIONS.md` and `WRITER.md` are\nexported from the Lepiter database \"gt4pdf Spec\" (one page exports all three); the other files of `spec/` are kept as files. Do not\nmodify anything in `spec/` except what your part's document allows explicitly. Each part has its own **implementation folder**, named in its document unless the message that\nhands you the instructions names another one; it holds that part's decision log and progress file. Write them with your file tools\n(Write/Edit), not through the image.\n\n**Additional instructions.** The message that hands you the instructions may name an additional instructions file for the image you\nwork in. Read it right after your part's document. It may add rules of the image, a package that extends your part, more facts and\nmore examples; it changes a rule only where it says so explicitly. Without such a file, the instructions are complete."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.164+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.164+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "qfXqJ83FT02i/6ef3aZJEA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### C0.5 Decision log\nMaintain `DECISIONS.md` in your part's implementation folder. It records the important decisions of the implementation so that the\nuser can refine the instructions for later runs. It is read by people and by the next agent, so keep entries short and factual.\n\n**File rules**\n- Create the file (and the folder) if it does not exist.\n- Append only: never delete or rewrite earlier entries, also not those of earlier runs. If a decision replaces an earlier one, add a new\n  entry that says `Supersedes D-007` (or `W-007`) and why.\n- Each phase agent starts its work with a heading `# Run <date> — phase <N>`. Entry numbers continue across phases, agents and runs,\n  with the prefix of the part: `D-001`, … in Part A, `W-001`, … in Part B.\n\n**When**: write the entry when you make the decision, before or together with the code that depends on it — not only at the end of the\nphase. Before the phase report, check that every decision of the phase is logged.\n\n**What to log** (always):\n1. **Interpretation** — a rule you found unclear, or that could reasonably be read another way, and how you read it.\n2. **Choice** — a decision in an area left to you that shapes more than one method: a private helper class, a data representation,\n   an algorithm, a performance trade-off, how a view is organised.\n3. **Question** — every §C0.3 stop: your question, the user's answer, and what you did. (The log does not replace §C0.3: a deviation\n   from the instructions still needs the user's answer first.)\n4. **Discovery** — something about the environment that the instructions do not say or get wrong: an image API that behaves\n   differently, a tool behaviour, a PDF case no rule covers, a fact that only held after unexpected work.\n5. **Deviation** — anything the user allowed you to do differently from the instructions.\n\nDo not log method names, routine refactorings, or decisions the instructions already make.\n\n**Entry format** (Markdown, exactly these fields; omit a field only where marked optional):\n```\n## W-012 — Font codes assigned per (glyph, text) pair\n- Phase: W3 · Date: 2026-12-10 · Kind: interpretation | choice | question | discovery | deviation\n- Sections: §W7.4; EXPECTED-FACTS W3\n- Context: what made a decision necessary (1–3 sentences).\n- Decision: what you did.\n- Alternatives: what else was possible and why you did not take it. (optional for discoveries)\n- Evidence: the example, fact or Class>>method that shows it. (optional)\n- Suggested change to the instructions: concrete wording to add or change, or \"none\".\n```"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.169+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.169+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "vR64AX2d302o4akIlNjH/A=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### C0.6 Progress file\nMaintain `PROGRESS.md` in your part's implementation folder: a brief status that the user can read at any time. Update it **after\nevery milestone** of your part's milestone table (and when you stop to ask, §C0.3).\n\n**Format** (Markdown, keep the whole file short — a status, not a diary):\n```\n# <part prefix> progress\n\n## Current status            ← replace this section on every update\n- Updated: 2026-12-10 14:20 · Phase W3 · Last milestone: W3.3 Glyph runs and text commands\n- Examples: GtPdfwFontExamples 14/14 passed; GtPdfwTextExamples not started\n- Next: W3.4 Font resources, codes and subsets\n- Blocked / waiting for the user: none (or the open question, with its decision-log number)\n\n## Milestones                ← append one line per milestone reached, never edit earlier lines\n- 2026-12-10 11:05 · W3.1 TrueType reading — 6 classes; GtPdfwFontExamples 9/9\n```\nIf a milestone cannot be reached as described (e.g. examples still fail), record it as reached only when it is; otherwise put the\nreason under \"Blocked / waiting\" in the current status."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.178+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.178+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "r1yZqfXv1UK1eWYDcwG1+Q=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### C0.7 Agents\nThe Claude instance that the user hands the instructions to is the **orchestrator**. It implements nothing itself: it runs the phases\nof one part in order, each in one new subagent, the **phase agent**.\n- **Before a phase**, the orchestrator reads the part's `PROGRESS.md`. It skips a phase whose phase-report milestone is recorded, and\n  starts the agent of the first phase that is not complete; that agent continues where the earlier work stopped (§C0.1).\n- **The prompt of a phase agent** says which part and phase to implement and gives: the paths of `COMMON.md`, of the part's document,\n  of the `spec/` folder and of the implementation folder; the additional instructions file, if any (§C0.4); that the user approved the\n  design (§C1, Approval) and whether the user is away (§C0.3); and the phase reports of the earlier phases (§C0.8), as their agents gave\n  them. It tells the agent to read `COMMON.md` and its part's document completely before it starts. It does not repeat, summarise or\n  change the rules.\n- **A phase agent** implements its phase only. While it runs, it alone changes the image, the decision log and the progress file: the\n  orchestrator never runs two phase agents at the same time. A phase agent may start subagents of its own for read-only work (exploring\n  the image, reading reference scripts, checking a fact); they compile nothing, run no examples and write no files.\n- **After a phase report**, the orchestrator checks it against `PROGRESS.md` and continues with the next phase without asking, unless the\n  report has an open question that needs the user's answer (§C0.3), examples of this or an earlier phase fail (§C0.8 says which), the\n  report lists a deviation from the instructions, or the phase-report milestone is not recorded. Then it stops and reports to the user:\n  the phase report and what it is waiting for. In an unattended run the recorded `question` entries do not stop it; it lists them at\n  the end.\n- **A correction** to a phase that has reported is made by a new agent for that phase, with the problem in its prompt. The orchestrator\n  sends no further messages to a phase agent that has finished.\n- **The final message** of the orchestrator, after the last phase or when it stops: one line per phase (the milestones reached and the\n  example counts), the open questions, and the decision-log entries that suggest a change to the instructions."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.184+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.184+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "NjGBtZ8Xw06sTYUMplEQwA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### C0.8 Phase report (when you stop)\nList: classes created (public and private helpers), the result of running all examples of your part — for Part B also those of\nPart A, which it uses as its oracle — (passed/failed, failing examples with reasons), any deviation from the instructions and why, and open questions. Then list the decision-log entries added in\nthis phase (number and title), and separately those with a suggested change to the instructions. Update `PROGRESS.md` with the\nphase-report milestone before you send the report. Do not start the next phase: the orchestrator does (§C0.7). The report goes in your\nfinal message, which is what the orchestrator receives; keep it to about 40 lines."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.124+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.124+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "C0. How to work"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "660a7fe3-017e-1b4b-a74b-1f3cdac18881"
+	}
+}

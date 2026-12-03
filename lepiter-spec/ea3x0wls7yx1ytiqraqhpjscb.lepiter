@@ -1,0 +1,76 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.222+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.222+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "2MLqZS4Je0a2L+hn+iGHbQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "Every model object must be inspectable in detail. Rules for all views:\n- list items open (spawn) the model object they show;\n- views never fail on null objects: they show an empty or explanatory view instead;\n- **when an object should show a view of another object, use a `forward` view**. This is the only allowed way: never duplicate the\n  other object's view code, and never call the other object's view method directly (e.g. `^(range gtSourceFor: aView) priority: 20` is\n  not allowed) — a direct call loses the information that one view was created from another object's view. `forward` views are filled\n  asynchronously and cost about 1 s each in the view tester; that is acceptable because views are tested selectively (§C4.3);\n- every view declares the question it answers with `question:` (`GtPhlowView>>question:`): one short, concrete question about the\n  inspected object, e.g. `question: 'Which objects does this PDF contain?'`; agents read it to know what the view is for. A `forward`\n  view states the question its target view answers for this object. `question:` answers the question, not the view: in a cascade,\n  send it right after `title:`, and a view built by a helper is `^(… ) question: '…'; yourself`;\n- each part's document lists the views every class must have; add more only if useful."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.217+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.217+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "C3. Views"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "3bd3cc69-11e9-6b49-9a89-7ce1c24938f1"
+	}
+}

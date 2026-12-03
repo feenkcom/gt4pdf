@@ -1,0 +1,150 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.231+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.231+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "oHnfBgaJVEmzc9tGK/fcaw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### C4.1 Classes and style\n- Examples are in the examples package of their part; example classes (those with `<gtExample>` methods) subclass `Object`, helper\n  classes of the examples package what their role needs; examples are instance methods with the `<gtExample>` pragma, in protocol\n  `examples`.\n- Every example **answers the object it built**, so it can be used in documentation and opened in the inspector. Assert facts with\n  `self assert:` and `self assert: actual equals: expected`; compare floating-point values with a tolerance of 0.001.\n- Build examples on each other: an example that needs an object another example builds calls that example.\n- Name examples after what they show (e.g. `f2Document`, `helloWorldScript`, `shapesPageRecords`).\n- An example that needs mutool asserts nothing about mutool's results when the mutool executable does not exist, and says so in what\n  it answers."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.236+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.236+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "S4R3B8V6UU2U9awTteLjag=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### C4.2 Running them\nRun examples **whenever you want, as often as you want** — while developing, not only at the end — with the MCP tools\n`exampleMethodRun` (one example) and `examplesInClassesRun` (all examples of the given classes), or as the additional instructions\n(§C0.4) say for the image you work in. Every MCP call must finish well under 40 s: split slow example classes and run slow examples one by one."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.241+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.241+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "NXePyz2NzkGfbMexDttP1w=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### C4.3 View examples are selective\nEvery view must be created as the part's document says, and **every `<gtView>` method must be exercised**, but not on every object.\n`assertObjectPhlowViewsFor:` costs a noticeable time per object, so choose few:\n1. the main objects of the part on every fixture or case the part names for them;\n2. **one representative per class** that defines a `<gtView>` method, with real content; a second one only where a view behaves\n   differently;\n3. **null objects**: for each class whose views can meet a null object, one instance in that state;\n4. a **coverage guard** per part (`viewClassesCovered`): it collects the part's classes that define `<gtView>` methods and asserts that\n   each is represented in 2.; it answers the list of classes with the object used for each.\n\nGroup the checked objects into examples that each run well under 40 s (about 12 objects per example)."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.228+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.228+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "C4. Examples"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "ae2ed5d7-3fdd-0748-a1bc-435111488bb3"
+	}
+}

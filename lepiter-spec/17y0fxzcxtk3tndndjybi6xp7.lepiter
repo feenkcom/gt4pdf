@@ -29,7 +29,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T15:24:06.619+01:00"
+						"dateAndTimeString" : "2026-12-03T20:58:02.709+01:00"
 					}
 				},
 				"uid" : {
@@ -39,7 +39,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "# GtPdfi — instructions for the implementing agent\n\nYou will build **GtPdfi**, a Glamorous Toolkit tool that inspects any PDF at the level of its file format and diffs two PDFs.\nThese instructions are the specification. They were written after a working prototype: every rule below was checked\nagainst a generated corpus and 26 hand-made fixture PDFs. Follow them literally. Where they leave something open, they say so."
+				"string" : "# GtPdfi — instructions for the implementing agent\n\nYou will build **GtPdfi**, a Glamorous Toolkit tool that inspects any PDF at the level of its file format and diffs two PDFs.\nThese instructions are the specification. They were written after a working prototype: every rule below was checked\nagainst a generated corpus and 26 hand-made fixture PDFs. Follow them literally. Where they leave something open, they say so.\n\nThis document is Part A of the gt4pdf specification. Read `spec/COMMON.md` first: it holds the rules that Part A and Part B share, in the sections §C0–§C6 that this document refers to. Part B, the PDF writer, is specified in `spec/WRITER.md`; Part A does not depend on it."
 			},
 			{
 				"__type" : "textSnippet",

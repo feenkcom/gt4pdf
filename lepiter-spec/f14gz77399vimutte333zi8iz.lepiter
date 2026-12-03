@@ -1,0 +1,76 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.3+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.3+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "NtZ+b71cpUWX4ZSva5kfzw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "A part says in its document when it is validated in a fresh plain Glamorous Toolkit image downloaded from the GT website, with nothing\nelse loaded (Part B: §W0.3; Part A was validated this way after its last phase). Copy the repository folder **including its `.git`\nfolder** (a copy, not a `git clone`: files saved but not committed must come along) to `pharo-local/iceberg/feenkcom/gt4pdf` next to the\nimage (where the fixtures are expected), make it known to Iceberg, and load it **from the files on disk**:\n\n```pharo\n| folder |\nfolder := FileLocator imageDirectory / 'pharo-local' / 'iceberg' / 'feenkcom' / 'gt4pdf'.\n(IceRepositoryCreator new location: folder; createRepository) register.\nMetacello new\n\tbaseline: 'Gt4PDF';\n\trepository: 'tonel://' , (folder / 'src') fullName;\n\tload.\nBaselineOfGt4PDF loadLepiter\n```\n\n(A `gitlocal://` load would read the committed versions, not the files on disk. Check these selectors in the plain image first and log\nwhat you used; check before loading that `Smalltalk globals includesKey: #BaselineOfGt4PDF` is false.) Then run every example of the part and of the parts it uses,\nonce with mutool where GT ships it (`libraries-extra/mutool-<version>/`) and once without (rename the folder). Scripts for the headless command line (`GlamorousToolkit-cli`, `st script.st`) end with\n`Smalltalk snapshot: false andQuit: true` and write their results to a file; never redirect the image's standard output (the image\nhangs when stdout is not writable)."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.296+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.296+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "C6. Validation in a plain image"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "abda27ab-9935-5f45-b172-91a17e3fe5fd"
+	}
+}

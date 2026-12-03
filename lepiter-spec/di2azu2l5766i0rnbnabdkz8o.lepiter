@@ -1,0 +1,76 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.2+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T20:56:29.2+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "J9nVa3ZkzkixsetbmO8AFw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "These rules are complete for both parts: apply no other coding conventions, unless additional instructions (§C0.4) add them\nexplicitly. A part adds its own rules and intended exceptions in its §1 / §W1.\n\n**Coding conventions**:\n- no `instVarNamed:`, no `respondsTo:`, no `isKindOf:`/`class =` checks to choose behaviour — use polymorphism;\n- variants are classes, not symbols or strings — except values that are PDF data (an operator token, a name, a font name, a marker name);\n- no `perform:` with a stored selector and no stored block to choose behaviour (Pluggable Selector / Pluggable Block): use\n  polymorphism. A part names the only boundaries where `perform:` is allowed;\n- absent concepts are null objects, never `nil`;\n- class-side factory methods with private `set…` initializers; eager initialization (no lazy initialization in accessors);\n- temporaries in the innermost scope; `^cond ifTrue: [a] ifFalse: [b]` as one expression;\n- **comments**: allowed only to state intent (why something is done, which PDF rule it implements, e.g.\n  `\"PDF 32000-1 §7.5.4: xref rows are 20 bytes\"`). Never write comments that paraphrase what the code does. Keep them short and rare;\n  every class has a class comment of one to three sentences saying what it is for;\n- classes subclass `Object`, or the GT or Pharo class their role needs (`Error` for an error, a Bloc element for an element, a Sparta\n  class for a canvas); an abstract class needs no special prefix, and a concrete class may have subclasses;\n- files through `FileReference` and `FileLocator`; JSON through `STONJSON`; the `{}` brace array syntax is allowed;\n- `printString`, `gtDisplayString` and `printOn:` may be used anywhere to display values (view labels, descriptions, messages); never\n  parse their output, and never write them into a PDF;\n- the packages of both parts use only classes and methods of plain GT and Pharo (and their own); nothing in them names or depends on a\n  particular organisation, customer or person. Where an order of strings is a fact, compare by code point explicitly; do not rely on\n  the default string comparison, which an image may change.\n\n**Tools**: use the image's MCP tools directly (no HTTP); batch reads and compiles; never compile code through `smalltalkCodeEvaluation`.\nCreate classes with the image's class-creation tool, in the package of your part, with all their instance variables when you can: the\nfirst instance-variable change of an existing class can be slow. `smalltalkCodeEvaluation` may be used for read-only diagnostics\n(inspecting objects your code built, trying a snippet) — never to compile, and never to create or delete files outside\n`FileLocator temp / '<part folder>'` (`gtpdfi`, `gtpdfw`) — except in documentation phases, where evaluations create, register and fill\nthe documentation database through the Lepiter API (§C5), and except what your part's document allows explicitly. The only files you\nwrite outside the image and that temporary directory are your part's decision log, progress file and the files your part's document\nallows.\n\n**Agents**: start subagents only as §C0.7 says. Everything a phase agent needs is in the instructions, the spec files, the image and\nthe reports of the earlier phases. When §C0.3 says stop and ask, stop and ask, also where other guidance tells you to keep trying\nwithout asking. The decision log, the progress file and the phase reports are the only records the agents write, and in a\ndocumentation phase the documentation database.\n\n**Approval**: the user approves the design in the message that hands you the instructions; that approval covers compiling code that\nimplements it, running the examples and, in a documentation phase, creating, registering and filling the documentation database. The\norchestrator passes this approval on to every phase agent. If the user's message does not give it, ask before compiling.\n\n**Examples instead of tests**: both parts are verified with **GT examples** (`<gtExample>` methods), not SUnit tests (§C4)."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.191+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-03T20:56:29.191+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "C1. Rules for this work"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "688826a5-5572-d348-96eb-e85819af0fe4"
+	}
+}

@@ -177,7 +177,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T22:04:51.383+01:00"
+						"dateAndTimeString" : "2026-12-03T20:56:30.236+01:00"
 					}
 				},
 				"uid" : {
@@ -187,7 +187,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### 12.5 Phase report (when you stop)\n(This section applies to every phase, including phases 5–7 below.)\nList: classes created (public and private helpers), the result of `examplesInClassesRun` on all `GtPdfi*Examples` classes (passed/failed,\nfailing examples with reasons), any deviation from this document and why, and open questions. Then list the decision-log entries\nadded in this phase (number and title), and separately those with a suggested change to the instructions. Update `PROGRESS.md` with\nthe phase-report milestone before you send the report. Do not start the next phase: the orchestrator does (§0.7). The report goes in\nyour final message, which is what the orchestrator receives."
+				"string" : "### 12.5 Phase report (when you stop)\n§C0.8 applies, for every phase, including phases 5–7 below; the examples it reports are those of all `GtPdfi*Examples` classes."
 			},
 			{
 				"__type" : "textSnippet",

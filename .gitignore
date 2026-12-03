@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 lepiter-gt4pdf/*.bak
 lepiter-spec/*.bak
+spec/writer/check/out/
