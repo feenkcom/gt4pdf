@@ -66,7 +66,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T22:49:49.421+01:00"
+						"dateAndTimeString" : "2026-12-06T19:22:05.443+01:00"
 					}
 				},
 				"uid" : {
@@ -76,7 +76,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Both runs\n- **A Glamorous Toolkit image**, a recent download. It brings mutool in its `libraries-extra` folder; check that the folder has `mutool-<version>/mutool(.exe)`. Run that mutool without arguments: its first line gives the real version, which can differ from the folder name and between platforms. These instructions were checked with mutool 1.25.0 and 1.28.6 (§4.3 item 15).\n- **Its MCP server.** In a playground of the image evaluate `GtLOnDemandMcpServer uniqueInstanceOnPort: 9081`. Use another port if 9081 is taken, and evaluate it again after restarting the image.\n- **Claude Code connected to it.** In the folder where you start Claude Code, put a `.mcp.json` with `{\"mcpServers\": {\"gt\": {\"type\": \"http\", \"url\": \"http://localhost:9081\"}}}`. Check with `/mcp` that the server `gt` is connected and lists tools such as `smalltalkCodeEvaluation` and `exampleMethodRun`. Its name (`gt`) is the `<server name>` of the prompts.\n- **Time.** A run takes hours and many agents. Say in the prompt whether you are away: an unattended run records its questions and goes on."
+				"string" : "## Both runs\n- **A Glamorous Toolkit image**, a recent download. It brings mutool in its `libraries-extra` folder; check that the folder has `mutool-<version>/mutool(.exe)`. Run that mutool without arguments: its first line gives the real version, which can differ from the folder name and between platforms. These instructions were checked with mutool 1.25.0 and 1.28.6 (§4.3 item 15).\n- **Its MCP server.** In a playground of the image evaluate `GtLOnDemandMcpServer uniqueInstanceOnPort: 9081`. Use another port if 9081 is taken, and evaluate it again after restarting the image.\n- **An agent connected to it.** Any coding agent that can use an MCP server over HTTP and start subagents (one per phase, §C0.7). Add the server to the agent's MCP configuration with the URL `http://localhost:9081` and a name, for example `gt`, and check that the agent lists its tools, such as `smalltalkCodeEvaluation` and `exampleMethodRun`. That name is the `<server name>` of the prompts.\n- **Time.** A run takes hours and many agents. Say in the prompt whether you are away: an unattended run records its questions and goes on."
 			},
 			{
 				"__type" : "textSnippet",
@@ -140,7 +140,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T22:07:21.706+01:00"
+						"dateAndTimeString" : "2026-12-06T19:22:05.453+01:00"
 					}
 				},
 				"uid" : {
@@ -150,7 +150,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Planning from scratch\n- **Nothing from this repository.** Copy the prompt of [[Planning prompt]] beforehand; the run does not need anything else.\n- **A working folder**, empty, for example a new git repository. The plan (`PLAN.md`) and every script and PDF the agent makes go there. Start Claude Code in it, with the `.mcp.json` above.\n- **Python 3** on the `PATH`, for the scripts that generate fixtures and documents.\n- **Samples, optional**: a folder of PDFs whose differences matter to you, ideally pairs of an expected and an actual document. Keep it outside the working folder. The agent only analyses it: it neither copies the files nor quotes them.\n- **The prompt** of [[Planning prompt]], with the server name, the working folder and the sample folder (or `none`).\n- **Afterwards**: review `PLAN.md` and its open questions. The detailed instructions are written from it in the next step."
+				"string" : "## Planning from scratch\n- **Nothing from this repository.** Copy the prompt of [[Planning prompt]] beforehand; the run does not need anything else.\n- **A working folder**, empty, for example a new git repository. The plan (`PLAN.md`) and every script and PDF the agent makes go there. Start the agent in it, connected to the MCP server as above.\n- **Python 3** on the `PATH`, for the scripts that generate fixtures and documents.\n- **Samples, optional**: a folder of PDFs whose differences matter to you, ideally pairs of an expected and an actual document. Keep it outside the working folder. The agent only analyses it: it neither copies the files nor quotes them.\n- **The prompt** of [[Planning prompt]], with the server name, the working folder and the sample folder (or `none`).\n- **Afterwards**: review `PLAN.md` and its open questions. The detailed instructions are written from it in the next step."
 			},
 			{
 				"__type" : "textSnippet",
@@ -177,7 +177,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:58:03.134+01:00"
+						"dateAndTimeString" : "2026-12-06T19:22:05.464+01:00"
 					}
 				},
 				"uid" : {
@@ -187,7 +187,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Generating GtPdfw (Part B) from the instructions\n- **An image with GtPdfi loaded**: Part B uses Part A as its oracle. Load the project with Metacello (`BaselineOfGt4PDF`), from the repository cloned at `<image directory>/pharo-local/iceberg/feenkcom/gt4pdf`, the folder that `GtPdfiFixtures` expects.\n- **Its MCP server and Claude Code**, as for both runs above.\n- **A work folder** outside the repository, for the plain-GT checks (§W0.3, §C6): it holds a fresh GT download and the throw-away copies, scripts and logs of the phases.\n- **The implementation folder** (`implementation-writer/` in the repository by default).\n- **The prompt** of the Part B section of [[Agent prompts]], with the repository path, the server name, the two folders, and whether you are away.\n- **Afterwards**: the phases save the packages into `src/` without committing; review them, then commit the packages, `spec/writer/` and the implementation folder, and in phase W10 the Lepiter folder."
+				"string" : "## Generating GtPdfw (Part B) from the instructions\n- **An image with GtPdfi loaded**: Part B uses Part A as its oracle. Load the project with Metacello (`BaselineOfGt4PDF`), from the repository cloned at `<image directory>/pharo-local/iceberg/feenkcom/gt4pdf`, the folder that `GtPdfiFixtures` expects.\n- **Its MCP server and an agent connected to it**, as for both runs above.\n- **A work folder** outside the repository, for the plain-GT checks (§W0.3, §C6): it holds a fresh GT download and the throw-away copies, scripts and logs of the phases.\n- **The implementation folder** (`implementation-writer/` in the repository by default).\n- **The prompt** of the Part B section of [[Agent prompts]], with the repository path, the server name, the two folders, and whether you are away.\n- **Afterwards**: the phases save the packages into `src/` without committing; review them, then commit the packages, `spec/writer/` and the implementation folder, and in phase W10 the Lepiter folder."
 			}
 		]
 	},

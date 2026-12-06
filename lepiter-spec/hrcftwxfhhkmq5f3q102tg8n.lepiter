@@ -66,7 +66,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:58:03.078+01:00"
+						"dateAndTimeString" : "2026-12-06T19:22:05.487+01:00"
 					}
 				},
 				"uid" : {
@@ -76,7 +76,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Generating GtPdfi from the instructions\nThe prompt to paste into Claude Code to run the whole generation, phases 1 to 7, with one agent per phase. See [[Preparing a run]] first.\n\n```\nYou are the orchestrator of the GtPdfi implementation.\n- Read <repository>/spec/COMMON.md and <repository>/spec/INSTRUCTIONS.md completely, then run the phases 1 to 7 of INSTRUCTIONS.md as COMMON.md section C0.7 describes: one new subagent per\n  phase, in order, each started when the previous one has reported. Implement nothing yourself, and keep your own work small: read\n  PROGRESS.md and the phase reports, not the image or the code.\n- The Glamorous Toolkit image is reached through the MCP tools of the server \"<server name>\". Tell every phase agent to use those\n  tools directly.\n- The implementation folder (INSTRUCTIONS.md section 0.4) is <repository>/implementation. <Additional instructions: <file>; pass them on (C0.4).>\n- Approval: I approve the design of these instructions as written, for every phase. That covers compiling code that implements\n  it, running the GtPdfi examples whenever needed and, in phase 6, creating, registering and filling the documentation database.\n  Pass this approval on to every phase agent.\n- <I am away: run unattended, as section C0.3 describes.> or <I am here: stop and ask as sections C0.3 and C0.7 describe.>\n- Give each phase agent the prompt of section C0.7, with the reports of the earlier phases. Your final message is the one C0.7 describes.\n```"
+				"string" : "## Generating GtPdfi from the instructions\nThe prompt to give the orchestrating agent to run the whole generation, phases 1 to 7, with one agent per phase. See [[Preparing a run]] first.\n\n```\nYou are the orchestrator of the GtPdfi implementation.\n- Read <repository>/spec/COMMON.md and <repository>/spec/INSTRUCTIONS.md completely, then run the phases 1 to 7 of INSTRUCTIONS.md as COMMON.md section C0.7 describes: one new subagent per\n  phase, in order, each started when the previous one has reported. Implement nothing yourself, and keep your own work small: read\n  PROGRESS.md and the phase reports, not the image or the code.\n- The Glamorous Toolkit image is reached through the MCP tools of the server \"<server name>\". Tell every phase agent to use those\n  tools directly.\n- The implementation folder (INSTRUCTIONS.md section 0.4) is <repository>/implementation. <Additional instructions: <file>; pass them on (C0.4).>\n- Approval: I approve the design of these instructions as written, for every phase. That covers compiling code that implements\n  it, running the GtPdfi examples whenever needed and, in phase 6, creating, registering and filling the documentation database.\n  Pass this approval on to every phase agent.\n- <I am away: run unattended, as section C0.3 describes.> or <I am here: stop and ask as sections C0.3 and C0.7 describe.>\n- Give each phase agent the prompt of section C0.7, with the reports of the earlier phases. Your final message is the one C0.7 describes.\n```"
 			},
 			{
 				"__type" : "textSnippet",
@@ -214,7 +214,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:58:03.112+01:00"
+						"dateAndTimeString" : "2026-12-06T19:22:05.495+01:00"
 					}
 				},
 				"uid" : {
@@ -224,7 +224,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Generating GtPdfw from the instructions\nThe prompt to paste into Claude Code to run the whole generation of Part B, phases W1 to W10, with one agent per phase. See [[Preparing a run]] first.\n\n```\nYou are the orchestrator of the GtPdfw implementation (Part B of gt4pdf).\n- Read <repository>/spec/COMMON.md and <repository>/spec/WRITER.md completely, then run the phases W1 to W10 of WRITER.md as\n  COMMON.md section C0.7 describes: one new subagent per phase, in order, each started when the previous one has reported. Implement\n  nothing yourself, and keep your own work small: read PROGRESS.md and the phase reports, not the image or the code.\n- The Glamorous Toolkit image is reached through the MCP tools of the server \"<server name>\". Tell every phase agent to use those\n  tools directly.\n- The implementation folder (WRITER.md section W0.3) is <folder>; the work folder (W0.3) is <work folder>. <Additional instructions:\n  <file>; pass them on (C0.4).>\n- Approval: I approve the design of these instructions as written, for every phase. That covers compiling code that implements it,\n  running the GtPdfw and GtPdfi examples whenever needed, saving the packages into src/ without committing and the plain-GT checks in\n  the work folder (W0.3), and, in phase W10, adding pages to the documentation database. Pass this approval on to every phase agent.\n- <I am away: run unattended, as section C0.3 describes.> or <I am here: stop and ask as sections C0.3 and C0.7 describe.>\n- Give each phase agent the prompt of section C0.7, with the reports of the earlier phases. Your final message is the one C0.7 describes.\n```"
+				"string" : "## Generating GtPdfw from the instructions\nThe prompt to give the orchestrating agent to run the whole generation of Part B, phases W1 to W10, with one agent per phase. See [[Preparing a run]] first.\n\n```\nYou are the orchestrator of the GtPdfw implementation (Part B of gt4pdf).\n- Read <repository>/spec/COMMON.md and <repository>/spec/WRITER.md completely, then run the phases W1 to W10 of WRITER.md as\n  COMMON.md section C0.7 describes: one new subagent per phase, in order, each started when the previous one has reported. Implement\n  nothing yourself, and keep your own work small: read PROGRESS.md and the phase reports, not the image or the code.\n- The Glamorous Toolkit image is reached through the MCP tools of the server \"<server name>\". Tell every phase agent to use those\n  tools directly.\n- The implementation folder (WRITER.md section W0.3) is <folder>; the work folder (W0.3) is <work folder>. <Additional instructions:\n  <file>; pass them on (C0.4).>\n- Approval: I approve the design of these instructions as written, for every phase. That covers compiling code that implements it,\n  running the GtPdfw and GtPdfi examples whenever needed, saving the packages into src/ without committing and the plain-GT checks in\n  the work folder (W0.3), and, in phase W10, adding pages to the documentation database. Pass this approval on to every phase agent.\n- <I am away: run unattended, as section C0.3 describes.> or <I am here: stop and ask as sections C0.3 and C0.7 describe.>\n- Give each phase agent the prompt of section C0.7, with the reports of the earlier phases. Your final message is the one C0.7 describes.\n```"
 			},
 			{
 				"__type" : "textSnippet",

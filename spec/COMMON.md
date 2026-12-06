@@ -111,7 +111,7 @@ If a milestone cannot be reached as described (e.g. examples still fail), record
 reason under "Blocked / waiting" in the current status.
 
 ### C0.7 Agents
-The Claude instance that the user hands the instructions to is the **orchestrator**. It implements nothing itself: it runs the phases
+The agent that the user hands the instructions to is the **orchestrator**. It implements nothing itself: it runs the phases
 of one part in order, each in one new subagent, the **phase agent**.
 - **Before a phase**, the orchestrator reads the part's `PROGRESS.md`. It skips a phase whose phase-report milestone is recorded, and
   starts the agent of the first phase that is not complete; that agent continues where the earlier work stopped (§C0.1).

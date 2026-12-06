@@ -29,7 +29,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-02T22:07:21.192+01:00"
+						"dateAndTimeString" : "2026-12-06T19:22:05.426+01:00"
 					}
 				},
 				"uid" : {
@@ -39,7 +39,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "The prompt to plan a PDF inspector and differ from scratch, without these instructions and without this repository. It gives the goal in general terms and asks for a plan, the first step towards detailed instructions like the ones in [[Instructions]]. It runs in Claude Code against a plain Glamorous Toolkit image. See [[Preparing a run]] for what to set up, and copy the prompt before you start: the planning run needs nothing else from this repository."
+				"string" : "The prompt to plan a PDF inspector and differ from scratch, without these instructions and without this repository. It gives the goal in general terms and asks for a plan, the first step towards detailed instructions like the ones in [[Instructions]]. It runs in a coding agent connected to a plain Glamorous Toolkit image through its MCP server. See [[Preparing a run]] for what to set up, and copy the prompt before you start: the planning run needs nothing else from this repository."
 			},
 			{
 				"__type" : "textSnippet",
