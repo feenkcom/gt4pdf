@@ -1,0 +1,63 @@
+"
+I am a PDF real number. I keep the exact value rounded to ten-thousandths, so that the same number always writes the same bytes, whatever its Pharo class.
+"
+Class {
+	#name : 'GtPdfwReal',
+	#superclass : 'GtPdfwValue',
+	#instVars : [
+		'number',
+		'units'
+	],
+	#category : 'GtPdfw-Model',
+	#package : 'GtPdfw-Model'
+}
+
+{ #category : 'private' }
+GtPdfwReal class >> unitsOf: aNumber [
+	"WRITER.md §W4.2 rule 2: ten-thousandths of the exact value, rounded half away from zero"
+	(aNumber isNaN or: [aNumber isInfinite])
+		ifTrue: 
+			[GtPdfwWriterError
+				signal: 'A real must be finite, not ' , aNumber printString].
+	^(aNumber asFraction * 10000) rounded
+]
+
+{ #category : 'instance creation' }
+GtPdfwReal class >> value: aNumber [
+	^self new setNumber: aNumber units: (self unitsOf: aNumber)
+]
+
+{ #category : 'private' }
+GtPdfwReal >> fractionDigitsOf: anInteger [
+	| digits |
+	digits := anInteger printPaddedWith: $0 to: 4.
+	^digits first: (digits findLast: [:each | each ~= $0])
+]
+
+{ #category : 'accessing' }
+GtPdfwReal >> number [
+	^number
+]
+
+{ #category : 'initialization' }
+GtPdfwReal >> setNumber: aNumber units: anInteger [
+	number := aNumber.
+	units := anInteger
+]
+
+{ #category : 'accessing' }
+GtPdfwReal >> units [
+	^units
+]
+
+{ #category : 'writing' }
+GtPdfwReal >> writeOn: aByteSink [
+	| magnitude remainder |
+	units = 0 ifTrue: [^aByteSink nextPutAscii: '0'].
+	units < 0 ifTrue: [aByteSink nextPutAscii: '-'].
+	magnitude := units abs.
+	aByteSink nextPutAscii: (magnitude // 10000) printString.
+	remainder := magnitude \\ 10000.
+	remainder = 0
+		ifFalse: [aByteSink nextPutAscii: '.' , (self fractionDigitsOf: remainder)]
+]

@@ -1,0 +1,411 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:56.048+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:56.048+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "gkub2zZzP0iSg7IE/y6WIg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## The page builder\n{{gtMethod:GtPdfwScript>>#page:do:|label=#selector}} hands a {{gtClass:GtPdfwPageBuilder}} to its block. The builder holds the current fill and stroke colours, line style and font, and each drawing message creates a command with that state. A nested builder for a group starts from its parent's state, and what it changes stays inside the group. {{gtMethod:GtPdfwDrawingExamples>>#shapesScript|label=#selector}} uses many of its messages."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:56.056+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:56.056+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "ZgHTFzkIfUK/4R2VIbbStA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Coordinates and geometry\nPositions are in points, with the origin at the bottom left of the page and y pointing up. Paths are built with {{gtClass:GtPdfwPathBuilder}} from moves, lines, cubic curves and rectangles; transforms are {{gtClass:GtPdfwMatrix}} values; colours are Pharo colours, and their alpha reaches the file through graphics-state objects."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T13:06:22.072+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T13:06:22.072+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "2o9y/4sjwkqOSjRRQG4cCA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Text, images and forms\n{{gtMethod:GtPdfwPageBuilder>>#font:size:|label=#selector}} chooses a face and a size, and {{gtMethod:GtPdfwPageBuilder>>#text:at:|label=#selector}} draws a string in the fill colour from a point on its baseline, as {{gtMethod:GtPdfwTextExamples>>#helloWorldScript|label=#selector}} does. {{gtMethod:GtPdfwPageBuilder>>#image:in:|label=#selector}} places an image in a rectangle: a {{gtClass:GtPdfwRasterImage}} made from a Pharo form or from PNG bytes, or a {{gtClass:GtPdfwJpegImage}}, whose bytes go into the file unchanged. A {{gtClass:GtPdfwForm}}, made with {{gtMethod:GtPdfwForm class>>#bounds:do:|label=#selector}}, holds commands that are written once and drawn wherever {{gtMethod:GtPdfwPageBuilder>>#form:transform:|label=#selector}} places them; {{gtMethod:GtPdfwImageExamples>>#formUsedTwice|label=#selector}} draws one form three times on two pages."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:56.062+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T11:07:15.719+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "ktQhBQqgW0GYOg60NkxLtA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Groups, links and destinations\nA group saves the graphics state, applies a transform and an optional clip, and restores the state when it ends. A link is a rectangle of the page whose target is a web address or a named destination; a destination names a place on the current page. A link or an outline item that leads to a destination never defined, and a second definition of a name, become problems of the document instead of errors."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:56.069+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T11:01:26.891+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "xCLbI0lMIEaAyR0z2XVtUQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Long documents\nA script keeps all its commands. A {{gtClass:GtPdfwPageSource}} produces the commands of a page only once the previous page has been taken, so a long drawing-level document has a single page in memory at a time. A subclass answers the commands of each page ({{gtMethod:GtPdfwPageSource>>#commandsOfPage:|label=#selector}}), as {{gtClass:GtPdfwExamplesPageSource}} does. The page source is itself the command source of an execution or of a {{gtClass:GtPdfwPlayer}}, and {{gtMethod:GtPdfwExecution class>>#runOf:toFile:|label=#selector}} writes it to a file."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [
+						{
+							"__type" : "pharoSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-04T09:15:01.112+01:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-04T09:15:01.112+01:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "DNYVur0Kk0m/GQZFKpMHtg=="
+							},
+							"code" : "GtPdfwExecutionExamples new provenanceOfShapesBytes recordAt: 100"
+						}
+					]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:56.074+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T11:01:26.905+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "1Ql2cWCGdkWHOqmfm8uNmA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## What one command wrote\nThe snippet below answers the command record that wrote byte 100 of the shapes page: the second blue rectangle. Its Bytes view, which opens from the tab next to Commands and Preview, highlights the comment line and the operators of that fill inside the whole page content."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [
+						{
+							"__type" : "exampleSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-04T09:15:05.216+01:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-04T09:15:05.216+01:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "bDpGr68CjUSUDUpKbkVE+w=="
+							},
+							"exampleSelector" : "shapesStateTracker",
+							"previewHeight" : 350,
+							"previewShowSelector" : "gtCommandsFor:",
+							"exampleBehaviorName" : "GtPdfwDrawingExamples",
+							"codeExpanded" : true,
+							"previewExpanded" : true,
+							"noCode" : true
+						}
+					]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:56.081+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:56.081+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Cys0ZUFKzUmobd93GrJG0A=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## The state tracker\nA state operator is written only when the value in effect changes. The tracker knows the colours, alphas, line style and font in effect; the start of a group pushes them and its end pops them. In the shapes page, the fill that follows the red rotated square writes no colour operator, because the end of its group brought the blue back. The execution's Commands view shows the operators each command wrote."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:56.088+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T11:01:26.912+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "UiiAdP2XzkGtdjwqYEENJQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Errors and problems\nA command in the wrong place, such as a fill outside a page or the end of a group that was never opened, stops the execution with a {{gtClass:GtPdfwCommandError}}. A fill, a stroke or a clip cannot be made from a path that is empty or that does not begin with a move or a rectangle: that raises a {{gtClass:GtPdfwWriterError}}. Problems are for what the writer can still do with a documented fallback; errors are for misuse."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-04T09:13:42.268+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-04T09:13:42.268+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "Scripts and commands"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "28f7406f-2aa4-1648-a552-646c1431ed10"
+	}
+}

@@ -1,0 +1,306 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:11.502+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:11.502+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "98S4Hh5d7kmQcdOSrPRaPg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Two levels\nGtPdfw writes PDFs from Smalltalk at two levels. At the drawing level, a {{gtClass:GtPdfwScript}} collects commands on pages, at positions the author gives in PDF coordinates. At the flow level, a {{gtClass:GtPdfwFlowDocument}} holds chapters of headings, paragraphs, lists, tables, code and figures, and a layout breaks them into lines and pages. Both levels end in the same kind of commands, and everything that runs them is shared."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [
+						{
+							"__type" : "exampleSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-04T09:14:26.222+01:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-04T09:14:26.222+01:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "6KtnoCDFCUCSPh+I2ueq2A=="
+							},
+							"exampleSelector" : "shapesScript",
+							"previewHeight" : 420,
+							"previewShowSelector" : "gtPreviewFor:",
+							"exampleBehaviorName" : "GtPdfwDrawingExamples",
+							"codeExpanded" : true,
+							"previewExpanded" : true,
+							"noCode" : true
+						}
+					]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:11.515+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:11.515+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "4yWyL2gUE0W1IWFaY1ipow=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## A drawing-level script\nThe shapes script fills rectangles, one of them in a rotated group and one translucent, fills a triangle inside a clip, strokes a dashed curve, and links a rectangle to a named place on the same page. Its Preview is drawn by GtPdfw from the commands, without reading a PDF."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [
+						{
+							"__type" : "exampleSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-04T09:14:26.229+01:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-04T09:14:26.229+01:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "Z0jfQ1k5+Uqs1i1pUcPQqQ=="
+							},
+							"exampleSelector" : "smallBook",
+							"previewHeight" : 250,
+							"previewShowSelector" : "gtChaptersFor:",
+							"exampleBehaviorName" : "GtPdfwFlowExamples",
+							"codeExpanded" : true,
+							"previewExpanded" : true,
+							"noCode" : true
+						}
+					]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:11.522+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:11.522+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "r93a5k5eZEqjJZIf39RQGg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## A small flow document\nThe small book has two chapters. The first one uses most kinds of blocks, and one of its links leads to the second. The Chapters view lists them before anything is laid out."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:11.529+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T11:00:54.022+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Pvj880uHQUCJiICS2eI33w=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## What can be seen\nBefore writing, the commands and blocks can be explored. While writing, the commands run one at a time; each step shows the page so far, what the command added to the file, and the graphics state after it. After writing, each operator leads back to its command, and each command to the block and the Lepiter snippet it came from; the written file opens in the gt4pdf inspector ([[What gt4pdf shows]]) with the same links. [[How a PDF is written]] and [[Stepping through a PDF]] show this in detail."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:14:11.539+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T11:00:54.037+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "3Xxi7IavtUCyXPaBYxq6nQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Entry points\n`pdfBytes` answers the bytes of a script or flow document in readable mode, with uncompressed content and a comment line for each content command; `writeTo:` writes a compact file, with compressed content; `pdfBytesIn:` answers the bytes in the mode it is given. `execution` answers a finished {{gtClass:GtPdfwExecution}} in readable mode in which every page is recorded. Lepiter pages and databases become flow documents through {{gtClass:GtPdfwLepiterExport}}, described in [[Exporting Lepiter pages and databases]]. The other pages are [[Scripts and commands]], [[Fonts and text]], [[Flow documents]], [[The Glamorous Toolkit Book as a PDF]] and [[Design decisions of the writer]]."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-04T09:13:40.664+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-04T09:13:40.664+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "Writing PDFs with gt4pdf"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "1771c147-e751-864f-a51e-b38af38ee0bd"
+	}
+}

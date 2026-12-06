@@ -35,5 +35,15 @@ BaselineOfGt4PDF >> baseline: spec [
 				package: 'GtPdfi-Model';
 				package: 'GtPdfi-Mutool' with: [spec requires: #('GtPdfi-Model')];
 				package: 'GtPdfi-Examples'
-					with: [spec requires: #('GtPdfi-Model' 'GtPdfi-Mutool')]]
+					with: [spec requires: #('GtPdfi-Model' 'GtPdfi-Mutool')];
+				package: 'GtPdfw-Model';
+				package: 'GtPdfw-Bloc' with: [spec requires: #('GtPdfw-Model')];
+				package: 'GtPdfw-Lepiter'
+					with: [spec requires: #('GtPdfw-Model' 'GtPdfw-Bloc')];
+				package: 'GtPdfw-Tools'
+					with: [spec requires: #('GtPdfw-Model' 'GtPdfi-Model' 'GtPdfi-Mutool')];
+				package: 'GtPdfw-Examples'
+					with: 
+						[spec
+							requires: #('GtPdfw-Model' 'GtPdfw-Bloc' 'GtPdfw-Lepiter' 'GtPdfw-Tools' 'GtPdfi-Model' 'GtPdfi-Mutool')]]
 ]

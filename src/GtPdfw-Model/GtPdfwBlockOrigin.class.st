@@ -1,0 +1,61 @@
+"
+I am the origin of a command the layout made: the block and the line it was laid out from.
+"
+Class {
+	#name : 'GtPdfwBlockOrigin',
+	#superclass : 'GtPdfwOrigin',
+	#instVars : [
+		'block',
+		'lineIndex'
+	],
+	#category : 'GtPdfw-Model',
+	#package : 'GtPdfw-Model'
+}
+
+{ #category : 'instance creation' }
+GtPdfwBlockOrigin class >> block: aBlock line: anIndex [
+	^self new setBlock: aBlock line: anIndex
+]
+
+{ #category : 'accessing' }
+GtPdfwBlockOrigin >> block [
+	^block
+]
+
+{ #category : 'views' }
+GtPdfwBlockOrigin >> chainEntries [
+	^super chainEntries , (block chainEntriesAtLine: lineIndex)
+]
+
+{ #category : 'accessing' }
+GtPdfwBlockOrigin >> description [
+	^block descriptionAtLine: lineIndex
+]
+
+{ #category : 'views' }
+GtPdfwBlockOrigin >> gtBlockFor: aView [
+	<gtView>
+	^(aView forward)
+		title: 'Block';
+		question: 'Which block was this command laid out from?';
+		priority: 20;
+		object: [block];
+		view: #gtBlocksFor:
+]
+
+{ #category : 'accessing' }
+GtPdfwBlockOrigin >> lineIndex [
+	^lineIndex
+]
+
+{ #category : 'initialization' }
+GtPdfwBlockOrigin >> setBlock: aBlock line: anIndex [
+	block := aBlock.
+	lineIndex := anIndex
+]
+
+{ #category : 'accessing' }
+GtPdfwBlockOrigin >> summary [
+	"WRITER.md §W6.7: refers to no block"
+	^GtPdfwOriginSummary kind: block kindName description: self description
+]

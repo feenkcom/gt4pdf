@@ -1,0 +1,417 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:16:16.436+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T13:05:47.008+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "UIWb2/CxnEaNV64t+3PEvw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Entry points\n{{gtMethod:GtPdfwLepiterExport class>>#page:|label=#selector}} exports one page and {{gtMethod:GtPdfwLepiterExport class>>#pages:title:|label=#selector}} a list of pages under a title, both with a closing chapter of code references; {{gtMethod:GtPdfwLepiterExport class>>#database:|label=#selector}} exports a whole database, without that chapter. {{gtMethod:GtPdfwLepiterExport>>#flowDocument|label=#selector}} answers the flow document before anything is built; {{gtMethod:GtPdfwLepiterExport>>#exportToBytes|label=#selector}} and {{gtMethod:GtPdfwLepiterExport>>#exportTo:|label=#selector}} write it in compact mode and answer a {{gtClass:GtPdfwLepiterExportResult}}. A file is written under a temporary name and renamed when it is complete; an export stopped by an error deletes what it had written. The export's Settings view shows the figure policy, the figure cache, the public address and the other choices."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:16:16.448+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T13:05:47.027+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "UBz9ZCvK9k6OwSBO2kL2ww=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Chapters\nEach page becomes a chapter with the page's title. A database is exported in the order of its table of contents, the depth of each entry giving the chapter's level, followed by the pages the table of contents does not reach, sorted by title. A chapter is built only when the layout asks for it. A chapter opened from a view is built on its own, so looking at it changes nothing in a later export."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:16:16.458+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:16:16.458+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "AT/rJ0pPgEmWUYPn6R539w=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Snippets\nA visitor goes through the snippets. Text becomes paragraphs, headings, lists, quotes, tables and code blocks; Pharo code is highlighted with the colours GT gives it; example, element, picture and Wardley map snippets become figures; a snippet without a PDF form becomes a placeholder and a problem. Child snippets are indented below their parent."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:16:16.466+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T13:05:47.033+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "l1CNN0jTPE2MIHdsDsj1yw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Annotations and links\nClass and method annotations become inline code, and can lead to a closing Code references chapter with their sources; an expanded one also adds the class definition or the method source as a code block after its paragraph. A labelled example annotation shows the value of its example when figures are exported and the example succeeds; otherwise it shows its label as written, such as `#printString`. An example annotation that shows its preview expanded adds that preview as a figure after its paragraph. A link to an exported page jumps to its chapter; a link to a page outside the export leads to a public copy of the database when its address is given, and is otherwise drawn in gray and reported."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:16:16.474+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:16:16.474+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "c/pJjyx8Q0G1iVjp06hMfg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Figures\n{{gtClass:GtPdfwElementFigure}} settles a GT element in a scripter and draws it. With vector figures the drawing is recorded as the commands of a form, so text stays text; when the element uses something that cannot be recorded, such as a shadow or an editor, the whole figure becomes a raster image and a problem names the feature. {{gtMethod:GtPdfwFigureExamples>>#rasterFigureOfRedElement|label=#selector}} captures a red element as a raster figure. A figure cache keeps finished figures for the next export."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:16:16.481+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T13:05:47.04+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "2C321f+eLUG2dckBnfuQ3Q=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Origins\nEvery block made from a snippet carries an origin that knows the snippet and its page, and the commands made from the block keep it. The Origin view of a command, a command record, a block or a chapter lists the origin, the block, the snippet and the page, and each of them opens with one click. So from a command in a player or a recorded page, the block, the snippet and the page are each a click away. A problem keeps only a summary that names the page and the snippet."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [
+						{
+							"__type" : "exampleSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-04T09:16:24.783+01:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-04T09:16:24.783+01:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "vvApXXONVE6g8I4f37oPhA=="
+							},
+							"exampleSelector" : "fixtureExportWithoutFigures",
+							"previewHeight" : 350,
+							"previewShowSelector" : "gtChaptersFor:",
+							"exampleBehaviorName" : "GtPdfwLepiterExamples",
+							"codeExpanded" : true,
+							"previewExpanded" : true,
+							"noCode" : true
+						}
+					]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:16:16.488+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:16:16.488+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "vzohWKFOQUKfwdLvrmgjYw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## The fixture database\nThe examples build a small database in memory, with pages for the kinds of snippets and text nodes, nested snippets, links inside and outside the export, and a table of contents. Exported without figures, each figure is a placeholder. The Chapters view of the result gives each Lepiter page with its level and its first and last page in the PDF."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [
+						{
+							"__type" : "exampleSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-04T09:16:24.79+01:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-04T09:16:24.79+01:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "QonQfsJpn0WI+Z3VCG+OHg=="
+							},
+							"exampleSelector" : "fixtureExportWithoutFigures",
+							"previewHeight" : 300,
+							"previewShowSelector" : "gtProblemsFor:",
+							"exampleBehaviorName" : "GtPdfwLepiterExamples",
+							"codeExpanded" : true,
+							"previewExpanded" : true,
+							"noCode" : true
+						}
+					]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:16:16.495+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T13:05:47.048+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "0zcOgl52Q0GyxGpj4KzYkg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Problems\nThe Problems view of the same result lists what could not be exported exactly, each with the page and the snippet it comes from: snippets and annotations without a PDF form, code that does not exist, and links to pages that are missing or outside the export."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-04T09:13:44.665+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-04T09:13:44.665+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "Exporting Lepiter pages and databases"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "497eb0ea-c89c-2348-9206-1184d785f0ae"
+	}
+}

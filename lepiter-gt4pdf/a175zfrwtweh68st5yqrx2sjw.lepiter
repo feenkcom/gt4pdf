@@ -1,0 +1,228 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [
+						{
+							"__type" : "exampleSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-04T09:16:03.563+01:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-04T09:16:03.563+01:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "vmhklovDE0iDy3S/thGyow=="
+							},
+							"exampleSelector" : "shapesPlayerAnnouncesSteps",
+							"previewHeight" : 420,
+							"previewShowSelector" : "gtPagePreviewFor:",
+							"exampleBehaviorName" : "GtPdfwPlayerExamples",
+							"codeExpanded" : true,
+							"previewExpanded" : false,
+							"noCode" : true
+						}
+					]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:15:55.126+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T13:06:11.965+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Fdi62tMG90almUI3oy/AOg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## The player\n{{gtMethod:GtPdfwPlayer class>>#on:|label=#selector}} turns a script, a page source or a flow document into a fixed list of commands, and the {{gtClass:GtPdfwPlayer}} keeps an execution over it. The problems found while the commands were made, such as those of a flow document's layout, stay with the player and appear in each of its executions. Step, Back, End of page and Restart move through the list. Going back runs a new execution up to the previous command, which gives exactly the earlier state because writing is deterministic. The player's views follow its current execution: commands, page preview, content bytes, graphics state and objects written. The player below has run the first four commands of the shapes page; its Page preview outlines the next one, the red square in the rotated group."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:15:55.146+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T11:01:46.784+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "/LxoOneE0U2e0dwq7Q5haA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## The page so far\nAfter any step, {{gtMethod:GtPdfwExecution>>#currentPagePdfBytes|label=#selector}} answers a small PDF of the current page as far as it is written, with its open groups closed. The player's actions render it with mutool, when mutool is installed, or open it in the gt4pdf inspector ([[What gt4pdf shows]]). Its font codes and object numbers are its own; the records of the running execution hold the real bytes."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:15:55.157+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T13:06:11.983+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "i4Q9/hQx9U22ZBIJWOfQ3Q=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## In the debugger\n{{gtMethod:GtPdfwExecution>>#debug|label=#selector}} runs an execution in a new process that halts before its first command, and the GT debugger opens on the real stack. Next to the stack it shows the execution's own views: the page preview with the next command highlighted, the content bytes, the next command itself and the graphics state. Two toolbar actions run to the next command or to the end of the page, and stop earlier when a step ends on an error; Into and Over step through the writer's code, and Resume finishes the document."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T09:15:55.166+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T13:06:11.99+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "HlfMdYwuzUyFiItEuePOMQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## A whole book\nA book is stepped one chapter at a time: {{gtMethod:GtPdfwFlowDocument>>#chapterAt:|label=#selector}} answers a document with that chapter alone, so a player on it holds the commands of that chapter only, and building it changes nothing in a later export. To see a chapter inside the real file, an export records chosen pages, given to {{gtMethod:GtPdfwLepiterExport>>#recording:|label=#selector}} as {{gtMethod:GtPdfwRecordPages class>>#pages:|label=#selector}}; their records keep the real bytes, codes and object numbers, and the inspection maps them into that file."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-04T09:13:44.273+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-04T09:13:44.273+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "Stepping through a PDF"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "0c2aa46e-0b3d-3d47-8fc6-212d438079a9"
+	}
+}
