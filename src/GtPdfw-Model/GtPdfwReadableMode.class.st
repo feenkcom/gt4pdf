@@ -9,9 +9,10 @@ Class {
 }
 
 { #category : 'writing' }
-GtPdfwReadableMode >> commentLineOf: aDescription index: anInteger [
+GtPdfwReadableMode >> commentLineFor: aCommand index: anInteger [
 	"WRITER.md §W6.4: every content command first writes %, its index and its description"
-	^('% ' , anInteger printString , ' ' , aDescription) asByteArray , #[10]
+	^('% ' , anInteger printString , ' ' , aCommand description) asByteArray
+		, #[10]
 ]
 
 { #category : 'writing' }

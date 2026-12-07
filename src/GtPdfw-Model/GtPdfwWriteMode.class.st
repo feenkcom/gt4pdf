@@ -9,7 +9,7 @@ Class {
 }
 
 { #category : 'writing' }
-GtPdfwWriteMode >> commentLineOf: aDescription index: anInteger [
+GtPdfwWriteMode >> commentLineFor: aCommand index: anInteger [
 	self subclassResponsibility
 ]
 

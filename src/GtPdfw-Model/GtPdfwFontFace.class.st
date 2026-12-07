@@ -247,8 +247,8 @@ GtPdfwFontFace >> textOfGlyph: aGlyph [
 
 { #category : 'metrics' }
 GtPdfwFontFace >> thousandthsOf: aNumber [
-	"WRITER.md §W7.2: metrics in thousandths of an em, exact"
-	^aNumber * 1000 / file unitsPerEm
+	"WRITER.md §W7.2: metrics in whole thousandths of an em, rounded half up as MuPDF reads widths"
+	^(aNumber * 1000 / file unitsPerEm + (1 / 2)) floor
 ]
 
 { #category : 'accessing' }

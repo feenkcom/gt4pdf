@@ -123,8 +123,8 @@ GtPdfwGlyphRun >> missingCharacters [
 
 { #category : 'metrics' }
 GtPdfwGlyphRun >> pointsOf: aNumberOfFontUnits [
-	"WRITER.md §W7.3: font units at the run's size, exact"
-	^aNumberOfFontUnits * size / face unitsPerEm
+	"WRITER.md §W7.3: font units in whole thousandths of an em (§W7.2), at the run's size"
+	^(face thousandthsOf: aNumberOfFontUnits) * size / 1000
 ]
 
 { #category : 'previewing' }

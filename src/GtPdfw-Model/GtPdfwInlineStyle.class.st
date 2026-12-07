@@ -134,8 +134,8 @@ GtPdfwInlineStyle >> textCommand: aString at: aPoint origin: anOrigin [
 
 { #category : 'measuring' }
 GtPdfwInlineStyle >> widthOf: aCharacter [
-	"WRITER.md §W8.1: widths are advance * size / unitsPerEm, exact"
-	^(face advanceOf: (face glyphOf: aCharacter)) * size / face unitsPerEm
+	"WRITER.md §W8.1: widths are the whole thousandths of §W7.2 × size / 1000"
+	^(face widthOfGlyph: (face glyphOf: aCharacter)) * size / 1000
 ]
 
 { #category : 'measuring' }

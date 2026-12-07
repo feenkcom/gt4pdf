@@ -9,7 +9,8 @@ Class {
 }
 
 { #category : 'writing' }
-GtPdfwCompactMode >> commentLineOf: aDescription index: anInteger [
+GtPdfwCompactMode >> commentLineFor: aCommand index: anInteger [
+	"WRITER.md §W4.4: no comment line, so the command's description is not built"
 	^ByteArray new
 ]
 

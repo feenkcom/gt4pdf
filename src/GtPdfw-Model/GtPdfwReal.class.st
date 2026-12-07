@@ -13,13 +13,26 @@ Class {
 }
 
 { #category : 'private' }
+GtPdfwReal class >> isUnambiguous: aScaledNumber nearest: anInteger [
+	"WRITER.md §W4.2 rule 2: a Float product differs from the exact one by at most half a unit in the last place, so it rounds the same unless it lies that close to a half (or is too large to tell); Integers and Fractions are exact and are ambiguous only at an exact half, which the exact rule rounds the same way"
+	^aScaledNumber abs < 4.0e15 and: 
+			[((aScaledNumber - anInteger) abs - (1 / 2)) abs
+				> (aScaledNumber abs * 1.0e-15)]
+]
+
+{ #category : 'private' }
 GtPdfwReal class >> unitsOf: aNumber [
-	"WRITER.md §W4.2 rule 2: ten-thousandths of the exact value, rounded half away from zero"
+	"WRITER.md §W4.2 rule 2: ten-thousandths of the exact value, rounded half away from zero; computed directly when that gives the same result"
+	| scaled nearest |
 	(aNumber isNaN or: [aNumber isInfinite])
 		ifTrue: 
 			[GtPdfwWriterError
 				signal: 'A real must be finite, not ' , aNumber printString].
-	^(aNumber asFraction * 10000) rounded
+	scaled := aNumber * 10000.
+	nearest := scaled rounded.
+	^(self isUnambiguous: scaled nearest: nearest)
+		ifTrue: [nearest]
+		ifFalse: [(aNumber asFraction * 10000) rounded]
 ]
 
 { #category : 'instance creation' }

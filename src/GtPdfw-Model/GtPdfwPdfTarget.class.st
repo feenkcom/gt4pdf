@@ -429,8 +429,8 @@ GtPdfwPdfTarget >> useStrokeStyle: aStrokeStyle [
 
 { #category : 'writing' }
 GtPdfwPdfTarget >> writeCommentOf: aCommand [
-	self appendContent: (documentWriter fileWriter mode
-				commentLineOf: aCommand description
+	self
+		appendContent: (documentWriter fileWriter mode commentLineFor: aCommand
 				index: commandIndex)
 ]
 

@@ -55,19 +55,19 @@ GtPdfwFontResource >> addCodeForGlyph: aGlyph text: aString commandIndex: anInte
 
 { #category : 'writing' }
 GtPdfwFontResource >> cidFontDictionaryNamed: aBaseFontName [
-	"WRITER.md §W7.5: code i shows glyph i of the subset (CIDToGIDMap /Identity); /W gives the widths of codes 1 to n"
+	"WRITER.md §W7.5: code i shows glyph i of the subset (CIDToGIDMap /Identity); /W gives the widths of codes 1 to n, in whole thousandths"
 	^(GtPdfwDictionary new)
 		at: 'Type' put: (GtPdfwName named: 'Font');
 		at: 'Subtype' put: (GtPdfwName named: 'CIDFontType2');
 		at: 'BaseFont' put: (GtPdfwName named: aBaseFontName);
 		at: 'CIDSystemInfo' put: self cidSystemInfo;
 		at: 'FontDescriptor' put: self descriptorReference;
-		at: 'DW' put: (GtPdfwReal value: (face widthOfGlyph: 0));
+		at: 'DW' put: (GtPdfwInteger value: (face widthOfGlyph: 0));
 		at: 'W'
 			put: (GtPdfwArray withAll: 
 						{GtPdfwInteger value: 1.
 						GtPdfwArray withAll: (codes
-									collect: [:each | GtPdfwReal value: (face widthOfGlyph: each glyph)])});
+									collect: [:each | GtPdfwInteger value: (face widthOfGlyph: each glyph)])});
 		at: 'CIDToGIDMap' put: (GtPdfwName named: 'Identity');
 		yourself
 ]
@@ -124,17 +124,18 @@ GtPdfwFontResource >> descriptorFlags [
 
 { #category : 'writing' }
 GtPdfwFontResource >> descriptorNamed: aBaseFontName [
+	"WRITER.md §W7.5: the metrics in whole thousandths of an em (§W7.2), the italic angle in degrees"
 	^(GtPdfwDictionary new)
 		at: 'Type' put: (GtPdfwName named: 'FontDescriptor');
 		at: 'FontName' put: (GtPdfwName named: aBaseFontName);
 		at: 'Flags' put: (GtPdfwInteger value: self descriptorFlags);
 		at: 'FontBBox'
 			put: (GtPdfwArray
-					withAll: (face boundingBox collect: [:each | GtPdfwReal value: each]));
+					withAll: (face boundingBox collect: [:each | GtPdfwInteger value: each]));
 		at: 'ItalicAngle' put: (GtPdfwReal value: face italicAngle);
-		at: 'Ascent' put: (GtPdfwReal value: face ascender);
-		at: 'Descent' put: (GtPdfwReal value: face descender);
-		at: 'CapHeight' put: (GtPdfwReal value: face capHeight);
+		at: 'Ascent' put: (GtPdfwInteger value: face ascender);
+		at: 'Descent' put: (GtPdfwInteger value: face descender);
+		at: 'CapHeight' put: (GtPdfwInteger value: face capHeight);
 		at: 'StemV' put: (GtPdfwInteger value: 80);
 		at: 'FontFile2' put: self fontFileReference;
 		yourself

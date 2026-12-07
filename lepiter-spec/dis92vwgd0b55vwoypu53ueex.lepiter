@@ -66,7 +66,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:56:29.676+01:00"
+						"dateAndTimeString" : "2026-12-06T21:59:49.937+01:00"
 					}
 				},
 				"uid" : {
@@ -76,7 +76,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W7.2 Faces\n`GtPdfwFontFace file: aTrueTypeFile` gives metrics in thousandths of an em (`value * 1000 / unitsPerEm`, exact; the GT fonts have\nunitsPerEm 1000). `GtPdfwFonts` (class side, cached, §W1) answers faces from `BrGlamorousFonts fontSpecifications`:\n`face: aFamilyName weight: aNumber italic: aBoolean` answers the face of that family and style whose weight is nearest to `aNumber` (ties:\nthe lighter); shortcuts `sansRegular` (Source Sans Pro 400), `sansItalic`, `sansBold` (700), `sansBoldItalic`, `monoRegular`\n(Source Code Pro 400), `monoItalic`, `monoBold`, `monoBoldItalic`. `GtPdfwFontFace fromFile: aFileReference` reads any other TrueType\nfile. `glyphOf: aCharacter` (cmap; 0 when unmapped), `textOfGlyph: aGlyphIndex` (the lowest code point the cmap maps to the glyph, as a\none-character string; empty when none)."
+				"string" : "### W7.2 Faces\n`GtPdfwFontFace file: aTrueTypeFile` gives metrics in whole thousandths of an em: `(value * 1000 / unitsPerEm + (1/2)) floor`, rounded half up as MuPDF reads widths (the GT fonts have\nunitsPerEm 1000, so their metrics are the font's values). Widths, advances and line metrics use these integers in the layout and in the PDF alike: viewers read fractional widths differently (MuPDF rounds them, PDFium truncates them, pdf.js keeps them), and whole numbers make every viewer place each glyph where the layout put it. `GtPdfwFonts` (class side, cached, §W1) answers faces from `BrGlamorousFonts fontSpecifications`:\n`face: aFamilyName weight: aNumber italic: aBoolean` answers the face of that family and style whose weight is nearest to `aNumber` (ties:\nthe lighter); shortcuts `sansRegular` (Source Sans Pro 400), `sansItalic`, `sansBold` (700), `sansBoldItalic`, `monoRegular`\n(Source Code Pro 400), `monoItalic`, `monoBold`, `monoBoldItalic`. `GtPdfwFontFace fromFile: aFileReference` reads any other TrueType\nfile. `glyphOf: aCharacter` (cmap; 0 when unmapped), `textOfGlyph: aGlyphIndex` (the lowest code point the cmap maps to the glyph, as a\none-character string; empty when none)."
 			},
 			{
 				"__type" : "textSnippet",
@@ -103,7 +103,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:56:29.682+01:00"
+						"dateAndTimeString" : "2026-12-06T21:59:49.948+01:00"
 					}
 				},
 				"uid" : {
@@ -113,7 +113,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W7.3 Glyph runs\n`aFace glyphRunFor: aString size: aNumber` answers a `GtPdfwGlyphRun` (face, size, entries): one entry per character (a Pharo\n`Character` is a code point): the glyph from the cmap, the character's text, the advance (font units from `hmtx`) and an adjustment (0;\nnothing sets it in this version). A character the cmap does not map gives glyph 0 (`.notdef`) and the run records the character as missing;\nexecuting a text command on the PDF target records a `GtPdfwMissingGlyph` (face, character) with the command's origin summary in the\ndocument writer. `GtPdfwGlyphRun glyphs: anArray face: aFace size: aNumber` builds a run from glyph ids, each with the\ntext `textOfGlyph:` gives (vector figures, §W11.8). `width` answers the sum of the advances in points (`advance * size / unitsPerEm`);\n`ascent` and `descent` the face's `hhea` values at the size. No kerning, ligatures or shaping (§W16)."
+				"string" : "### W7.3 Glyph runs\n`aFace glyphRunFor: aString size: aNumber` answers a `GtPdfwGlyphRun` (face, size, entries): one entry per character (a Pharo\n`Character` is a code point): the glyph from the cmap, the character's text, the advance (font units from `hmtx`) and an adjustment (0;\nnothing sets it in this version). A character the cmap does not map gives glyph 0 (`.notdef`) and the run records the character as missing;\nexecuting a text command on the PDF target records a `GtPdfwMissingGlyph` (face, character) with the command's origin summary in the\ndocument writer. `GtPdfwGlyphRun glyphs: anArray face: aFace size: aNumber` builds a run from glyph ids, each with the\ntext `textOfGlyph:` gives (vector figures, §W11.8). `width` answers the sum of the advances in points (each advance in whole thousandths, §W7.2, `× size / 1000`);\n`ascent` and `descent` the face's `hhea` values at the size, in whole thousandths the same way. No kerning, ligatures or shaping (§W16)."
 			},
 			{
 				"__type" : "textSnippet",
@@ -177,7 +177,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:59:29.01+01:00"
+						"dateAndTimeString" : "2026-12-06T21:59:49.964+01:00"
 					}
 				},
 				"uid" : {
@@ -187,7 +187,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W7.5 Font objects (written at finish)\n`TAG` is the subset tag: six letters; letter i (1–6) is `$A + (byte i of D \\\\ 26)`, where D is the MD5 of: the PostScript name in UTF-8,\nthen for each code 1…n its glyph index as 2 bytes big-endian, the UTF-8 bytes of its text and a 0 byte. `PS` is the PostScript name, `n`\nthe highest code, widths are `advance * 1000 / unitsPerEm` by the real rule.\n- Type0: `<< /Type /Font /Subtype /Type0 /BaseFont /TAG+PS /Encoding /Identity-H /DescendantFonts [r] /ToUnicode r >>`.\n- CIDFont: `<< /Type /Font /Subtype /CIDFontType2 /BaseFont /TAG+PS`\n  `/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >>`\n  `/FontDescriptor r /DW w0 /W [1 [w1 … wn]] /CIDToGIDMap /Identity >>`, `w0` the width of glyph 0.\n- Descriptor: `<< /Type /FontDescriptor /FontName /TAG+PS /Flags f /FontBBox [..] /ItalicAngle a /Ascent .. /Descent .. /CapHeight ..\n  /StemV 80 /FontFile2 r >>`; `f` = 32, + 64 when italicAngle ≠ 0, + 1 when isFixedPitch; the bounding box, ascent, descent and cap\n  height in thousandths of an em by the real rule, the italic angle in degrees by the real rule.\n- Font file: the subset (§W7.6), `<< /Length1 <subset size> /Length .. /Filter /FlateDecode >>`.\n- ToUnicode (compressed): exactly the CMap below, every line ending with LF (the last included), with one `beginbfchar` block per 100\n  codes (`<k> beginbfchar` … `endbfchar`), each line `<cccc> <uuuu…>`: the code as 4 uppercase hex digits and its text as UTF-16BE in\n  uppercase hex; code 0 and codes with empty text are not listed.\n\n```\n/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n3 beginbfchar\n<0001> <0048>\n<0002> <0065>\n<0003> <006C>\nendbfchar\nendcmap\nCMapName currentdict /CIDResource defineresource pop\nend\nend\n```"
+				"string" : "### W7.5 Font objects (written at finish)\n`TAG` is the subset tag: six letters; letter i (1–6) is `$A + (byte i of D \\\\ 26)`, where D is the MD5 of: the PostScript name in UTF-8,\nthen for each code 1…n its glyph index as 2 bytes big-endian, the UTF-8 bytes of its text and a 0 byte. `PS` is the PostScript name, `n`\nthe highest code, widths are the whole thousandths of §W7.2 (integers).\n- Type0: `<< /Type /Font /Subtype /Type0 /BaseFont /TAG+PS /Encoding /Identity-H /DescendantFonts [r] /ToUnicode r >>`.\n- CIDFont: `<< /Type /Font /Subtype /CIDFontType2 /BaseFont /TAG+PS`\n  `/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >>`\n  `/FontDescriptor r /DW w0 /W [1 [w1 … wn]] /CIDToGIDMap /Identity >>`, `w0` the width of glyph 0.\n- Descriptor: `<< /Type /FontDescriptor /FontName /TAG+PS /Flags f /FontBBox [..] /ItalicAngle a /Ascent .. /Descent .. /CapHeight ..\n  /StemV 80 /FontFile2 r >>`; `f` = 32, + 64 when italicAngle ≠ 0, + 1 when isFixedPitch; the bounding box, ascent, descent and cap\n  height in whole thousandths of an em (§W7.2), the italic angle in degrees by the real rule.\n- Font file: the subset (§W7.6), `<< /Length1 <subset size> /Length .. /Filter /FlateDecode >>`.\n- ToUnicode (compressed): exactly the CMap below, every line ending with LF (the last included), with one `beginbfchar` block per 100\n  codes (`<k> beginbfchar` … `endbfchar`), each line `<cccc> <uuuu…>`: the code as 4 uppercase hex digits and its text as UTF-16BE in\n  uppercase hex; code 0 and codes with empty text are not listed.\n\n```\n/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n3 beginbfchar\n<0001> <0048>\n<0002> <0065>\n<0003> <006C>\nendbfchar\nendcmap\nCMapName currentdict /CIDResource defineresource pop\nend\nend\n```"
 			},
 			{
 				"__type" : "textSnippet",

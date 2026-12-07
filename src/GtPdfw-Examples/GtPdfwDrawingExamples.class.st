@@ -115,6 +115,31 @@ GtPdfwDrawingExamples >> commandsWriteTheSameBytesTwice [
 ]
 
 { #category : 'examples' }
+GtPdfwDrawingExamples >> compactWriteBuildsNoDescriptions [
+	"WRITER.md §W4.4: a compact write writes no comment lines and so never asks a command for its description; a readable write does (§W6.4)"
+	<gtExample>
+	| script bytes error |
+	script := GtPdfwScript new.
+	script page: GtPdfwPageSize a4
+		do: 
+			[:page |
+			script add: (GtPdfwUndescribedFillCommand
+						path: ((GtPdfwPathBuilder new)
+								rectangle: (72 @ 72 extent: 100 @ 50);
+								path)
+						color: Color blue
+						rule: GtPdfwNonZeroRule new)].
+	bytes := script pdfBytesIn: GtPdfwCompactMode new.
+	self assert: (GtPdfwOracle check: bytes pageCount: 1) isSuccess.
+	error := 
+			[script pdfBytes.
+			nil] on: Error do: [:anError | anError].
+	self assert: error messageText
+		equals: 'The description of this command was built'.
+	^bytes
+]
+
+{ #category : 'examples' }
 GtPdfwDrawingExamples >> descriptionsQuoteText [
 	<gtExample>
 	| command escape |

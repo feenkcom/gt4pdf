@@ -386,6 +386,33 @@ GtPdfwValueExamples >> realsMustBeFinite [
 ]
 
 { #category : 'examples' }
+GtPdfwValueExamples >> realsTakeTheExactRuleAtEveryTie [
+	"WRITER.md §W4.2 rule 2: the direct computation gives the ten-thousandths of the exact value, also next to ties and for large or exact numbers"
+	<gtExample>
+	| random values |
+	random := Random seed: 42.
+	values := OrderedCollection new.
+	1 to: 2000
+		do: 
+			[:each |
+			values
+				add: each * 0.00005;
+				add: each * -0.00005].
+	1 to: 2000
+		do: [:each | values add: (random next - 0.5) * (10 raisedTo: each \\ 7)].
+	values
+		addAll: #(0.00015 -0.00005 0.5 12.0 1.0e20 -1.0e16 123456789.12345 0);
+		add: 1 / 20000;
+		add: -3 / 20000;
+		add: 1 / 3.
+	values do: 
+			[:each |
+			self assert: (GtPdfwReal unitsOf: each)
+				equals: (each asFraction * 10000) rounded].
+	^values
+]
+
+{ #category : 'examples' }
 GtPdfwValueExamples >> referencesNullAndBooleans [
 	<gtExample>
 	^self assertValues: 

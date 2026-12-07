@@ -271,7 +271,7 @@ value). Each value answers `pdfBytes` (a `ByteArray`) and writes itself with `wr
 ### W4.2 Serialization rules (exact; the facts assert them byte for byte)
 1. **Integers**: decimal, `-` for negatives.
 2. **Reals** (`GtPdfwReal value: aNumber`): `n := (aNumber * 10000) rounded`, computed on the exact value (a `Float` is first converted
-   with `asTrueFraction`; NaN and infinities raise `GtPdfwWriterError`); `rounded` rounds half away from zero. If `n = 0`, write `0`.
+   with `asTrueFraction`; NaN and infinities raise `GtPdfwWriterError`); `rounded` rounds half away from zero. A `Float` may be computed in Float arithmetic when that gives the same `n`: the exact computation is needed only when the product lies within rounding error of a half, or is too large for that error to be bounded. If `n = 0`, write `0`.
    Otherwise write `-` when `n < 0`, then `n abs // 10000`, and when `n abs \\ 10000 ~= 0`, `.` and that remainder as four digits
    zero-padded on the left, with trailing zeros removed. Examples: `0.5` → `0.5`, `1/3` → `0.3333`, `2/3` → `0.6667`, `0.05` → `0.05`,
    `-0.5` → `-0.5`, `-0.00004` → `0`, `-0.00005` → `-0.0001`, `12.0` → `12`, `-1.25` → `-1.25`. A decimal literal such as `0.00015` is a
@@ -322,7 +322,7 @@ name). Both count the position.
 `GtPdfwWriteMode` (abstract): `GtPdfwReadableMode` and `GtPdfwCompactMode`.
 - **Readable** (default of `pdfBytes`, `execution`, the player and the debugger): content streams uncompressed, each content command
   preceded by its comment line (§W6.4), dictionaries by rule 7.
-- **Compact** (default of `writeTo:` and of Lepiter exports): content streams compressed, no comment lines, dictionaries on one line.
+- **Compact** (default of `writeTo:` and of Lepiter exports): content streams compressed, no comment lines (and no command description is built for them), dictionaries on one line.
 - In both modes, font files, ToUnicode CMaps, raster image samples and soft masks are compressed; JPEG data is passed through. An
   empty content stream is written empty (not compressed) in both modes.
 - Compression: the bytes `ZLibWriteStream` writes for the whole data at its default level.
@@ -634,8 +634,8 @@ It reads:
 - outlines (§W7.7).
 
 ### W7.2 Faces
-`GtPdfwFontFace file: aTrueTypeFile` gives metrics in thousandths of an em (`value * 1000 / unitsPerEm`, exact; the GT fonts have
-unitsPerEm 1000). `GtPdfwFonts` (class side, cached, §W1) answers faces from `BrGlamorousFonts fontSpecifications`:
+`GtPdfwFontFace file: aTrueTypeFile` gives metrics in whole thousandths of an em: `(value * 1000 / unitsPerEm + (1/2)) floor`, rounded half up as MuPDF reads widths (the GT fonts have
+unitsPerEm 1000, so their metrics are the font's values). Widths, advances and line metrics use these integers in the layout and in the PDF alike: viewers read fractional widths differently (MuPDF rounds them, PDFium truncates them, pdf.js keeps them), and whole numbers make every viewer place each glyph where the layout put it. `GtPdfwFonts` (class side, cached, §W1) answers faces from `BrGlamorousFonts fontSpecifications`:
 `face: aFamilyName weight: aNumber italic: aBoolean` answers the face of that family and style whose weight is nearest to `aNumber` (ties:
 the lighter); shortcuts `sansRegular` (Source Sans Pro 400), `sansItalic`, `sansBold` (700), `sansBoldItalic`, `monoRegular`
 (Source Code Pro 400), `monoItalic`, `monoBold`, `monoBoldItalic`. `GtPdfwFontFace fromFile: aFileReference` reads any other TrueType
@@ -648,8 +648,8 @@ one-character string; empty when none).
 nothing sets it in this version). A character the cmap does not map gives glyph 0 (`.notdef`) and the run records the character as missing;
 executing a text command on the PDF target records a `GtPdfwMissingGlyph` (face, character) with the command's origin summary in the
 document writer. `GtPdfwGlyphRun glyphs: anArray face: aFace size: aNumber` builds a run from glyph ids, each with the
-text `textOfGlyph:` gives (vector figures, §W11.8). `width` answers the sum of the advances in points (`advance * size / unitsPerEm`);
-`ascent` and `descent` the face's `hhea` values at the size. No kerning, ligatures or shaping (§W16).
+text `textOfGlyph:` gives (vector figures, §W11.8). `width` answers the sum of the advances in points (each advance in whole thousandths, §W7.2, `× size / 1000`);
+`ascent` and `descent` the face's `hhea` values at the size, in whole thousandths the same way. No kerning, ligatures or shaping (§W16).
 
 ### W7.4 Font resources and codes
 For each face a document uses, the document writer keeps a `GtPdfwFontResource`: its resource name (§W5.1), the five references of §W4.5,
@@ -662,14 +662,14 @@ raises `GtPdfwWriterError`.
 ### W7.5 Font objects (written at finish)
 `TAG` is the subset tag: six letters; letter i (1–6) is `$A + (byte i of D \\ 26)`, where D is the MD5 of: the PostScript name in UTF-8,
 then for each code 1…n its glyph index as 2 bytes big-endian, the UTF-8 bytes of its text and a 0 byte. `PS` is the PostScript name, `n`
-the highest code, widths are `advance * 1000 / unitsPerEm` by the real rule.
+the highest code, widths are the whole thousandths of §W7.2 (integers).
 - Type0: `<< /Type /Font /Subtype /Type0 /BaseFont /TAG+PS /Encoding /Identity-H /DescendantFonts [r] /ToUnicode r >>`.
 - CIDFont: `<< /Type /Font /Subtype /CIDFontType2 /BaseFont /TAG+PS`
   `/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >>`
   `/FontDescriptor r /DW w0 /W [1 [w1 … wn]] /CIDToGIDMap /Identity >>`, `w0` the width of glyph 0.
 - Descriptor: `<< /Type /FontDescriptor /FontName /TAG+PS /Flags f /FontBBox [..] /ItalicAngle a /Ascent .. /Descent .. /CapHeight ..
   /StemV 80 /FontFile2 r >>`; `f` = 32, + 64 when italicAngle ≠ 0, + 1 when isFixedPitch; the bounding box, ascent, descent and cap
-  height in thousandths of an em by the real rule, the italic angle in degrees by the real rule.
+  height in whole thousandths of an em (§W7.2), the italic angle in degrees by the real rule.
 - Font file: the subset (§W7.6), `<< /Length1 <subset size> /Length .. /Filter /FlateDecode >>`.
 - ToUnicode (compressed): exactly the CMap below, every line ending with LF (the last included), with one `beginbfchar` block per 100
   codes (`<k> beginbfchar` … `endbfchar`), each line `<cccc> <uuuu…>`: the code as 4 uppercase hex digits and its text as UTF-16BE in
@@ -722,7 +722,7 @@ and transforms (point-matched components placed at offset 0).
 ### W8.1 Styles
 `GtPdfwStyle default` gives every number the layout uses, in points. It is a class with methods; a custom style is a subclass. All
 layout arithmetic is exact: integers and Fractions (a decimal value of the tables below is the Fraction it denotes, e.g. 8.5 is 17/2;
-widths are `advance * size / unitsPerEm`); Floats never enter the layout. Values:
+widths are the whole thousandths of §W7.2 `× size / 1000`); Floats never enter the layout. Values:
 
 | Element | Face, size | Line height | Space before / after | Other |
 |---|---|---|---|---|
@@ -791,7 +791,7 @@ evaluates its block at once: it is for documents that fit in memory; long docume
 - Code block lines are never cut at spaces: a line wider than the block is cut after the last character that fits and continues on the
   next line, indented by the width of two spaces.
 - A line's height is its block's line height (runs of another size do not change it). Its baseline is at `top + (height − maxSize) / 2
-  + maxAscent` (the division first), where `maxSize` is the largest size on the line and `maxAscent` the largest `hhea ascender / unitsPerEm × size`.
+  + maxAscent` (the division first), where `maxSize` is the largest size on the line and `maxAscent` the largest `ascender × size / 1000` (the face's ascender in whole thousandths, §W7.2).
 - A line gives, in this order: background fill commands (inline code: the fragment's width without trailing spaces × the line height),
   one text command per fragment (consecutive pieces of one run on the line), and one link command per contiguous link fragment (its width
   × the line height).
@@ -885,7 +885,7 @@ commands into one. Page preview views build their preview from the current page 
 (Sparta-Core API: `aCanvas path`, `moveTo:`, `lineTo:`, `curveVia:to:` (quadratic), `curveVia:and:to:` (cubic; note the end point comes
 last there), `close`, `finish`; `aCanvas fill paint:; path:; draw`; `aCanvas stroke paint:; path:; width:; draw` with caps, joins and
 dashes; `aCanvas transform by: [:t | …] during:`; `aCanvas clip by: aPath during:`): a white page; fills and strokes with their colours
-and alpha; text as the glyph outlines of §W7.7, scaled by `size / unitsPerEm`, placed along the advances; raster images as their form
+and alpha; text as the glyph outlines of §W7.7, scaled by `size / unitsPerEm`, placed along the advances of §W7.3; raster images as their form
 (JPEG images decoded with `ImageReadWriter formFromStream:`, a gray box when that fails), drawn under a local flip so they are upright;
 forms by replaying their commands under their transform, clipped to their bounds; groups as transforms and clips. Everything is drawn
 under one flip (y down) and a scale that fits the page into the element. Link rectangles and destination markers are an overlay that can

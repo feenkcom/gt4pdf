@@ -2617,3 +2617,29 @@ links to destinations 42 undefined []
 links to URIs 30
 ```
 
+## Whole thousandths — a face with unitsPerEm 2048 (added after W10)
+
+Source Sans Pro Regular with the unitsPerEm field of its `head` table set to 2048, in memory only (no modified font file is
+written), `Hello, World` at size 12. Exact thousandths `advance * 1000 / 2048`; whole thousandths rounded half up (§W7.2).
+The faces GT ships have unitsPerEm 1000, so every fact above is the same under both rules. Computed by:
+check_whole_thousandths.py:
+
+| character | glyph | advance (font units) | exact thousandths | whole thousandths |
+|---|---|---|---|---|
+| `H` | 9 | 652 | 318.3594 | 318 |
+| `e` | 32 | 496 | 242.1875 | 242 |
+| `l` | 39 | 255 | 124.5117 | 125 |
+| `l` | 39 | 255 | 124.5117 | 125 |
+| `o` | 42 | 542 | 264.6484 | 265 |
+| `,` | 1103 | 249 | 121.582 | 122 |
+| ` ` | 1 | 200 | 97.6563 | 98 |
+| `W` | 24 | 786 | 383.7891 | 384 |
+| `o` | 42 | 542 | 264.6484 | 265 |
+| `r` | 45 | 347 | 169.4336 | 169 |
+| `l` | 39 | 255 | 124.5117 | 125 |
+| `d` | 31 | 555 | 270.9961 | 271 |
+
+- run width at 12: 30.108 (the sum of the whole thousandths × 12 / 1000)
+- `/DW` 319; `/W [1 [318 242 125 265 122 98 384 169 271]]` for the codes in first-use order (`H` `e` `l` `o` `,` ` ` `W` `r` `d`)
+- descriptor: `/FontBBox [-222 -143 1054 473]`, `/Ascent 480`, `/Descent -133`, `/CapHeight 322`
+

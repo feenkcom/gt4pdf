@@ -642,8 +642,8 @@ class TrueTypeFile:
         return '' if cp is None else chr(cp)
 
     def th(self, v):
-        """thousandths of an em, exact (§W7.2)."""
-        return Fraction(v * 1000, self.unitsPerEm)
+        """whole thousandths of an em, rounded half up as MuPDF reads widths (§W7.2)."""
+        return math.floor(Fraction(v * 1000, self.unitsPerEm) + Fraction(1, 2))
 
 
 # ----------------------------------------------------------------------------------------------
@@ -657,7 +657,7 @@ class GlyphRun:
         self.missing = [c for c in s if face.glyph_of(c) == 0]
 
     def width(self):
-        return sum(Fraction(a * self.size, self.face.unitsPerEm) for _, _, a, _ in self.entries)
+        return sum(Fraction(self.face.th(a) * self.size, 1000) for _, _, a, _ in self.entries)
 
 
 def checksum(b):
@@ -1533,7 +1533,7 @@ def break_lines(text, face, size, avail):
     avail = Fraction(avail)
 
     def width(s):
-        return sum(Fraction(face.advances[face.glyph_of(c)] * size, face.unitsPerEm) for c in s)
+        return sum(Fraction(face.th(face.advances[face.glyph_of(c)]) * size, 1000) for c in s)
 
     text = text.replace('\t', ' ')
     hard, cur, i = [], '', 0

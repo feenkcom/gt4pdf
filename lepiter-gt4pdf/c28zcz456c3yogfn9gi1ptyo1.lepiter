@@ -129,6 +129,43 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-06T22:27:04.155+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-06T22:27:04.155+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Hkfl51sDskeNY/qTw1c3zQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "**Whole-number widths.** Glyph widths and the other font metrics are whole thousandths of an em ({{gtMethod:GtPdfwFontFace>>#thousandthsOf:|label=#selector}}), and the layout measures with the same numbers that the file states. Viewers disagree about fractional widths: some round them, some cut them off, some keep them. With whole numbers, every viewer puts each glyph where the layout did; for the fonts that GT ships, whose em has 1000 units, nothing is rounded at all."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
 						"dateAndTimeString" : "2026-12-04T09:16:39.321+01:00"
 					}
 				},

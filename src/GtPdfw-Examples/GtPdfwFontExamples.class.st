@@ -157,6 +157,21 @@ GtPdfwFontExamples >> faceMetricsInThousandths [
 	^face
 ]
 
+{ #category : 'examples' }
+GtPdfwFontExamples >> faceWithUnitsPerEm2048 [
+	"WRITER.md §W7.2: Source Sans Pro Regular with the unitsPerEm of its head table set to 2048, in memory only (no modified font file is written)"
+	<gtExample>
+	| bytes face |
+	bytes := GtPdfwFonts sansRegular file bytes copy.
+	bytes
+		unsignedShortAt: (GtPdfwFonts sansRegular file offsetOf: 'head') + 18 + 1
+		put: 2048
+		bigEndian: true.
+	face := GtPdfwFontFace file: (GtPdfwTrueTypeFile bytes: bytes).
+	self assert: face unitsPerEm equals: 2048.
+	^face
+]
+
 { #category : 'support' }
 GtPdfwFontExamples >> factsOf: aFace [
 	| file |
@@ -381,6 +396,35 @@ GtPdfwFontExamples >> monoItalicFaces [
 ]
 
 { #category : 'examples' }
+GtPdfwFontExamples >> mutoolPlacesGlyphsWhereTheRunDoes [
+	"WRITER.md §W7.2: with whole-thousandth widths MuPDF, which rounds widths, places every glyph of a run of a 2048-units face where the run's advances put it; without mutool only checks 1-4 run"
+	<gtExample>
+	| run script execution backend glyphs expected |
+	run := self faceWithUnitsPerEm2048 glyphRunFor: 'Hello, World' size: 12.
+	script := GtPdfwScript new.
+	script page: GtPdfwPageSize a4
+		do: [:page | page glyphRun: run at: 72 @ 700].
+	execution := script execution.
+	self assert: (GtPdfwOracle check: execution) isSuccess.
+	backend := GtPdfiMutoolBackend rasterScale: 0.
+	backend isAvailable ifFalse: [^execution].
+	glyphs := (GtPdfiDocument
+				bytes: execution bytes
+				name: 'whole thousandths'
+				backend: backend) pages
+				first pageDump
+				events flatCollect: [:each | each glyphs].
+	self assert: glyphs size equals: run entries size.
+	expected := 72.
+	glyphs with: run entries
+		do: 
+			[:glyph :entry |
+			self assert: (glyph origin x - expected) abs < (1 / 1000).
+			expected := expected + (run pointsOf: entry advance)].
+	^execution
+]
+
+{ #category : 'examples' }
 GtPdfwFontExamples >> nearestWeights [
 	<gtExample>
 	| weights |
@@ -593,4 +637,28 @@ GtPdfwFontExamples >> unsupportedFontErrorOf: aByteArray [
 	^[self errorOf: [GtPdfwTrueTypeFile bytes: aByteArray]]
 		on: GtPdfwUnsupportedFontError
 		do: [:anError | anError]
+]
+
+{ #category : 'examples' }
+GtPdfwFontExamples >> wholeThousandthsOfAFaceWithUnitsPerEm2048 [
+	"WRITER.md §W7.2, §W7.3, §W7.5 (facts: Whole thousandths): widths, run width and descriptor metrics in whole thousandths, rounded half up"
+	<gtExample>
+	| face run dictionary |
+	face := self faceWithUnitsPerEm2048.
+	run := face glyphRunFor: 'Hello, World' size: 12.
+	self
+		assert: (run entries collect: [:each | face widthOfGlyph: each glyph])
+				asArray
+		equals: #(318 242 125 125 265 122 98 384 265 169 125 271).
+	self assert: run width equals: 30108 / 1000.
+	self assert: face boundingBox asArray equals: #(-222 -143 1054 473).
+	self assert: face ascender equals: 480.
+	self assert: face descender equals: -133.
+	self assert: face capHeight equals: 322.
+	dictionary := (self resourceFor: 'Hello, World' in: face)
+				cidFontDictionaryNamed: 'TAG+SourceSansPro-Regular'.
+	self assert: (dictionary at: 'DW') pdfBytes asString equals: '319'.
+	self assert: (dictionary at: 'W') pdfBytes asString
+		equals: '[1 [318 242 125 265 122 98 384 169 271]]'.
+	^run
 ]
