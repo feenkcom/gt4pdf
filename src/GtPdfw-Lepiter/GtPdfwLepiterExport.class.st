@@ -17,7 +17,8 @@ Class {
 		'skippedSnippets',
 		'figureLog',
 		'measuringMemory',
-		'recording'
+		'recording',
+		'mode'
 	],
 	#category : 'GtPdfw-Lepiter',
 	#package : 'GtPdfw-Lepiter'
@@ -135,20 +136,18 @@ GtPdfwLepiterExport >> entries [
 
 { #category : 'exporting' }
 GtPdfwLepiterExport >> exportTo: aFileReference [
-	^self
-		exportWith: (GtPdfwFileSink on: aFileReference mode: GtPdfwCompactMode new)
+	^self exportWith: (GtPdfwFileSink on: aFileReference mode: mode)
 		output: [:anExecution | GtPdfwLepiterFileOutput file: aFileReference]
 ]
 
 { #category : 'exporting' }
 GtPdfwLepiterExport >> exportToBytes [
-	^self exportWith: (GtPdfwMemorySink mode: GtPdfwCompactMode new)
+	^self exportWith: (GtPdfwMemorySink mode: mode)
 		output: [:anExecution | GtPdfwLepiterBytesOutput bytes: anExecution bytes]
 ]
 
 { #category : 'exporting' }
 GtPdfwLepiterExport >> exportWith: aByteSink output: anOutputBlock [
-	"WRITER.md §W4.4: Lepiter exports are written in compact mode"
 	| memory |
 	memory := self newMemoryMeasurement.
 	memory sample: 'before the export'.
@@ -249,7 +248,8 @@ GtPdfwLepiterExport >> gtSettingsFor: aView [
 				'skipped snippets' -> skippedSnippets.
 				'figure log' -> figureLog.
 				'measuring memory' -> measuringMemory.
-				'recording' -> recording}];
+				'recording' -> recording.
+				'mode' -> mode}];
 		column: 'Setting'
 			text: [:each | each key]
 			width: 140;
@@ -270,6 +270,17 @@ GtPdfwLepiterExport >> isMeasuringMemory [
 { #category : 'settings' }
 GtPdfwLepiterExport >> measuringMemory: aBoolean [
 	measuringMemory := aBoolean
+]
+
+{ #category : 'accessing' }
+GtPdfwLepiterExport >> mode [
+	^mode
+]
+
+{ #category : 'settings' }
+GtPdfwLepiterExport >> mode: aWriteMode [
+	"WRITER.md §W11.1: compact by default; a mode with options (a deflater, PDF/A) writes the export with them"
+	mode := aWriteMode
 ]
 
 { #category : 'building' }
@@ -336,7 +347,8 @@ GtPdfwLepiterExport >> setEntries: anArray title: aString codeAppendix: aBoolean
 	skippedSnippets := #().
 	figureLog := GtPdfwNoFigureLog new.
 	measuringMemory := false.
-	recording := GtPdfwNoRecording new
+	recording := GtPdfwNoRecording new.
+	mode := GtPdfwCompactMode new
 ]
 
 { #category : 'accessing' }

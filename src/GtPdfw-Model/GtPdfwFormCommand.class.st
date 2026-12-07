@@ -40,6 +40,12 @@ GtPdfwFormCommand >> form [
 	^form
 ]
 
+{ #category : 'nesting' }
+GtPdfwFormCommand >> innerNesting [
+	"The q around Do, then the nesting of the form's own content"
+	^1 + form nestingDepth
+]
+
 { #category : 'testing' }
 GtPdfwFormCommand >> isContent [
 	^true

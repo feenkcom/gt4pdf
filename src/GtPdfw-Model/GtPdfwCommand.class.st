@@ -74,6 +74,12 @@ GtPdfwCommand >> initialize [
 	origin := GtPdfwNoOrigin new
 ]
 
+{ #category : 'nesting' }
+GtPdfwCommand >> innerNesting [
+	"WRITER.md §W6.4: how much deeper than where it starts the command nests q while it draws"
+	^0
+]
+
 { #category : 'testing' }
 GtPdfwCommand >> isBeginPage [
 	^false
@@ -88,6 +94,12 @@ GtPdfwCommand >> isContent [
 { #category : 'testing' }
 GtPdfwCommand >> isEndPage [
 	^false
+]
+
+{ #category : 'nesting' }
+GtPdfwCommand >> nestingChange [
+	"WRITER.md §W6.4: how much the q nesting is deeper after the command"
+	^0
 ]
 
 { #category : 'accessing' }

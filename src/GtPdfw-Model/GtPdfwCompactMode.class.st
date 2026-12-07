@@ -16,7 +16,7 @@ GtPdfwCompactMode >> commentLineFor: aCommand index: anInteger [
 
 { #category : 'writing' }
 GtPdfwCompactMode >> contentEncoding [
-	^GtPdfwFlateEncoding new
+	^self flateEncoding
 ]
 
 { #category : 'accessing' }

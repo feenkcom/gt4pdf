@@ -389,6 +389,25 @@ GtPdfwFlowExamples >> smallBookWrittenToFile [
 	^execution
 ]
 
+{ #category : 'examples' }
+GtPdfwFlowExamples >> smallBookWrittenToFileWithAMode [
+	"WRITER.md §W3.3: writeTo:mode: writes a flow document with the options of the mode, here PDF/A-2b with the header 1.6"
+	<gtExample>
+	| file execution bytes |
+	file := FileLocator temp / 'gtpdfw' / 'flow-small-book-pdfa.pdf'.
+	file parent ensureCreateDirectory.
+	file ensureDelete.
+	execution := self smallBook writeTo: file
+				mode: ((GtPdfwCompactMode new withConformance: GtPdfwPdfA2b new)
+						withHeaderVersion: '1.6').
+	bytes := file binaryReadStreamDo: [:aStream | aStream upToEnd].
+	self assert: (bytes first: 8) asString equals: '%PDF-1.6'.
+	self assert: (bytes asString includesSubstring: '/OutputIntents').
+	self assert: execution pageCount equals: 3.
+	GtPdfwOracle assertedCheckOf: execution.
+	^execution
+]
+
 { #category : 'helpers' }
 GtPdfwFlowExamples >> streamingExecutionOf: aGeneratedChapterSource [
 	^GtPdfwExecution

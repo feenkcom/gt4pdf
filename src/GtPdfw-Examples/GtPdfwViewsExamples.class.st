@@ -435,5 +435,7 @@ GtPdfwViewsExamples >> writerRepresentatives [
 	writer retainedState.
 	result.
 	result checks first.
-	GtPdfwFileWriterExamples new oracleRejectsWrongPageCount}
+	GtPdfwFileWriterExamples new oracleRejectsWrongPageCount.
+	GtPdfwFileWriterExamples new writeModeOptionsAnswerNewModes.
+	GtPdfwConformanceExamples new srgbProfile}
 ]

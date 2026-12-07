@@ -231,3 +231,11 @@ GtPdfwFlowDocument >> title: aString [
 GtPdfwFlowDocument >> writeTo: aFileReference [
 	^GtPdfwExecution runOf: self commands toFile: aFileReference
 ]
+
+{ #category : 'writing' }
+GtPdfwFlowDocument >> writeTo: aFileReference mode: aWriteMode [
+	^GtPdfwExecution
+		runOf: self commands
+		toFile: aFileReference
+		mode: aWriteMode
+]

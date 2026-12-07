@@ -8,7 +8,10 @@ Class {
 		'file',
 		'familyName',
 		'weight',
-		'isItalic'
+		'isItalic',
+		'missingGlyphPolicy',
+		'widthRule',
+		'coverage'
 	],
 	#category : 'GtPdfw-Model',
 	#package : 'GtPdfw-Model'
@@ -79,6 +82,22 @@ GtPdfwFontFace >> descender [
 	^self thousandthsOf: file descender
 ]
 
+{ #category : 'glyph runs' }
+GtPdfwFontFace >> entryFor: aCharacter missing: aCollection [
+	"WRITER.md §W7.3: the missing-glyph policy gives the entry of a character the cmap does not map"
+	| glyph |
+	glyph := self glyphOf: aCharacter.
+	^glyph = 0
+		ifTrue: 
+			[missingGlyphPolicy entryFor: aCharacter of: self missing: aCollection]
+		ifFalse: 
+			[GtPdfwGlyphEntry
+				glyph: glyph
+				text: (String with: aCharacter)
+				advance: (self advanceOf: glyph)
+				adjustment: 0]
+]
+
 { #category : 'accessing' }
 GtPdfwFontFace >> familyName [
 	^familyName
@@ -91,24 +110,19 @@ GtPdfwFontFace >> file [
 
 { #category : 'glyphs' }
 GtPdfwFontFace >> glyphOf: aCharacter [
-	^file glyphOf: aCharacter
+	"WRITER.md §W7.2: a character outside the coverage has no glyph, as if the cmap did not map it"
+	^(coverage includes: aCharacter)
+		ifTrue: [file glyphOf: aCharacter]
+		ifFalse: [0]
 ]
 
 { #category : 'glyph runs' }
 GtPdfwFontFace >> glyphRunFor: aString size: aNumber [
-	"WRITER.md §W7.3: one entry per character; a character the cmap does not map gives glyph 0 and is recorded as missing"
+	"WRITER.md §W7.3: one entry per character"
 	| missing entries |
 	missing := OrderedCollection new.
-	entries := aString asArray collect: 
-					[:each |
-					| glyph |
-					glyph := self glyphOf: each.
-					glyph = 0 ifTrue: [missing add: each].
-					GtPdfwGlyphEntry
-						glyph: glyph
-						text: (String with: each)
-						advance: (self advanceOf: glyph)
-						adjustment: 0].
+	entries := aString asArray
+				collect: [:each | self entryFor: each missing: missing].
 	^GtPdfwGlyphRun
 		face: self
 		size: aNumber
@@ -161,6 +175,9 @@ GtPdfwFontFace >> gtSummaryFor: aView [
 				'Fixed pitch' -> self isFixedPitch.
 				'fsType' -> file fsType.
 				'Bounding box' -> (GtPdfwDescriptionText reals: self boundingBox).
+				'Missing glyphs' -> missingGlyphPolicy.
+				'Widths' -> widthRule.
+				'Coverage' -> coverage.
 				'File' -> file}];
 		column: 'Property'
 			text: [:each | each key]
@@ -178,6 +195,14 @@ GtPdfwFontFace >> gtTablesFor: aView [
 		priority: 20;
 		object: [file];
 		view: #gtTablesFor:
+]
+
+{ #category : 'initialization' }
+GtPdfwFontFace >> initialize [
+	super initialize.
+	missingGlyphPolicy := GtPdfwNotdefForMissingGlyphs new.
+	widthRule := GtPdfwRoundedWidths new.
+	coverage := GtPdfwFullCoverage new
 ]
 
 { #category : 'metrics' }
@@ -220,6 +245,11 @@ GtPdfwFontFace >> printOn: aStream [
 	aStream nextPutAll: self postScriptName
 ]
 
+{ #category : 'private' }
+GtPdfwFontFace >> setCoverage: aCharacterCoverage [
+	coverage := aCharacterCoverage
+]
+
 { #category : 'initialization' }
 GtPdfwFontFace >> setFile: aTrueTypeFile familyName: aString weight: aNumber italic: aBoolean [
 	file := aTrueTypeFile.
@@ -228,9 +258,24 @@ GtPdfwFontFace >> setFile: aTrueTypeFile familyName: aString weight: aNumber ita
 	isItalic := aBoolean
 ]
 
+{ #category : 'initialization' }
+GtPdfwFontFace >> setMissingGlyphPolicy: aMissingGlyphPolicy [
+	missingGlyphPolicy := aMissingGlyphPolicy
+]
+
+{ #category : 'initialization' }
+GtPdfwFontFace >> setWidthRule: aWidthRule [
+	widthRule := aWidthRule
+]
+
 { #category : 'ston persistence' }
 GtPdfwFontFace >> stonOn: aSTONWriter [
-	"WRITER.md §W11.7: a GT face is cached by its family, weight and style"
+	"WRITER.md §W11.7: a GT face is cached by its family, weight and style; fromSton: answers the shared face, so only shared faces can be cached"
+	(GtPdfwFonts includesFace: self)
+		ifFalse: 
+			[GtPdfwWriterError
+				signal: 'Only the shared faces of GtPdfwFonts can be cached, not a configured or unshared '
+						, self postScriptName].
 	aSTONWriter writeObject: self
 		streamMap: 
 			[:aDictionary |
@@ -247,8 +292,7 @@ GtPdfwFontFace >> textOfGlyph: aGlyph [
 
 { #category : 'metrics' }
 GtPdfwFontFace >> thousandthsOf: aNumber [
-	"WRITER.md §W7.2: metrics in whole thousandths of an em, rounded half up as MuPDF reads widths"
-	^(aNumber * 1000 / file unitsPerEm + (1 / 2)) floor
+	^widthRule thousandthsOf: aNumber unitsPerEm: file unitsPerEm
 ]
 
 { #category : 'accessing' }
@@ -262,6 +306,34 @@ GtPdfwFontFace >> weight [
 ]
 
 { #category : 'metrics' }
+GtPdfwFontFace >> widthOfCharacter: aCharacter [
+	"The width the layout measures: a character the cmap does not map has the missing-glyph policy's advance"
+	| glyph |
+	glyph := self glyphOf: aCharacter.
+	^glyph = 0
+		ifTrue: [self thousandthsOf: (missingGlyphPolicy advanceIn: self)]
+		ifFalse: [self widthOfGlyph: glyph]
+]
+
+{ #category : 'metrics' }
 GtPdfwFontFace >> widthOfGlyph: aGlyph [
 	^self thousandthsOf: (file advanceOf: aGlyph)
+]
+
+{ #category : 'configuring' }
+GtPdfwFontFace >> withCoverage: aCharacterCoverage [
+	"Faces are shared (GtPdfwFonts): a coverage gives a new face on the same file"
+	^self copy setCoverage: aCharacterCoverage
+]
+
+{ #category : 'copying' }
+GtPdfwFontFace >> withMissingGlyphPolicy: aMissingGlyphPolicy [
+	"Faces are shared (GtPdfwFonts): a policy gives a new face on the same file"
+	^self copy setMissingGlyphPolicy: aMissingGlyphPolicy
+]
+
+{ #category : 'copying' }
+GtPdfwFontFace >> withWidthRule: aWidthRule [
+	"Faces are shared (GtPdfwFonts): a width rule gives a new face on the same file"
+	^self copy setWidthRule: aWidthRule
 ]

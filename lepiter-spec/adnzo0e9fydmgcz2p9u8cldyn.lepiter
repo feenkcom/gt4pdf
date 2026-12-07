@@ -103,7 +103,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:56:29.507+01:00"
+						"dateAndTimeString" : "2026-12-07T12:06:32.007+01:00"
 					}
 				},
 				"uid" : {
@@ -113,7 +113,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W5.2 Page tree and catalog (phase W1)\nObject 2 is `<< /Type /Pages /Kids [ … ] /Count n >>` with every page reference in order. The catalog is\n`<< /Type /Catalog /Pages 2 0 R >>`, plus, in this order and only when present: `/PageLabels <<…>>`, `/Outlines r` and\n`/PageMode /UseOutlines`, `/Names << /Dests r >>`. A document without pages raises `GtPdfwWriterError`.\n\n**The empty-page fact.** An A4 document with one empty page, written in readable mode, is exactly the 523 bytes given in\n`spec/writer/EXPECTED-FACTS.md` (W1), with its `/ID`."
+				"string" : "### W5.2 Page tree and catalog (phase W1)\nObject 2 is `<< /Type /Pages /Kids [ … ] /Count n >>` with every page reference in order. The catalog is\n`<< /Type /Catalog /Pages 2 0 R >>`, plus, in this order and only when present: `/PageLabels <<…>>`, `/Outlines r` and\n`/PageMode /UseOutlines`, `/Names << /Dests r >>`, then `/Metadata r` and `/OutputIntents [ … ]` (PDF/A-2b, §W5.11). A document without pages raises\n`GtPdfwWriterError`.\n\n**The empty-page fact.** An A4 document with one empty page, written in readable mode, is exactly the 523 bytes given in\n`spec/writer/EXPECTED-FACTS.md` (W1), with its `/ID`."
 			},
 			{
 				"__type" : "textSnippet",
@@ -362,7 +362,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:56:29.55+01:00"
+						"dateAndTimeString" : "2026-12-07T12:06:32.024+01:00"
 					}
 				},
 				"uid" : {
@@ -372,7 +372,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W5.9 Information (phase W4)\n`GtPdfwDocumentInformation` (title, author, subject, keywords, all optional; `creationDate:` a `DateAndTime`). Without an information\ncommand a document has no `/Info`. With one, the information dictionary holds the given entries in the order Title, Author, Subject,\nKeywords, CreationDate, then always `/Producer (GtPdfw)`. Text strings by §W4.2 rule 6; the date as `D:YYYYMMDDHHmmSS+HH'mm` (or `Z` for\nUTC)."
+				"string" : "### W5.9 Information (phase W4)\n`GtPdfwDocumentInformation` (title, author, subject, keywords, all optional; `creationDate:` a `DateAndTime`). Without an information\ncommand a document has no `/Info`. With one, the information dictionary holds the given entries in the order Title, Author, Subject,\nKeywords, CreationDate, then `/Producer (GtPdfw)`, unless\n`withProducer: aString` changed it or `withoutProducer` left it out; the description (§W6.2) does not show the producer. Text strings by §W4.2 rule 6; the date as `D:YYYYMMDDHHmmSS+HH'mm` (or `Z` for\nUTC)."
 			},
 			{
 				"__type" : "textSnippet",
@@ -410,6 +410,43 @@
 					"__type" : "textStyle"
 				},
 				"string" : "### W5.10 Deferred pages (phase W4)\n`GtPdfwDeferredPagesCommand count: n size: aPageSize content: aDeferredContent` adds n pages whose content is known only at finish (the\ntable of contents, §W8.7). The content is an immutable value. At the command, the target reserves and writes the page objects (§W4.5\nitem 5) with `/Resources r /Contents r /Annots r`. At finish, before the fonts, the execution asks, for k = 1…n, `aDeferredContent\ncommandsForPage: k context: aDeferredContext` — the context answers `destinationPageIndexOf: aName` and `labelTextOfPageIndex:` from the\ndocument writer; the execution gets it from its target (`aTarget deferredContext`: the PDF target's comes from its document writer, the\nvalidating target answers `GtPdfwNoDeferredContext`, page index 0, empty label) — and runs for page k a `GtPdfwResumeDeferredPageCommand` (made by the execution; description `resume deferred page k`),\nthe answered content commands, and an end page. They are recorded and stepped like any other commands (§W6.6), and write the reserved\ncontent stream, annotation array (`[]` without links) and resource dictionary."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T12:07:01.388+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T12:48:49.643+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "SIvbOAkTg0SeUFw2erlfZg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### W5.11 PDF/A-2b\n`GtPdfwPdfA2b`, given to a write mode with `withConformance:` (§W4.4), writes the document as PDF/A-2b (ISO 19005-2, level b: the pages\nlook the same in every conforming reader, for archiving). At finish, after the information dictionary and before the catalog\n(§W4.5 item 6), it reserves and writes:\n- the **metadata stream**, kind `Metadata`: `<< /Type /Metadata /Subtype /XML /Length n >>`, not compressed, an XMP packet in UTF-8, one\n  element per line, LF, no LF after the last line: `<?xpacket begin=\"` with the byte-order mark `16rFEFF` and\n  `\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>`; `<x:xmpmeta xmlns:x=\"adobe:ns:meta/\">`; `<rdf:RDF xmlns:rdf=\"…\">`; one\n  `<rdf:Description rdf:about=\"\" …>` declaring the namespaces `pdfaid`, `dc`, `pdf` and `xmp`; `<pdfaid:part>2</pdfaid:part>`;\n  `<pdfaid:conformance>B</pdfaid:conformance>`; then one property per entry of the information dictionary (§W5.9), in its key order,\n  with the same value: Title `dc:title` and Subject `dc:description` (each in `<rdf:Alt><rdf:li xml:lang=\"x-default\">`), Author\n  `dc:creator` (in `<rdf:Seq><rdf:li>`), Keywords `pdf:Keywords`, CreationDate `xmp:CreateDate` (`YYYY-MM-DDTHH:mm:SS`, then `Z` or the\n  offset as `+HH:mm`), Producer `pdf:Producer`; `&`, `<` and `>` written `&amp;`, `&lt;`, `&gt;`, and CR `&#xD;` (XML end-of-line handling would turn a raw CR into LF); then the closing elements and\n  `<?xpacket end=\"w\"?>`. Without an information command there are no properties;\n- the **output profile**, kind `OutputProfile`: `<< /N 3 /Length n /Filter /FlateDecode >>` with an ICC profile GtPdfw builds,\n  `GtPdfwSrgbProfile new bytes` (2524 bytes): an ICC version 2.1 display profile of sRGB — header with class `mntr`, colour space\n  `RGB `, connection space `XYZ `, the fixed date 2026-01-01 00:00:00, the D50 illuminant; nine tags in this order `desc`\n  (`sRGB IEC61966-2.1`), `cprt`, `wtpt` (D65), `rXYZ`, `gXYZ`, `bXYZ` (the IEC 61966-2-1 primaries adapted to D50 with the Bradford\n  transform), `rTRC`, `gTRC`, `bTRC` (one shared table of 1024 points of the sRGB decoding function, computed with integers so that every\n  platform writes the same bytes); each tag on a four-byte boundary;\n- in the catalog, after every other entry: `/Metadata r` and `/OutputIntents [<< /Type /OutputIntent /S /GTS_PDFA1\n  /OutputConditionIdentifier (sRGB IEC61966-2.1) /RegistryName (http://www.color.org) /Info (sRGB IEC61966-2.1) /DestOutputProfile r >>]`.\n\nPDF/A-2 needs a header version of at most 1.7 and an `/ID`: a mode with `GtPdfwPdfA2b` and the header version `2.0` or\n`GtPdfwNoDocumentId`, in either order of the options, raises `GtPdfwWriterError`. Information text with a character XML cannot hold\n(anything but tab, LF, CR, `16r20`–`16rD7FF`, `16rE000`–`16rFFFD` and `16r10000`–`16r10FFFF`) raises `GtPdfwWriterError` at finish.\n\nEverything else GtPdfw writes already meets the rules of PDF/A-2b: every font embedded (`FontFile2`, `/CIDToGIDMap`, `Adobe Identity`\nwith Identity-H), DeviceRGB and DeviceGray under the sRGB output intent, constant alpha and soft masks (allowed in PDF/A-2), graphics\nstates with only `ca` and `CA`, link annotations printable (`/F 4`) with URI actions only, the binary header comment and the `/ID`.\nTwo rules depend on the commands: a character without a glyph shown as `.notdef`, which PDF/A forbids, is still recorded as a problem\n(§W7.3; in a vector figure such a run makes the figure raster, §W11.8) — use a substitute policy where conformance matters — and graphics states may nest at most 28 deep: a group, an image or a form\ncommand that goes deeper (counting the `q` around each image and form, and, where a form is drawn, the deepest nesting of its own\ncommands, `GtPdfwForm>>nestingDepth`) records a `GtPdfwNestingTooDeep` problem with the depth (§W12); the conformance decides\n(`allowsNestingDepth:`), so without one nothing is recorded.\nThe PDF/A limit of 32,767 bytes per string is not checked (one text command of more than 16,383 characters would exceed it).\n`spec/writer/check/check_pdfa.py` checks these rules on a written file, with the profile rebuilt independently."
 			}
 		]
 	},

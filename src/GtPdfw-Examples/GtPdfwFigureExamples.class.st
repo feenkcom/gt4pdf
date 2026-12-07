@@ -166,6 +166,28 @@ GtPdfwFigureExamples >> nestedElement [
 ]
 
 { #category : 'examples' }
+GtPdfwFigureExamples >> rasterFallbackOfAMissingGlyph [
+	"WRITER.md §W11.8: a text run with glyph 0 would show .notdef with no character to report, so the whole figure is raster and the problem names the reason"
+	<gtExample>
+	| figure |
+	figure := GtPdfwElementFigure
+				element: self textElementWithAMissingGlyph
+				width: 600
+				policy: GtPdfwVectorFigures new.
+	self assert: figure isVector not.
+	self assert: (figure problems collect: [:each | each class]) asArray
+		equals: {GtPdfwFigureRasterFallback}.
+	self assert: figure problems first feature
+		equals: 'a glyph its font does not have'.
+	self
+		assert: (GtPdfwElementFigure
+				element: self textElement
+				width: 600
+				policy: GtPdfwVectorFigures new) isVector.
+	^figure
+]
+
+{ #category : 'examples' }
 GtPdfwFigureExamples >> rasterFallbackOfShadow [
 	"WRITER.md §W11.8: a box shadow makes the whole figure raster, with the problem naming it (EXPECTED-FACTS W8.1)"
 	<gtExample>
@@ -277,6 +299,17 @@ GtPdfwFigureExamples >> textElement [
 	"WRITER.md §W11.8: elements in examples set the font name, the default family is a system font"
 	<gtExample>
 	^BlTextElement new text: (('Hello, PDF' asRopedText)
+				fontName: 'Source Sans Pro';
+				fontSize: 20;
+				yourself)
+]
+
+{ #category : 'examples' }
+GtPdfwFigureExamples >> textElementWithAMissingGlyph [
+	"A text element with a private-use character, which Source Sans Pro has no glyph for"
+	<gtExample>
+	^BlTextElement new
+		text: ((('a' , (String with: (Character value: 16rE000)) , 'b') asRopedText)
 				fontName: 'Source Sans Pro';
 				fontSize: 20;
 				yourself)

@@ -215,6 +215,17 @@ GtPdfwNavigationExamples >> fileWriterOf: anExecution [
 	^anExecution target documentWriter fileWriter
 ]
 
+{ #category : 'helpers' }
+GtPdfwNavigationExamples >> infoObjectOf: anInformation [
+	| script |
+	script := GtPdfwScript new.
+	script information: anInformation.
+	script page: GtPdfwPageSize a4 do: [:page | ].
+	^(self objectBytesOf: 5 in: script execution)
+		copyReplaceAll: (String with: (Character value: 10))
+		with: ' '
+]
+
 { #category : 'examples' }
 GtPdfwNavigationExamples >> information [
 	"EXPECTED-FACTS W4.6"
@@ -292,6 +303,24 @@ GtPdfwNavigationExamples >> informationWithEveryEntry [
 		equals: 'D:20260102030405-05''00'.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
+]
+
+{ #category : 'examples' }
+GtPdfwNavigationExamples >> informationWithOtherProducer [
+	"WRITER.md §W5.9: the producer can be changed or left out; it is not part of the description"
+	<gtExample>
+	| other without |
+	other := (GtPdfwDocumentInformation title: 'Report')
+				withProducer: 'Glamorous Toolkit'.
+	self assert: other description equals: 'information "Report"'.
+	self assert: (self infoObjectOf: other)
+		equals: '5 0 obj << /Title (Report) /Producer (Glamorous Toolkit) >> endobj '.
+	without := (GtPdfwDocumentInformation title: 'Report') withoutProducer.
+	self assert: (self infoObjectOf: without)
+		equals: '5 0 obj << /Title (Report) >> endobj '.
+	self assert: (self infoObjectOf: without withoutProducer)
+		equals: '5 0 obj << /Title (Report) >> endobj '.
+	^other
 ]
 
 { #category : 'examples' }

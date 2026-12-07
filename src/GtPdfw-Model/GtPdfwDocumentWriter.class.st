@@ -166,7 +166,7 @@ GtPdfwDocumentWriter >> fileWriter [
 
 { #category : 'writing' }
 GtPdfwDocumentWriter >> finish [
-	"WRITER.md §W4.5 item 6: the fonts in first-use order, the page tree, the outline, the name tree, the information and the catalog"
+	"WRITER.md §W4.5 item 6: the fonts in first-use order, the page tree, the outline, the name tree, the information, the conformance objects and the catalog"
 	| catalog infoReference |
 	currentPage ensureNoOpenPage.
 	pageReferences isEmpty
@@ -186,6 +186,10 @@ GtPdfwDocumentWriter >> finish [
 	self writeOutlineInto: catalog.
 	self writeNameTreeInto: catalog.
 	infoReference := information writeOn: fileWriter.
+	fileWriter mode conformance
+		addEntriesTo: catalog
+		information: information
+		fileWriter: fileWriter.
 	fileWriter write: catalog as: catalogReference kind: 'Catalog'.
 	fileWriter finishWithRoot: catalogReference info: infoReference
 ]
@@ -379,6 +383,14 @@ GtPdfwDocumentWriter >> nameTree [
 { #category : 'links' }
 GtPdfwDocumentWriter >> noteLinkToDestination: aName origin: anOriginSummary [
 	linkedDestinations at: aName ifAbsentPut: [anOriginSummary]
+]
+
+{ #category : 'adding' }
+GtPdfwDocumentWriter >> noteNestingDepth: anInteger origin: anOrigin [
+	(fileWriter mode conformance allowsNestingDepth: anInteger)
+		ifFalse: 
+			[self addProblem: (GtPdfwNestingTooDeep subject: anInteger
+						originSummary: anOrigin summary)]
 ]
 
 { #category : 'accessing' }

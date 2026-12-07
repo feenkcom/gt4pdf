@@ -367,6 +367,49 @@ GtPdfwFontExamples >> helloWorldSubset [
 	^subset
 ]
 
+{ #category : 'examples' }
+GtPdfwFontExamples >> limitedCoverage [
+	"WRITER.md §W7.2: a face limited to some characters treats every other character as missing, although its cmap maps it; with a substitute policy those become spaces that keep their text; a substitute outside the coverage gives .notdef and a problem, even when the policy records none; the coverage keeps its own copy of the characters"
+	<gtExample>
+	| sans characters face run spaced substituted unshown |
+	sans := GtPdfwFonts sansRegular.
+	characters := Set withAll: 'Helo '.
+	face := sans withCoverage: (GtPdfwLimitedCoverage characters: characters).
+	characters add: $W.
+	self assert: (face glyphOf: $H) equals: (sans glyphOf: $H).
+	self assert: (face glyphOf: $,) equals: 0.
+	self assert: (sans glyphOf: $,) ~= 0.
+	self assert: (face glyphOf: $W) equals: 0.
+	run := face glyphRunFor: 'Hello, World' size: 12.
+	self assert: run missingCharacters asArray equals: #($, $W $r $d).
+	self assert: run glyphs asArray
+		equals: ('Hello, World' asArray
+				collect: [:each | ('Helo ' includes: each) ifTrue: [sans glyphOf: each] ifFalse: [0]]).
+	self assert: (face widthOfCharacter: $W) equals: (sans widthOfGlyph: 0).
+	spaced := face withMissingGlyphPolicy: (GtPdfwSubstituteForMissingGlyphs
+						character: Character space
+						zeroAdvance: false
+						originalText: true
+						recordsProblem: true).
+	substituted := spaced glyphRunFor: 'W' size: 12.
+	self assert: substituted glyphs asArray
+		equals: {sans glyphOf: Character space}.
+	self assert: substituted entries first text equals: 'W'.
+	self assert: substituted missingCharacters asArray equals: #($W).
+	unshown := (face withMissingGlyphPolicy: (GtPdfwSubstituteForMissingGlyphs
+						character: $?
+						zeroAdvance: true
+						originalText: false
+						recordsProblem: false))
+				glyphRunFor: 'W'
+				size: 12.
+	self assert: unshown glyphs asArray equals: #(0).
+	self assert: unshown entries first text equals: 'W'.
+	self assert: unshown entries first advance equals: (sans advanceOf: 0).
+	self assert: unshown missingCharacters asArray equals: #($W).
+	^run
+]
+
 { #category : 'support' }
 GtPdfwFontExamples >> md5Of: aByteArray [
 	^(MD5 hashMessage: aByteArray) hex asUppercase
@@ -459,6 +502,52 @@ GtPdfwFontExamples >> noPointMatchedComposites [
 	self assert: ((GtPdfwFonts sansRegular file componentsOf: 58)
 				allSatisfy: [:each | each isPositionedByOffsets]).
 	^counts
+]
+
+{ #category : 'examples' }
+GtPdfwFontExamples >> notdefWithoutText [
+	"WRITER.md §W7.3: a character without a glyph shown as .notdef and left out of the text: no ToUnicode entry for its code, still a problem"
+	<gtExample>
+	| missing face run script execution |
+	missing := String with: (Character value: 16r4E2D).
+	face := GtPdfwFonts sansRegular
+				withMissingGlyphPolicy: GtPdfwNotdefForMissingGlyphs withoutText.
+	run := face glyphRunFor: 'a' , missing , 'b' size: 12.
+	self assert: run glyphs asArray
+		equals: 
+			{face glyphOf: $a.
+			0.
+			face glyphOf: $b}.
+	self assert: run entries second text equals: ''.
+	self assert: run entries second advance equals: (face advanceOf: 0).
+	self assert: run missingCharacters asArray equals: {missing first}.
+	self
+		assert: ((self resourceFor: 'a' , missing , 'b' in: face) toUnicodeText
+				lines copyFrom: 10 to: 13)
+				asArray
+		equals: #('2 beginbfchar' '<0001> <0061>' '<0003> <0062>' 'endbfchar').
+	script := GtPdfwScript new.
+	script page: GtPdfwPageSize a4
+		do: [:page | page glyphRun: run at: 72 @ 700].
+	execution := script execution.
+	self assert: execution problems size equals: 1.
+	GtPdfwOracle assertedCheckOf: execution.
+	self assert: GtPdfwNotdefForMissingGlyphs withoutText printString
+		equals: '.notdef, no text'.
+	^run
+]
+
+{ #category : 'examples' }
+GtPdfwFontExamples >> onlySharedFacesAreCached [
+	"WRITER.md §W11.7: the figure cache stores a face by family, weight and style and reads back the shared face; a configured copy would lose its settings, so storing one is an error"
+	<gtExample>
+	| shared configured |
+	shared := GtPdfwFonts sansRegular.
+	self assert: (STON fromString: (STON toString: shared)) == shared.
+	configured := shared withWidthRule: GtPdfwTruncatedWidths new.
+	GtPdfwValueExamples new writerErrorOf: [STON toString: configured]
+		equals: 'Only the shared faces of GtPdfwFonts can be cached, not a configured or unshared SourceSansPro-Regular'.
+	^shared
 ]
 
 { #category : 'examples' }
@@ -580,6 +669,60 @@ GtPdfwFontExamples >> subsetTags [
 ]
 
 { #category : 'examples' }
+GtPdfwFontExamples >> substituteSpaceForMissingGlyphs [
+	"A face whose missing-glyph policy shows a character it cannot map as a space: zero advance in the layout, a space for text extraction, no problem; the cached face keeps .notdef"
+	<gtExample>
+	| missing face run script keeping kept |
+	missing := String with: (Character value: 16r4E2D).
+	face := GtPdfwFonts sansRegular
+				withMissingGlyphPolicy: (GtPdfwSubstituteForMissingGlyphs
+						character: Character space
+						zeroAdvance: true
+						originalText: false
+						recordsProblem: false).
+	self assert: face ~~ GtPdfwFonts sansRegular.
+	self assert: face file == GtPdfwFonts sansRegular file.
+	self
+		assert: (GtPdfwFonts sansRegular glyphRunFor: missing size: 12) glyphs
+		equals: #(0).
+	run := face glyphRunFor: 'a' , missing , 'b' size: 12.
+	self assert: run glyphs
+		equals: 
+			{face glyphOf: $a.
+			face glyphOf: Character space.
+			face glyphOf: $b}.
+	self assert: run entries second text equals: ' '.
+	self assert: run entries second advance equals: 0.
+	self assert: run missingCharacters isEmpty.
+	self assert: run width
+		equals: (GtPdfwFonts sansRegular glyphRunFor: 'ab' size: 12) width.
+	self assert: (face widthOfCharacter: missing first) equals: 0.
+	self
+		assert: ((self resourceFor: 'a' , missing , 'b' in: face) toUnicodeText
+				lines copyFrom: 10 to: 14)
+				asArray
+		equals: #('3 beginbfchar' '<0001> <0061>' '<0002> <0020>' '<0003> <0062>' 'endbfchar').
+	script := GtPdfwScript new.
+	script page: GtPdfwPageSize a4
+		do: [:page | page glyphRun: run at: 72 @ 700].
+	self assert: script execution problems isEmpty.
+	keeping := GtPdfwFonts sansRegular
+				withMissingGlyphPolicy: (GtPdfwSubstituteForMissingGlyphs
+						character: Character space
+						zeroAdvance: false
+						originalText: true
+						recordsProblem: true).
+	kept := keeping glyphRunFor: missing size: 12.
+	self assert: kept entries first text equals: missing.
+	self assert: kept entries first advance
+		equals: (keeping advanceOf: (keeping glyphOf: Character space)).
+	self assert: kept missingCharacters equals: {missing first}.
+	self assert: ((self resourceFor: missing in: keeping) toUnicodeText lines
+				includes: '<0001> <4E2D>').
+	^run
+]
+
+{ #category : 'examples' }
 GtPdfwFontExamples >> toUnicodeInBlocksOfHundred [
 	<gtExample>
 	| resource text |
@@ -608,6 +751,32 @@ GtPdfwFontExamples >> toUnicodeOfHello [
 	self assert: (self md5Of: text asByteArray)
 		equals: '143A53AE76A6138C40EE2DCC103598B0'.
 	^resource
+]
+
+{ #category : 'examples' }
+GtPdfwFontExamples >> truncatedWidthsOfAFaceWithUnitsPerEm2048 [
+	"The face of wholeThousandthsOfAFaceWithUnitsPerEm2048 with truncated widths: every metric in thousandths, the layout, /DW, /W and the descriptor follow the rule"
+	<gtExample>
+	| face run resource dictionary descriptor |
+	face := self faceWithUnitsPerEm2048
+				withWidthRule: GtPdfwTruncatedWidths new.
+	run := face glyphRunFor: 'Hello, World' size: 12.
+	self
+		assert: (run entries collect: [:each | face widthOfGlyph: each glyph])
+				asArray
+		equals: #(318 242 124 124 264 121 97 383 264 169 124 270).
+	self assert: run width equals: 30.
+	self assert: (face widthOfCharacter: $l) equals: 124.
+	resource := self resourceFor: 'Hello, World' in: face.
+	dictionary := resource cidFontDictionaryNamed: 'TAG+SourceSansPro-Regular'.
+	self assert: (dictionary at: 'DW') pdfBytes asString equals: '318'.
+	self assert: (dictionary at: 'W') pdfBytes asString
+		equals: '[1 [318 242 124 264 121 97 383 169 270]]'.
+	descriptor := resource descriptorNamed: 'TAG+SourceSansPro-Regular'.
+	self assert: (#('FontBBox' 'Ascent' 'Descent' 'CapHeight')
+				collect: [:each | (descriptor at: each) pdfBytes asString])
+		equals: #('[-222 -143 1054 472]' '480' '-134' '322').
+	^run
 ]
 
 { #category : 'examples' }

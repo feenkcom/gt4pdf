@@ -118,6 +118,19 @@ GtPdfwForm >> naturalSize [
 	^bounds extent
 ]
 
+{ #category : 'accessing' }
+GtPdfwForm >> nestingDepth [
+	"The deepest q nesting of my content when it starts at 0"
+	| depth deepest |
+	depth := 0.
+	deepest := 0.
+	commands do: 
+			[:each |
+			deepest := deepest max: depth + each innerNesting.
+			depth := depth + each nestingChange].
+	^deepest
+]
+
 { #category : 'previewing' }
 GtPdfwForm >> preview [
 	^(self previewTarget)

@@ -82,6 +82,12 @@ GtPdfwFormTarget >> executeResumeDeferredPage: aCommand [
 	self rejectInForm: aCommand
 ]
 
+{ #category : 'private' }
+GtPdfwFormTarget >> noteNestingOf: aCommand [
+	"A form's nesting counts where the form is drawn (GtPdfwFormCommand>>innerNesting)"
+	
+]
+
 { #category : 'printing' }
 GtPdfwFormTarget >> printOn: aStream [
 	aStream

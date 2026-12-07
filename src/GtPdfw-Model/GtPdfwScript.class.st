@@ -141,3 +141,11 @@ GtPdfwScript >> title: aString [
 GtPdfwScript >> writeTo: aFileReference [
 	^GtPdfwExecution runOf: self commandSource toFile: aFileReference
 ]
+
+{ #category : 'writing' }
+GtPdfwScript >> writeTo: aFileReference mode: aWriteMode [
+	^GtPdfwExecution
+		runOf: self commandSource
+		toFile: aFileReference
+		mode: aWriteMode
+]

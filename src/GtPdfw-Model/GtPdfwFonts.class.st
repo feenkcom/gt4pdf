@@ -45,8 +45,14 @@ GtPdfwFonts class >> facesOf: aFamilyName italic: aBoolean [
 				italic: aBoolean]
 ]
 
+{ #category : 'accessing' }
+GtPdfwFonts class >> includesFace: aFontFace [
+	^Faces includes: aFontFace
+]
+
 { #category : 'class initialization' }
 GtPdfwFonts class >> initialize [
+	"Also run when a load changes this method: faces read by an earlier version of GtPdfwFontFace lack its newer settings"
 	self resetCache
 ]
 

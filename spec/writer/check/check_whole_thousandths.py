@@ -53,6 +53,17 @@ def main():
           % (' '.join(str(face.th(v)) for v in face.bbox), face.th(face.ascender), face.th(face.descender),
              face.th(face.capHeight)))
 
+    def truncated(value):
+        return (value * 1000) // 2048
+
+    widths = [truncated(advance) for _, _, advance, _ in run.entries]
+    print('- with `GtPdfwTruncatedWidths` (`(value * 1000 / unitsPerEm) floor`, §W7.2): widths %s; run width at 12: %s;'
+          % (' '.join(str(w) for w in widths), real_str(Fraction(sum(widths) * 12, 1000))))
+    print('  `/DW` %d; `/W [1 [%s]]`; `/FontBBox [%s]`, `/Ascent %d`, `/Descent %d`, `/CapHeight %d`'
+          % (truncated(face.advances[0]), ' '.join(str(truncated(face.advances[g])) for g, _ in codes),
+             ' '.join(str(truncated(v)) for v in face.bbox), truncated(face.ascender), truncated(face.descender),
+             truncated(face.capHeight)))
+
 
 if __name__ == '__main__':
     main()

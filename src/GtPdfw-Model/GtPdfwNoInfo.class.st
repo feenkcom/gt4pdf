@@ -28,3 +28,8 @@ GtPdfwNoInfo >> printOn: aStream [
 GtPdfwNoInfo >> writeOn: aFileWriter [
 	^self
 ]
+
+{ #category : 'writing' }
+GtPdfwNoInfo >> writeXmpPropertiesOn: aStream [
+	
+]

@@ -288,7 +288,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T09:16:39.339+01:00"
+						"dateAndTimeString" : "2026-12-07T12:09:20.566+01:00"
 					}
 				},
 				"uid" : {
@@ -298,7 +298,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "**Variants as classes.** Write modes, recording and halt policies, link targets, page-label styles, figure policies and problems are class hierarchies, and absent things are null objects. Views rely on the protocol of what they show and do not break on a missing part."
+				"string" : "**Variants as classes.** Write modes, recording and halt policies, link targets, page-label styles, figure policies, problems, and the settings of faces and modes (missing-glyph policies, width rules, coverages, deflaters, identifier rules, conformances) are class hierarchies, and absent things are null objects. Views rely on the protocol of what they show and do not break on a missing part."
 			},
 			{
 				"__type" : "textSnippet",
@@ -336,6 +336,80 @@
 					"__type" : "textStyle"
 				},
 				"string" : "**Checked by the inspector.** The examples read back the PDFs they write with the gt4pdf inspector: each file has no findings and the expected number of pages. On the pages an example records, the operators found are compared with those each command recorded, and the text of every shown string with the text of its glyph run."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T12:08:47.427+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T12:31:37.145+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "+DiFr2dAzEqE4smxTxQmyg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "**Settings as copies.** Faces are shared: the fonts cache keeps one face per family, weight and style, and a document keeps one font resource per face. A face setting such as a missing-glyph policy therefore answers a configured copy and leaves the shared face alone. Write modes are values, so their options answer new modes in the same way. The figure cache stores faces by family, weight and style only, so it accepts only the shared faces and refuses a configured copy rather than reading it back without its settings."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T12:08:47.435+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T12:08:47.435+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "9YYEHuS+f0S28ttCLVyYzQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "**A profile from the standard.** PDF/A needs a colour profile in the file. Instead of shipping a profile file, {{gtClass:GtPdfwSrgbProfile}} computes one from the primaries, white point and decoding curve that the sRGB standard defines, with integer arithmetic for the curve, so that every platform writes the same bytes."
 			}
 		]
 	},

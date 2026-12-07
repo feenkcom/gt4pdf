@@ -459,10 +459,12 @@ GtPdfwSpartaCanvas >> textPainter [
 
 { #category : 'recording' }
 GtPdfwSpartaCanvas >> textRun: aTextRun at: aPoint color: aColor [
-	"WRITER.md §W11.8: a text command of the GT face whose width for the run's glyphs equals the run's advance"
+	"WRITER.md §W11.8: a text command of the GT face whose width for the run's glyphs equals the run's advance; a run with glyph 0 would show .notdef with no character to name, so the figure falls back to raster"
 	| glyphs |
 	glyphs := self glyphsOf: aTextRun.
 	(glyphs isEmpty or: [aColor alpha = 0]) ifTrue: [^self].
+	(glyphs includes: 0)
+		ifTrue: [^self fallBack: 'a glyph its font does not have'].
 	self
 		faceOf: aTextRun
 		glyphs: glyphs

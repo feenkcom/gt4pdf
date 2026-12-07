@@ -44,9 +44,19 @@ GtPdfwBeginGroupCommand >> highlightMatrixIn: aMatrix [
 	^transform * aMatrix
 ]
 
+{ #category : 'nesting' }
+GtPdfwBeginGroupCommand >> innerNesting [
+	^1
+]
+
 { #category : 'testing' }
 GtPdfwBeginGroupCommand >> isContent [
 	^true
+]
+
+{ #category : 'nesting' }
+GtPdfwBeginGroupCommand >> nestingChange [
+	^1
 ]
 
 { #category : 'previewing' }

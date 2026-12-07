@@ -96,7 +96,7 @@ All rules of §C1 apply. Part B adds:
 - **Determinism**: for the same commands and the same image and font data, the writer writes the same bytes, in any image of the same
   GT version and on any platform. Nothing in the output depends on the time, random numbers, identity hashes, dictionary iteration
   order or the default string comparison; every collection whose order reaches the output has an explicit order in this document. The
-  Flate bytes are those of `ZLibWriteStream` (pure Smalltalk), a stated dependency. Figures captured from Bloc (§W11.7) are inputs:
+  Flate bytes are those of the write mode's deflater, by default `ZLibWriteStream` (pure Smalltalk), a stated dependency. Figures captured from Bloc (§W11.7) are inputs:
   their pixels depend on the platform's rasterizer and on what the examples answer, so Lepiter exports repeat byte for byte only with a
   filled figure cache.
 - **Numbers in values and operands** are written only by `GtPdfwInteger` and `GtPdfwReal` (§W4.2). Never write `printString` of a
@@ -111,7 +111,8 @@ All rules of §C1 apply. Part B adds:
   colours, strings, paths, glyph runs, images, forms, link targets, deferred contents, and its origin), never to a `GtPdfwArray` or
   `GtPdfwDictionary`, and executing it on two fresh writers writes the same bytes. Builders (§W6.5, §W8.2) hold the current state; commands carry absolute state.
 - **Variants are classes**: write modes, recording policies, halt policies, link targets, list kinds, page-label styles, figure policies,
-  public-URL policies and problem kinds are class hierarchies, never symbols.
+  public-URL policies, problem kinds, deflaters, missing-glyph policies, width rules, character coverages, document `/ID` rules
+  and conformances are class hierarchies, never symbols.
 - **Extension methods**: only `GtPdfw-Tools` (protocol `*GtPdfw-Tools`) extends classes of another package, and only those of
   `GtPdfw-Model`, with: `<gtView>` and `<gtAction>` methods that need GtPdfi or mutool, and `GtPdfwExecution>>inspection`. No other
   extension methods, in any GtPdfw package.
@@ -225,6 +226,7 @@ script pdfBytes.                                          "readable mode, no rec
 script pdfBytesIn: aWriteMode.                            "GtPdfwReadableMode new or GtPdfwCompactMode new"
 script execution.                                         "a finished GtPdfwExecution, readable mode, GtPdfwRecordAll (examples use it)"
 script writeTo: aFileReference.                           "compact mode, no recording"
+script writeTo: aFileReference mode: aWriteMode.          "with the options of the mode (§W4.4)"
 GtPdfwPageSource                                          "abstract: pages produced on demand for long drawing-level documents (§W6.5)"
 
 "Flow level"
@@ -233,7 +235,7 @@ document title: 'A small book'.
 document chapter: 'Getting started' do: [:flow | flow ... ].   "flow is a GtPdfwFlowBuilder (§W8.2); evaluated at once"
 document chapters: aChapterSource.                         "chapters built on demand (§W8.6)"
 document commands.                                         "a GtPdfwLayoutCommandSource: lays out lazily"
-document pdfBytes. document execution. document writeTo: aFileReference.
+document pdfBytes. document execution. document writeTo: aFileReference. document writeTo: aFileReference mode: aWriteMode.
 document chapterAt: 3.                                     "a flow document with chapter 3 alone (§W10.7)"
 
 "Executing, stepping, inspecting (§W6.6, §W10)"
@@ -299,19 +301,21 @@ value). Each value answers `pdfBytes` (a `ByteArray`) and writes itself with `wr
 
 ### W4.3 The file writer
 `GtPdfwFileWriter on: aGtPdfwByteSink mode: aWriteMode` writes one file:
-- **Header**: `%PDF-1.7` LF, then `%` and the bytes `16rE2 16rE3 16rCF 16rD3`, LF.
+- **Header**: `%PDF-` and the mode's header version (`1.7` unless changed, §W4.4) LF, then `%` and the bytes `16rE2 16rE3 16rCF 16rD3`, LF.
 - **Numbers**: `reserve` answers a `GtPdfwReference` with the next object number (1, 2, 3, …). `write: aValue as: aReference kind:
   aString` writes the indirect object at the current offset and records the offset, the MD5 of the object's bytes (from the `N` of
   `N 0 obj` to the LF after `endobj`, inclusive) and the kind (a short name: `Catalog`, `Pages`, `Page`, `Content`, `Font`, `CIDFont`,
   `FontDescriptor`, `FontFile`, `ToUnicode`, `Image`, `SoftMask`, `Form`, `ExtGState`, `Annotation`, `Outlines`, `OutlineItem`,
-  `Names`, `Info`, `Resources`, `AnnotationArray`). Writing a number twice, or finishing with a reserved number not written, raises
+  `Names`, `Info`, `Resources`, `AnnotationArray`, `Metadata`, `OutputProfile`). Writing a number twice, or finishing with a reserved number not written, raises
   `GtPdfwWriterError`.
 - **Finish** (`finishWithRoot: aReference info: aReferenceOrNoInfo`): `xref` LF, `0 <size>` LF, `0000000000 65535 f` and then one entry
   per object in object-number order, `<offset, 10 digits> 00000 n`, each entry followed by a space and LF (20 bytes); then `trailer` LF,
   the trailer dictionary, always on one line whatever the mode, `<< /Size <size> /Root <ref> /Info <ref> /ID [<id> <id>] >>` (no
-  `/Info` without an information dictionary) LF,
+  `/Info` without an information dictionary, no `/ID` when the mode's `/ID` rule writes none) LF,
   `startxref` LF, the offset of `xref` LF, `%%EOF` LF.
-- **`/ID`**: the MD5 of the concatenation of the per-object MD5s, in writing order, written twice as hex strings.
+- **`/ID`**: written by the mode's `/ID` rule (§W4.4). `GtPdfwContentDocumentId` (the default): the MD5 of the concatenation of the
+  per-object MD5s, in writing order, written twice as hex strings; `GtPdfwFixedDocumentId bytes: aByteArray` (at least one byte):
+  those bytes, twice; `GtPdfwNoDocumentId`: no `/ID`. The file writer's `documentId` is the content MD5 whatever the rule.
 - It keeps per object only its offset, its MD5 (16 bytes) and its kind; never the written bytes.
 
 `GtPdfwByteSink` (abstract): `GtPdfwMemorySink` (a `ByteArray` write stream, `contents`) and `GtPdfwFileSink` (`on: aFileReference`: a
@@ -325,7 +329,14 @@ name). Both count the position.
 - **Compact** (default of `writeTo:` and of Lepiter exports): content streams compressed, no comment lines (and no command description is built for them), dictionaries on one line.
 - In both modes, font files, ToUnicode CMaps, raster image samples and soft masks are compressed; JPEG data is passed through. An
   empty content stream is written empty (not compressed) in both modes.
-- Compression: the bytes `ZLibWriteStream` writes for the whole data at its default level.
+- Compression: the bytes the mode's deflater answers; the default, `GtPdfwSmalltalkDeflater`, answers what `ZLibWriteStream` writes for
+  the whole data at its default level. Every Flate stream of a document (content, font files, ToUnicode CMaps, samples, soft masks,
+  the output profile) goes through the deflater of the mode it is written in.
+- **Options.** A mode is a value; each option answers a new mode with the other settings kept: `withDeflater: aDeflater`
+  (`GtPdfwDeflater>>deflate: aByteArray` answers the zlib bytes), `withHeaderVersion: aString` (`1.4`, `1.5`, `1.6`, `1.7` or `2.0`,
+  default `1.7`; GtPdfw uses soft masks and constant alpha, which need 1.4; another value raises `GtPdfwWriterError`),
+  `withDocumentId: aDocumentIdRule` (§W4.3) and `withConformance: aConformance` (`GtPdfwNoConformance` by default, or `GtPdfwPdfA2b`,
+  §W5.11; the conformance checks the mode after every option).
 
 ### W4.5 Order of reserving and writing (streaming)
 1. Header. Reserve the catalog (object 1) and the page-tree root (object 2).
@@ -341,7 +352,8 @@ name). Both count the position.
 6. At finish: the deferred pages' content (§W5.10: per page its content stream, the forms, images and graphics states first used on it,
    its link annotations, its annotation array, its resource dictionary); then the fonts in first-use order, each in the order of item 3;
    the page tree; the outline (reserve and write the outline dictionary, then its items in pre-order); the name tree (reserved and
-   written now); the information dictionary (reserved and written now); the catalog; xref and trailer.
+   written now); the information dictionary (reserved and written now); with PDF/A-2b the metadata stream and the output profile (§W5.11, each
+   reserved and written now); the catalog; xref and trailer.
 
 ### W4.6 Bytes and files
 `pdfBytes` and `execution` use a `GtPdfwMemorySink`; `writeTo:` uses a `GtPdfwFileSink`.
@@ -370,7 +382,8 @@ graphics-state names are per content stream (a page's or a form's): `/Im1`, `/Fm
 ### W5.2 Page tree and catalog (phase W1)
 Object 2 is `<< /Type /Pages /Kids [ … ] /Count n >>` with every page reference in order. The catalog is
 `<< /Type /Catalog /Pages 2 0 R >>`, plus, in this order and only when present: `/PageLabels <<…>>`, `/Outlines r` and
-`/PageMode /UseOutlines`, `/Names << /Dests r >>`. A document without pages raises `GtPdfwWriterError`.
+`/PageMode /UseOutlines`, `/Names << /Dests r >>`, then `/Metadata r` and `/OutputIntents [ … ]` (PDF/A-2b, §W5.11). A document without pages raises
+`GtPdfwWriterError`.
 
 **The empty-page fact.** An A4 document with one empty page, written in readable mode, is exactly the 523 bytes given in
 `spec/writer/EXPECTED-FACTS.md` (W1), with its `/ID`.
@@ -432,7 +445,8 @@ When the first label starts after page index 0, the array starts with `0 << /S /
 ### W5.9 Information (phase W4)
 `GtPdfwDocumentInformation` (title, author, subject, keywords, all optional; `creationDate:` a `DateAndTime`). Without an information
 command a document has no `/Info`. With one, the information dictionary holds the given entries in the order Title, Author, Subject,
-Keywords, CreationDate, then always `/Producer (GtPdfw)`. Text strings by §W4.2 rule 6; the date as `D:YYYYMMDDHHmmSS+HH'mm` (or `Z` for
+Keywords, CreationDate, then `/Producer (GtPdfw)`, unless
+`withProducer: aString` changed it or `withoutProducer` left it out; the description (§W6.2) does not show the producer. Text strings by §W4.2 rule 6; the date as `D:YYYYMMDDHHmmSS+HH'mm` (or `Z` for
 UTC).
 
 ### W5.10 Deferred pages (phase W4)
@@ -444,6 +458,43 @@ document writer; the execution gets it from its target (`aTarget deferredContext
 validating target answers `GtPdfwNoDeferredContext`, page index 0, empty label) — and runs for page k a `GtPdfwResumeDeferredPageCommand` (made by the execution; description `resume deferred page k`),
 the answered content commands, and an end page. They are recorded and stepped like any other commands (§W6.6), and write the reserved
 content stream, annotation array (`[]` without links) and resource dictionary.
+
+### W5.11 PDF/A-2b
+`GtPdfwPdfA2b`, given to a write mode with `withConformance:` (§W4.4), writes the document as PDF/A-2b (ISO 19005-2, level b: the pages
+look the same in every conforming reader, for archiving). At finish, after the information dictionary and before the catalog
+(§W4.5 item 6), it reserves and writes:
+- the **metadata stream**, kind `Metadata`: `<< /Type /Metadata /Subtype /XML /Length n >>`, not compressed, an XMP packet in UTF-8, one
+  element per line, LF, no LF after the last line: `<?xpacket begin="` with the byte-order mark `16rFEFF` and
+  `" id="W5M0MpCehiHzreSzNTczkc9d"?>`; `<x:xmpmeta xmlns:x="adobe:ns:meta/">`; `<rdf:RDF xmlns:rdf="…">`; one
+  `<rdf:Description rdf:about="" …>` declaring the namespaces `pdfaid`, `dc`, `pdf` and `xmp`; `<pdfaid:part>2</pdfaid:part>`;
+  `<pdfaid:conformance>B</pdfaid:conformance>`; then one property per entry of the information dictionary (§W5.9), in its key order,
+  with the same value: Title `dc:title` and Subject `dc:description` (each in `<rdf:Alt><rdf:li xml:lang="x-default">`), Author
+  `dc:creator` (in `<rdf:Seq><rdf:li>`), Keywords `pdf:Keywords`, CreationDate `xmp:CreateDate` (`YYYY-MM-DDTHH:mm:SS`, then `Z` or the
+  offset as `+HH:mm`), Producer `pdf:Producer`; `&`, `<` and `>` written `&amp;`, `&lt;`, `&gt;`, and CR `&#xD;` (XML end-of-line handling would turn a raw CR into LF); then the closing elements and
+  `<?xpacket end="w"?>`. Without an information command there are no properties;
+- the **output profile**, kind `OutputProfile`: `<< /N 3 /Length n /Filter /FlateDecode >>` with an ICC profile GtPdfw builds,
+  `GtPdfwSrgbProfile new bytes` (2524 bytes): an ICC version 2.1 display profile of sRGB — header with class `mntr`, colour space
+  `RGB `, connection space `XYZ `, the fixed date 2026-01-01 00:00:00, the D50 illuminant; nine tags in this order `desc`
+  (`sRGB IEC61966-2.1`), `cprt`, `wtpt` (D65), `rXYZ`, `gXYZ`, `bXYZ` (the IEC 61966-2-1 primaries adapted to D50 with the Bradford
+  transform), `rTRC`, `gTRC`, `bTRC` (one shared table of 1024 points of the sRGB decoding function, computed with integers so that every
+  platform writes the same bytes); each tag on a four-byte boundary;
+- in the catalog, after every other entry: `/Metadata r` and `/OutputIntents [<< /Type /OutputIntent /S /GTS_PDFA1
+  /OutputConditionIdentifier (sRGB IEC61966-2.1) /RegistryName (http://www.color.org) /Info (sRGB IEC61966-2.1) /DestOutputProfile r >>]`.
+
+PDF/A-2 needs a header version of at most 1.7 and an `/ID`: a mode with `GtPdfwPdfA2b` and the header version `2.0` or
+`GtPdfwNoDocumentId`, in either order of the options, raises `GtPdfwWriterError`. Information text with a character XML cannot hold
+(anything but tab, LF, CR, `16r20`–`16rD7FF`, `16rE000`–`16rFFFD` and `16r10000`–`16r10FFFF`) raises `GtPdfwWriterError` at finish.
+
+Everything else GtPdfw writes already meets the rules of PDF/A-2b: every font embedded (`FontFile2`, `/CIDToGIDMap`, `Adobe Identity`
+with Identity-H), DeviceRGB and DeviceGray under the sRGB output intent, constant alpha and soft masks (allowed in PDF/A-2), graphics
+states with only `ca` and `CA`, link annotations printable (`/F 4`) with URI actions only, the binary header comment and the `/ID`.
+Two rules depend on the commands: a character without a glyph shown as `.notdef`, which PDF/A forbids, is still recorded as a problem
+(§W7.3; in a vector figure such a run makes the figure raster, §W11.8) — use a substitute policy where conformance matters — and graphics states may nest at most 28 deep: a group, an image or a form
+command that goes deeper (counting the `q` around each image and form, and, where a form is drawn, the deepest nesting of its own
+commands, `GtPdfwForm>>nestingDepth`) records a `GtPdfwNestingTooDeep` problem with the depth (§W12); the conformance decides
+(`allowsNestingDepth:`), so without one nothing is recorded.
+The PDF/A limit of 32,767 bytes per string is not checked (one text command of more than 16,383 characters would exceed it).
+`spec/writer/check/check_pdfa.py` checks these rules on a written file, with the profile rebuilt independently.
 
 ---
 
@@ -635,17 +686,31 @@ It reads:
 
 ### W7.2 Faces
 `GtPdfwFontFace file: aTrueTypeFile` gives metrics in whole thousandths of an em: `(value * 1000 / unitsPerEm + (1/2)) floor`, rounded half up as MuPDF reads widths (the GT fonts have
-unitsPerEm 1000, so their metrics are the font's values). Widths, advances and line metrics use these integers in the layout and in the PDF alike: viewers read fractional widths differently (MuPDF rounds them, PDFium truncates them, pdf.js keeps them), and whole numbers make every viewer place each glyph where the layout put it. `GtPdfwFonts` (class side, cached, §W1) answers faces from `BrGlamorousFonts fontSpecifications`:
+unitsPerEm 1000, so their metrics are the font's values). Widths, advances and line metrics use these integers in the layout and in the PDF alike: viewers read fractional widths differently (MuPDF rounds them, PDFium truncates them, pdf.js keeps them), and whole numbers make every viewer place each glyph where the layout put it (a substitute with zero advance, §W7.3, is the one
+deliberate exception). A face also has three settings, each set by an option that answers a copy on the same file (faces are shared: the cached face never
+changes, and the copy gets its own font resource, §W7.4): `withMissingGlyphPolicy:` (§W7.3), `withWidthRule:` — `GtPdfwRoundedWidths`
+(the default, the rule above) or `GtPdfwTruncatedWidths` (`(value * 1000 / unitsPerEm) floor`), followed by every metric in thousandths,
+in the layout and in the PDF — and `withCoverage:` — `GtPdfwFullCoverage` (the default) or `GtPdfwLimitedCoverage characters:
+aCollection`, outside which `glyphOf:` answers 0 as if the cmap did not map the character. The Summary view shows the three.
+`GtPdfwFonts` (class side, cached, §W1) answers faces from `BrGlamorousFonts fontSpecifications`:
 `face: aFamilyName weight: aNumber italic: aBoolean` answers the face of that family and style whose weight is nearest to `aNumber` (ties:
 the lighter); shortcuts `sansRegular` (Source Sans Pro 400), `sansItalic`, `sansBold` (700), `sansBoldItalic`, `monoRegular`
 (Source Code Pro 400), `monoItalic`, `monoBold`, `monoBoldItalic`. `GtPdfwFontFace fromFile: aFileReference` reads any other TrueType
-file. `glyphOf: aCharacter` (cmap; 0 when unmapped), `textOfGlyph: aGlyphIndex` (the lowest code point the cmap maps to the glyph, as a
+file. `glyphOf: aCharacter` (cmap; 0 when unmapped or outside the coverage), `textOfGlyph: aGlyphIndex` (the lowest code point the cmap maps to the glyph, as a
 one-character string; empty when none).
 
 ### W7.3 Glyph runs
 `aFace glyphRunFor: aString size: aNumber` answers a `GtPdfwGlyphRun` (face, size, entries): one entry per character (a Pharo
 `Character` is a code point): the glyph from the cmap, the character's text, the advance (font units from `hmtx`) and an adjustment (0;
-nothing sets it in this version). A character the cmap does not map gives glyph 0 (`.notdef`) and the run records the character as missing;
+nothing sets it in this version). A character without a glyph gets its entry from the face's **missing-glyph policy** (`GtPdfwMissingGlyphPolicy`,
+`entryFor:of:missing:` and `advanceIn:`): `GtPdfwNotdefForMissingGlyphs new` (the default) gives glyph 0 (`.notdef`) with the
+character's text and the advance of glyph 0, and `GtPdfwNotdefForMissingGlyphs withoutText` the same with an empty text (no ToUnicode
+entry); both record the character as missing. `GtPdfwSubstituteForMissingGlyphs character: aCharacter zeroAdvance: aBoolean
+originalText: aBoolean recordsProblem: aBoolean` gives the glyph of the substitute, with the original character's text or the
+substitute's, an advance of 0 or the substitute's, and records the character as missing only when asked; a zero advance changes only
+the layout and the run's width, the PDF still advances by the substitute's `/W`. A substitute the face cannot show itself (unmapped,
+or outside the coverage) gives what `GtPdfwNotdefForMissingGlyphs new` gives, problem included, whatever the policy says. The layout
+measures a character with `widthOfCharacter:`, so it uses the policy's advance. The run records the missing characters;
 executing a text command on the PDF target records a `GtPdfwMissingGlyph` (face, character) with the command's origin summary in the
 document writer. `GtPdfwGlyphRun glyphs: anArray face: aFace size: aNumber` builds a run from glyph ids, each with the
 text `textOfGlyph:` gives (vector figures, §W11.8). `width` answers the sum of the advances in points (each advance in whole thousandths, §W7.2, `× size / 1000`);
@@ -653,9 +718,9 @@ text `textOfGlyph:` gives (vector figures, §W11.8). `width` answers the sum of 
 
 ### W7.4 Font resources and codes
 For each face a document uses, the document writer keeps a `GtPdfwFontResource`: its resource name (§W5.1), the five references of §W4.5,
-and its **codes**. A code is assigned to each distinct pair (glyph, text) in first-use order, starting at 1; code 0 is `.notdef` with no
-text. The content of a page never changes later, and copying text from the PDF gives back the characters, also those the face cannot
-show (each gets its own code on glyph 0). Per code the resource keeps the glyph, the text and the index of the first command that used it
+and its **codes**. A code is assigned to each distinct pair (glyph, text) in first-use order, starting at 1; code 0 is never written; every pair
+used, glyph 0 included, gets a code from 1. The content of a page never changes later, and copying text from the PDF gives back the characters, also those the face cannot
+show (with the default policy, each gets its own code on glyph 0). Per code the resource keeps the glyph, the text and the index of the first command that used it
 (an integer). A text command writes its codes as 2-byte big-endian values in one hex string. More than 65,535 codes in one resource
 raises `GtPdfwWriterError`.
 
@@ -971,7 +1036,8 @@ inspection (§W10.4) maps them into the real file. Phase W9 measures both (§W15
 ### W11.1 Entry points and settings
 `GtPdfwLepiterExport` (package `GtPdfw-Lepiter`): `page: aLePage` (one chapter), `pages: aCollection title: aString` (one chapter per
 page, in the given order, the title is the document's), `database: aLeDatabase` (§W11.2). Settings, each with its default:
-- `style:` and `template:` (§W8), compact mode (§W4.4; no setting);
+- `style:` and `template:` (§W8);
+- `mode:` — `GtPdfwCompactMode new` (§W4.4); a mode with options writes the export with them, e.g. as PDF/A-2b (§W5.11);
 - `figures:` — `GtPdfwRasterFigures new` until phase W8, `GtPdfwVectorFigures new` from then on, or `GtPdfwNoFigures new` (placeholders
   `Figure not exported`); examples always set it explicitly;
 - `figureCache:` — `GtPdfwNoFigureCache new` or `GtPdfwFigureCache directory: aFileReference`;
@@ -1105,7 +1171,8 @@ effects included) in logical pixels, × (frame width / 600) points; then §W8.4 
 - **Failures**: an error while building, settling or drawing gives a placeholder `Figure failed: <description>` and `GtPdfwFigureFailed`;
   a skipped example gives `Figure skipped` without running anything.
 - **Cache** (`GtPdfwFigureCache directory:`): a finished figure (raster: width, height, samples; vector: the form's commands without
-  their origins, faces by family, weight and style, written with STON; on reading, the commands get the figure's origin) and its problems
+  their origins, faces by family, weight and style, written with STON — only the shared faces of `GtPdfwFonts`, since reading answers the shared face;
+  storing another face raises `GtPdfwWriterError`; on reading, the commands get the figure's origin) and its problems
   (with their summaries) are stored under the MD5 of: the snippet uid; for an annotation preview its
   source and position; the code (the snippet's code, or the example method's source); the settings; the figure policy class name; the scale.
   A cached figure brings back its problems. Failed and timed-out figures are not cached.
@@ -1123,7 +1190,8 @@ builder, shape factory and paint provider subclass the abstract Sparta-Core clas
   baseline. The face: among the GT faces of the run's family and style, the one whose glyph-run width for the run's glyphs at the run's
   size equals the run's `advance` within 0.01 point, the nearest weight to the reported one when several do (Skia may report a weight
   other than the file's); when none does, the figure falls back to raster;
-- anything else — a text run whose family is not a GT font, an editor paragraph (`SkiaParagraph>>paintOn:at:` asks for the native
+- anything else — a text run whose family is not a GT font, a text run with glyph 0 (a character the font has no glyph for: the figure could only show
+  `.notdef`, without a character to report), an editor paragraph (`SkiaParagraph>>paintOn:at:` asks for the native
   `surfaceCanvas`), a box shadow, a gradient, a filter, a translucent layer, a non-solid paint, an SVG element — makes the whole figure a
   raster figure instead, with the problem `GtPdfwFigureRasterFallback` naming the first such feature.
 Milestone W8.1 re-probes the Sparta protocol GT sends (start from `spec/writer/SPARTA-PROBE.md`; probe with a logging canvas, not with
@@ -1144,7 +1212,8 @@ when asked for (`measuringMemory: true`).
 
 | Problem | Subject | Raised when |
 |---|---|---|
-| `GtPdfwMissingGlyph` | face, character | a character has no glyph (§W7.3) |
+| `GtPdfwMissingGlyph` | face, character | a character has no glyph and the face's missing-glyph policy records it (§W7.3) |
+| `GtPdfwNestingTooDeep` | the depth | graphics states nest deeper than the conformance allows (§W5.11) |
 | `GtPdfwDuplicateDestination` | name | a destination is defined twice (§W5.6) |
 | `GtPdfwUndefinedDestination` | name | a link names a destination never defined (§W5.6) |
 | `GtPdfwOverfullBox` | the block summary | a table row is taller than a frame (§W8.4) |
@@ -1175,7 +1244,7 @@ of W2–W4 are added in W5.
 | `GtPdfwPath` (W2) | Segments; Drawing (W5) |
 | `GtPdfwExecution` (W2) | Commands (the current page's records: index, command, bytes, operators; then next, and pending from the source); Content bytes (the current page's decoded content so far, last command's bytes highlighted); Graphics state; Objects written; Problems; Page preview (W5) |
 | `GtPdfwPageRecord`, `GtPdfwCommandRecord`, `GtPdfwFormRecord` (W2, W4) | Commands; Bytes (the content with the interval highlighted); Operators; Preview (W5) |
-| `GtPdfwTrueTypeFile`, `GtPdfwFontFace` (W3) | Summary (names, units per em, glyphs, metrics, fsType); Tables (tag, offset, length, checksum); Character map (code point, character, glyph, advance); Glyphs (outlines in a grid) |
+| `GtPdfwTrueTypeFile`, `GtPdfwFontFace` (W3) | Summary (names, units per em, glyphs, metrics, fsType; for faces also the three settings of §W7.2); Tables (tag, offset, length, checksum); Character map (code point, character, glyph, advance); Glyphs (outlines in a grid) |
 | `GtPdfwGlyphRun` (W3) | Glyphs (character, code point, glyph, advance); Drawing (W5) |
 | `GtPdfwFontResource` (W3) | Codes (code, glyph, text, width, first command index); Subset (tables and sizes, once built) |
 | `GtPdfwImage`, `GtPdfwForm` (W4) | Picture (forms: W5); Summary (size, components, filter, bytes); Commands (forms) |
@@ -1192,6 +1261,8 @@ of W2–W4 are added in W5.
 | `GtPdfwFigureCache` (W7) | Entries (key, kind, size, problems) |
 | `GtPdfwProblem` (W2) | Description; Subject; Origin |
 | `GtPdfwRetainedState` (W1) | Counts (kind, count) |
+| `GtPdfwWriteMode` | Settings (mode, deflater, header version, `/ID` rule, conformance) |
+| `GtPdfwSrgbProfile` | Summary (size, tags and their sizes) |
 
 ---
 
@@ -1343,7 +1414,7 @@ recording and records; problems (§W12, the classes and the writer's collection)
 Kerning, ligatures and complex-script shaping; right-to-left text; hyphenation and justification; fallback fonts (missing glyphs are
 `.notdef` boxes with copyable text and a problem); fonts other than TrueType outlines (CFF, Type 1, Type 3, collections, variable fonts) and
 the Standard 14 fonts; colour spaces other than DeviceRGB and DeviceGray; blend modes, transparency groups, gradients and shadings;
-encryption, signatures, AcroForms, JavaScript; tagged PDF and PDF/A; object streams, xref streams, linearization, incremental updates;
+encryption, signatures, AcroForms, JavaScript; tagged PDF and PDF/A other than PDF/A-2b (§W5.11); object streams, xref streams, linearization, incremental updates;
 editing or importing existing PDFs; downloads by the exporter (examples run as they are); vector capture of editor paragraphs, shadows,
 gradients, filters and translucent layers (raster fallback).
 

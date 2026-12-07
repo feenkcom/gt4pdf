@@ -144,7 +144,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T09:15:15.891+01:00"
+						"dateAndTimeString" : "2026-12-07T12:09:20.531+01:00"
 					}
 				},
 				"uid" : {
@@ -154,7 +154,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Glyph runs\nText becomes a {{gtClass:GtPdfwGlyphRun}}: one entry per character, with its glyph, its text and its advance. There is no kerning, no ligatures and no shaping. A character the face has no glyph for is drawn with the `.notdef` glyph, keeps its text, and gives the document a missing-glyph problem."
+				"string" : "## Glyph runs\nText becomes a {{gtClass:GtPdfwGlyphRun}}: one entry per character, with its glyph, its text and its advance. There is no kerning, no ligatures and no shaping. By default, a character the face has no glyph for is drawn with the `.notdef` glyph, keeps its text, and gives the document a missing-glyph problem."
 			},
 			{
 				"__type" : "textSnippet",
@@ -296,7 +296,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T09:15:15.909+01:00"
+						"dateAndTimeString" : "2026-12-07T12:09:20.552+01:00"
 					}
 				},
 				"uid" : {
@@ -306,7 +306,85 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Copying text\nSince every code has its text in the Unicode map, text copied from the PDF gives back the original characters, also those drawn with `.notdef`."
+				"string" : "## Copying text\nSince every code has its text in the Unicode map, text copied from the PDF gives back the original characters, also those drawn with `.notdef` by the default policy."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [
+						{
+							"__type" : "exampleSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-07T12:09:08.435+01:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-07T12:09:08.435+01:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "VzjpBsk1I0inwMmNKE7xiA=="
+							},
+							"exampleSelector" : "limitedCoverage",
+							"previewHeight" : 300,
+							"previewShowSelector" : "gtGlyphsFor:",
+							"exampleBehaviorName" : "GtPdfwFontExamples",
+							"codeExpanded" : true,
+							"previewExpanded" : false,
+							"noCode" : true
+						}
+					]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T12:08:47.391+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T12:08:47.391+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Hpf7CLJjH0yyUu8dgjnjJA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Missing glyphs, widths and coverage\nA face has three settings, each changed by an option that answers a copy on the same font file, because the faces of {{gtClass:GtPdfwFonts}} are shared. A missing-glyph policy ({{gtClass:GtPdfwMissingGlyphPolicy}}) says what a character without a glyph becomes: `.notdef` with its text or without it, or a substitute character such as a space, which can take no room in the layout and need not count as a problem. A width rule ({{gtClass:GtPdfwWidthRule}}) rounds the thousandths of the metrics or cuts them off. A coverage ({{gtClass:GtPdfwCharacterCoverage}}) can limit a face to a set of characters, so that the others count as missing although the font draws them. The example limits Source Sans Pro to five characters; its Glyphs view shows glyph 0 for the others."
 			}
 		]
 	},

@@ -2642,4 +2642,26 @@ check_whole_thousandths.py:
 - run width at 12: 30.108 (the sum of the whole thousandths × 12 / 1000)
 - `/DW` 319; `/W [1 [318 242 125 265 122 98 384 169 271]]` for the codes in first-use order (`H` `e` `l` `o` `,` ` ` `W` `r` `d`)
 - descriptor: `/FontBBox [-222 -143 1054 473]`, `/Ascent 480`, `/Descent -133`, `/CapHeight 322`
+- with `GtPdfwTruncatedWidths` (`(value * 1000 / unitsPerEm) floor`, §W7.2): widths 318 242 124 124 264 121 97 383 264 169 124 270; run width at 12: 30;
+  `/DW` 318; `/W [1 [318 242 124 264 121 97 383 169 270]]`; `/FontBBox [-222 -143 1054 472]`, `/Ascent 480`, `/Descent -134`, `/CapHeight 322`
+
+## PDF/A-2b and the options of a write mode (added after W10)
+
+check_pdfa.py rebuilds the profile from IEC 61966-2-1 and ICC.1:2001-04 with exact rounding and checks it and the rules of §W5.11 on a
+written file (`python -I check/check_pdfa.py <file.pdf>`); the object order, lengths and trailers below were read from the files the
+examples write and checked by hand:
+
+- `GtPdfwSrgbProfile new bytes`: 2524 bytes, MD5 `1C7986D886C4FF3040AC99D8ECE52FB4`; nine tags `desc cprt wtpt rXYZ gXYZ bXYZ
+  rTRC gTRC bTRC`, the three curves at one offset; curve entries 0, 14057 and 65535 at the points 0, 512 and 1023. Compressed in the
+  default mode it is 2313 bytes (`ZLibWriteStream`, not checked by the script).
+- An empty A4 page in readable mode with `GtPdfwPdfA2b`: objects written in the order 4 `Content`, 3 `Page`, 2 `Pages`, 5 `Metadata`,
+  6 `OutputProfile`, 1 `Catalog`; the metadata stream `<< /Type /Metadata /Subtype /XML /Length 495 >>` holds the packet of §W5.11 with
+  no properties; the catalog `<< /Type /Catalog /Pages 2 0 R /Metadata 5 0 R /OutputIntents [<<` and the output intent's six entries
+  on their own lines (readable mode, §W4.2 rule 7) `>>] >>`.
+- With the information of `informationWithEveryEntry` (title `Grüße & <Maß>` instead): `dc:title` `Grüße &amp; &lt;Maß&gt;`,
+  `dc:creator` `Ann`, `dc:description` `Tests`, `pdf:Keywords` `pdf, writer`, `xmp:CreateDate` `2026-12-04T09:05:07+01:30`,
+  `pdf:Producer` `GtPdfw`, in this order.
+- Header version `1.5` on the empty page (W1): `%PDF-1.5`, 523 bytes, the same `/ID` `81739308C3566D06494397373E9C0275`.
+- `/ID` rules on the empty page: `GtPdfwFixedDocumentId bytes: #[1 2 171]` gives the trailer `<< /Size 5 /Root 1 0 R /ID [<0102AB>
+  <0102AB>] >>`, `GtPdfwNoDocumentId` gives `<< /Size 5 /Root 1 0 R >>`.
 

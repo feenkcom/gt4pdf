@@ -161,7 +161,7 @@ GtPdfwFileWriter >> write: aValue as: aReference kind: aString [
 GtPdfwFileWriter >> writeHeader [
 	"WRITER.md §W4.3: the second line has four bytes above 127, so that tools treat the file as binary"
 	sink
-		nextPutAscii: '%PDF-1.7';
+		nextPutAscii: '%PDF-' , mode headerVersion;
 		lf;
 		nextPutAll: #[37 16rE2 16rE3 16rCF 16rD3];
 		lf
@@ -169,15 +169,12 @@ GtPdfwFileWriter >> writeHeader [
 
 { #category : 'writing' }
 GtPdfwFileWriter >> writeTrailerWithRoot: aReference info: aReferenceOrNoInfo [
-	| trailer id |
-	id := GtPdfwHexString bytes: documentId.
+	| trailer |
 	trailer := GtPdfwDictionary new.
 	trailer at: 'Size' put: (GtPdfwInteger value: entries size + 1).
 	trailer at: 'Root' put: aReference.
 	aReferenceOrNoInfo addAsInfoTo: trailer.
-	trailer at: 'ID' put: (GtPdfwArray withAll: 
-					{id.
-					id}).
+	mode documentIdRule addTo: trailer contentId: documentId.
 	sink
 		nextPutAscii: 'trailer';
 		lf.

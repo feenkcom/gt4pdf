@@ -218,6 +218,43 @@ GtPdfwFileWriterExamples >> emptyPageWrittenTwice [
 ]
 
 { #category : 'examples' }
+GtPdfwFileWriterExamples >> everyFlateStreamGoesThroughTheModeDeflater [
+	"Content, image samples, soft mask, font file and ToUnicode are compressed by the write mode's deflater, and so is the output profile of PDF/A-2b; this one delegates to the default, so the bytes are the same"
+	<gtExample>
+	| script compact readable archived bytes |
+	script := GtPdfwScript new.
+	script page: GtPdfwPageSize a4
+		do: 
+			[:page |
+			page
+				glyphRun: (GtPdfwFonts sansRegular glyphRunFor: 'Hello' size: 12)
+					at: 72 @ 700;
+				image: GtPdfwImageExamples new translucentRasterImage
+					in: (72 @ 600 extent: 30 @ 20)].
+	compact := GtPdfwExamplesCountingDeflater new.
+	bytes := script pdfBytesIn: (GtPdfwCompactMode new withDeflater: compact).
+	self assert: bytes equals: (script pdfBytesIn: GtPdfwCompactMode new).
+	self assert: compact inputSizes size equals: 5.
+	self assert: (bytes asString allRangesOfSubstring: '/FlateDecode') size
+		equals: 5.
+	readable := GtPdfwExamplesCountingDeflater new.
+	bytes := script
+				pdfBytesIn: (GtPdfwReadableMode new withDeflater: readable).
+	self assert: bytes equals: (script pdfBytesIn: GtPdfwReadableMode new).
+	self assert: readable inputSizes size equals: 4.
+	self assert: (bytes asString allRangesOfSubstring: '/FlateDecode') size
+		equals: 4.
+	archived := GtPdfwExamplesCountingDeflater new.
+	script
+		pdfBytesIn: ((GtPdfwCompactMode new withConformance: GtPdfwPdfA2b new)
+				withDeflater: archived).
+	self assert: archived inputSizes size equals: 6.
+	self
+		assert: (archived inputSizes includes: GtPdfwSrgbProfile new bytes size).
+	^compact
+]
+
+{ #category : 'examples' }
 GtPdfwFileWriterExamples >> failedWriteToFileLeavesNoPartFile [
 	"WRITER.md §W4.3, §W6.2: a file export stopped by an error closes and deletes its part file, so that the next export of the same file can start"
 	<gtExample>
@@ -241,6 +278,46 @@ GtPdfwFileWriterExamples >> failedWriteToFileLeavesNoPartFile [
 	self assert: (file binaryReadStreamDo: [:aStream | aStream upToEnd])
 		equals: (closed pdfBytesIn: GtPdfwCompactMode new).
 	^file
+]
+
+{ #category : 'examples' }
+GtPdfwFileWriterExamples >> fixedAndNoDocumentId [
+	"WRITER.md §W4.3: the /ID rule of the mode decides what the trailer writes; the writer's documentId stays the MD5 of the content"
+	<gtExample>
+	| fixed none |
+	fixed := self writerOfEmptyPages: 1
+				in: (GtPdfwReadableMode new
+						withDocumentId: (GtPdfwFixedDocumentId bytes: #[1 2 171])).
+	self assert: ((self bytesOf: fixed) asString lines
+				includes: '<< /Size 5 /Root 1 0 R /ID [<0102AB> <0102AB>] >>').
+	self assert: fixed fileWriter documentId hex asUppercase
+		equals: '81739308C3566D06494397373E9C0275'.
+	none := self writerOfEmptyPages: 1
+				in: (GtPdfwReadableMode new withDocumentId: GtPdfwNoDocumentId new).
+	self assert: ((self bytesOf: none) asString lines
+				includes: '<< /Size 5 /Root 1 0 R >>').
+	self
+		assert: (GtPdfwOracle check: (self bytesOf: none) pageCount: 1) isSuccess.
+	self writerErrorOf: [GtPdfwFixedDocumentId bytes: #[]]
+		equals: 'A document /ID needs at least one byte'.
+	^fixed
+]
+
+{ #category : 'examples' }
+GtPdfwFileWriterExamples >> headerVersion15 [
+	"WRITER.md §W4.4: a mode with another header version changes only the header line; GtPdfw needs at least PDF 1.4"
+	<gtExample>
+	| writer bytes |
+	writer := self writerOfEmptyPages: 1
+				in: (GtPdfwReadableMode new withHeaderVersion: '1.5').
+	bytes := self bytesOf: writer.
+	self assert: (bytes first: 9) asString equals: '%PDF-1.5' , String lf.
+	self assert: bytes size equals: 523.
+	self assert: writer fileWriter documentId hex asUppercase
+		equals: '81739308C3566D06494397373E9C0275'.
+	self writerErrorOf: [GtPdfwReadableMode new withHeaderVersion: '1.3']
+		equals: 'The header version ''1.3'' is not one of 1.4, 1.5, 1.6, 1.7, 2.0'.
+	^writer
 ]
 
 { #category : 'support' }
@@ -373,6 +450,26 @@ GtPdfwFileWriterExamples >> twoEmptyPagesOracle [
 		assert: (GtPdfwOracle check: (self bytesOf: self emptyPageCompact)
 				pageCount: 1) isSuccess.
 	^result
+]
+
+{ #category : 'examples' }
+GtPdfwFileWriterExamples >> writeModeOptionsAnswerNewModes [
+	"WRITER.md §W4.4: a mode is a value; each option answers a new mode with the other settings kept"
+	<gtExample>
+	| mode deflater configured |
+	mode := GtPdfwCompactMode new.
+	deflater := GtPdfwExamplesCountingDeflater new.
+	configured := ((mode withHeaderVersion: '1.6')
+				withDocumentId: GtPdfwNoDocumentId new) withDeflater: deflater.
+	self assert: configured description equals: 'compact'.
+	self assert: configured headerVersion equals: '1.6'.
+	self assert: configured documentIdRule printString equals: 'none'.
+	self assert: configured deflater == deflater.
+	self assert: mode headerVersion equals: '1.7'.
+	self assert: mode documentIdRule printString equals: 'MD5 of the content'.
+	self assert: mode deflater printString equals: 'ZLibWriteStream'.
+	self assert: mode conformance printString equals: 'none'.
+	^configured
 ]
 
 { #category : 'support' }

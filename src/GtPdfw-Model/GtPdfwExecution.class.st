@@ -46,8 +46,16 @@ GtPdfwExecution class >> recordedRunOf: aCommandSource [
 { #category : 'running' }
 GtPdfwExecution class >> runOf: aCommandSource toFile: aFileReference [
 	"WRITER.md §W4.4: files are written in compact mode"
+	^self
+		runOf: aCommandSource
+		toFile: aFileReference
+		mode: GtPdfwCompactMode new
+]
+
+{ #category : 'instance creation' }
+GtPdfwExecution class >> runOf: aCommandSource toFile: aFileReference mode: aWriteMode [
 	| sink |
-	sink := GtPdfwFileSink on: aFileReference mode: GtPdfwCompactMode new.
+	sink := GtPdfwFileSink on: aFileReference mode: aWriteMode.
 	^sink abandonIfCurtailed: 
 			[| execution |
 			execution := self

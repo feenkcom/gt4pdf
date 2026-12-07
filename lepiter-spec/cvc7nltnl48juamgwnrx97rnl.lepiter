@@ -29,7 +29,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:56:29.993+01:00"
+						"dateAndTimeString" : "2026-12-07T12:12:49.397+01:00"
 					}
 				},
 				"uid" : {
@@ -39,7 +39,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "`GtPdfwProblem` (abstract): `description` (one sentence with the facts, e.g. `No glyph for U+1F600 in SourceSansPro-Regular (3 times)`),\n`subject` (the value that identifies it) and an origin summary. The document writer keeps one problem per (kind, subject) and counts repeats.\n\n| Problem | Subject | Raised when |\n|---|---|---|\n| `GtPdfwMissingGlyph` | face, character | a character has no glyph (§W7.3) |\n| `GtPdfwDuplicateDestination` | name | a destination is defined twice (§W5.6) |\n| `GtPdfwUndefinedDestination` | name | a link names a destination never defined (§W5.6) |\n| `GtPdfwOverfullBox` | the block summary | a table row is taller than a frame (§W8.4) |\n| `GtPdfwPageNotExported`, `GtPdfwUnresolvedPageLink` | the link's title and database | §W11.5 |\n| `GtPdfwMissingCode` | the class or method name | §W11.4 |\n| `GtPdfwUnsupportedSnippet`, `GtPdfwUnsupportedAnnotation` | the class name / the annotation source | §W11.4 |\n| `GtPdfwUnsupportedImageFormat` | the file name | §W11.7 |\n| `GtPdfwFigureFailed`, `GtPdfwFigureTimeout`, `GtPdfwFigureRasterFallback` | the snippet uid (and the feature) | §W11.7, §W11.8 |\n\nErrors (`GtPdfwWriterError`, `GtPdfwCommandError`, `GtPdfwUnsupportedFontError`) are for misuse and broken invariants; they stop the\nexecution."
+				"string" : "`GtPdfwProblem` (abstract): `description` (one sentence with the facts, e.g. `No glyph for U+1F600 in SourceSansPro-Regular (3 times)`),\n`subject` (the value that identifies it) and an origin summary. The document writer keeps one problem per (kind, subject) and counts repeats.\n\n| Problem | Subject | Raised when |\n|---|---|---|\n| `GtPdfwMissingGlyph` | face, character | a character has no glyph and the face's missing-glyph policy records it (§W7.3) |\n| `GtPdfwNestingTooDeep` | the depth | graphics states nest deeper than the conformance allows (§W5.11) |\n| `GtPdfwDuplicateDestination` | name | a destination is defined twice (§W5.6) |\n| `GtPdfwUndefinedDestination` | name | a link names a destination never defined (§W5.6) |\n| `GtPdfwOverfullBox` | the block summary | a table row is taller than a frame (§W8.4) |\n| `GtPdfwPageNotExported`, `GtPdfwUnresolvedPageLink` | the link's title and database | §W11.5 |\n| `GtPdfwMissingCode` | the class or method name | §W11.4 |\n| `GtPdfwUnsupportedSnippet`, `GtPdfwUnsupportedAnnotation` | the class name / the annotation source | §W11.4 |\n| `GtPdfwUnsupportedImageFormat` | the file name | §W11.7 |\n| `GtPdfwFigureFailed`, `GtPdfwFigureTimeout`, `GtPdfwFigureRasterFallback` | the snippet uid (and the feature) | §W11.7, §W11.8 |\n\nErrors (`GtPdfwWriterError`, `GtPdfwCommandError`, `GtPdfwUnsupportedFontError`) are for misuse and broken invariants; they stop the\nexecution."
 			}
 		]
 	},

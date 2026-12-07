@@ -259,7 +259,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T09:16:46.708+01:00"
+						"dateAndTimeString" : "2026-12-07T12:09:20.56+01:00"
 					}
 				},
 				"uid" : {
@@ -269,7 +269,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Same commands, same bytes\nNumbers are written by fixed rules from their exact values, dictionaries keep the order in which their keys were added, and nothing depends on the time or on hash order. The file identifier is computed from the digests of the objects, so it changes only when the content does."
+				"string" : "## Same commands, same bytes\nNumbers are written by fixed rules from their exact values, dictionaries keep the order in which their keys were added, and nothing depends on the time or on hash order. By default the file identifier is computed from the digests of the objects, so it changes only when the content does."
 			},
 			{
 				"__type" : "textSnippet",
@@ -385,6 +385,162 @@
 					"__type" : "textStyle"
 				},
 				"string" : "## The written file in the inspector\n{{gtMethod:GtPdfwExecution>>#inspection|label=#selector}} reads the written bytes with the gt4pdf inspector ([[What gt4pdf shows]]) and maps every operation found there back to the command record whose bytes contain it. Its Commands view puts each command next to the operators it wrote and the operations read from the file."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [
+						{
+							"__type" : "exampleSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-07T12:09:08.446+01:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-07T12:09:08.446+01:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "pMkn+yQDOkOYtZXjVHGSxQ=="
+							},
+							"exampleSelector" : "writeModeOptionsAnswerNewModes",
+							"previewHeight" : 300,
+							"previewShowSelector" : "gtSettingsFor:",
+							"exampleBehaviorName" : "GtPdfwFileWriterExamples",
+							"codeExpanded" : true,
+							"previewExpanded" : false,
+							"noCode" : true
+						}
+					]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T12:08:47.409+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T12:08:47.409+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "dreuN1iZgk+P6lbRFx4yNw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Options of a write mode\nA write mode is a value with options, each answering a new mode: the deflater that compresses every Flate stream ({{gtClass:GtPdfwDeflater}}), the version in the header, the rule for the file identifier ({{gtClass:GtPdfwDocumentIdRule}}: from the content, fixed bytes, or none) and a conformance. {{gtMethod:GtPdfwScript>>#writeTo:mode:|label=#selector}} writes a file with them, and a Lepiter export takes one as its {{gtMethod:GtPdfwLepiterExport>>#mode:|label=#selector}} setting. The Settings view of a mode lists what it holds."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [
+						{
+							"__type" : "exampleSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-07T12:09:08.453+01:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-07T12:09:08.453+01:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "S0ZFfq4bbEeIcfuzYC78LA=="
+							},
+							"exampleSelector" : "pdfA2bEmptyPage",
+							"previewHeight" : 300,
+							"previewShowSelector" : "gtObjectsWrittenFor:",
+							"exampleBehaviorName" : "GtPdfwConformanceExamples",
+							"codeExpanded" : true,
+							"previewExpanded" : false,
+							"noCode" : true
+						}
+					]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T12:08:47.417+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T12:08:47.417+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "43TZUvT9S0aB+L0ZY2YCQw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## PDF/A-2b\nWith the conformance {{gtClass:GtPdfwPdfA2b}}, the document is written for archiving: when it finishes, an XMP metadata stream repeats the information entries and names the standard, and an output intent declares sRGB with a colour profile that {{gtClass:GtPdfwSrgbProfile}} builds from the numbers of the sRGB standard. The rest of what GtPdfw writes already follows the rules of PDF/A-2b, such as embedded fonts and printable links. A mode that cannot be PDF/A-2b, without a file identifier or with a newer header, is refused. The Objects view of the example shows the two objects before the catalog."
 			}
 		]
 	},

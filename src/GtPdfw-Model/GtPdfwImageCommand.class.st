@@ -38,6 +38,11 @@ GtPdfwImageCommand >> image [
 	^image
 ]
 
+{ #category : 'nesting' }
+GtPdfwImageCommand >> innerNesting [
+	^1
+]
+
 { #category : 'testing' }
 GtPdfwImageCommand >> isContent [
 	^true

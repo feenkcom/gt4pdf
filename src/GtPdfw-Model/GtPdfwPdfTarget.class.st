@@ -114,6 +114,7 @@ GtPdfwPdfTarget >> drawXObject: aName placing: aBlock [
 GtPdfwPdfTarget >> executeBeginGroup: aCommand [
 	super executeBeginGroup: aCommand.
 	self writeCommentOf: aCommand.
+	self noteNestingOf: aCommand.
 	self writeOperator: 'q' operands: #().
 	tracker push.
 	aCommand transform isIdentity
@@ -174,6 +175,7 @@ GtPdfwPdfTarget >> executeForm: aCommand [
 	| name |
 	super executeForm: aCommand.
 	self writeCommentOf: aCommand.
+	self noteNestingOf: aCommand.
 	name := self contentStream resourceNames
 				nameOfForm: (documentWriter referenceOfForm: aCommand form
 						ifNew: [:aFormContent | self run: aCommand form into: aFormContent]).
@@ -189,6 +191,7 @@ GtPdfwPdfTarget >> executeImage: aCommand [
 	| name |
 	super executeImage: aCommand.
 	self writeCommentOf: aCommand.
+	self noteNestingOf: aCommand.
 	name := self contentStream resourceNames
 				nameOfImage: (documentWriter referenceOfImage: aCommand image).
 	self drawXObject: name
@@ -301,6 +304,13 @@ GtPdfwPdfTarget >> hexStringOfCodes: aCollection [
 							aStream
 								nextPut: each // 256;
 								nextPut: each \\ 256]])
+]
+
+{ #category : 'private' }
+GtPdfwPdfTarget >> noteNestingOf: aCommand [
+	"WRITER.md §W5.11: the conformance limits how deep graphics states nest, forms included"
+	documentWriter noteNestingDepth: tracker depth + aCommand innerNesting
+		origin: aCommand origin
 ]
 
 { #category : 'printing' }

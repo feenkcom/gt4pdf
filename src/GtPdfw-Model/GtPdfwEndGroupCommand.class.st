@@ -23,6 +23,11 @@ GtPdfwEndGroupCommand >> isContent [
 	^true
 ]
 
+{ #category : 'nesting' }
+GtPdfwEndGroupCommand >> nestingChange [
+	^-1
+]
+
 { #category : 'previewing' }
 GtPdfwEndGroupCommand >> previewOn: aPreviewPainter [
 	aPreviewPainter endGroup
