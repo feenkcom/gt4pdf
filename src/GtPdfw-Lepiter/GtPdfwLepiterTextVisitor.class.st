@@ -27,8 +27,8 @@ GtPdfwLepiterTextVisitor class >> build: aLepiterBuild paragraphStyle: anInlineS
 ]
 
 { #category : 'building' }
-GtPdfwLepiterTextVisitor >> addAfterBlock: aCollectionOfBlocks [
-	"WRITER.md §W11.4: figures and expanded code come after the block"
+GtPdfwLepiterTextVisitor >> addAfterLine: aCollectionOfBlocks [
+	"WRITER.md §W11.4: figures and expanded code come after the line's own blocks, or after the block the line joins"
 	afterLine addAll: aCollectionOfBlocks
 ]
 
@@ -126,7 +126,7 @@ GtPdfwLepiterTextVisitor >> endBlock [
 	blocks addAll: (group blocksWith: paragraphStyle).
 	blocks addAll: afterBlock.
 	afterBlock := OrderedCollection new.
-	group := GtPdfwLepiterNoLines new
+	group := GtPdfwLepiterNoLineGroup new
 ]
 
 { #category : 'building' }
@@ -196,7 +196,8 @@ GtPdfwLepiterTextVisitor >> rowOf: aTableRowNode style: anInlineStyle [
 	^GtPdfwTableRow
 		cells: (aTableRowNode cells collect: 
 					[:each |
-					self withoutLeadingSpaces: (self runsOf: each parts base: anInlineStyle)])
+					GtPdfwInlineRun
+						withoutLeadingSpaces: (self runsOf: each parts base: anInlineStyle)])
 ]
 
 { #category : 'building' }
@@ -221,7 +222,7 @@ GtPdfwLepiterTextVisitor >> setBuild: aLepiterBuild paragraphStyle: anInlineStyl
 	paragraphStyle := anInlineStyle.
 	blocks := OrderedCollection new.
 	afterBlock := OrderedCollection new.
-	group := GtPdfwLepiterNoLines new.
+	group := GtPdfwLepiterNoLineGroup new.
 	runs := OrderedCollection new.
 	base := anInlineStyle.
 	lineBlocks := OrderedCollection new.
@@ -271,7 +272,7 @@ GtPdfwLepiterTextVisitor >> visitDoubleBracketLink: aLinkNode [
 
 { #category : 'visiting' }
 GtPdfwLepiterTextVisitor >> visitExternalImageLink: anImageLinkNode [
-	self addAfterBlock: (build pictureBlocksOfUrl: anImageLinkNode url
+	self addAfterLine: (build pictureBlocksOfUrl: anImageLinkNode url
 				caption: anImageLinkNode label trimBoth)
 ]
 
@@ -295,16 +296,19 @@ GtPdfwLepiterTextVisitor >> visitHeader: aHeaderNode [
 	| level |
 	level := aHeaderNode headerLevel + 1 min: 6.
 	lineBlocks add: (GtPdfwHeadingBlock level: level
-				runs: (self withoutLeadingSpaces: (self runsOf: aHeaderNode parts
+				runs: (GtPdfwInlineRun
+						withoutLeadingSpaces: (self runsOf: aHeaderNode parts
 								base: (self style headingStyleOfLevel: level))))
 ]
 
 { #category : 'visiting' }
 GtPdfwLepiterTextVisitor >> visitInlineCode: anInlineCodeNode [
-	| source |
+	"One or two backticks delimit the code, as in LeSnippetStylerVisitor>>visitInlineCode:"
+	| source delimiterSize |
 	source := anInlineCodeNode code value.
-	self
-		addRun: (GtPdfwTextRun string: (source copyFrom: 2 to: source size - 1)
+	delimiterSize := (source at: 2) = $` ifTrue: [2] ifFalse: [1].
+	self addRun: (GtPdfwTextRun
+				string: (source copyFrom: delimiterSize + 1 to: source size - delimiterSize)
 				style: (self style inlineCodeOf: base))
 ]
 
@@ -356,14 +360,6 @@ GtPdfwLepiterTextVisitor >> withBase: anInlineStyle do: aBlock [
 	outerBase := base.
 	base := anInlineStyle.
 	aBlock ensure: [base := outerBase]
-]
-
-{ #category : 'building' }
-GtPdfwLepiterTextVisitor >> withoutLeadingSpaces: anArrayOfRuns [
-	^anArrayOfRuns isEmpty
-		ifTrue: [anArrayOfRuns]
-		ifFalse: 
-			[{anArrayOfRuns first withoutLeadingSpaces} , anArrayOfRuns allButFirst]
 ]
 
 { #category : 'building' }

@@ -2408,9 +2408,9 @@ By hand, in the order they are met (the execution's problems: none from the targ
 | problem | subject | count |
 |---|---|---|
 | `GtPdfwUnsupportedAnnotation` | `{{gtTodo` | 1 |
-| `GtPdfwMissingCode` | `GtPdfwNoSuchClass` | 1 |
-| `GtPdfwMissingCode` | `GtPdfwLepiterFixtures>>noSuchMethod` | 1 |
-| `GtPdfwMissingCode` | `GtPdfwFigureExamples>>noSuchExample` | 2 (505 and 709) |
+| `GtPdfwUnresolvedCodeReference` | `GtPdfwNoSuchClass` | 1 |
+| `GtPdfwUnresolvedCodeReference` | `GtPdfwLepiterFixtures>>noSuchMethod` | 1 |
+| `GtPdfwUnresolvedCodeReference` | `GtPdfwFigureExamples>>noSuchExample` | 2 (505 and 709) |
 | `GtPdfwUnsupportedAnnotation` | `{{gtChanges:fixture.ombu}}` | 1 |
 | `GtPdfwUnsupportedAnnotation` | `{{gtClass:}}` | 1 |
 | `GtPdfwUnsupportedSnippet` | `LeUnknownSnippet` | 1 |
@@ -2486,7 +2486,7 @@ GtPdfw). Points per logical pixel: `(4818898/10000) / 600` (§W11.7, §W8.5), wr
 ### W8.1 Four figures on one page (§W11.8, §W14.3 W8)
 
 The flow document `GtPdfwFigureExamples>>vectorFiguresDocument` has one chapter with four figures, each made by
-`GtPdfwElementFigure element: … width: 600 policy: GtPdfwVectorFigures new`; `vectorFiguresOnPage` writes it in readable mode to
+`GtPdfwElementFigureBuilder element: … width: 600 policy: GtPdfwVectorFigures new`; `vectorFiguresOnPage` writes it in readable mode to
 `FileLocator temp / 'gtpdfw' / 'w8-figures.pdf'`. Read: one page; it draws `/Fm1 /Fm2 /Fm3 /Im1` in this order.
 
 1. **A text element** (`textElement`: `Hello, PDF`, `fontName: 'Source Sans Pro'`, `fontSize: 20`). Form `/Fm1`, bounding box
@@ -2603,6 +2603,9 @@ exports them with `GtPdfwLepiterExport pages: … title: 'Glamorous Toolkit Book
   annotation: 42 `GtPdfwPageNotExported` problems (one per title and database), 60 occurrences. (Read: `links to destinations 42
   undefined []`, `links to URIs 30`; the problems by hand from §W11.5.)
 - Figures: 7 example and 4 element figures, all `Figure not exported` placeholders. (By hand from §W11.1.)
+- The numbers of links, problems and figures above change with the version of the book, so the example does not assert them. It
+  asserts what holds in every version: every figure is skipped, and every link to a page not exported is counted as a problem (the
+  only problems are `GtPdfwPageNotExported`, and their occurrences add up to the number of those links).
 
 `python -I check/check_w7_fixture.py <temp>/gtpdfw/w9-twenty-pages.pdf` printed (excerpt):
 
@@ -2642,7 +2645,7 @@ check_whole_thousandths.py:
 - run width at 12: 30.108 (the sum of the whole thousandths × 12 / 1000)
 - `/DW` 319; `/W [1 [318 242 125 265 122 98 384 169 271]]` for the codes in first-use order (`H` `e` `l` `o` `,` ` ` `W` `r` `d`)
 - descriptor: `/FontBBox [-222 -143 1054 473]`, `/Ascent 480`, `/Descent -133`, `/CapHeight 322`
-- with `GtPdfwTruncatedWidths` (`(value * 1000 / unitsPerEm) floor`, §W7.2): widths 318 242 124 124 264 121 97 383 264 169 124 270; run width at 12: 30;
+- with `GtPdfwFloorWidths` (`(value * 1000 / unitsPerEm) floor`, §W7.2): widths 318 242 124 124 264 121 97 383 264 169 124 270; run width at 12: 30;
   `/DW` 318; `/W [1 [318 242 124 264 121 97 383 169 270]]`; `/FontBBox [-222 -143 1054 472]`, `/Ascent 480`, `/Descent -134`, `/CapHeight 322`
 
 ## PDF/A-2b and the options of a write mode (added after W10)

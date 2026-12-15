@@ -9,7 +9,7 @@ Class {
 }
 
 { #category : 'building' }
-GtPdfwLepiterChapterEntry >> chapterIn: aChapterSource [
+GtPdfwLepiterChapterEntry >> chapterIn: aLepiterChapterRun [
 	self subclassResponsibility
 ]
 

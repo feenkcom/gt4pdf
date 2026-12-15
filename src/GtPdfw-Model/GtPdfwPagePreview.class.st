@@ -31,17 +31,21 @@ GtPdfwPagePreview class >> listOf: aBlock question: aString on: aView [
 
 { #category : 'instance creation' }
 GtPdfwPagePreview class >> of: aCollection upTo: anIndex [
-	"WRITER.md §W13: the page of the command at anIndex up to and including it, the command highlighted"
+	"WRITER.md §W13: the page of the command at anIndex up to and including it, the command highlighted; a command before the first page or between two pages has no page"
 	| start target |
-	start := (anIndex to: 1 by: -1)
-				detect: [:each | (aCollection at: each) isBeginPage]
+	start := (anIndex to: 1 by: -1) detect: 
+					[:each |
+					(aCollection at: each) isBeginPage
+						or: [each < anIndex and: [(aCollection at: each) isEndPage]]]
 				ifNone: [0].
 	start = 0
 		ifTrue: 
 			[^GtPdfwNoPagePreview reason: 'This command comes before the first page.'].
+	(aCollection at: start) isEndPage
+		ifTrue: [^GtPdfwNoPagePreview reason: 'This command comes between pages.'].
 	target := GtPdfwPreviewTarget page: (aCollection at: start) pageSize.
-	^target upTo: (aCollection at: anIndex)
-		after: (aCollection copyFrom: start + 1 to: anIndex - 1)
+	^target previewOf: (aCollection copyFrom: start + 1 to: anIndex - 1)
+		thenDrawingHighlighted: (aCollection at: anIndex)
 ]
 
 { #category : 'instance creation' }

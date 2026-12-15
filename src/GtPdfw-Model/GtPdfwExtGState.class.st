@@ -1,8 +1,8 @@
 "
-I am a graphics-state parameter dictionary that sets the fill alpha (ca) or the stroke alpha (CA); the document writer writes one object per kind and alpha.
+I am an ExtGState: a graphics-state parameter dictionary that sets the fill alpha (ca) or the stroke alpha (CA). The document writer writes one object per kind and alpha. Not the graphics state itself, which GtPdfwGraphicsStateTracker tracks.
 "
 Class {
-	#name : 'GtPdfwGraphicsState',
+	#name : 'GtPdfwExtGState',
 	#superclass : 'Object',
 	#instVars : [
 		'key',
@@ -13,22 +13,22 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwGraphicsState class >> fillAlpha: aNumber [
+GtPdfwExtGState class >> fillAlpha: aNumber [
 	^self new setKey: 'ca' alpha: aNumber
 ]
 
 { #category : 'instance creation' }
-GtPdfwGraphicsState class >> strokeAlpha: aNumber [
+GtPdfwExtGState class >> strokeAlpha: aNumber [
 	^self new setKey: 'CA' alpha: aNumber
 ]
 
 { #category : 'accessing' }
-GtPdfwGraphicsState >> alpha [
+GtPdfwExtGState >> alpha [
 	^alpha
 ]
 
 { #category : 'writing' }
-GtPdfwGraphicsState >> dictionary [
+GtPdfwExtGState >> dictionary [
 	^(GtPdfwDictionary new)
 		at: 'Type' put: (GtPdfwName named: 'ExtGState');
 		at: key put: (GtPdfwReal value: alpha);
@@ -36,12 +36,12 @@ GtPdfwGraphicsState >> dictionary [
 ]
 
 { #category : 'accessing' }
-GtPdfwGraphicsState >> key [
+GtPdfwExtGState >> key [
 	^key
 ]
 
 { #category : 'printing' }
-GtPdfwGraphicsState >> printOn: aStream [
+GtPdfwExtGState >> printOn: aStream [
 	aStream
 		nextPutAll: key;
 		space;
@@ -49,15 +49,15 @@ GtPdfwGraphicsState >> printOn: aStream [
 ]
 
 { #category : 'accessing' }
-GtPdfwGraphicsState >> registryKey [
+GtPdfwExtGState >> registryKey [
 	"WRITER.md §W5.3: one object per distinct kind and alpha as written"
 	^
 	{key.
-	(GtPdfwReal value: alpha) units}
+	(GtPdfwReal value: alpha) tenThousandths}
 ]
 
 { #category : 'initialization' }
-GtPdfwGraphicsState >> setKey: aString alpha: aNumber [
+GtPdfwExtGState >> setKey: aString alpha: aNumber [
 	key := aString.
 	alpha := aNumber
 ]

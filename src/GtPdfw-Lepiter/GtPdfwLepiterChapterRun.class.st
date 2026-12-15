@@ -1,5 +1,5 @@
 "
-One build of the chapters of a GtPdfwLepiterChapterSource: the chapters it builds add to its own problems, statistics, code appendix and memory measurement. Each export, and each chapter built alone for a view or a player, uses a new run, so building never changes the source.
+I am one build of the chapters of a GtPdfwLepiterChapterSource: the chapters I build add to my own problems, statistics, code appendix and memory measurement. Each export, and each chapter built alone for a view or a player, uses a new run, so building never changes the source.
 "
 Class {
 	#name : 'GtPdfwLepiterChapterRun',
@@ -45,7 +45,7 @@ GtPdfwLepiterChapterRun >> chapterAt: anIndex [
 { #category : 'building' }
 GtPdfwLepiterChapterRun >> chapterOfPage: aLePage level: anInteger [
 	| build |
-	build := GtPdfwLepiterBuild chapterSource: self page: aLePage.
+	build := GtPdfwLepiterBuild chapterRun: self page: aLePage.
 	^GtPdfwChapter
 		title: aLePage title
 		level: anInteger
@@ -111,7 +111,7 @@ GtPdfwLepiterChapterRun >> memory [
 	^memory
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 GtPdfwLepiterChapterRun >> memory: aMemoryPolicy [
 	memory := aMemoryPolicy
 ]

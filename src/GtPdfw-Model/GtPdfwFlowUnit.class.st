@@ -16,9 +16,9 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwFlowUnit class >> block: aBlock context: aFlowContext spaceBefore: aSpaceBefore spaceAfter: aSpaceAfter [
+GtPdfwFlowUnit class >> block: aFlowBlock context: aFlowContext spaceBefore: aSpaceBefore spaceAfter: aSpaceAfter [
 	^self new
-		setBlock: aBlock
+		setBlock: aFlowBlock
 		context: aFlowContext
 		spaceBefore: aSpaceBefore
 		spaceAfter: aSpaceAfter
@@ -60,10 +60,14 @@ GtPdfwFlowUnit >> addMarker: aListMarker [
 
 { #category : 'placing' }
 GtPdfwFlowUnit >> addMarkersTo: aCollection top: aTop line: aTextLine height: aHeight layout: aLayout origin: anOrigin [
-	"WRITER.md §W8.1: the marker in the face and size of the item's first line"
-	| markerStyle baseline |
+	"WRITER.md §W8.1: the marker in the face and size of the item's first line, in the body colour"
+	| lineStyle markerStyle baseline |
 	markers isEmpty ifTrue: [^self].
-	markerStyle := aTextLine firstStyleOr: aLayout style bodyStyle.
+	lineStyle := aTextLine firstStyleOr: aLayout style bodyStyle.
+	markerStyle := GtPdfwInlineStyle
+				face: lineStyle face
+				size: lineStyle fontSize
+				color: aLayout style bodyColor.
 	baseline := aLayout pageHeight
 				- (aTextLine markerBaselineAt: aTop height: aHeight style: markerStyle).
 	markers do: 
@@ -75,6 +79,15 @@ GtPdfwFlowUnit >> addMarkersTo: aCollection top: aTop line: aTextLine height: aH
 				origin: anOrigin]
 ]
 
+{ #category : 'placing' }
+GtPdfwFlowUnit >> addOverfullProblemOfLine: aNumber in: aLayout [
+	"WRITER.md §W8.4: a part that never splits and does not fit in a frame is placed alone and overflows"
+	| summary |
+	summary := (self originOfLine: aNumber) summary.
+	aLayout addProblem: (GtPdfwOverfullBox subject: summary description
+				originSummary: summary)
+]
+
 { #category : 'accessing' }
 GtPdfwFlowUnit >> block [
 	^block
@@ -83,12 +96,6 @@ GtPdfwFlowUnit >> block [
 { #category : 'accessing' }
 GtPdfwFlowUnit >> context [
 	^context
-]
-
-{ #category : 'placing' }
-GtPdfwFlowUnit >> countOfLinesFittingFrom: anIndex in: aLayout [
-	"How many lines from anIndex on go on the current page; 0 moves them to the next page"
-	self subclassResponsibility
 ]
 
 { #category : 'testing' }
@@ -102,6 +109,12 @@ GtPdfwFlowUnit >> left [
 ]
 
 { #category : 'placing' }
+GtPdfwFlowUnit >> lineCountToPlaceFrom: anIndex in: aLayout [
+	"How many lines from anIndex on go on the current page; 0 moves them to the next page"
+	self subclassResponsibility
+]
+
+{ #category : 'placing' }
 GtPdfwFlowUnit >> originOfLine: anIndex [
 	^block origin forBlock: block line: anIndex
 ]
@@ -112,7 +125,23 @@ GtPdfwFlowUnit >> placeIn: aLayout at: anIndex [
 ]
 
 { #category : 'placing' }
-GtPdfwFlowUnit >> placeLine: aTextLine number: anIndex top: aTop padding: aPadding height: aHeight in: aLayout [
+GtPdfwFlowUnit >> placeInParts: aLineCount in: aLayout [
+	"WRITER.md §W8.4: a block that splits between lines places the lines that fit, then goes on on the next page"
+	| first |
+	first := 1.
+	[first <= aLineCount] whileTrue: 
+			[| count |
+			count := self lineCountToPlaceFrom: first in: aLayout.
+			count = 0
+				ifTrue: [aLayout newPage]
+				ifFalse: 
+					[self placePart: (first to: first + count - 1) in: aLayout.
+					first := first + count.
+					first <= aLineCount ifTrue: [aLayout newPage]]]
+]
+
+{ #category : 'placing' }
+GtPdfwFlowUnit >> placePaddedLine: aTextLine number: anIndex top: aTop padding: aPadding height: aHeight in: aLayout [
 	"A text line inside a padded box (code, placeholder); the list markers are drawn with the first line"
 	| origin commands |
 	origin := self originOfLine: anIndex.
@@ -144,25 +173,9 @@ GtPdfwFlowUnit >> placeLine: aTextLine number: anIndex top: aTop padding: aPaddi
 ]
 
 { #category : 'placing' }
-GtPdfwFlowUnit >> placeLines: anInterval in: aLayout [
+GtPdfwFlowUnit >> placePart: anInterval in: aLayout [
 	"The lines of one part of a block that splits between lines"
 	self subclassResponsibility
-]
-
-{ #category : 'placing' }
-GtPdfwFlowUnit >> placeLinesInParts: aLineCount in: aLayout [
-	"WRITER.md §W8.4: a block that splits between lines places the lines that fit, then goes on on the next page"
-	| first |
-	first := 1.
-	[first <= aLineCount] whileTrue: 
-			[| count |
-			count := self countOfLinesFittingFrom: first in: aLayout.
-			count = 0
-				ifTrue: [aLayout newPage]
-				ifFalse: 
-					[self placeLines: (first to: first + count - 1) in: aLayout.
-					first := first + count.
-					first <= aLineCount ifTrue: [aLayout newPage]]]
 ]
 
 { #category : 'printing' }
@@ -173,8 +186,8 @@ GtPdfwFlowUnit >> printOn: aStream [
 ]
 
 { #category : 'initialization' }
-GtPdfwFlowUnit >> setBlock: aBlock context: aFlowContext spaceBefore: aSpaceBefore spaceAfter: aSpaceAfter [
-	block := aBlock.
+GtPdfwFlowUnit >> setBlock: aFlowBlock context: aFlowContext spaceBefore: aSpaceBefore spaceAfter: aSpaceAfter [
+	block := aFlowBlock.
 	context := aFlowContext.
 	spaceBefore := aSpaceBefore.
 	spaceAfter := aSpaceAfter.
@@ -198,7 +211,7 @@ GtPdfwFlowUnit >> startHeightIn: aLayout at: anIndex [
 ]
 
 { #category : 'placing' }
-GtPdfwFlowUnit >> startIn: aLayout at: anIndex after: aSpace [
+GtPdfwFlowUnit >> startHeightIn: aLayout at: anIndex after: aSpace [
 	^(aSpace max: spaceBefore) + (self startHeightIn: aLayout at: anIndex)
 ]
 

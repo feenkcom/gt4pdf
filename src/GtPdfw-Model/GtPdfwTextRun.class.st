@@ -18,8 +18,8 @@ GtPdfwTextRun class >> string: aString style: anInlineStyle [
 ]
 
 { #category : 'layout' }
-GtPdfwTextRun >> addSpansTo: aCollection link: aLinkRunOrNoLink [
-	aCollection add: (GtPdfwTextSpan run: self link: aLinkRunOrNoLink)
+GtPdfwTextRun >> addSpansTo: aCollection link: aLinkRunOrNoLinkRun [
+	aCollection add: (GtPdfwTextSpan run: self link: aLinkRunOrNoLinkRun)
 ]
 
 { #category : 'printing' }

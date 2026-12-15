@@ -8,6 +8,16 @@ Class {
 	#package : 'GtPdfw-Examples'
 }
 
+{ #category : 'support' }
+GtPdfwPlayerExamples >> assertEveryOperationMapsToItsCommand: anInspection [
+	anInspection commandRecords do: 
+			[:each |
+			self
+				assert: ((anInspection operationsOf: each)
+						collect: [:operation | operation name asString]) asArray
+				equals: each operators asArray]
+]
+
 { #category : 'examples' }
 GtPdfwPlayerExamples >> compactShapesInspection [
 	"WRITER.md §W10.4: without comment lines (compact mode) each operation still lies inside the bytes of its own command"
@@ -16,12 +26,7 @@ GtPdfwPlayerExamples >> compactShapesInspection [
 	inspection := GtPdfwDrawingExamples new shapesCompact inspection.
 	self assert: inspection operations size equals: 37.
 	self assert: inspection unmappedOperations isEmpty.
-	inspection commandRecords do: 
-			[:each |
-			self
-				assert: ((inspection operationsOf: each)
-						collect: [:operation | operation name asString]) asArray
-				equals: each operators asArray].
+	self assertEveryOperationMapsToItsCommand: inspection.
 	^inspection
 ]
 
@@ -38,27 +43,32 @@ GtPdfwPlayerExamples >> executionPreviewHighlightsTheNextCommand [
 	self assert: preview highlight matrix
 		equals: (GtPdfwMatrix rotation: 30) * (GtPdfwMatrix translation: 300 @ 300).
 	self formOf: preview asElement.
-	^execution
+	^preview
 ]
 
 { #category : 'examples' }
 GtPdfwPlayerExamples >> formInspection [
-	"WRITER.md §W10.4: the operations of a form drawn on a recorded page map to the form record's command records"
+	"WRITER.md §W10.4: the operations of a form drawn on a recorded page map to the form record's command records; formUsedTwice draws the form twice on its first page and once on its second, so each form command has its operations three times"
 	<gtExample>
-	| inspection formRecord |
+	| inspection formRecord formDrawings pageRecords |
 	inspection := GtPdfwImageExamples new formUsedTwice inspection.
 	self assert: inspection unmappedOperations isEmpty.
 	formRecord := (inspection execution records first commandRecords at: 2)
 				formRecord.
+	formDrawings := 3.
 	formRecord commandRecords do: 
 			[:each |
 			self assert: (inspection operationsOf: each) size
-				equals: each operators size * 3].
+				equals: each operators size * formDrawings].
+	pageRecords := inspection execution records
+				flatCollect: [:each | each commandRecords].
+	self assert: inspection commandRecords size
+		equals: pageRecords size + formRecord commandRecords size.
 	self assert: inspection commandRecords size equals: 11.
 	^inspection
 ]
 
-{ #category : 'private' }
+{ #category : 'support' }
 GtPdfwPlayerExamples >> formOf: aPreviewElement [
 	"Draw the element headless, as WRITER.md §W10.1 says"
 	| canvas |
@@ -86,6 +96,7 @@ GtPdfwPlayerExamples >> geometryCheckOfASecondPageWithMutool [
 				recording: (GtPdfwRecordPages pages: (2 to: 2)))
 				run;
 				yourself.
+	GtPdfwOracle assertedCheckOf: execution.
 	check := GtPdfwGeometryCheck execution: execution.
 	self assert: check isSuccess description: [check cells printString].
 	^check
@@ -136,8 +147,6 @@ GtPdfwPlayerExamples >> geometryScript [
 				fillColor: Color black;
 				font: GtPdfwFonts sansRegular size: 10;
 				text: 'Geometry' at: 32 @ 288].
-	self assert: (script commands select: [:each | each isBeginPage]) size
-		equals: 1.
 	^script
 ]
 
@@ -204,6 +213,22 @@ GtPdfwPlayerExamples >> previewOfACommandBeforeThePage [
 ]
 
 { #category : 'examples' }
+GtPdfwPlayerExamples >> previewOfACommandBetweenPages [
+	"WRITER.md §W13: a command after the end of a page and before the next page has no page to show"
+	<gtExample>
+	| script preview |
+	script := GtPdfwScript new.
+	script page: GtPdfwPageSize a4
+		do: [:page | page destination: 'start' top: 800].
+	script outline: 'Start' level: 1 destination: 'start'.
+	script page: GtPdfwPageSize letter do: [:page | ].
+	preview := (GtPdfwScriptEntry script: script index: 4) preview.
+	self assert: (script commands at: 4) class equals: GtPdfwOutlineCommand.
+	self assert: preview reason equals: 'This command comes between pages.'.
+	^preview
+]
+
+{ #category : 'examples' }
 GtPdfwPlayerExamples >> previewOfAForm [
 	<gtExample>
 	| form preview |
@@ -213,7 +238,19 @@ GtPdfwPlayerExamples >> previewOfAForm [
 		equals: (GtPdfwPageSize width: form bounds width height: form bounds height).
 	self assert: preview commands size equals: form commands size + 1.
 	self formOf: preview asElement.
-	^form
+	^preview
+]
+
+{ #category : 'examples' }
+GtPdfwPlayerExamples >> previewOfAFormWithoutWidth [
+	"A form with a side of 0 (a line, an empty element) draws nothing visible, so its preview says so"
+	<gtExample>
+	| preview |
+	preview := (GtPdfwForm bounds: (0 @ 0 corner: 0 @ 10) commands: #())
+				preview.
+	self assert: preview reason
+		equals: 'A form without width or height draws nothing visible.'.
+	^preview
 ]
 
 { #category : 'examples' }
@@ -226,14 +263,14 @@ GtPdfwPlayerExamples >> previewOfAGlyphRun [
 	self assert: preview commands size equals: 1.
 	form := self formOf: preview asElement.
 	self assert: form colorsUsed size > 2.
-	^run
+	^preview
 ]
 
 { #category : 'examples' }
 GtPdfwPlayerExamples >> previewOfALinkInAGroup [
 	"WRITER.md §W5.6, §W10.1: a link and a destination are in page coordinates, so their highlight ignores the groups open around them"
 	<gtExample>
-	| script |
+	| script preview |
 	script := GtPdfwScript new.
 	script page: GtPdfwPageSize a4
 		do: 
@@ -244,13 +281,12 @@ GtPdfwPlayerExamples >> previewOfALinkInAGroup [
 					group
 						link: (0 @ 0 extent: 10 @ 10) toUri: 'https://gtoolkit.com';
 						destination: 'here' top: 50]].
-	self
-		assert: (GtPdfwScriptEntry script: script index: 3) preview highlight
-				matrix isIdentity.
+	preview := (GtPdfwScriptEntry script: script index: 3) preview.
+	self assert: preview highlight matrix isIdentity.
 	self
 		assert: (GtPdfwScriptEntry script: script index: 4) preview highlight
 				matrix isIdentity.
-	^script
+	^preview
 ]
 
 { #category : 'examples' }
@@ -275,7 +311,7 @@ GtPdfwPlayerExamples >> previewOfAPath [
 	self formOf: preview asElement.
 	self assert: (GtPdfwPath build: [:aPath | ]) preview reason
 		equals: 'An empty path draws nothing.'.
-	^path
+	^preview
 ]
 
 { #category : 'examples' }
@@ -325,7 +361,7 @@ GtPdfwPlayerExamples >> previewsOfTextImagesAndForms [
 	^previews
 ]
 
-{ #category : 'asserting' }
+{ #category : 'support' }
 GtPdfwPlayerExamples >> recordSummaryOf: anExecution [
 	"Index, description, byte interval, operators and object numbers of every record (WRITER.md §W14.3, W5)"
 	^((anExecution records flatCollect: [:each | each commandRecords])
@@ -363,12 +399,7 @@ GtPdfwPlayerExamples >> shapesInspection [
 	inspection := execution inspection.
 	self assert: inspection operations size equals: 37.
 	self assert: inspection unmappedOperations isEmpty.
-	inspection commandRecords do: 
-			[:each |
-			self
-				assert: ((inspection operationsOf: each)
-						collect: [:operation | operation name asString]) asArray
-				equals: each operators asArray].
+	self assertEveryOperationMapsToItsCommand: inspection.
 	inspection operations do: 
 			[:each |
 			| record |
@@ -434,6 +465,38 @@ GtPdfwPlayerExamples >> shapesPlayer [
 ]
 
 { #category : 'examples' }
+GtPdfwPlayerExamples >> shapesPlayerActions [
+	"WRITER.md §W10.3: the player's actions step, run to the end of the page, step back and restart; the two others spawn the current page rendered with mutool (a sentence without mutool) and its inspection"
+	<gtExample>
+	| player actions button spawned |
+	player := self shapesPlayer.
+	actions := ((GtPhlowActionsCollector new)
+				pragmaNames: #(#gtAction);
+				fromObject: player;
+				context: GtPhlowContext new;
+				collect) select: [:each | each definingMethod methodClass == GtPdfwPlayer].
+	self assert: (actions collect: [:each | each label asString]) asArray
+		equals: #('Step' 'Back' 'End of page' 'Restart' 'Render with mutool' 'Inspect PDF').
+	button := BlElement new.
+	spawned := OrderedCollection new.
+	button when: GtPhlowObjectToSpawn
+		do: [:anEvent | spawned add: anEvent object].
+	(actions at: 1) actionBlock cull: button.
+	self assert: player execution nextIndex equals: 2.
+	(actions at: 3) actionBlock cull: button.
+	self assert: player execution nextIndex equals: player commands size + 1.
+	(actions at: 2) actionBlock cull: button.
+	self assert: player execution nextIndex equals: player commands size.
+	(actions at: 5) actionBlock cull: button.
+	(actions at: 6) actionBlock cull: button.
+	self assert: spawned size equals: 2.
+	self assert: spawned last class equals: GtPdfwInspection.
+	(actions at: 4) actionBlock cull: button.
+	self assert: player execution nextIndex equals: 1.
+	^actions
+]
+
+{ #category : 'examples' }
 GtPdfwPlayerExamples >> shapesPlayerAnnouncesSteps [
 	<gtExample>
 	| player announcements |
@@ -457,7 +520,7 @@ GtPdfwPlayerExamples >> shapesPlayerAnnouncesSteps [
 	^player
 ]
 
-{ #category : 'accessing' }
+{ #category : 'support' }
 GtPdfwPlayerExamples >> shapesScript [
 	^GtPdfwDrawingExamples new shapesScript
 ]

@@ -103,7 +103,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:56:29.827+01:00"
+						"dateAndTimeString" : "2026-12-15T18:31:51.083+01:00"
 					}
 				},
 				"uid" : {
@@ -113,7 +113,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W10.3 The command player\n`GtPdfwPlayer on: aScript` (or a page source, or a flow document) materializes the commands **once** into a list (for a flow document,\n`asScript` of it: so use it on a chapter, §W10.7, not on a whole book) and keeps its current execution (memory sink, readable mode,\n`GtPdfwRecordAll`, PDF target) over that list. Messages: `step`, `stepBack` (a new execution `runTo: nextIndex − 2`; nothing at\n`nextIndex = 1`; after the end it goes back to the last command), `runToEndOfPage`, `runTo:`, `restart`, `execution`. Stepping back gives\nexactly the earlier state, because the list and the writer are deterministic. The player has an `announcer` and announces\n`GtPdfwPlayerStepped` after every change; its views are forward views to its current execution's views with `updateWhen: GtPdfwPlayerStepped\nin: self announcer` (verify that forward views update; if not, the player's views are its own views over the current execution, and you log\nthe decision). Actions: Step, Back, End of page, Restart; `GtPdfw-Tools` adds Render with mutool (the current page's PDF through\n`GtPdfiDocument bytes:name:backend:` with `GtPdfiMutoolBackend rasterScale: 1`, then its page's raster view; without mutool the action\nsays so) and Inspect PDF (§W10.4 on the current page's execution)."
+				"string" : "### W10.3 The command player\n`GtPdfwPlayer on: aScript` (or a page source, or a flow document) materializes the commands **once** into a list (for a flow document,\n`asScript` of it: so use it on a chapter, §W10.7, not on a whole book), with the problems found while they were made (for a flow\ndocument, those of the layout and of the chapter source, §W6.6), and keeps its current execution (memory sink, readable mode,\n`GtPdfwRecordAll`, PDF target) over that list; every execution of the list reports those problems with its own. Messages: `step`, `stepBack` (a new execution `runTo: nextIndex − 2`; nothing at\n`nextIndex = 1`; after the end it goes back to the last command), `runToEndOfPage`, `runTo:`, `restart`, `execution`. Stepping back gives\nexactly the earlier state, because the list and the writer are deterministic. The player has an `announcer` and announces\n`GtPdfwPlayerStepped` after every change; its views are forward views to its current execution's views with `updateWhen: GtPdfwPlayerStepped\nin: self announcer` (verify that forward views update; if not, the player's views are its own views over the current execution, and you log\nthe decision). Actions: Step, Back, End of page, Restart; `GtPdfw-Tools` adds Render with mutool (the current page's PDF through\n`GtPdfiDocument bytes:name:backend:` with `GtPdfiMutoolBackend rasterScale: 1`, then its page's raster view; without mutool the action\nsays so) and Inspect PDF (§W10.4 on the current page's execution)."
 			},
 			{
 				"__type" : "textSnippet",
@@ -214,7 +214,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:56:29.85+01:00"
+						"dateAndTimeString" : "2026-12-15T19:37:18.186+01:00"
 					}
 				},
 				"uid" : {
@@ -224,7 +224,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W10.6 What stays in memory while writing\nPer document: the file writer's offsets, MD5s and kinds (§W4.3); page references; per font resource the codes (glyph, text, first command\nindex); image identities and form and graphics-state references; destinations (name → page reference, top) and the set of names links\nreferred to; outline items (title, destination name, level); page labels; problems (with origin summaries). Per open page: its content\nbytes, resource names and link annotations. Per chapter being laid out: its blocks, figures and laid-out pages. Records belong to the\nexecution and only exist for recorded pages. Nothing else grows with the document. `aDocumentWriter retainedState` answers a\n`GtPdfwRetainedState` with the count of each kind above."
+				"string" : "### W10.6 What stays in memory while writing\nPer document: the file writer's offsets, MD5s and kinds (§W4.3); page references; per font resource the codes (glyph, text, first command\nindex); image identities and form and ExtGState references; destinations (name → page reference, top) and the set of names links\nreferred to; outline items (title, destination name, level); page labels; problems (with origin summaries). Per open page: its content\nbytes, resource names and link annotations. Per chapter being laid out: its blocks, figures and laid-out pages. Records belong to the\nexecution and only exist for recorded pages. Nothing else grows with the document. `aDocumentWriter retainedState` answers a\n`GtPdfwRetainedState` with the count of each kind above."
 			},
 			{
 				"__type" : "textSnippet",

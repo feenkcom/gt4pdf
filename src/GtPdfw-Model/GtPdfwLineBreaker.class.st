@@ -13,11 +13,17 @@ Class {
 	#package : 'GtPdfw-Model'
 }
 
+{ #category : 'breaking' }
+GtPdfwLineBreaker class >> linesOfRuns: aCollectionOfRuns width: aNumber [
+	"WRITER.md §W8.3: the lines of text runs at an available width; outside code a tab is one space"
+	^(self runs: aCollectionOfRuns tabWidth: 1) linesAt: aNumber
+]
+
 { #category : 'instance creation' }
 GtPdfwLineBreaker class >> runs: aCollection tabWidth: anInteger [
 	| spans |
 	spans := OrderedCollection new.
-	aCollection do: [:each | each addSpansTo: spans link: GtPdfwNoLink new].
+	aCollection do: [:each | each addSpansTo: spans link: GtPdfwNoLinkRun new].
 	^self new setSpans: spans tabWidth: anInteger
 ]
 
@@ -189,7 +195,6 @@ GtPdfwLineBreaker >> lineFrom: aStart to: aStop indent: anIndent [
 								span: (spans at: index)
 								string: (String withAll: (characters copyFrom: start to: index))
 								x: anIndent + (self widthFrom: aStart to: start - 1)
-								width: (self widthFrom: start to: index)
 								trimmedWidth: (self trimmedWidthFrom: start to: index)).
 					start := index + 1]].
 	^GtPdfwTextLine fragments: fragments indent: anIndent

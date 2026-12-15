@@ -47,12 +47,12 @@ GtPdfwHeadingUnit >> placeIn: aLayout at: anIndex [
 	"WRITER.md §W8.4: a heading stays with what follows, unless it is at the top of a frame"
 	aLayout beginUnit: self.
 	aLayout newPageUnlessFits: (self startHeightIn: aLayout at: anIndex).
-	self placeLinesIn: aLayout.
+	self placeInParts: lines size in: aLayout.
 	aLayout endUnit: self
 ]
 
 { #category : 'placing' }
 GtPdfwHeadingUnit >> startHeightIn: aLayout at: anIndex [
 	"WRITER.md §W8.4: for a heading, that heading and its own start"
-	^self height + (aLayout startAfter: anIndex space: spaceAfter)
+	^self height + (aLayout startHeightAfter: anIndex space: spaceAfter)
 ]

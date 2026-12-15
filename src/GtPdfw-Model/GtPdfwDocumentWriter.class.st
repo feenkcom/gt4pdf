@@ -10,7 +10,6 @@ Class {
 		'pageTreeReference',
 		'pageReferences',
 		'currentPage',
-		'graphicsStates',
 		'destinations',
 		'linkedDestinations',
 		'problems',
@@ -22,7 +21,8 @@ Class {
 		'labels',
 		'pendingLabel',
 		'information',
-		'deferredPages'
+		'deferredPages',
+		'extGStates'
 	],
 	#category : 'GtPdfw-Model',
 	#package : 'GtPdfw-Model'
@@ -61,9 +61,9 @@ GtPdfwDocumentWriter >> addLabel: aPageLabel startingAt: aPageIndex [
 ]
 
 { #category : 'links' }
-GtPdfwDocumentWriter >> addLink: aLinkAnnotation origin: anOriginSummary [
+GtPdfwDocumentWriter >> addLink: aLinkAnnotation originSummary: anOriginSummary [
 	currentPage addLink: aLinkAnnotation.
-	aLinkAnnotation target registerWith: self origin: anOriginSummary
+	aLinkAnnotation target registerWith: self originSummary: anOriginSummary
 ]
 
 { #category : 'problems' }
@@ -127,7 +127,7 @@ GtPdfwDocumentWriter >> currentPage [
 ]
 
 { #category : 'links' }
-GtPdfwDocumentWriter >> defineDestination: aName top: aNumber origin: anOriginSummary [
+GtPdfwDocumentWriter >> defineDestination: aName top: aNumber originSummary: anOriginSummary [
 	"WRITER.md §W5.6: names are unique; a second definition is a problem and keeps the first"
 	(destinations includesKey: aName)
 		ifTrue: 
@@ -150,7 +150,10 @@ GtPdfwDocumentWriter >> destinationPageIndexOf: aName [
 
 { #category : 'accessing' }
 GtPdfwDocumentWriter >> destinations [
-	^self sortedDestinations
+	"The defined destinations, in name order"
+	^(destinations values
+		asSortedCollection: [:first :second | first precedesOrEquals: second])
+			asArray
 ]
 
 { #category : 'pages' }
@@ -220,7 +223,7 @@ GtPdfwDocumentWriter >> gtDestinationsFor: aView [
 		title: 'Destinations';
 		question: 'Which named destinations does this document define, on which page and at which top?';
 		priority: 30;
-		items: [self sortedDestinations];
+		items: [self destinations];
 		column: 'Name' text: [:each | GtPdfwDescriptionText quoted: each name];
 		column: 'Page'
 			text: [:each | pageReferences indexOf: each pageReference]
@@ -347,7 +350,7 @@ GtPdfwDocumentWriter >> information [
 	^information
 ]
 
-{ #category : 'navigation' }
+{ #category : 'accessing' }
 GtPdfwDocumentWriter >> information: aDocumentInformation [
 	"WRITER.md §W6.2: the last information command wins"
 	information := aDocumentInformation
@@ -362,7 +365,9 @@ GtPdfwDocumentWriter >> isFinished [
 GtPdfwDocumentWriter >> labelTextOfPageIndex: anInteger [
 	"WRITER.md §W5: the page's label as shown; the page number where no label applies"
 	^(labels reverse detect: [:each | each pageIndex <= anInteger]
-		ifNone: [^anInteger printString]) textOfPageIndex: anInteger
+		ifNone: [nil])
+			ifNil: [anInteger printString]
+			ifNotNil: [:label | label textOfPageIndex: anInteger]
 ]
 
 { #category : 'labels' }
@@ -374,18 +379,18 @@ GtPdfwDocumentWriter >> labels [
 GtPdfwDocumentWriter >> nameTree [
 	| names |
 	names := GtPdfwArray new.
-	self sortedDestinations do: [:each | each addTo: names].
+	self destinations do: [:each | each addTo: names].
 	^(GtPdfwDictionary new)
 		at: 'Names' put: names;
 		yourself
 ]
 
 { #category : 'links' }
-GtPdfwDocumentWriter >> noteLinkToDestination: aName origin: anOriginSummary [
+GtPdfwDocumentWriter >> noteLinkToDestination: aName originSummary: anOriginSummary [
 	linkedDestinations at: aName ifAbsentPut: [anOriginSummary]
 ]
 
-{ #category : 'adding' }
+{ #category : 'problems' }
 GtPdfwDocumentWriter >> noteNestingDepth: anInteger origin: anOrigin [
 	(fileWriter mode conformance allowsNestingDepth: anInteger)
 		ifFalse: 
@@ -455,6 +460,20 @@ GtPdfwDocumentWriter >> recordUndefinedDestinations [
 ]
 
 { #category : 'resources' }
+GtPdfwDocumentWriter >> referenceOfExtGState: anExtGState [
+	"WRITER.md §W4.5 item 3, §W5.3: reserved on first use in the document, written when the page of that use ends"
+	^extGStates at: anExtGState registryKey
+		ifAbsent: 
+			[| reference |
+			reference := fileWriter reserve.
+			currentPage addPendingObject: (GtPdfwPendingObject
+						value: anExtGState dictionary
+						reference: reference
+						kind: 'ExtGState').
+			extGStates at: anExtGState registryKey put: reference]
+]
+
+{ #category : 'resources' }
 GtPdfwDocumentWriter >> referenceOfForm: aForm ifNew: aBlock [
 	"WRITER.md §W4.5 item 3, §W5.5: a form is identified by identity, reserved on its first use, and its commands run then (aBlock receives its content); it is written when that page ends"
 	^forms at: aForm
@@ -473,27 +492,13 @@ GtPdfwDocumentWriter >> referenceOfForm: aForm ifNew: aBlock [
 ]
 
 { #category : 'resources' }
-GtPdfwDocumentWriter >> referenceOfGraphicsState: aGraphicsState [
-	"WRITER.md §W4.5 item 3, §W5.3: reserved on first use in the document, written when the page of that use ends"
-	^graphicsStates at: aGraphicsState registryKey
-		ifAbsent: 
-			[| reference |
-			reference := fileWriter reserve.
-			currentPage addPendingObject: (GtPdfwPendingObject
-						value: aGraphicsState dictionary
-						reference: reference
-						kind: 'ExtGState').
-			graphicsStates at: aGraphicsState registryKey put: reference]
-]
-
-{ #category : 'resources' }
 GtPdfwDocumentWriter >> referenceOfImage: anImage [
 	"WRITER.md §W4.5 item 3, §W5.4: reserved on first use in the document (then its soft mask), written when the page of that use ends; the same picture is one object"
 	^images at: anImage identity
 		ifAbsent: 
 			[| reference |
 			reference := fileWriter reserve.
-			anImage addPendingObjectsAs: reference to: currentPage with: fileWriter.
+			anImage addPendingObjectsAs: reference on: currentPage reservingWith: fileWriter.
 			xObjectEntries add: (GtPdfwXObjectEntry
 						kind: 'Image'
 						reference: reference
@@ -521,7 +526,7 @@ GtPdfwDocumentWriter >> retainedState [
 			'font resources' -> fontResources size.
 			'font codes'
 				-> (fontResources inject: 0 into: [:sum :each | sum + each codeCount]).
-			'graphics-state references' -> graphicsStates size.
+			'ExtGState references' -> extGStates size.
 			'image identities' -> images size.
 			'images and forms (kind, reference)' -> xObjectEntries size.
 			'destinations' -> destinations size.
@@ -543,7 +548,7 @@ GtPdfwDocumentWriter >> setFileWriter: aFileWriter [
 	pageTreeReference := fileWriter reserve.
 	pageReferences := OrderedCollection new.
 	currentPage := GtPdfwNoPage new.
-	graphicsStates := Dictionary new.
+	extGStates := Dictionary new.
 	destinations := Dictionary new.
 	linkedDestinations := OrderedDictionary new.
 	problems := GtPdfwProblemList new.
@@ -554,15 +559,8 @@ GtPdfwDocumentWriter >> setFileWriter: aFileWriter [
 	outline := GtPdfwOutline new.
 	labels := OrderedCollection new.
 	pendingLabel := GtPdfwNoPageLabel new.
-	information := GtPdfwNoInfo new.
+	information := GtPdfwNoDocumentInformation new.
 	deferredPages := OrderedCollection new
-]
-
-{ #category : 'accessing' }
-GtPdfwDocumentWriter >> sortedDestinations [
-	^(destinations values
-		asSortedCollection: [:first :second | first precedesOrEquals: second])
-			asArray
 ]
 
 { #category : 'pages' }
@@ -638,7 +636,7 @@ GtPdfwDocumentWriter >> writePage: aPage [
 
 { #category : 'writing' }
 GtPdfwDocumentWriter >> writePageLabelsInto: aCatalog [
-	"WRITER.md §W5.8: when the first label starts after page index 0, the array starts with 0 << /S /D >>"
+	"WRITER.md §W5.8: when the first label starts after the first page, the array starts with 0 << /S /D >>"
 	| nums |
 	labels isEmpty ifTrue: [^self].
 	nums := GtPdfwArray new.

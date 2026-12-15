@@ -2,25 +2,25 @@
 I make quote lines one quote.
 "
 Class {
-	#name : 'GtPdfwLepiterQuoteLines',
+	#name : 'GtPdfwLepiterQuoteLineGroup',
 	#superclass : 'GtPdfwLepiterLineGroup',
 	#category : 'GtPdfw-Lepiter',
 	#package : 'GtPdfw-Lepiter'
 }
 
 { #category : 'building' }
-GtPdfwLepiterQuoteLines >> baseStyleIn: aTextVisitor [
+GtPdfwLepiterQuoteLineGroup >> baseStyleIn: aTextVisitor [
 	^aTextVisitor style quoteStyle
 ]
 
 { #category : 'building' }
-GtPdfwLepiterQuoteLines >> blocksWith: aParagraphStyle [
+GtPdfwLepiterQuoteLineGroup >> blocksWith: aParagraphStyle [
 	^
 	{GtPdfwQuoteBlock
 		blocks: {GtPdfwParagraphBlock runs: (self joinedRunsWith: aParagraphStyle)}}
 ]
 
 { #category : 'accessing' }
-GtPdfwLepiterQuoteLines >> kind [
+GtPdfwLepiterQuoteLineGroup >> kind [
 	^#quote
 ]

@@ -35,11 +35,8 @@ GtPdfwGlyphEntry >> advance [
 
 { #category : 'printing' }
 GtPdfwGlyphEntry >> codePointsDescription [
-	^' '
-		join: (text asArray collect: 
-					[:each |
-					'U+' , (GtPdfwValue hexOf: each asInteger
-								digits: (each asInteger > 16rFFFF ifTrue: [6] ifFalse: [4]))])
+	^' ' join: (text asArray
+				collect: [:each | GtPdfwDescriptionText codePoint: each asInteger])
 ]
 
 { #category : 'accessing' }

@@ -222,7 +222,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T09:15:15.897+01:00"
+						"dateAndTimeString" : "2026-12-15T18:37:12.485+01:00"
 					}
 				},
 				"uid" : {
@@ -232,7 +232,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Codes\nA content stream shows codes, not characters. For each face a document uses, a {{gtClass:GtPdfwFontResource}} gives a code to each distinct pair of glyph and text, in the order of first use, and remembers the index of the first command that used it; a page's content therefore never changes afterwards. The Codes view of the resource of a page that shows Hello, World lists them."
+				"string" : "## Codes\nA content stream shows codes, not characters. For each face a document uses, a {{gtClass:GtPdfwFontResource}} gives a code to each distinct pair of glyph and text in the order of first use and never changes it, so a page's content stays as it was written; it also remembers the first command that used each code. The Codes view of the resource of a page that shows Hello, World lists them."
 			},
 			{
 				"__type" : "textSnippet",
@@ -374,7 +374,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-07T12:08:47.391+01:00"
+						"dateAndTimeString" : "2026-12-15T18:37:12.49+01:00"
 					}
 				},
 				"uid" : {
@@ -384,7 +384,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Missing glyphs, widths and coverage\nA face has three settings, each changed by an option that answers a copy on the same font file, because the faces of {{gtClass:GtPdfwFonts}} are shared. A missing-glyph policy ({{gtClass:GtPdfwMissingGlyphPolicy}}) says what a character without a glyph becomes: `.notdef` with its text or without it, or a substitute character such as a space, which can take no room in the layout and need not count as a problem. A width rule ({{gtClass:GtPdfwWidthRule}}) rounds the thousandths of the metrics or cuts them off. A coverage ({{gtClass:GtPdfwCharacterCoverage}}) can limit a face to a set of characters, so that the others count as missing although the font draws them. The example limits Source Sans Pro to five characters; its Glyphs view shows glyph 0 for the others."
+				"string" : "## Missing glyphs, widths and coverage\nA face has three settings, each changed by an option that answers a copy on the same font file, because the faces of {{gtClass:GtPdfwFonts}} are shared. A missing-glyph policy ({{gtClass:GtPdfwMissingGlyphPolicy}}) says what a character without a glyph becomes: `.notdef` with its text or without it, or a substitute character such as a space, which can take no room in the layout and need not count as a problem. A width rule ({{gtClass:GtPdfwWidthRule}}) rounds the thousandths of the metrics or rounds them down. A coverage ({{gtClass:GtPdfwCharacterCoverage}}) can limit a face to a set of characters, so that the others count as missing although the font draws them. The example answers the glyph run of Hello, World in a face limited to five characters; its Glyphs view shows glyph 0 for the characters outside the five."
 			}
 		]
 	},

@@ -40,8 +40,8 @@ GtPdfwAnchorUnit >> startHeightIn: aLayout at: anIndex [
 ]
 
 { #category : 'placing' }
-GtPdfwAnchorUnit >> startIn: aLayout at: anIndex after: aSpace [
+GtPdfwAnchorUnit >> startHeightIn: aLayout at: anIndex after: aSpace [
 	"WRITER.md §W8.4: an anchor is skipped when a heading looks at what follows it"
-	^aLayout startAfter: anIndex
+	^aLayout startHeightAfter: anIndex
 		space: (aSpace max: (spaceBefore max: spaceAfter))
 ]

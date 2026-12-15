@@ -131,10 +131,7 @@ GtPdfwLepiterHighlighter >> styleOfAttributes: aCollectionOfAttributes [
 				ifFalse: [400].
 	italic := builder hasCustomFontSlant and: [builder fontSlant value > 0].
 	^GtPdfwInlineStyle
-		face: (GtPdfwFonts
-				face: style monoFamilyName
-				weight: (weight >= 600 ifTrue: [700] ifFalse: [400])
-				italic: italic)
+		face: (style monoFaceOfWeight: weight italic: italic)
 		size: style codeSize
 		color: (builder hasCustomColor
 				ifTrue: [builder color]

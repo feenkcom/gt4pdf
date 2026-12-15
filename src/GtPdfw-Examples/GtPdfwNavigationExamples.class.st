@@ -10,7 +10,11 @@ Class {
 
 { #category : 'support' }
 GtPdfwNavigationExamples >> commandErrorOf: aScript [
-	^[aScript execution] on: GtPdfwCommandError do: [:anError | anError]
+	^
+	[aScript execution.
+	self assert: false description: 'a GtPdfwCommandError was expected']
+			on: GtPdfwCommandError
+			do: [:anError | anError]
 ]
 
 { #category : 'examples' }
@@ -194,12 +198,7 @@ GtPdfwNavigationExamples >> deferredPagesStepByStep [
 GtPdfwNavigationExamples >> deferredPagesWithMutool [
 	"Oracle check 5 with mutool on the document with a deferred page; without mutool it answers not run"
 	<gtExample>
-	| result |
-	result := GtPdfwOracle checkWithMutool: self deferredPages.
-	self assert: result isSuccess description: [result mismatches printString].
-	self assert: (result checks collect: [:each | each number])
-		equals: #(1 2 3 4 5).
-	^result
+	^GtPdfwOracle assertedCheckWithMutoolOf: self deferredPages
 ]
 
 { #category : 'support' }
@@ -210,20 +209,47 @@ GtPdfwNavigationExamples >> emptyPagesScript: anInteger [
 	^script
 ]
 
+{ #category : 'examples' }
+GtPdfwNavigationExamples >> everyEntryInformation [
+	"WRITER.md §W5.9: an information with every entry, described in the order Title, Author, Subject, Keywords, CreationDate"
+	<gtExample>
+	| information |
+	information := ((((GtPdfwDocumentInformation new
+				withKeywords: 'pdf, writer') withCreationDate: (DateAndTime
+							year: 2026
+							month: 12
+							day: 4
+							hour: 9
+							minute: 5
+							second: 7
+							offset: (Duration minutes: 90)))
+				withAuthor: 'Ann') withSubject: 'Tests')
+				withTitle: 'Grüße'.
+	self assert: information description
+		equals: 'information "Gr\' , 'u00FC\'
+				, 'u00DFe" author "Ann" subject "Tests" keywords "pdf, writer" creationdate "D:20261204090507+01''30"'.
+	^information
+]
+
 { #category : 'support' }
 GtPdfwNavigationExamples >> fileWriterOf: anExecution [
 	^anExecution target documentWriter fileWriter
 ]
 
-{ #category : 'helpers' }
+{ #category : 'support' }
+GtPdfwNavigationExamples >> infoObjectIn: anExecution [
+	^(self objectBytesOf: 5 in: anExecution)
+		copyReplaceAll: (String with: (Character value: 10))
+		with: ' '
+]
+
+{ #category : 'support' }
 GtPdfwNavigationExamples >> infoObjectOf: anInformation [
 	| script |
 	script := GtPdfwScript new.
 	script information: anInformation.
 	script page: GtPdfwPageSize a4 do: [:page | ].
-	^(self objectBytesOf: 5 in: script execution)
-		copyReplaceAll: (String with: (Character value: 10))
-		with: ' '
+	^self infoObjectIn: script execution
 ]
 
 { #category : 'examples' }
@@ -258,28 +284,12 @@ GtPdfwNavigationExamples >> information [
 GtPdfwNavigationExamples >> informationWithEveryEntry [
 	"WRITER.md §W5.9: Title, Author, Subject, Keywords, CreationDate in this order, then /Producer; text strings by §W4.2 rule 6"
 	<gtExample>
-	| information script execution |
-	information := ((((GtPdfwDocumentInformation new
-				withKeywords: 'pdf, writer') withCreationDate: (DateAndTime
-							year: 2026
-							month: 12
-							day: 4
-							hour: 9
-							minute: 5
-							second: 7
-							offset: (Duration minutes: 90)))
-				withAuthor: 'Ann') withSubject: 'Tests')
-				withTitle: 'Grüße'.
-	self assert: information description
-		equals: 'information "Gr\' , 'u00FC\'
-				, 'u00DFe" author "Ann" subject "Tests" keywords "pdf, writer" creationdate "D:20261204090507+01''30"'.
+	| script execution |
 	script := GtPdfwScript new.
-	script information: information.
+	script information: self everyEntryInformation.
 	script page: GtPdfwPageSize a4 do: [:page | ].
 	execution := script execution.
-	self assert: ((self objectBytesOf: 5 in: execution)
-				copyReplaceAll: (String with: (Character value: 10))
-				with: ' ')
+	self assert: (self infoObjectIn: execution)
 		equals: '5 0 obj << /Title (\376\377\000G\000r\000\374\000\337\000e) /Author (Ann) /Subject (Tests) /Keywords (pdf, writer) /CreationDate (D:20261204090507+01''30) /Producer (GtPdfw) >> endobj '.
 	self
 		assert: (GtPdfwDocumentInformation pdfDateOf: (DateAndTime
@@ -339,6 +349,7 @@ GtPdfwNavigationExamples >> labelsWithoutLabelCommands [
 endobj
 '
 				withUnixLineEndings.
+	GtPdfwOracle assertedCheckOf: execution.
 	^execution
 ]
 
@@ -450,7 +461,7 @@ GtPdfwNavigationExamples >> pageLabelInsidePage [
 ]
 
 { #category : 'examples' }
-GtPdfwNavigationExamples >> pageLabelStartBelowOneIsAnError [
+GtPdfwNavigationExamples >> pageLabelStartingBelowOne [
 	"PDF 32000-1 Table 159: a page label starts at 1 or more"
 	<gtExample>
 	| error |
@@ -544,6 +555,33 @@ GtPdfwNavigationExamples >> resumeDeferredPageBeforeFinish [
 ]
 
 { #category : 'examples' }
+GtPdfwNavigationExamples >> resumedDeferredPagesNameTheirPageIndex [
+	"WRITER.md §W5.10: a resume deferred page command names the page's index in the document, here pages 1 and 3 of two deferred-pages commands"
+	<gtExample>
+	| execution resumed |
+	execution := (GtPdfwScript commands: 
+					{GtPdfwDeferredPagesCommand
+						count: 1
+						size: GtPdfwPageSize a4
+						content: GtPdfwExamplesDeferredContent new.
+					GtPdfwBeginPageCommand pageSize: GtPdfwPageSize a4.
+					GtPdfwEndPageCommand new.
+					GtPdfwDeferredPagesCommand
+						count: 1
+						size: GtPdfwPageSize a4
+						content: GtPdfwExamplesDeferredContent new})
+				execution.
+	execution run.
+	resumed := (execution records flatCollect: [:each | each commandRecords])
+				select: [:each | each command class = GtPdfwResumeDeferredPageCommand].
+	self assert: (resumed collect: [:each | each command pageIndex]) asArray
+		equals: #(1 3).
+	self assert: resumed last command description
+		equals: 'resume deferred page 3'.
+	^execution
+]
+
+{ #category : 'examples' }
 GtPdfwNavigationExamples >> secondLabelForTheSamePage [
 	"WRITER.md §W5.8: a second label for the same page replaces the first"
 	<gtExample>
@@ -564,6 +602,7 @@ GtPdfwNavigationExamples >> secondLabelForTheSamePage [
 endobj
 '
 				withUnixLineEndings.
+	GtPdfwOracle assertedCheckOf: execution.
 	^execution
 ]
 
@@ -634,7 +673,6 @@ GtPdfwNavigationExamples >> threeLevelOutlineScript [
 	script outline: 'Chapter 2' level: 1 destination: 'ch2'.
 	self assert: (script commands last: 5) first description
 		equals: 'outline 1 "Chapter 1" to "ch1"'.
-	self assert: script commands size equals: 12.
 	^script
 ]
 
@@ -642,12 +680,7 @@ GtPdfwNavigationExamples >> threeLevelOutlineScript [
 GtPdfwNavigationExamples >> threeLevelOutlineWithMutool [
 	"Oracle check 5 with mutool on the outline document; without mutool it answers not run"
 	<gtExample>
-	| result |
-	result := GtPdfwOracle checkWithMutool: self threeLevelOutline.
-	self assert: result isSuccess description: [result mismatches printString].
-	self assert: (result checks collect: [:each | each number])
-		equals: #(1 2 3 4 5).
-	^result
+	^GtPdfwOracle assertedCheckWithMutoolOf: self threeLevelOutline
 ]
 
 { #category : 'examples' }

@@ -9,31 +9,6 @@ Class {
 }
 
 { #category : 'examples' }
-GtPdfwFontExamples >> aAdieresisSubset [
-	<gtExample>
-	| resource subset |
-	resource := self
-				resourceFor: 'A' , (String with: (Character value: 16rC4))
-				in: GtPdfwFonts sansRegular.
-	self
-		assert: (resource codes collect: 
-					[:each |
-					
-					{each code.
-					each glyph}])
-		equals: #(#(1 2) #(2 58)).
-	subset := GtPdfwFontSubset face: resource face codeGlyphs: #(2 58).
-	self assert: subset glyphs equals: #(0 2 58 1800).
-	self
-		assert: ((subset file componentsOf: 2) collect: [:each | each glyphIndex])
-		equals: #(1 3).
-	self assert: subset bytes size equals: 3356.
-	self assert: (self md5Of: subset bytes)
-		equals: '91E6A82DF6F454EAE5A435554CD15D21'.
-	^subset
-]
-
-{ #category : 'examples' }
 GtPdfwFontExamples >> adieresisClosesOverItsComponents [
 	<gtExample>
 	| closures |
@@ -58,22 +33,35 @@ GtPdfwFontExamples >> adieresisClosesOverItsComponents [
 ]
 
 { #category : 'examples' }
-GtPdfwFontExamples >> cffFileIsRejected [
+GtPdfwFontExamples >> cffFile [
 	<gtExample>
 	| error |
 	error := self
 				unsupportedFontErrorOf: 'OTTO' asByteArray , (ByteArray new: 8).
-	self assert: (error messageText includesSubstring: 'CFF').
+	self assert: error messageText
+		equals: 'A CFF-based OpenType file (OTTO) is not supported'.
 	^error
 ]
 
 { #category : 'examples' }
-GtPdfwFontExamples >> collectionIsRejected [
+GtPdfwFontExamples >> compositeGlyphThatContainsItself [
+	"WRITER.md §W7.7: a malformed font whose composite glyph is one of its own components cannot be flattened: an error, not an endless recursion. Glyph 54 of Source Sans Pro Regular gets itself as its first component, in memory only"
 	<gtExample>
-	| error |
-	error := self
-				unsupportedFontErrorOf: 'ttcf' asByteArray , (ByteArray new: 8).
-	self assert: (error messageText includesSubstring: 'collection').
+	| file bytes patched error |
+	file := GtPdfwFonts sansRegular file.
+	bytes := file bytes copy.
+	bytes
+		unsignedShortAt: (file glyphIntervalOf: 54) first + 12
+		put: 54
+		bigEndian: true.
+	patched := GtPdfwTrueTypeFile bytes: bytes.
+	self
+		assert: ((patched componentsOf: 54) collect: [:each | each glyphIndex])
+				asArray
+		equals: #(54 1781).
+	error := self errorOf: [patched outlineOf: 54].
+	self assert: error messageText
+		equals: 'The composite glyph 54 refers to glyph 54, which contains it'.
 	^error
 ]
 
@@ -90,9 +78,11 @@ GtPdfwFontExamples >> emptyGlyphOutline [
 
 { #category : 'support' }
 GtPdfwFontExamples >> errorOf: aBlock [
-	aBlock value.
-	^self assert: false
-		description: 'a GtPdfwUnsupportedFontError was expected'
+	^
+	[aBlock value.
+	self assert: false description: 'a GtPdfwUnsupportedFontError was expected']
+			on: GtPdfwUnsupportedFontError
+			do: [:anError | anError]
 ]
 
 { #category : 'examples' }
@@ -193,15 +183,48 @@ GtPdfwFontExamples >> factsOf: aFace [
 ]
 
 { #category : 'examples' }
+GtPdfwFontExamples >> floorWidthsOfAFaceWithUnitsPerEm2048 [
+	"The face of wholeThousandthsOfAFaceWithUnitsPerEm2048 with GtPdfwFloorWidths: every metric in thousandths, the layout, /DW, /W and the descriptor follow the rule"
+	<gtExample>
+	| face run resource dictionary descriptor |
+	face := self faceWithUnitsPerEm2048 withWidthRule: GtPdfwFloorWidths new.
+	run := face glyphRunFor: 'Hello, World' size: 12.
+	self
+		assert: (run entries collect: [:each | face widthOfGlyph: each glyph])
+				asArray
+		equals: #(318 242 124 124 264 121 97 383 264 169 124 270).
+	self assert: run width equals: 30.
+	self assert: (face widthOfCharacter: $l) equals: 124.
+	resource := self resourceFor: 'Hello, World' in: face.
+	dictionary := resource cidFontDictionaryNamed: 'TAG+SourceSansPro-Regular'.
+	self assert: (dictionary at: 'DW') pdfBytes asString equals: '318'.
+	self assert: (dictionary at: 'W') pdfBytes asString
+		equals: '[1 [318 242 124 264 121 97 383 169 270]]'.
+	descriptor := resource descriptorNamed: 'TAG+SourceSansPro-Regular'.
+	self assert: (#('FontBBox' 'Ascent' 'Descent' 'CapHeight')
+				collect: [:each | (descriptor at: each) pdfBytes asString])
+		equals: #('[-222 -143 1054 472]' '480' '-134' '322').
+	^run
+]
+
+{ #category : 'examples' }
+GtPdfwFontExamples >> fontCollection [
+	<gtExample>
+	| error |
+	error := self
+				unsupportedFontErrorOf: 'ttcf' asByteArray , (ByteArray new: 8).
+	self assert: error messageText
+		equals: 'A font collection (ttcf) is not supported'.
+	^error
+]
+
+{ #category : 'examples' }
 GtPdfwFontExamples >> glyphOutlineElementDraws [
 	<gtExample>
-	| element canvas form dark |
+	| element form dark |
 	element := GtPdfwGlyphOutlineElement outline: self outlineOfAdieresis
 				unitsPerEm: 1000.
-	element forceLayout.
-	canvas := Bloc preferableSpartaCanvas extent: element extent ceiling.
-	element fullDrawOnSpartaCanvas: canvas.
-	form := canvas asForm.
+	form := GtPdfwPlayerExamples new formOf: element.
 	dark := (0 to: form height - 1) select: 
 					[:y |
 					(0 to: form width - 1)
@@ -440,7 +463,7 @@ GtPdfwFontExamples >> monoItalicFaces [
 
 { #category : 'examples' }
 GtPdfwFontExamples >> mutoolPlacesGlyphsWhereTheRunDoes [
-	"WRITER.md §W7.2: with whole-thousandth widths MuPDF, which rounds widths, places every glyph of a run of a 2048-units face where the run's advances put it; without mutool only checks 1-4 run"
+	"WRITER.md §W7.2: with whole-thousandth widths MuPDF, which rounds widths, places every glyph of a run of a 2048-units face where the run's advances put it; answers the glyphs mutool placed, or without mutool, after checks 1-4, a sentence that says so"
 	<gtExample>
 	| run script execution backend glyphs expected |
 	run := self faceWithUnitsPerEm2048 glyphRunFor: 'Hello, World' size: 12.
@@ -448,9 +471,9 @@ GtPdfwFontExamples >> mutoolPlacesGlyphsWhereTheRunDoes [
 	script page: GtPdfwPageSize a4
 		do: [:page | page glyphRun: run at: 72 @ 700].
 	execution := script execution.
-	self assert: (GtPdfwOracle check: execution) isSuccess.
+	GtPdfwOracle assertedCheckOf: execution.
 	backend := GtPdfiMutoolBackend rasterScale: 0.
-	backend isAvailable ifFalse: [^execution].
+	backend isAvailable ifFalse: [^'not run: mutool is not available'].
 	glyphs := (GtPdfiDocument
 				bytes: execution bytes
 				name: 'whole thousandths'
@@ -464,7 +487,7 @@ GtPdfwFontExamples >> mutoolPlacesGlyphsWhereTheRunDoes [
 			[:glyph :entry |
 			self assert: (glyph origin x - expected) abs < (1 / 1000).
 			expected := expected + (run pointsOf: entry advance)].
-	^execution
+	^glyphs
 ]
 
 { #category : 'examples' }
@@ -544,7 +567,7 @@ GtPdfwFontExamples >> onlySharedFacesAreCached [
 	| shared configured |
 	shared := GtPdfwFonts sansRegular.
 	self assert: (STON fromString: (STON toString: shared)) == shared.
-	configured := shared withWidthRule: GtPdfwTruncatedWidths new.
+	configured := shared withWidthRule: GtPdfwFloorWidths new.
 	GtPdfwValueExamples new writerErrorOf: [STON toString: configured]
 		equals: 'Only the shared faces of GtPdfwFonts can be cached, not a configured or unshared SourceSansPro-Regular'.
 	^shared
@@ -598,7 +621,7 @@ GtPdfwFontExamples >> resourceFor: aString in: aFace [
 ]
 
 { #category : 'examples' }
-GtPdfwFontExamples >> restrictedEmbeddingIsRejected [
+GtPdfwFontExamples >> restrictedEmbedding [
 	<gtExample>
 	| bytes error |
 	bytes := GtPdfwFonts sansRegular file bytes copy.
@@ -655,6 +678,31 @@ GtPdfwFontExamples >> subsetIsNotAFullFont [
 ]
 
 { #category : 'examples' }
+GtPdfwFontExamples >> subsetOfAAndAdieresis [
+	<gtExample>
+	| resource subset |
+	resource := self
+				resourceFor: 'A' , (String with: (Character value: 16rC4))
+				in: GtPdfwFonts sansRegular.
+	self
+		assert: (resource codes collect: 
+					[:each |
+					
+					{each code.
+					each glyph}])
+		equals: #(#(1 2) #(2 58)).
+	subset := GtPdfwFontSubset face: resource face codeGlyphs: #(2 58).
+	self assert: subset glyphs equals: #(0 2 58 1800).
+	self
+		assert: ((subset file componentsOf: 2) collect: [:each | each glyphIndex])
+		equals: #(1 3).
+	self assert: subset bytes size equals: 3356.
+	self assert: (self md5Of: subset bytes)
+		equals: '91E6A82DF6F454EAE5A435554CD15D21'.
+	^subset
+]
+
+{ #category : 'examples' }
 GtPdfwFontExamples >> subsetTags [
 	<gtExample>
 	| resource |
@@ -670,9 +718,9 @@ GtPdfwFontExamples >> subsetTags [
 
 { #category : 'examples' }
 GtPdfwFontExamples >> substituteSpaceForMissingGlyphs [
-	"A face whose missing-glyph policy shows a character it cannot map as a space: zero advance in the layout, a space for text extraction, no problem; the cached face keeps .notdef"
+	"WRITER.md §W7.3: a face whose missing-glyph policy shows a character it cannot map as a space: zero advance in the layout, a space for text extraction, no problem; the cached face keeps .notdef. A policy with the other settings keeps the space's advance and the original text, and records the problem"
 	<gtExample>
-	| missing face run script keeping kept |
+	| missing face run script execution keeping kept |
 	missing := String with: (Character value: 16r4E2D).
 	face := GtPdfwFonts sansRegular
 				withMissingGlyphPolicy: (GtPdfwSubstituteForMissingGlyphs
@@ -705,7 +753,9 @@ GtPdfwFontExamples >> substituteSpaceForMissingGlyphs [
 	script := GtPdfwScript new.
 	script page: GtPdfwPageSize a4
 		do: [:page | page glyphRun: run at: 72 @ 700].
-	self assert: script execution problems isEmpty.
+	execution := script execution.
+	self assert: execution problems isEmpty.
+	GtPdfwOracle assertedCheckOf: execution.
 	keeping := GtPdfwFonts sansRegular
 				withMissingGlyphPolicy: (GtPdfwSubstituteForMissingGlyphs
 						character: Character space
@@ -754,32 +804,6 @@ GtPdfwFontExamples >> toUnicodeOfHello [
 ]
 
 { #category : 'examples' }
-GtPdfwFontExamples >> truncatedWidthsOfAFaceWithUnitsPerEm2048 [
-	"The face of wholeThousandthsOfAFaceWithUnitsPerEm2048 with truncated widths: every metric in thousandths, the layout, /DW, /W and the descriptor follow the rule"
-	<gtExample>
-	| face run resource dictionary descriptor |
-	face := self faceWithUnitsPerEm2048
-				withWidthRule: GtPdfwTruncatedWidths new.
-	run := face glyphRunFor: 'Hello, World' size: 12.
-	self
-		assert: (run entries collect: [:each | face widthOfGlyph: each glyph])
-				asArray
-		equals: #(318 242 124 124 264 121 97 383 264 169 124 270).
-	self assert: run width equals: 30.
-	self assert: (face widthOfCharacter: $l) equals: 124.
-	resource := self resourceFor: 'Hello, World' in: face.
-	dictionary := resource cidFontDictionaryNamed: 'TAG+SourceSansPro-Regular'.
-	self assert: (dictionary at: 'DW') pdfBytes asString equals: '318'.
-	self assert: (dictionary at: 'W') pdfBytes asString
-		equals: '[1 [318 242 124 264 121 97 383 169 270]]'.
-	descriptor := resource descriptorNamed: 'TAG+SourceSansPro-Regular'.
-	self assert: (#('FontBBox' 'Ascent' 'Descent' 'CapHeight')
-				collect: [:each | (descriptor at: each) pdfBytes asString])
-		equals: #('[-222 -143 1054 472]' '480' '-134' '322').
-	^run
-]
-
-{ #category : 'examples' }
 GtPdfwFontExamples >> unmappedCharacter [
 	<gtExample>
 	| face run |
@@ -803,9 +827,7 @@ GtPdfwFontExamples >> unmappedCharacter [
 
 { #category : 'support' }
 GtPdfwFontExamples >> unsupportedFontErrorOf: aByteArray [
-	^[self errorOf: [GtPdfwTrueTypeFile bytes: aByteArray]]
-		on: GtPdfwUnsupportedFontError
-		do: [:anError | anError]
+	^self errorOf: [GtPdfwTrueTypeFile bytes: aByteArray]
 ]
 
 { #category : 'examples' }

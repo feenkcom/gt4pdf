@@ -55,13 +55,15 @@ GtPdfwPlaceholderUnit >> placeIn: aLayout at: anIndex [
 	lines withIndexDo: 
 			[:line :index |
 			self
-				placeLine: line
+				placePaddedLine: line
 				number: index
 				top: top + style placeholderPadding
 						+ ((index - 1) * style placeholderLineHeight)
 				padding: style placeholderPadding
 				height: style placeholderLineHeight
 				in: aLayout].
+	top + height > aLayout frameBottom
+		ifTrue: [self addOverfullProblemOfLine: 0 in: aLayout].
 	aLayout advanceTo: top + height.
 	aLayout endUnit: self
 ]

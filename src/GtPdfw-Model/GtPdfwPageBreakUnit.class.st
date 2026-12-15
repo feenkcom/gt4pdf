@@ -25,7 +25,7 @@ GtPdfwPageBreakUnit >> startHeightIn: aLayout at: anIndex [
 ]
 
 { #category : 'placing' }
-GtPdfwPageBreakUnit >> startIn: aLayout at: anIndex after: aSpace [
+GtPdfwPageBreakUnit >> startHeightIn: aLayout at: anIndex after: aSpace [
 	"Nothing after a page break has to stay with what comes before it"
 	^0
 ]

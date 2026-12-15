@@ -2,18 +2,18 @@
 I make plain lines one paragraph, separated by line ends.
 "
 Class {
-	#name : 'GtPdfwLepiterParagraphLines',
+	#name : 'GtPdfwLepiterParagraphLineGroup',
 	#superclass : 'GtPdfwLepiterLineGroup',
 	#category : 'GtPdfw-Lepiter',
 	#package : 'GtPdfw-Lepiter'
 }
 
 { #category : 'building' }
-GtPdfwLepiterParagraphLines >> blocksWith: aParagraphStyle [
+GtPdfwLepiterParagraphLineGroup >> blocksWith: aParagraphStyle [
 	^{GtPdfwParagraphBlock runs: (self joinedRunsWith: aParagraphStyle)}
 ]
 
 { #category : 'accessing' }
-GtPdfwLepiterParagraphLines >> kind [
+GtPdfwLepiterParagraphLineGroup >> kind [
 	^#plain
 ]

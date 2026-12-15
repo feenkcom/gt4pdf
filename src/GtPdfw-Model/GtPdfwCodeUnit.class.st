@@ -12,16 +12,16 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwCodeUnit class >> block: aBlock context: aFlowContext spaceBefore: aSpaceBefore spaceAfter: aSpaceAfter lines: anArray [
+GtPdfwCodeUnit class >> block: aFlowBlock context: aFlowContext spaceBefore: aSpaceBefore spaceAfter: aSpaceAfter lines: anArray [
 	^(self
-		block: aBlock
+		block: aFlowBlock
 		context: aFlowContext
 		spaceBefore: aSpaceBefore
 		spaceAfter: aSpaceAfter) setLines: anArray
 ]
 
 { #category : 'placing' }
-GtPdfwCodeUnit >> countOfLinesFittingFrom: anIndex in: aLayout [
+GtPdfwCodeUnit >> lineCountToPlaceFrom: anIndex in: aLayout [
 	"WRITER.md §W8.4: a part fits when its last line and the padding below it fit; at least one line per part at the top of a frame"
 	| count |
 	count := ((aLayout spaceLeft - (2 * aLayout style codePadding))
@@ -40,12 +40,12 @@ GtPdfwCodeUnit >> lines [
 GtPdfwCodeUnit >> placeIn: aLayout at: anIndex [
 	"WRITER.md §W8.4: a code block splits between any two lines"
 	aLayout beginUnit: self.
-	self placeLinesInParts: lines size in: aLayout.
+	self placeInParts: lines size in: aLayout.
 	aLayout endUnit: self
 ]
 
 { #category : 'placing' }
-GtPdfwCodeUnit >> placeLines: anInterval in: aLayout [
+GtPdfwCodeUnit >> placePart: anInterval in: aLayout [
 	"Each part has its own background and padding"
 	| style top bottom |
 	style := aLayout style.
@@ -71,7 +71,7 @@ GtPdfwCodeUnit >> placeLines: anInterval in: aLayout [
 	anInterval withIndexDo: 
 			[:lineIndex :position |
 			self
-				placeLine: (lines at: lineIndex)
+				placePaddedLine: (lines at: lineIndex)
 				number: lineIndex
 				top: top + style codePadding + ((position - 1) * style codeLineHeight)
 				padding: style codePadding

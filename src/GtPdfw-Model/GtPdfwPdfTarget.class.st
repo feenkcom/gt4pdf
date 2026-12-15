@@ -142,7 +142,7 @@ GtPdfwPdfTarget >> executeDestination: aCommand [
 	documentWriter
 		defineDestination: aCommand name
 		top: aCommand top
-		origin: aCommand origin summary
+		originSummary: aCommand origin summary
 ]
 
 { #category : 'executing' }
@@ -211,7 +211,7 @@ GtPdfwPdfTarget >> executeLink: aCommand [
 	documentWriter
 		addLink: (GtPdfwLinkAnnotation rectangle: aCommand rectangle
 				target: aCommand target)
-		origin: aCommand origin summary
+		originSummary: aCommand origin summary
 ]
 
 { #category : 'executing' }
@@ -368,7 +368,7 @@ GtPdfwPdfTarget >> tracker [
 GtPdfwPdfTarget >> useFillAlpha: aNumber [
 	"WRITER.md §W5.3: alpha goes through graphics states, written only when it changes"
 	tracker state fillAlpha = aNumber ifTrue: [^self].
-	self writeGraphicsState: (GtPdfwGraphicsState fillAlpha: aNumber).
+	self writeExtGState: (GtPdfwExtGState fillAlpha: aNumber).
 	tracker state fillAlpha: aNumber
 ]
 
@@ -399,7 +399,7 @@ GtPdfwPdfTarget >> useFont: aName size: aNumber [
 { #category : 'state' }
 GtPdfwPdfTarget >> useStrokeAlpha: aNumber [
 	tracker state strokeAlpha = aNumber ifTrue: [^self].
-	self writeGraphicsState: (GtPdfwGraphicsState strokeAlpha: aNumber).
+	self writeExtGState: (GtPdfwExtGState strokeAlpha: aNumber).
 	tracker state strokeAlpha: aNumber
 ]
 
@@ -445,11 +445,10 @@ GtPdfwPdfTarget >> writeCommentOf: aCommand [
 ]
 
 { #category : 'writing' }
-GtPdfwPdfTarget >> writeGraphicsState: aGraphicsState [
+GtPdfwPdfTarget >> writeExtGState: anExtGState [
 	| name |
 	name := self contentStream resourceNames
-				nameOfGraphicsState: (documentWriter
-						referenceOfGraphicsState: aGraphicsState).
+				nameOfExtGState: (documentWriter referenceOfExtGState: anExtGState).
 	self writeOperator: 'gs' operands: {GtPdfwName named: name}
 ]
 

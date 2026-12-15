@@ -41,7 +41,7 @@ GtPdfwGlyphRun class >> glyphs: anArray face: aFace size: aNumber [
 
 { #category : 'metrics' }
 GtPdfwGlyphRun >> ascent [
-	^self pointsOf: face file ascender
+	^face ascender * size / 1000
 ]
 
 { #category : 'metrics' }
@@ -52,7 +52,7 @@ GtPdfwGlyphRun >> boundsAt: aBaselinePoint [
 
 { #category : 'metrics' }
 GtPdfwGlyphRun >> descent [
-	^self pointsOf: face file descender
+	^face descender * size / 1000
 ]
 
 { #category : 'accessing' }
@@ -171,5 +171,7 @@ GtPdfwGlyphRun >> texts [
 
 { #category : 'metrics' }
 GtPdfwGlyphRun >> width [
-	^entries inject: 0 into: [:sum :each | sum + (self pointsOf: each advance)]
+	"WRITER.md §W7.3: the advances less the adjustments, as the TJ operator draws them"
+	^entries inject: 0
+		into: [:sum :each | sum + (self pointsOf: each advance) - (each adjustment * size / 1000)]
 ]

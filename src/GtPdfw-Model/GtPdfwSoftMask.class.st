@@ -25,7 +25,7 @@ GtPdfwSoftMask class >> samples: aByteArray [
 ]
 
 { #category : 'writing' }
-GtPdfwSoftMask >> addTo: aDictionary pendingIn: aPage with: aFileWriter of: anImage [
+GtPdfwSoftMask >> addTo: aDictionary of: anImage on: aPage reservingWith: aFileWriter [
 	"WRITER.md §W4.5 items 3–4: the soft mask is reserved after its image and written right after it"
 	| reference |
 	reference := aFileWriter reserve.

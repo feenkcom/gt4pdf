@@ -19,14 +19,14 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwLepiterExportResult class >> chaptersOf: aChapterSource in: aFinishedExecution [
+GtPdfwLepiterExportResult class >> chaptersOf: aChapterRun in: aFinishedExecution [
 	"WRITER.md §W11.9: a chapter runs from the page of its destination to the page before the next chapter's"
 	| writer firsts |
 	writer := aFinishedExecution target documentWriter.
-	firsts := (1 to: aChapterSource size) collect: 
+	firsts := (1 to: aChapterRun size) collect: 
 					[:each |
-					writer destinationPageIndexOf: (aChapterSource destinationNameAt: each)].
-	^aChapterSource export entries withIndexCollect: 
+					writer destinationPageIndexOf: (aChapterRun destinationNameAt: each)].
+	^aChapterRun export entries withIndexCollect: 
 			[:each :index |
 			GtPdfwLepiterChapterPages
 				page: each page
@@ -39,12 +39,12 @@ GtPdfwLepiterExportResult class >> chaptersOf: aChapterSource in: aFinishedExecu
 ]
 
 { #category : 'instance creation' }
-GtPdfwLepiterExportResult class >> output: aLepiterOutput execution: aFinishedExecution chapterSource: aChapterSource totalTime: aDuration memory: aMemoryPolicy [
+GtPdfwLepiterExportResult class >> output: aLepiterOutput execution: aFinishedExecution chapterRun: aChapterRun totalTime: aDuration memory: aMemoryPolicy [
 	^self new
 		setOutput: aLepiterOutput
 		execution: aFinishedExecution
-		chapters: (self chaptersOf: aChapterSource in: aFinishedExecution)
-		statistics: aChapterSource statistics
+		chapters: (self chaptersOf: aChapterRun in: aFinishedExecution)
+		statistics: aChapterRun statistics
 		totalTime: aDuration
 		memory: aMemoryPolicy
 ]

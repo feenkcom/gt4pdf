@@ -1,8 +1,8 @@
 "
-I stand for a figure that could not be made (an error while building, settling or drawing, a missing or unsupported picture, figures not exported); I am written as the placeholder Figure failed: <reason>. Not to be confused with the problem GtPdfwFigureFailed, which I usually carry.
+I am a figure that could not be made: an error while building, settling or drawing it, a missing or unsupported picture, a failed example, or figures asked of GtPdfwNoFigures directly. I am written as Figure failed: <reason>, counted as failed and never cached, and I usually carry the problem GtPdfwFigureFailed.
 "
 Class {
-	#name : 'GtPdfwFigurePlaceholder',
+	#name : 'GtPdfwFailedFigure',
 	#superclass : 'GtPdfwFigureResult',
 	#instVars : [
 		'reason',
@@ -13,23 +13,23 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwFigurePlaceholder class >> reason: aString [
+GtPdfwFailedFigure class >> reason: aString [
 	^self new setReason: aString
 		problems: {GtPdfwFigureFailed ofElementReason: aString}
 ]
 
 { #category : 'instance creation' }
-GtPdfwFigurePlaceholder class >> reason: aString problems: aCollection [
+GtPdfwFailedFigure class >> reason: aString problems: aCollection [
 	^self new setReason: aString problems: aCollection asArray
 ]
 
 { #category : 'counting' }
-GtPdfwFigurePlaceholder >> addTo: aFigureCounts [
+GtPdfwFailedFigure >> addTo: aFigureCounts [
 	aFigureCounts addFailed
 ]
 
 { #category : 'flow' }
-GtPdfwFigurePlaceholder >> blocksWithCaption: aCollectionOfRuns style: aStyle [
+GtPdfwFailedFigure >> blocksWithCaption: aCollectionOfRuns style: aStyle [
 	"WRITER.md §W11.7: a placeholder Figure failed: <description>"
 	^
 	{GtPdfwPlaceholderBlock runs: 
@@ -38,7 +38,7 @@ GtPdfwFigurePlaceholder >> blocksWithCaption: aCollectionOfRuns style: aStyle [
 ]
 
 { #category : 'views' }
-GtPdfwFigurePlaceholder >> gtSummaryFor: aView [
+GtPdfwFailedFigure >> gtSummaryFor: aView [
 	<gtView>
 	^(aView columnedList)
 		title: 'Summary';
@@ -54,44 +54,50 @@ GtPdfwFigurePlaceholder >> gtSummaryFor: aView [
 ]
 
 { #category : 'testing' }
-GtPdfwFigurePlaceholder >> isCacheable [
+GtPdfwFailedFigure >> isCacheable [
 	^false
 ]
 
 { #category : 'testing' }
-GtPdfwFigurePlaceholder >> isFailed [
+GtPdfwFailedFigure >> isFailed [
 	^true
 ]
 
 { #category : 'testing' }
-GtPdfwFigurePlaceholder >> isVector [
+GtPdfwFailedFigure >> isVector [
 	^false
 ]
 
 { #category : 'printing' }
-GtPdfwFigurePlaceholder >> printOn: aStream [
+GtPdfwFailedFigure >> printOn: aStream [
 	aStream
 		nextPutAll: 'failed figure: ';
 		nextPutAll: reason
 ]
 
 { #category : 'accessing' }
-GtPdfwFigurePlaceholder >> problems [
+GtPdfwFailedFigure >> problems [
 	^problems
 ]
 
 { #category : 'accessing' }
-GtPdfwFigurePlaceholder >> reason [
+GtPdfwFailedFigure >> reason [
 	^reason
 ]
 
 { #category : 'initialization' }
-GtPdfwFigurePlaceholder >> setReason: aString problems: anArray [
+GtPdfwFailedFigure >> setReason: aString problems: anArray [
 	reason := aString.
 	problems := anArray
 ]
 
 { #category : 'copying' }
-GtPdfwFigurePlaceholder >> withCommandOrigin: anOrigin [
+GtPdfwFailedFigure >> withCommandOrigin: anOrigin [
 	^self
+]
+
+{ #category : 'copying' }
+GtPdfwFailedFigure >> withProblems: aCollection [
+	^GtPdfwFailedFigure reason: reason
+		problems: problems , aCollection asArray
 ]

@@ -30,11 +30,13 @@ GtPdfwTextCommand >> color [
 
 { #category : 'accessing' }
 GtPdfwTextCommand >> colorDescription [
-	^(color red = 0 and: [color green = 0 and: [color blue = 0]])
-		ifTrue: ['']
-		ifFalse: 
-			[' ' , (GtPdfwDescriptionText rgbOf: color)
-				, (GtPdfwDescriptionText alphaPartOf: color)]
+	"WRITER.md §W6.2: opaque black is left out"
+	^(color red = 0
+		and: [color green = 0 and: [color blue = 0 and: [color alpha = 1]]])
+			ifTrue: ['']
+			ifFalse: 
+				[' ' , (GtPdfwDescriptionText rgbOf: color)
+					, (GtPdfwDescriptionText alphaPartOf: color)]
 ]
 
 { #category : 'accessing' }

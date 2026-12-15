@@ -1,5 +1,5 @@
 "
-I am the consecutive characters of one run on a line, with my offset and widths.
+I am the consecutive characters of one run on a line, with my offset and my width without trailing spaces.
 "
 Class {
 	#name : 'GtPdfwTextFragment',
@@ -8,7 +8,6 @@ Class {
 		'span',
 		'string',
 		'x',
-		'width',
 		'trimmedWidth'
 	],
 	#category : 'GtPdfw-Model',
@@ -16,12 +15,11 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwTextFragment class >> span: aTextSpan string: aString x: aNumber width: aWidth trimmedWidth: aTrimmedWidth [
+GtPdfwTextFragment class >> span: aTextSpan string: aString x: aNumber trimmedWidth: aTrimmedWidth [
 	^self new
 		setSpan: aTextSpan
 		string: aString
 		x: aNumber
-		width: aWidth
 		trimmedWidth: aTrimmedWidth
 ]
 
@@ -34,11 +32,10 @@ GtPdfwTextFragment >> printOn: aStream [
 ]
 
 { #category : 'initialization' }
-GtPdfwTextFragment >> setSpan: aTextSpan string: aString x: aNumber width: aWidth trimmedWidth: aTrimmedWidth [
+GtPdfwTextFragment >> setSpan: aTextSpan string: aString x: aNumber trimmedWidth: aTrimmedWidth [
 	span := aTextSpan.
 	string := aString.
 	x := aNumber.
-	width := aWidth.
 	trimmedWidth := aTrimmedWidth
 ]
 
@@ -55,11 +52,6 @@ GtPdfwTextFragment >> string [
 { #category : 'accessing' }
 GtPdfwTextFragment >> trimmedWidth [
 	^trimmedWidth
-]
-
-{ #category : 'accessing' }
-GtPdfwTextFragment >> width [
-	^width
 ]
 
 { #category : 'accessing' }

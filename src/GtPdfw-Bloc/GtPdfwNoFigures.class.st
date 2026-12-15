@@ -1,5 +1,5 @@
 "
-I export no figures: every figure is the placeholder Figure not exported, and labelled example annotations are not run.
+I export no figures: an export puts the placeholder Figure not exported for every figure and does not run labelled example annotations. A figure asked of me directly is a failed figure with the reason figures are not exported.
 "
 Class {
 	#name : 'GtPdfwNoFigures',
@@ -10,7 +10,7 @@ Class {
 
 { #category : 'drawing' }
 GtPdfwNoFigures >> figureOfElement: anElement bounds: aBlBounds pointsPerPixel: aNumber identity: aByteArray [
-	^GtPdfwFigurePlaceholder reason: 'figures are not exported'
+	^GtPdfwFailedFigure reason: 'figures are not exported'
 ]
 
 { #category : 'testing' }

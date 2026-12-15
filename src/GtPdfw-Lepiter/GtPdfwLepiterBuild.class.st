@@ -5,38 +5,41 @@ Class {
 	#name : 'GtPdfwLepiterBuild',
 	#superclass : 'Object',
 	#instVars : [
-		'chapterSource',
 		'page',
-		'snippet'
+		'snippet',
+		'chapterRun'
 	],
 	#category : 'GtPdfw-Lepiter',
 	#package : 'GtPdfw-Lepiter'
 }
 
 { #category : 'instance creation' }
-GtPdfwLepiterBuild class >> chapterSource: aChapterSource page: aLePage [
+GtPdfwLepiterBuild class >> chapterRun: aLepiterChapterRun page: aLePage [
 	"The page stands for the snippet until a snippet is built"
-	^self chapterSource: aChapterSource page: aLePage snippet: aLePage
+	^self chapterRun: aLepiterChapterRun page: aLePage snippet: aLePage
 ]
 
 { #category : 'instance creation' }
-GtPdfwLepiterBuild class >> chapterSource: aChapterSource page: aLePage snippet: aLeSnippet [
-	^self new setChapterSource: aChapterSource page: aLePage snippet: aLeSnippet
+GtPdfwLepiterBuild class >> chapterRun: aLepiterChapterRun page: aLePage snippet: aLeSnippet [
+	^self new
+		setChapterRun: aLepiterChapterRun
+		page: aLePage
+		snippet: aLeSnippet
 ]
 
 { #category : 'building' }
 GtPdfwLepiterBuild >> addProblem: aProblem [
-	chapterSource addProblem: aProblem
+	chapterRun addProblem: aProblem
 ]
 
 { #category : 'accessing' }
 GtPdfwLepiterBuild >> appendix [
-	^chapterSource appendix
+	^chapterRun appendix
 ]
 
 { #category : 'building' }
 GtPdfwLepiterBuild >> blocksOfSnippet: aLeSnippet depth: anInteger [
-	"WRITER.md §W11.3, §W11.4: the snippet's blocks with its origin, then its children inside an indent, at most 5 levels deep"
+	"WRITER.md §W11.3, §W11.4: the snippet's blocks with its origin, then its children inside an indent, at most nestingMaximumLevels levels deep"
 	| build origin own children |
 	build := self forSnippet: aLeSnippet.
 	origin := build snippetOrigin.
@@ -44,7 +47,7 @@ GtPdfwLepiterBuild >> blocksOfSnippet: aLeSnippet depth: anInteger [
 				collect: [:each | each withOrigin: origin].
 	children := self blocksOfSnippets: aLeSnippet children depth: anInteger + 1.
 	children isEmpty ifTrue: [^own].
-	^anInteger < 5
+	^anInteger < self style nestingMaximumLevels
 		ifTrue: [own , {(GtPdfwIndentBlock blocks: children) withOrigin: origin}]
 		ifFalse: [own , children]
 ]
@@ -66,7 +69,7 @@ GtPdfwLepiterBuild >> builtFiguresOf: aFigureRequest counts: aFigureCounts [
 		example: aFigureRequest exampleName.
 	milliseconds := Time millisecondsToRun: 
 					[captioned := [aFigureRequest captionedFigures asArray] on: Error
-								do: [:anError | {(GtPdfwFigurePlaceholder reason: anError description) -> ''}]].
+								do: [:anError | {(GtPdfwFailedFigure reason: anError description) -> ''}]].
 	aFigureCounts addMilliseconds: milliseconds.
 	captioned do: [:each | aFigureCounts addFigure: each key].
 	^captioned
@@ -106,7 +109,7 @@ GtPdfwLepiterBuild >> currentSummary [
 
 { #category : 'accessing' }
 GtPdfwLepiterBuild >> export [
-	^chapterSource export
+	^chapterRun export
 ]
 
 { #category : 'figures' }
@@ -155,7 +158,7 @@ GtPdfwLepiterBuild >> figureBlocksOf: aFigureRequest [
 { #category : 'building' }
 GtPdfwLepiterBuild >> forSnippet: aLeSnippet [
 	^GtPdfwLepiterBuild
-		chapterSource: chapterSource
+		chapterRun: chapterRun
 		page: page
 		snippet: aLeSnippet
 ]
@@ -197,7 +200,7 @@ GtPdfwLepiterBuild >> labelOfRunningExample: aCompiledMethod name: aString label
 
 { #category : 'accessing' }
 GtPdfwLepiterBuild >> linkResolver [
-	^chapterSource linkResolver
+	^chapterRun linkResolver
 ]
 
 { #category : 'accessing' }
@@ -238,8 +241,8 @@ GtPdfwLepiterBuild >> placeholderBlocks: aString [
 ]
 
 { #category : 'initialization' }
-GtPdfwLepiterBuild >> setChapterSource: aChapterSource page: aLePage snippet: aLeSnippet [
-	chapterSource := aChapterSource.
+GtPdfwLepiterBuild >> setChapterRun: aLepiterChapterRun page: aLePage snippet: aLeSnippet [
+	chapterRun := aLepiterChapterRun.
 	page := aLePage.
 	snippet := aLeSnippet
 ]
@@ -256,10 +259,10 @@ GtPdfwLepiterBuild >> snippetOrigin [
 
 { #category : 'accessing' }
 GtPdfwLepiterBuild >> statistics [
-	^chapterSource statistics
+	^chapterRun statistics
 ]
 
 { #category : 'accessing' }
 GtPdfwLepiterBuild >> style [
-	^chapterSource export style
+	^chapterRun export style
 ]

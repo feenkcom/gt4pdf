@@ -144,7 +144,7 @@ GtPdfwTrackedState >> properties [
 
 { #category : 'initialization' }
 GtPdfwTrackedState >> setFillColor: aFillArray strokeColor: aStrokeArray fillAlpha: aFillAlpha strokeAlpha: aStrokeAlpha strokeStyle: aStrokeStyle [
-	unknown := GtPdfwUnknownValue new.
+	unknown := GtPdfwUnknownStateParameter new.
 	fillColor := aFillArray.
 	strokeColor := aStrokeArray.
 	fillAlpha := aFillAlpha.
@@ -158,7 +158,7 @@ GtPdfwTrackedState >> setFillColor: aFillArray strokeColor: aStrokeArray fillAlp
 
 { #category : 'initialization' }
 GtPdfwTrackedState >> setUnknown [
-	unknown := GtPdfwUnknownValue new.
+	unknown := GtPdfwUnknownStateParameter new.
 	fillColor := unknown.
 	strokeColor := unknown.
 	fillAlpha := unknown.

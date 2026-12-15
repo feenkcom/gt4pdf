@@ -1,5 +1,5 @@
 "
-I show the drawing commands of phase W2 on pages: their descriptions, the bytes the PDF target writes for each, the shapes page, links and destinations, and the errors of misplaced commands.
+I show the drawing commands on pages: their descriptions, the bytes the PDF target writes for each, the shapes page, links and destinations, and the errors of misplaced commands.
 "
 Class {
 	#name : 'GtPdfwDrawingExamples',
@@ -96,9 +96,12 @@ GtPdfwDrawingExamples >> colourComponentsByTheRealRule [
 ]
 
 { #category : 'support' }
-GtPdfwDrawingExamples >> commandErrorOf: aCollectionOfCommands [
-	(GtPdfwScript commands: aCollectionOfCommands) execution.
-	^self assert: false description: 'a GtPdfwCommandError was expected'
+GtPdfwDrawingExamples >> commandErrorOf: aScript [
+	^
+	[aScript execution.
+	self assert: false description: 'a GtPdfwCommandError was expected']
+			on: GtPdfwCommandError
+			do: [:anError | anError]
 ]
 
 { #category : 'examples' }
@@ -109,7 +112,7 @@ GtPdfwDrawingExamples >> commandsWriteTheSameBytesTwice [
 	first := (GtPdfwScript commands: commands) pdfBytes.
 	second := (GtPdfwScript commands: commands) pdfBytes.
 	self assert: first equals: second.
-	self assert: (self md5Of: first) equals: '645B9CF5713C1BE3AFACF2F598E31E14'.
+	self assert: first equals: self shapesPdf bytes.
 	self assert: (GtPdfwOracle check: first pageCount: 1) isSuccess.
 	^first
 ]
@@ -188,6 +191,7 @@ GtPdfwDrawingExamples >> destinationAlone [
 
 { #category : 'examples' }
 GtPdfwDrawingExamples >> duplicateDestinations [
+	"WRITER.md §W5.6: a destination defined three times is one problem that counts the two later definitions; the first definition is kept"
 	<gtExample>
 	| execution problem |
 	execution := self executionOfPage: 
@@ -203,12 +207,26 @@ GtPdfwDrawingExamples >> duplicateDestinations [
 	self assert: problem class equals: GtPdfwDuplicateDestination.
 	self assert: problem count equals: 2.
 	self assert: problem description
-		equals: 'Destination "start" is defined more than once; the first definition is kept (2 times)'.
+		equals: 'A later definition of destination "start" is ignored; the first definition is kept (2 times)'.
 	self assert: problem originSummary kind equals: 'Smalltalk'.
 	self assert: (execution bytes asString lines
 				includes: '<< /Names [(B) [3 0 R /XYZ 0 400 0] (b) [3 0 R /XYZ 0 500 0] (start) [3 0 R /XYZ 0 800 0]] >>').
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
+]
+
+{ #category : 'examples' }
+GtPdfwDrawingExamples >> emptyBounds [
+	"What covers no area has empty bounds: the end of a group, and a path that only closes"
+	<gtExample>
+	| endGroup closeOnly |
+	endGroup := GtPdfwEndGroupCommand new.
+	closeOnly := GtPdfwPath build: [:builder | builder close].
+	self assert: endGroup bounds isEmpty.
+	self assert: closeOnly bounds isEmpty.
+	^
+	{endGroup.
+	closeOnly}
 ]
 
 { #category : 'examples' }
@@ -239,8 +257,7 @@ GtPdfwDrawingExamples >> endPageWithOpenGroup [
 
 { #category : 'support' }
 GtPdfwDrawingExamples >> errorOf: aCollectionOfCommands [
-	^[self commandErrorOf: aCollectionOfCommands] on: GtPdfwCommandError
-		do: [:anError | anError]
+	^self commandErrorOf: (GtPdfwScript commands: aCollectionOfCommands)
 ]
 
 { #category : 'support' }
@@ -249,6 +266,38 @@ GtPdfwDrawingExamples >> executionOfPage: aBlock [
 	script := GtPdfwScript new.
 	script page: GtPdfwPageSize a4 do: aBlock.
 	^script execution
+]
+
+{ #category : 'examples' }
+GtPdfwDrawingExamples >> extGStatesSharedAcrossPages [
+	<gtExample>
+	| script execution |
+	script := GtPdfwScript new.
+	2 timesRepeat: 
+			[script page: GtPdfwPageSize a4
+				do: 
+					[:page |
+					page
+						fillColor: (Color red alpha: 0.5);
+						strokeColor: (Color blue alpha: 0.5);
+						fillRectangle: (0 @ 0 extent: 10 @ 10);
+						strokeRectangle: (0 @ 0 extent: 10 @ 10)]].
+	execution := script execution.
+	GtPdfwFileWriterExamples assert: execution
+		writes: #(#(4 'Content') #(5 'ExtGState') #(6 'ExtGState') #(3 'Page') #(8 'Content') #(7 'Page') #(2 'Pages') #(1 'Catalog')).
+	self
+		assert: (execution records collect: [:each | ' ' join: each operators])
+				asArray
+		equals: #('gs rg re f gs RG re S' 'gs rg re f gs RG re S').
+	self
+		assert: (execution bytes asString lines
+				select: [:each | each beginsWith: '/Resources']) asSet
+				size
+		equals: 1.
+	self assert: (execution bytes asString lines
+				includes: '<< /Type /ExtGState /CA 0.498 >>').
+	GtPdfwOracle assertedCheckOf: execution.
+	^execution
 ]
 
 { #category : 'support' }
@@ -361,38 +410,6 @@ GtPdfwDrawingExamples >> fillOutsidePage [
 ]
 
 { #category : 'examples' }
-GtPdfwDrawingExamples >> graphicsStatesSharedAcrossPages [
-	<gtExample>
-	| script execution |
-	script := GtPdfwScript new.
-	2 timesRepeat: 
-			[script page: GtPdfwPageSize a4
-				do: 
-					[:page |
-					page
-						fillColor: (Color red alpha: 0.5);
-						strokeColor: (Color blue alpha: 0.5);
-						fillRectangle: (0 @ 0 extent: 10 @ 10);
-						strokeRectangle: (0 @ 0 extent: 10 @ 10)]].
-	execution := script execution.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(5 'ExtGState') #(6 'ExtGState') #(3 'Page') #(8 'Content') #(7 'Page') #(2 'Pages') #(1 'Catalog')).
-	self
-		assert: (execution records collect: [:each | ' ' join: each operators])
-				asArray
-		equals: #('gs rg re f gs RG re S' 'gs rg re f gs RG re S').
-	self
-		assert: (execution bytes asString lines
-				select: [:each | each beginsWith: '/Resources']) asSet
-				size
-		equals: 1.
-	self assert: (execution bytes asString lines
-				includes: '<< /Type /ExtGState /CA 0.498 >>').
-	GtPdfwOracle assertedCheckOf: execution.
-	^execution
-]
-
-{ #category : 'examples' }
 GtPdfwDrawingExamples >> groupWithEvenOddClipPath [
 	<gtExample>
 	| command |
@@ -409,7 +426,6 @@ GtPdfwDrawingExamples >> groupWithEvenOddClipPath [
 	self assert: command description
 		equals: 'group matrix 1 0 0 1 0 0 clip path 4 segments even-odd'.
 	self assert: command bounds equals: (0 @ 0 corner: 100 @ 80).
-	self assert: GtPdfwEndGroupCommand new bounds isEmpty.
 	^command
 ]
 
@@ -419,7 +435,7 @@ GtPdfwDrawingExamples >> highlightedBytesOfARecord [
 	<gtExample>
 	| record text highlighted |
 	record := self shapesRecords at: 12.
-	text := record pageRecord highlightedTextOf: record interval.
+	text := record contentRecord highlightedTextOf: record interval.
 	highlighted := (1 to: text size) select: 
 					[:index |
 					(text attributesAt: index)
@@ -594,33 +610,33 @@ GtPdfwDrawingExamples >> pathWithCurve [
 ]
 
 { #category : 'examples' }
-GtPdfwDrawingExamples >> pathsThatCannotBePaintedAreErrors [
+GtPdfwDrawingExamples >> pathsThatCannotBePainted [
 	"WRITER.md §W1, PDF 32000-1 §8.5.2: filling, stroking or clipping with an empty path, or one that does not start with a move or a rectangle, is misuse, not invalid content"
 	<gtExample>
-	| empty noMove clip |
-	empty := 
-			[GtPdfwFillCommand
-				path: (GtPdfwPath build: [:path | ])
-				color: Color red
-				rule: GtPdfwNonZeroRule new]
-					on: GtPdfwWriterError
-					do: [:anError | anError messageText].
-	self assert: empty equals: 'A path needs at least one segment'.
+	| values empty noMove clip |
+	values := GtPdfwValueExamples new.
+	empty := values writerErrorOf: 
+					[GtPdfwFillCommand
+						path: (GtPdfwPath build: [:path | ])
+						color: Color red
+						rule: GtPdfwNonZeroRule new]
+				equals: 'A path needs at least one segment'.
 	noMove := 
 			[GtPdfwStrokeCommand
 				path: (GtPdfwPath build: [:path | path lineTo: 10 @ 10])
 				color: Color red
 				style: GtPdfwStrokeStyle default]
 					on: GtPdfwWriterError
-					do: [:anError | anError messageText].
-	self
-		assert: (noMove beginsWith: 'A path starts with a move or a rectangle').
+					do: [:anError | anError].
+	self assert: (noMove messageText
+				beginsWith: 'A path starts with a move or a rectangle').
 	clip := 
 			[GtPdfwClip path: (GtPdfwPath build: [:path | path close])
 				rule: GtPdfwNonZeroRule new]
 					on: GtPdfwWriterError
-					do: [:anError | anError messageText].
-	self assert: (clip beginsWith: 'A path starts with a move or a rectangle').
+					do: [:anError | anError].
+	self assert: (clip messageText
+				beginsWith: 'A path starts with a move or a rectangle').
 	self
 		assert: (GtPdfwFillCommand
 				path: (GtPdfwPath build: 
@@ -644,7 +660,6 @@ GtPdfwDrawingExamples >> rectanglePath [
 	self assert: path description equals: 'rect 72 700 100 50'.
 	self assert: path segments first description equals: '72 700 100 50 re'.
 	self assert: path bounds equals: (72 @ 700 corner: 172 @ 750).
-	self assert: (GtPdfwPath build: [:builder | builder close]) bounds isEmpty.
 	^path
 ]
 
@@ -752,7 +767,7 @@ GtPdfwDrawingExamples >> shapesRecords [
 		assert: ((records first: 15) allSatisfy: [:each | each objects isEmpty]).
 	self assert: records last objectNumbersAndKinds
 		equals: #(#(4 'Content') #(5 'ExtGState') #(6 'ExtGState') #(7 'Annotation') #(3 'Page')).
-	self assert: (' ' join: records first pageRecord operators)
+	self assert: (' ' join: records first contentRecord operators)
 		equals: 'rg re f re f q cm rg re f Q re f q re W n m l l h f Q w d m l c S gs rg re f gs rg re f'.
 	^records
 ]
@@ -850,12 +865,7 @@ GtPdfwDrawingExamples >> shapesToFile [
 { #category : 'examples' }
 GtPdfwDrawingExamples >> shapesWithMutool [
 	<gtExample>
-	| result |
-	result := GtPdfwOracle checkWithMutool: self shapesExecution.
-	self assert: result isSuccess description: [result mismatches printString].
-	self assert: (result checks collect: [:each | each number])
-		equals: #(1 2 3 4 5).
-	^result
+	^GtPdfwOracle assertedCheckWithMutoolOf: self shapesExecution
 ]
 
 { #category : 'examples' }

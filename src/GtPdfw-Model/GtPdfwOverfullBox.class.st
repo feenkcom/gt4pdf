@@ -1,5 +1,5 @@
 "
-I am the problem of a table row taller than a frame, placed alone and overflowing the page.
+I am the problem of a box that never splits and does not fit in a frame: a placeholder, a figure with its caption, a table row or a table header. It is placed alone and overflows the page.
 "
 Class {
 	#name : 'GtPdfwOverfullBox',
@@ -10,6 +10,5 @@ Class {
 
 { #category : 'accessing' }
 GtPdfwOverfullBox >> statement [
-	^'A table row does not fit in the frame and overflows the page: '
-		, subject
+	^'A box does not fit in the frame and overflows the page: ' , subject
 ]

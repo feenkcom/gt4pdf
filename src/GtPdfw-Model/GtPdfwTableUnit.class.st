@@ -27,15 +27,6 @@ GtPdfwTableUnit class >> block: aBlock context: aFlowContext spaceBefore: aSpace
 ]
 
 { #category : 'placing' }
-GtPdfwTableUnit >> addOverfullProblemOfRow: aNumber in: aLayout [
-	"WRITER.md §W8.4: a row that does not fit in a frame is placed alone and overflows"
-	| summary |
-	summary := (self originOfLine: aNumber) summary.
-	aLayout addProblem: (GtPdfwOverfullBox subject: summary description
-				originSummary: summary)
-]
-
-{ #category : 'placing' }
 GtPdfwTableUnit >> addRulesAt: aCollection in: aLayout [
 	"WRITER.md §W8.4: every cell edge stroked 0.5 wide, gray 0.6, centred on the edge, after the part's cell texts"
 	| pageHeight top bottom columnWidth origin commands |
@@ -102,7 +93,7 @@ GtPdfwTableUnit >> placeHeaderOfPartFrom: anIndex edges: aCollection in: aLayout
 						withMarkers: (anIndex = 1 and: [number = 1])
 						in: aLayout)].
 	(anIndex = 1 and: [(self heightOfHeaderIn: aLayout) > aLayout frameHeight])
-		ifTrue: [self addOverfullProblemOfRow: 1 in: aLayout]
+		ifTrue: [self addOverfullProblemOfLine: 1 in: aLayout]
 ]
 
 { #category : 'placing' }
@@ -112,7 +103,7 @@ GtPdfwTableUnit >> placeIn: aLayout at: anIndex [
 	aLayout beginUnit: self.
 	next := 1.
 	
-	[aLayout newPageUnlessFits: (self startOfPartAt: next in: aLayout).
+	[aLayout newPageUnlessFits: (self startHeightOfPartAt: next in: aLayout).
 	next := self placePartFrom: next in: aLayout.
 	next <= rows size]
 			whileTrue: [aLayout newPage].
@@ -195,7 +186,7 @@ GtPdfwTableUnit >> placeRowsFrom: anIndex edges: aCollection in: aLayout [
 							withMarkers: (next = 1 and: [headerRows isEmpty])
 							in: aLayout).
 				aCollection last > aLayout frameBottom
-					ifTrue: [self addOverfullProblemOfRow: headerRows size + next in: aLayout].
+					ifTrue: [self addOverfullProblemOfLine: headerRows size + next in: aLayout].
 				next := next + 1].
 	^next
 ]
@@ -228,11 +219,11 @@ GtPdfwTableUnit >> setHeaderRows: aHeaderArray rows: aRowArray columnCount: anIn
 
 { #category : 'placing' }
 GtPdfwTableUnit >> startHeightIn: aLayout at: anIndex [
-	^self startOfPartAt: 1 in: aLayout
+	^self startHeightOfPartAt: 1 in: aLayout
 ]
 
 { #category : 'placing' }
-GtPdfwTableUnit >> startOfPartAt: anIndex in: aLayout [
+GtPdfwTableUnit >> startHeightOfPartAt: anIndex in: aLayout [
 	"WRITER.md §W8.4: the header row and the first row of the part"
 	^(self heightOfHeaderIn: aLayout) + (anIndex <= rows size
 				ifTrue: [self heightOfRow: (rows at: anIndex) in: aLayout]

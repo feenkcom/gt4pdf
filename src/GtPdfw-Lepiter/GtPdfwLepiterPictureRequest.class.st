@@ -25,10 +25,10 @@ GtPdfwLepiterPictureRequest >> captionedFigures [
 	"WRITER.md §W11.7: PNG and JPEG files become images of their pixel size × 0.75 points"
 	| image |
 	file exists
-		ifFalse: [^{(GtPdfwFigurePlaceholder reason: 'file not found') -> caption}].
+		ifFalse: [^{(GtPdfwFailedFigure reason: 'file not found') -> caption}].
 	image := self imageIfUnsupported: 
 					[^
-					{(GtPdfwFigurePlaceholder reason: 'unsupported image format'
+					{(GtPdfwFailedFigure reason: 'unsupported image format'
 						problems: 
 							{GtPdfwUnsupportedImageFormat subject: file basename
 								originSummary: build currentSummary})

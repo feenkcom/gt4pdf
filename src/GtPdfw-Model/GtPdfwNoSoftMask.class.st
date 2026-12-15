@@ -9,7 +9,7 @@ Class {
 }
 
 { #category : 'writing' }
-GtPdfwNoSoftMask >> addTo: aDictionary pendingIn: aPage with: aFileWriter of: anImage [
+GtPdfwNoSoftMask >> addTo: aDictionary of: anImage on: aPage reservingWith: aFileWriter [
 	
 ]
 

@@ -32,7 +32,7 @@ GtPdfwUriTarget >> description [
 ]
 
 { #category : 'writing' }
-GtPdfwUriTarget >> registerWith: aDocumentWriter origin: anOriginSummary [
+GtPdfwUriTarget >> registerWith: aDocumentWriter originSummary: anOriginSummary [
 	
 ]
 

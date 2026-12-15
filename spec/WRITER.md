@@ -184,7 +184,7 @@ Drawing level: GtPdfwPageBuilder ───────────────�
                                       GtPdfwPdfTarget ─► GtPdfwDocumentWriter ─► GtPdfwFileWriter ─► bytes
                                       GtPdfwPreviewTarget ─► GtPdfwPagePreview (drawn by a Bloc element)
                                       records ─► GtPdfwPageRecord / GtPdfwCommandRecord (provenance)
-Bloc elements ──► GtPdfwElementFigure (GtPdfw-Bloc) ──► a raster image, or a form of commands (vector)
+Bloc elements ──► GtPdfwElementFigureBuilder (GtPdfw-Bloc) ──► a raster image, or a form of commands (vector)
 ```
 
 1. **Objects** (§W4): PDF values, indirect objects, streams, and the streaming file writer that numbers them and writes xref and trailer.
@@ -233,7 +233,7 @@ GtPdfwPageSource                                          "abstract: pages produ
 document := GtPdfwFlowDocument new.
 document title: 'A small book'.
 document chapter: 'Getting started' do: [:flow | flow ... ].   "flow is a GtPdfwFlowBuilder (§W8.2); evaluated at once"
-document chapters: aChapterSource.                         "chapters built on demand (§W8.6)"
+document chapterSource: aChapterSource.                    "chapters built on demand (§W8.6)"
 document commands.                                         "a GtPdfwLayoutCommandSource: lays out lazily"
 document pdfBytes. document execution. document writeTo: aFileReference. document writeTo: aFileReference mode: aWriteMode.
 document chapterAt: 3.                                     "a flow document with chapter 3 alone (§W10.7)"
@@ -254,8 +254,9 @@ export exportToBytes.                                      "a GtPdfwLepiterExpor
 export exportTo: aFileReference.                           "a GtPdfwLepiterExportResult with its file"
 
 "Any GT element as a figure (§W11.7)"
-GtPdfwElementFigure element: anElement width: aNumber policy: aFigurePolicy
-                                                           "answers a GtPdfwFigure: its image or form, natural size and problems"
+GtPdfwElementFigureBuilder element: anElement width: aNumber policy: aFigurePolicy
+                                                           "answers a GtPdfwFigureResult: a GtPdfwFigure (image or form,
+                                                            natural size, problems) or a GtPdfwFailedFigure"
 ```
 
 ---
@@ -300,7 +301,7 @@ value). Each value answers `pdfBytes` (a `ByteArray`) and writes itself with `wr
 12. `null`, `true`, `false`.
 
 ### W4.3 The file writer
-`GtPdfwFileWriter on: aGtPdfwByteSink mode: aWriteMode` writes one file:
+`GtPdfwFileWriter on: aGtPdfwByteSink` writes one file, in the write mode of its sink:
 - **Header**: `%PDF-` and the mode's header version (`1.7` unless changed, §W4.4) LF, then `%` and the bytes `16rE2 16rE3 16rCF 16rD3`, LF.
 - **Numbers**: `reserve` answers a `GtPdfwReference` with the next object number (1, 2, 3, …). `write: aValue as: aReference kind:
   aString` writes the indirect object at the current offset and records the offset, the MD5 of the object's bytes (from the `N` of
@@ -308,7 +309,7 @@ value). Each value answers `pdfBytes` (a `ByteArray`) and writes itself with `wr
   `FontDescriptor`, `FontFile`, `ToUnicode`, `Image`, `SoftMask`, `Form`, `ExtGState`, `Annotation`, `Outlines`, `OutlineItem`,
   `Names`, `Info`, `Resources`, `AnnotationArray`, `Metadata`, `OutputProfile`). Writing a number twice, or finishing with a reserved number not written, raises
   `GtPdfwWriterError`.
-- **Finish** (`finishWithRoot: aReference info: aReferenceOrNoInfo`): `xref` LF, `0 <size>` LF, `0000000000 65535 f` and then one entry
+- **Finish** (`finishWithRoot: aReference info: aReferenceOrNoInformation`): `xref` LF, `0 <size>` LF, `0000000000 65535 f` and then one entry
   per object in object-number order, `<offset, 10 digits> 00000 n`, each entry followed by a space and LF (20 bytes); then `trailer` LF,
   the trailer dictionary, always on one line whatever the mode, `<< /Size <size> /Root <ref> /Info <ref> /ID [<id> <id>] >>` (no
   `/Info` without an information dictionary, no `/ID` when the mode's `/ID` rule writes none) LF,
@@ -320,7 +321,9 @@ value). Each value answers `pdfBytes` (a `ByteArray`) and writes itself with `wr
 
 `GtPdfwByteSink` (abstract): `GtPdfwMemorySink` (a `ByteArray` write stream, `contents`) and `GtPdfwFileSink` (`on: aFileReference`: a
 binary write stream on `<name>.part`, renamed to the target name by `finish`, so a failed export never leaves a file under the real
-name). Both count the position.
+name). Both count the position and know the write mode that values are written in (`GtPdfwMemorySink mode:`, `GtPdfwFileSink
+on:mode:`): a dictionary or a stream follows the mode of the sink it is written on, and `GtPdfwFileWriter on: aByteSink` writes in its
+sink's mode.
 
 ### W4.4 Write modes
 `GtPdfwWriteMode` (abstract): `GtPdfwReadableMode` and `GtPdfwCompactMode`.
@@ -402,8 +405,9 @@ also applies to images and forms; the state tracker sets fill alpha 1 before dra
   /FlateDecode >>` with the RGB samples (`/SMask r` only when a pixel is not fully opaque); the soft mask is `<< /Type /XObject /Subtype
   /Image /Width w /Height h /ColorSpace /DeviceGray /BitsPerComponent 8 /Length n /Filter /FlateDecode >>` with the alpha samples.
 - `GtPdfwJpegImage bytes: aByteArray`: `<< /Type /XObject /Subtype /Image /Width w /Height h /ColorSpace c /BitsPerComponent 8 /Length n
-  /Filter /DCTDecode >>` with the bytes as they are; width, height and component count from the first SOF0–SOF2 marker: 1 →
-  `/DeviceGray`, 3 → `/DeviceRGB`; other counts raise `GtPdfwWriterError`.
+  /Filter /DCTDecode >>` with the bytes as they are; width, height and component count from the first SOF0–SOF2 marker (fill bytes
+  `16rFF` before a marker are skipped): 1 → `/DeviceGray`, 3 → `/DeviceRGB`. Bytes that are not a JPEG, a JPEG without an SOF0–SOF2
+  frame before its scan, and other component counts raise `GtPdfwUnsupportedImageError`.
 - Identity: the MD5 of the image's kind name, width, height and source bytes (the PNG or JPEG bytes, the RGB samples, or the form's
   `bits asByteArray`). The same picture drawn twice is one object. Figures (§W11.7) give their images the figure-cache key as identity
   instead (`GtPdfwRasterImage rgb:width:height:identity:`), so no MD5 runs over their samples.
@@ -423,8 +427,8 @@ figures (§W11.8) are forms.
 - A link is a rectangle in page coordinates (never transformed by an enclosing group) and a target: `GtPdfwUriTarget uri: aString`
   (`/A << /S /URI /URI (…) >>`) or `GtPdfwDestinationTarget name: aString` (`/Dest (name)`). The annotation is
   `<< /Type /Annot /Subtype /Link /Rect [x1 y1 x2 y2] /Border [0 0 0] /F 4 /A … >>` or `… /F 4 /Dest (…) >>`. The writer keeps the set of
-  destination names that links referred to; at finish each one never defined is a problem (`GtPdfwUndefinedDestination`); the annotation
-  stays.
+  destination names that links and outline items referred to; at finish each one never defined is a problem (`GtPdfwUndefinedDestination`;
+  an outline item's problem has no origin, §W10.6); the annotation or item stays.
 
 ### W5.7 Outline (phase W4)
 `GtPdfwOutlineItem` (title, destination name, children), kept in memory (titles and names only) and written at finish. Items are added
@@ -443,7 +447,9 @@ When the first label starts after page index 0, the array starts with `0 << /S /
 `/PageLabels`.
 
 ### W5.9 Information (phase W4)
-`GtPdfwDocumentInformation` (title, author, subject, keywords, all optional; `creationDate:` a `DateAndTime`). Without an information
+`GtPdfwDocumentInformation` is a value: `title: aString` (class side) and the options `withTitle:`, `withAuthor:`, `withSubject:`,
+`withKeywords:`, `withCreationDate: aDateAndTime`, `withProducer:` and `withoutProducer` each answer a new information; every entry is
+optional. Without an information
 command a document has no `/Info`. With one, the information dictionary holds the given entries in the order Title, Author, Subject,
 Keywords, CreationDate, then `/Producer (GtPdfw)`, unless
 `withProducer: aString` changed it or `withoutProducer` left it out; the description (§W6.2) does not show the producer. Text strings by §W4.2 rule 6; the date as `D:YYYYMMDDHHmmSS+HH'mm` (or `Z` for
@@ -455,7 +461,8 @@ table of contents, §W8.7). The content is an immutable value. At the command, t
 item 5) with `/Resources r /Contents r /Annots r`. At finish, before the fonts, the execution asks, for k = 1…n, `aDeferredContent
 commandsForPage: k context: aDeferredContext` — the context answers `destinationPageIndexOf: aName` and `labelTextOfPageIndex:` from the
 document writer; the execution gets it from its target (`aTarget deferredContext`: the PDF target's comes from its document writer, the
-validating target answers `GtPdfwNoDeferredContext`, page index 0, empty label) — and runs for page k a `GtPdfwResumeDeferredPageCommand` (made by the execution; description `resume deferred page k`),
+validating target answers `GtPdfwNoDeferredContext`, page index 0, empty label) — and runs for page k a `GtPdfwResumeDeferredPageCommand`
+(made by the execution; its `pageIndex` is the index of that page in the document, description `resume deferred page <page index>`),
 the answered content commands, and an end page. They are recorded and stepped like any other commands (§W6.6), and write the reserved
 content stream, annotation array (`[]` without links) and resource dictionary.
 
@@ -510,7 +517,9 @@ Phase W2 builds this section except the text commands (W3) and the commands of �
   `isIdentity`). Written as its six reals.
 - `GtPdfwPath`, immutable, built by `GtPdfwPathBuilder`: `moveTo:`, `lineTo:`, `curveTo: endPoint via: control1 and: control2` (cubic),
   `close`, `rectangle:`. Segments: `GtPdfwMoveSegment`, `GtPdfwLineSegment`, `GtPdfwCurveSegment`, `GtPdfwCloseSegment`,
-  `GtPdfwRectangleSegment`. `bounds` answers the rectangle of all its points (control points included).
+  `GtPdfwRectangleSegment`. `bounds` answers the rectangle of all its points (control points included). A fill, stroke or clip with an
+  empty path, or with a path that does not start with a move or a rectangle, raises `GtPdfwWriterError` (it has no current point to
+  paint from); such a path is still a value.
 - Colours are Pharo `Color`s. Pharo keeps 10 bits per component: the components written are those `red`, `green`, `blue` answer, by the
   real rule (`Color gray: 0.4` is written `0.3998 0.3998 0.3998`). A colour's `alpha` (8 bits) draws through graphics states (§W5.3).
 - `GtPdfwStrokeStyle` (width, cap, join, dash): caps `GtPdfwButtCap` (0), `GtPdfwRoundCap` (1), `GtPdfwSquareCap` (2); joins
@@ -539,12 +548,12 @@ commands that draw nothing) and `executeOn: aTarget` (double dispatch: `aTarget 
 | `GtPdfwPageLabelCommand` | page label | outside a page | `page label decimal` |
 | `GtPdfwInformationCommand` | information | anywhere; the last one wins | `information "Shapes and text"` |
 | `GtPdfwDeferredPagesCommand` | count, page size, deferred content | outside a page | `deferred pages 2` |
-| `GtPdfwResumeDeferredPageCommand` | page index k (made by the execution, §W5.10) | at finish, outside a page | `resume deferred page 1` |
+| `GtPdfwResumeDeferredPageCommand` | the page index of the deferred page in the document (made by the execution, §W5.10) | at finish, outside a page | `resume deferred page 1` |
 
 **Descriptions** follow the table, with these optional parts added in this order where they apply: for fills `[even-odd]` after the
 path and `[alpha a]` after the colour (when alpha < 1); for strokes `[alpha a] [cap round|square] [join round|bevel] [dash [l1 l2 …] p]`
 after the width (only values different from the default); for text `rgb r g b [alpha a]` after the position when the colour is not
-black; for groups always `group matrix a b c d e f` (the identity included), then `clip <path>` when there is a clip, then
+opaque black; for groups always `group matrix a b c d e f` (the identity included), then `clip <path>` when there is a clip, then
 `even-odd` when its rule is even-odd; link targets `to uri <uri>` or `to destination "<name>"`; page labels `page label lower roman|decimal
 [prefix "p"] [start n]`.
 
@@ -630,7 +639,8 @@ baseline plus the ascent),
 
 ### W6.6 Execution
 `GtPdfwCommandSource` (abstract; `next`, `atEnd`, `pendingCommands` (the list source: the rest; others: an empty collection),
-`description`): `GtPdfwListCommandSource`, `GtPdfwPageSource` and `GtPdfwLayoutCommandSource` (§W8.6).
+`description`, `problems` (the problems found while the commands were made, such as the layout problems of a flow document; most
+sources have none)): `GtPdfwListCommandSource`, `GtPdfwPageSource` and `GtPdfwLayoutCommandSource` (§W8.6).
 
 `GtPdfwExecution source:target:recording:` executes commands one at a time:
 - `nextIndex` is the 1-based index of the command the next `step` executes; `nextCommand` is that command, taken from the source in
@@ -639,7 +649,8 @@ baseline plus the ascent),
   (§W5.10); each is one step with the next index. The step that executes the last command also finishes the target; then `isFinished`
   is true and `nextCommand` is `GtPdfwNoCommand`. `run` steps until finished. `runTo: n` steps while `nextIndex <= n`. `runToEndOfPage`
   steps up to and including the next `GtPdfwEndPageCommand` (or to the end).
-- `pageCount`, `currentPageIndex`, `records` (§W6.7), `bytes` (the sink's contents, for memory sinks), `problems`.
+- `pageCount`, `currentPageIndex`, `records` (§W6.7), `bytes` (the sink's contents, for memory sinks), `problems` (the target's, then
+  the source's).
 - `haltPolicy:` (§W10.5): `GtPdfwNoHalt` (default), `GtPdfwHaltBeforeFirstCommand`.
 
 Conveniences: `aScript execution` (and `aFlowDocument execution`) answer a finished execution in readable mode with `GtPdfwRecordAll`;
@@ -689,7 +700,7 @@ It reads:
 unitsPerEm 1000, so their metrics are the font's values). Widths, advances and line metrics use these integers in the layout and in the PDF alike: viewers read fractional widths differently (MuPDF rounds them, PDFium truncates them, pdf.js keeps them), and whole numbers make every viewer place each glyph where the layout put it (a substitute with zero advance, §W7.3, is the one
 deliberate exception). A face also has three settings, each set by an option that answers a copy on the same file (faces are shared: the cached face never
 changes, and the copy gets its own font resource, §W7.4): `withMissingGlyphPolicy:` (§W7.3), `withWidthRule:` — `GtPdfwRoundedWidths`
-(the default, the rule above) or `GtPdfwTruncatedWidths` (`(value * 1000 / unitsPerEm) floor`), followed by every metric in thousandths,
+(the default, the rule above) or `GtPdfwFloorWidths` (`(value * 1000 / unitsPerEm) floor`, rounding down also negative metrics), followed by every metric in thousandths,
 in the layout and in the PDF — and `withCoverage:` — `GtPdfwFullCoverage` (the default) or `GtPdfwLimitedCoverage characters:
 aCollection`, outside which `glyphOf:` answers 0 as if the cmap did not map the character. The Summary view shows the three.
 `GtPdfwFonts` (class side, cached, §W1) answers faces from `BrGlamorousFonts fontSpecifications`:
@@ -702,7 +713,7 @@ one-character string; empty when none).
 ### W7.3 Glyph runs
 `aFace glyphRunFor: aString size: aNumber` answers a `GtPdfwGlyphRun` (face, size, entries): one entry per character (a Pharo
 `Character` is a code point): the glyph from the cmap, the character's text, the advance (font units from `hmtx`) and an adjustment (0;
-nothing sets it in this version). A character without a glyph gets its entry from the face's **missing-glyph policy** (`GtPdfwMissingGlyphPolicy`,
+only a run built from its entries, `GtPdfwGlyphRun face:size:entries:missingCharacters:`, has others). A character without a glyph gets its entry from the face's **missing-glyph policy** (`GtPdfwMissingGlyphPolicy`,
 `entryFor:of:missing:` and `advanceIn:`): `GtPdfwNotdefForMissingGlyphs new` (the default) gives glyph 0 (`.notdef`) with the
 character's text and the advance of glyph 0, and `GtPdfwNotdefForMissingGlyphs withoutText` the same with an empty text (no ToUnicode
 entry); both record the character as missing. `GtPdfwSubstituteForMissingGlyphs character: aCharacter zeroAdvance: aBoolean
@@ -713,7 +724,8 @@ or outside the coverage) gives what `GtPdfwNotdefForMissingGlyphs new` gives, pr
 measures a character with `widthOfCharacter:`, so it uses the policy's advance. The run records the missing characters;
 executing a text command on the PDF target records a `GtPdfwMissingGlyph` (face, character) with the command's origin summary in the
 document writer. `GtPdfwGlyphRun glyphs: anArray face: aFace size: aNumber` builds a run from glyph ids, each with the
-text `textOfGlyph:` gives (vector figures, §W11.8). `width` answers the sum of the advances in points (each advance in whole thousandths, §W7.2, `× size / 1000`);
+text `textOfGlyph:` gives (vector figures, §W11.8). `width` answers the width as the `TJ` operator draws it, in points: the sum of the advances (each advance in whole thousandths, §W7.2, `× size / 1000`)
+less the adjustments (`adjustment × size / 1000`);
 `ascent` and `descent` the face's `hhea` values at the size, in whole thousandths the same way. No kerning, ligatures or shaping (§W16).
 
 ### W7.4 Font resources and codes
@@ -721,8 +733,8 @@ For each face a document uses, the document writer keeps a `GtPdfwFontResource`:
 and its **codes**. A code is assigned to each distinct pair (glyph, text) in first-use order, starting at 1; code 0 is never written; every pair
 used, glyph 0 included, gets a code from 1. The content of a page never changes later, and copying text from the PDF gives back the characters, also those the face cannot
 show (with the default policy, each gets its own code on glyph 0). Per code the resource keeps the glyph, the text and the index of the first command that used it
-(an integer). A text command writes its codes as 2-byte big-endian values in one hex string. More than 65,535 codes in one resource
-raises `GtPdfwWriterError`.
+(an integer). A text command writes its codes as 2-byte big-endian values in one hex string. A subset holds at most 65,535 glyphs,
+`.notdef` included, so more than 65,534 codes in one resource raises `GtPdfwWriterError`.
 
 ### W7.5 Font objects (written at finish)
 `TAG` is the subset tag: six letters; letter i (1–6) is `$A + (byte i of D \\ 26)`, where D is the MD5 of: the PostScript name in UTF-8,
@@ -778,7 +790,8 @@ rewritten like the others and keep their point numbers.
 ### W7.7 Outlines (for the preview and the Glyphs views)
 `aFace outlineOf: aGlyphIndex` answers a `GtPdfwGlyphOutline`: contours of line and quadratic segments in font units (an implied on-curve
 point between two off-curve points; a contour starting off-curve starts at the midpoint), composite glyphs flattened with their offsets
-and transforms (point-matched components placed at offset 0).
+and transforms (point-matched components placed at offset 0); a composite glyph that contains itself, directly or through its
+components, raises `GtPdfwUnsupportedFontError`.
 
 ---
 
@@ -796,8 +809,8 @@ widths are the whole thousandths of §W7.2 `× size / 1000`); Floats never enter
 | heading level 2 / 3 / 4–6 | sansBold 15 / 12.5 / 10.5 | 20 / 17 / 14 | 14 / 6, 12 / 4, 10 / 3 | |
 | inline code | mono of the run's weight and style, 0.9 × the block's size | (the block's) | — | background gray 0.93 |
 | code block | monoRegular 8.5 | 11 | 6 / 6 | background gray 0.95 over the available width; padding 4 on every side, so the text width is the available width − 8 |
-| link text | (the run's face) | | | colour `Color r: 0 g: 0.33 b: 0.67` |
-| list | (body) | | 0 / 6 | indent 14 per level; marker `•` (U+2022) or `n.`, in the item's first line's face and size, right-aligned 4 before the text |
+| link text | (the run's face) | | | colour `Color r: 0 g: 0.33 b: 0.67`; a link that cannot be followed gray 0.4 (§W11.5) |
+| list | (body) | | 0 / 6 | indent 14 per level; marker `•` (U+2022) or `n.`, in the body colour and in the item's first line's face and size, right-aligned 4 before the text |
 | quote | sansItalic 10 | 14 | 0 / 6 | indent 12; bar 2 wide, gray 0.7, its left edge at the quote's left edge, over the quote's height on each page |
 | table | sansRegular 9; header sansBold 9 | 12 | 6 / 6 | §W8.4 |
 | figure | — | — | 6 / 6 | §W8.4 |
@@ -807,7 +820,8 @@ widths are the whole thousandths of §W7.2 `× size / 1000`); Floats never enter
 | table of contents | sansRegular 10 | 14 | — | title "Contents" sansBold 20, line height 26, then 14 space |
 
 `Color gray: g` gives gray `g`. **Faces within a block**: bold makes the block's face bold, italic makes it italic (bold italic in a bold
-heading's italic run); a quote's bold run is sansBoldItalic; inline code uses mono with the run's weight (400 or 700) and style.
+heading's italic run); a quote's bold run is sansBoldItalic; inline code uses mono with the run's style and weight: the mono family has two
+weights, so a run of weight 600 or more is 700 and any other 400 (`GtPdfwStyle>>monoFaceOfWeight:italic:`).
 
 ### W8.2 Blocks and the flow builder (the flow-level fluent API)
 Blocks: `GtPdfwParagraphBlock` (inline runs), `GtPdfwHeadingBlock` (level 2–6, inline runs), `GtPdfwCodeBlock` (lines, each an array of
@@ -816,7 +830,7 @@ inline runs), `GtPdfwListBlock` (kind `GtPdfwBulletListKind` or `GtPdfwNumberedL
 or a form, its natural size in points, caption runs), `GtPdfwIndentBlock` (blocks, one nesting level), `GtPdfwPlaceholderBlock` (inline
 runs), `GtPdfwPageBreakBlock`, `GtPdfwAnchorBlock` (destination name). Inline runs: `GtPdfwTextRun` (string, `GtPdfwInlineStyle`) and
 `GtPdfwLinkRun` (runs, target). `GtPdfwInlineStyle` is a value: face, size, colour, background (`Color` or `GtPdfwNoBackground`). Every
-block and run has an `origin` (§W6.7). `GtPdfwChapter`: title, level (1 by default), destination name, blocks, origin.
+block has an `origin` (§W6.7); its runs have none. `GtPdfwChapter`: title, level (1 by default), destination name, blocks, origin.
 
 ```pharo
 document := GtPdfwFlowDocument new.
@@ -880,10 +894,15 @@ evaluates its block at once: it is for documents that fit in memory; long docume
 - A **table** takes the available width; its columns are equal (available width / column count); every cell edge is stroked 0.5 wide,
   gray 0.6, centred on the edge and not adding to sizes; cell text is left- and top-aligned inside a padding of 3; a row's height is its
   tallest cell (lines × 12 + 6); a missing cell is empty. A table splits between rows; each part holds the header row and at least one
-  row; the header row is repeated at the top of each continuation. A table writes, row by row, its cell texts, then all its strokes. A row taller than a frame is placed alone and overflows, with the problem `GtPdfwOverfullBox`.
+  row; the header row is repeated at the top of each continuation. A table writes, row by row, its cell texts, then all its strokes. A row
+  that does not fit in a frame (taller than it, or below a header that leaves no room for it) is placed alone and overflows, with the
+  problem `GtPdfwOverfullBox`; a header taller than a frame overflows too, reported once.
 - A **figure** has a natural size (an image: its pixel size × 0.75 points; a form: its bounds; a figure from an element: §W11.7) and is
   scaled down, never up, to at most the available width and 0.6 × the frame height, keeping its aspect ratio; it is centred; it and its
-  caption never split and move together to the next page if they do not fit, unless at the top of a frame.
+  caption never split and move together to the next page if they do not fit, unless at the top of a frame. A figure whose caption makes
+  it taller than a frame overflows, with the problem `GtPdfwOverfullBox`.
+- A **placeholder** never splits: it moves whole to the next page if it does not fit, unless at the top of a frame; one taller than a
+  frame overflows, with the problem `GtPdfwOverfullBox`.
 - A page break ends the page; with nothing placed on the page yet it does nothing.
 - Every chapter starts a new page with its title. A chapter's destination top is the top of the frame of its first page; a heading's is
   the top of its first line; an anchor's is the page and top of the next block as placed (the frame top of the next page when nothing
@@ -907,6 +926,9 @@ export has its own (§W11.2); `GtPdfwGeneratedChapterSource` (examples) generate
 then it asks for chapter 1, lays it out into `GtPdfwLaidOutPage`s, answers their commands page by page (begin page, decorations, content,
 end page; the outline and destination commands of the chapter and its headings at the place they belong), and builds chapter 2 only when
 chapter 1's last command has been taken. It keeps no reference to a finished chapter, its blocks, laid-out pages or figures.
+Each command source builds its chapters in a new run of the chapter source (`newRun`), which keeps what that build collects (for the
+Lepiter export, a `GtPdfwLepiterChapterRun`: its problems, statistics and code appendix), so building a chapter never changes the
+source; a source that keeps nothing between builds is its own run.
 `document chapterAt: index` answers a flow document with that chapter alone (same style and template, no table of contents); links in
 it to other chapters give `GtPdfwUndefinedDestination` problems, as expected.
 
@@ -917,7 +939,7 @@ it to other chapters give `GtPdfwUndefinedDestination` problems, as expected.
   1 (at most 6 levels), cut to fit with `…`), and the page label right-aligned at the frame's right edge with at least 12 between them;
   the whole line is a link to the chapter's destination. The deferred content (`GtPdfwTableOfContents`, an immutable value holding the
   chapters' titles, levels and destination names from the chapter source) gets each chapter's first page through the deferred context
-  (`destinationPageIndexOf:`, `labelTextOfPageIndex:`, §W5.10). The table of contents is on A4 (the template's size).
+  (`destinationPageIndexOf:`, `labelTextOfPageIndex:`, §W5.10). The table of contents has the template's page size.
 - The document's commands start: `GtPdfwPageLabelCommand` (lower roman) · `GtPdfwDeferredPagesCommand` (the table of contents) ·
   `GtPdfwPageLabelCommand` (decimal) · `GtPdfwInformationCommand` (when the document has information) · chapter 1 … Without a table of
   contents there are no label commands (and so no `/PageLabels`), and the footer shows the page number.
@@ -966,8 +988,9 @@ document's; the command records of the running execution give the real bytes.
 
 ### W10.3 The command player
 `GtPdfwPlayer on: aScript` (or a page source, or a flow document) materializes the commands **once** into a list (for a flow document,
-`asScript` of it: so use it on a chapter, §W10.7, not on a whole book) and keeps its current execution (memory sink, readable mode,
-`GtPdfwRecordAll`, PDF target) over that list. Messages: `step`, `stepBack` (a new execution `runTo: nextIndex − 2`; nothing at
+`asScript` of it: so use it on a chapter, §W10.7, not on a whole book), with the problems found while they were made (for a flow
+document, those of the layout and of the chapter source, §W6.6), and keeps its current execution (memory sink, readable mode,
+`GtPdfwRecordAll`, PDF target) over that list; every execution of the list reports those problems with its own. Messages: `step`, `stepBack` (a new execution `runTo: nextIndex − 2`; nothing at
 `nextIndex = 1`; after the end it goes back to the last command), `runToEndOfPage`, `runTo:`, `restart`, `execution`. Stepping back gives
 exactly the earlier state, because the list and the writer are deterministic. The player has an `announcer` and announces
 `GtPdfwPlayerStepped` after every change; its views are forward views to its current execution's views with `updateWhen: GtPdfwPlayerStepped
@@ -1017,7 +1040,7 @@ checks that `nextIndex` increased, then drops the session **without terminating 
 
 ### W10.6 What stays in memory while writing
 Per document: the file writer's offsets, MD5s and kinds (§W4.3); page references; per font resource the codes (glyph, text, first command
-index); image identities and form and graphics-state references; destinations (name → page reference, top) and the set of names links
+index); image identities and form and ExtGState references; destinations (name → page reference, top) and the set of names links
 referred to; outline items (title, destination name, level); page labels; problems (with origin summaries). Per open page: its content
 bytes, resource names and link annotations. Per chapter being laid out: its blocks, figures and laid-out pages. Records belong to the
 execution and only exist for recorded pages. Nothing else grows with the document. `aDocumentWriter retainedState` answers a
@@ -1038,15 +1061,16 @@ inspection (§W10.4) maps them into the real file. Phase W9 measures both (§W15
 page, in the given order, the title is the document's), `database: aLeDatabase` (§W11.2). Settings, each with its default:
 - `style:` and `template:` (§W8);
 - `mode:` — `GtPdfwCompactMode new` (§W4.4); a mode with options writes the export with them, e.g. as PDF/A-2b (§W5.11);
-- `figures:` — `GtPdfwRasterFigures new` until phase W8, `GtPdfwVectorFigures new` from then on, or `GtPdfwNoFigures new` (placeholders
-  `Figure not exported`); examples always set it explicitly;
+- `figures:` — `GtPdfwVectorFigures new` (phase W7 used `GtPdfwRasterFigures new`, which stays available), or `GtPdfwNoFigures new`
+  (placeholders `Figure not exported`); examples always set it explicitly;
 - `figureCache:` — `GtPdfwNoFigureCache new` or `GtPdfwFigureCache directory: aFileReference`;
-- `publicBaseUrl:` — `GtPdfwNoPublicUrl new` or a URL string (§W11.5);
+- `publicBaseUrl:` — a URL string, or an empty string for none (the default, §W11.5); `publicUrl:` takes the policy itself, a
+  `GtPdfwPublicUrl` or `GtPdfwNoPublicUrl new`;
 - `codeAppendix:` — true for `page:` and `pages:title:`, false for `database:` (§W11.6);
 - `skippedExamples:` — `'Class>>selector'` strings never executed (their figures and labels are placeholders);
 - `skippedSnippets:` — snippet uid strings whose figures are the placeholder `Figure skipped`;
 - `figureLog:` — `GtPdfwNoFigureLog new`, or `GtPdfwFigureLog file: aFileReference`, which appends a line with the snippet uid (and the
-  example, if any) before each figure is built;
+  example, if any) before each figure is built and before each labelled example runs;
 - `measuringMemory:` — false (§W11.9);
 - `recording:` — `GtPdfwNoRecording new`.
 With `GtPdfwNoFigures`, labelled `{{gtExample:}}` annotations are not run either: they show the raw label.
@@ -1088,8 +1112,8 @@ visitor methods decide:
 
 Visitor methods not in the table are inherited from `TLeModelVisitor` (the export's visitor uses that trait) and end in a row of the
 table (e.g. `visitPharoRewriteSnippet:`, `visitGQLSnippet:`, `visitWordSnippet:` → `visitSnippet:`, a placeholder;
-`visitSlideshowSnippet:` → `visitTextualSnippet:`, a code block). The visitor also implements `visitGitHubIssueSnippet:` and
-`visitGitHubTagSnippet:`, which the trait lacks, as the last row. Children of a snippet follow it inside `GtPdfwIndentBlock`s, one level
+`visitSlideshowSnippet:` → `visitTextualSnippet:`, a code block). The visitor also implements `visitGitHubSnippet:`,
+`visitGitHubIssueSnippet:` and `visitGitHubTagSnippet:`, which the trait lacks, as the last row. Children of a snippet follow it inside `GtPdfwIndentBlock`s, one level
 per depth, at most 5 (deeper ones stay at 5).
 
 **Text into blocks.** Read the AST (`aLeTextSnippet ast`, `LeContentNode` subclasses), never the styled text. Split its parts into lines
@@ -1111,10 +1135,10 @@ line ends the paragraph. No nested lists.
 | `LeExternalImageLinkNode` | a figure of the image (§W11.7) after the block |
 | `LeDoubleBracketLinkNode` (`linkUID` is the title), `LePageAnnotationNode` (`pageName`, `dbUuidString`, label) | page link (§W11.5) |
 | `LeTableNode` | table; `header` is the header row when present |
-| `LeClassAnnotationNode` | inline code run: the label (below), else the class name; a code-appendix link when the appendix is on; with `expanded`, a code block of `definitionString` after the block |
+| `LeClassAnnotationNode` | inline code run: the label (below), else the class name; a code-appendix link when the appendix is on; with `expanded`, a highlighted code block of `definitionString` after the block |
 | `LeMethodAnnotationNode` | inline code run: the label, else `Class>>selector`; appendix link; with `expanded`, a highlighted method code block of its source after the block |
 | `LeExampleAnnotationNode` | with a label: the example's value (below) as a text run; with `previewExpanded`: a figure of its preview after the block; otherwise an inline code run `Class>>selector` with an appendix link |
-| `LePackageAnnotationNode`, `LePragmaAnnotationNode` | inline code run: the label, else the name |
+| `LePackageAnnotationNode`, `LePragmaAnnotationNode` | inline code run: the label, else the name (a package that does not exist: below) |
 | `LeSymbolAnnotationNode` | inline code run: the name |
 | `LeTodoAnnotationNode` | italic text run: its label, else its source |
 | any other annotation (also a `SmaCCErrorNode`) | inline code run of its source, problem `GtPdfwUnsupportedAnnotation` |
@@ -1122,8 +1146,8 @@ line ends the paragraph. No nested lists.
 **Labels.** A label argument starting with `#` names a selector: the label is `labelNode labelFor: anObject` (the referenced class, or
 `CompiledMethod`), as GT shows it. For an example annotation with a label, the example is run (unless skipped) and the label is
 `labelFor:` of its return value; when it fails or is skipped, the raw label with the problem `GtPdfwFigureFailed` or none for skipped.
-A class or method that does not exist gives the same run without appendix link, and the problem `GtPdfwMissingCode`; an expanded one then
-has no code block.
+A class, method or package that does not exist gives its inline code run with the raw label (else the name) and without appendix link,
+and the problem `GtPdfwUnresolvedCodeReference`; an expanded one then has no code block.
 
 ### W11.5 Links
 A page link is resolved by title (`linkUID`, `pageName`) in the database named by `db=` when given and loaded, otherwise in the database of
@@ -1132,8 +1156,8 @@ the snippet's page.
 - A page that exists but is not exported: with a public base URL and a page of the database of an exported page, a link run to `<base URL><file
   name>`, the file name being the one `LeExportPageLinksBuilder` gives the page when built with that database (`index` for its main page,
   otherwise the title made file-safe, `-` and the uid in base 36), followed by the text ` ↗` (U+2197) in monoRegular; otherwise the label in
-  gray 0.4 and the problem `GtPdfwPageNotExported`.
-- A link that resolves to no page (a missing page, or `db=` naming a database not loaded): the label in gray 0.4, problem
+  the style's `unresolvedLinkColor` (gray 0.4) and the problem `GtPdfwPageNotExported`.
+- A link that resolves to no page (a missing page, or `db=` naming a database not loaded): the label in `unresolvedLinkColor`, problem
   `GtPdfwUnresolvedPageLink`.
 
 ### W11.6 Code
@@ -1144,14 +1168,15 @@ BrGlamorousLightTheme new`, so the user's theme does not matter), weight (≥ 60
 monoItalic, monoBoldItalic. Everything else is ignored. A styler error gives a plain code block (no problem).
 
 **Code appendix** (`codeAppendix: true`). A last chapter "Code references" (level 1, destination `code-references`) with one entry per
-distinct class or method that an annotation of the export names and that exists, in the order first referenced: a heading of level 2
-(`Class>>selector` or the class name, destination `code/<Class>>selector>` or `code/<Class>`) and a highlighted code block (the method
-source; for a class its `definitionString` then its comment as a paragraph). The annotation's run links to its entry.
+distinct class or method that an annotation of the export names and that exists, in the order first referenced: an anchor
+(destination `code/<Class>>selector>` or `code/<Class>`), a heading of level 2 (`Class>>selector` or the class name, with the usual
+heading destination, §W8.7) and a highlighted code block (the method source; for a class its `definitionString` then its comment as a
+paragraph). The annotation's run links to its entry's anchor.
 
 ### W11.7 Figures
-A figure is built when its chapter is built (§W8.6) and dropped with it. `GtPdfwElementFigure element: anElement width: aNumber policy:
-aFigurePolicy` (package `GtPdfw-Bloc`) settles, draws and answers a `GtPdfwFigure` (an image or a form, its natural size, its problems);
-the Lepiter export uses it for every element. Its natural size is the element's bounds after settling (as `BlExporter>>computeBounds`,
+A figure is built when its chapter is built (§W8.6) and dropped with it. `GtPdfwElementFigureBuilder element: anElement width: aNumber policy:
+aFigurePolicy` (package `GtPdfw-Bloc`) settles and draws the element and answers a `GtPdfwFigureResult`: a `GtPdfwFigure` (an image or
+a form, its natural size, its problems) or a `GtPdfwFailedFigure`; the Lepiter export uses it for every element. Its natural size is the element's bounds after settling (as `BlExporter>>computeBounds`,
 effects included) in logical pixels, × (frame width / 600) points; then §W8.4 scales it to the available width.
 - **Elements**: an element snippet's display element (`(LeExportUtility newSnippetElementFor: aSnippet) snippetElement displayElement`,
   removed from its parent; when `snippetElement exception` is not nil, the figure failed); an example preview by running the example
@@ -1168,8 +1193,10 @@ effects included) in logical pixels, × (frame width / 600) points; then §W8.4 
 - **Pictures**: the attachment through `aSnippet urlStringUtility` (`isFile`, `asFileReference`, as `LeExportPictureResourceBuilder` does):
   PNG and JPEG become images (natural size: pixels × 0.75 points); other formats the problem `GtPdfwUnsupportedImageFormat` and a
   placeholder; a URL that is not a file a placeholder with the URL as a link (the exporter downloads nothing).
-- **Failures**: an error while building, settling or drawing gives a placeholder `Figure failed: <description>` and `GtPdfwFigureFailed`;
-  a skipped example gives `Figure skipped` without running anything.
+- **Failures**: an error while building, settling or drawing gives a `GtPdfwFailedFigure`, written as the placeholder
+  `Figure failed: <description>`, with `GtPdfwFigureFailed`; `GtPdfwNoFigures` asked for a figure directly answers a failed figure with
+  the reason `figures are not exported` (in an export it gives `Figure not exported` without building anything); a skipped example gives
+  `Figure skipped` without running anything.
 - **Cache** (`GtPdfwFigureCache directory:`): a finished figure (raster: width, height, samples; vector: the form's commands without
   their origins, faces by family, weight and style, written with STON — only the shared faces of `GtPdfwFonts`, since reading answers the shared face;
   storing another face raises `GtPdfwWriterError`; on reading, the commands get the figure's origin) and its problems
@@ -1207,24 +1234,26 @@ when asked for (`measuringMemory: true`).
 
 ## W12. Problems
 
-`GtPdfwProblem` (abstract): `description` (one sentence with the facts, e.g. `No glyph for U+1F600 in SourceSansPro-Regular (3 times)`),
-`subject` (the value that identifies it) and an origin summary. The document writer keeps one problem per (kind, subject) and counts repeats.
+`GtPdfwProblem` (abstract): `description` (one sentence with the facts, e.g. `No glyph for U+01F600 in SourceSansPro-Regular (3 times)`; a
+code point is `U+` and four hex digits, six outside the Basic Multilingual Plane),
+`subject` (the value that identifies it) and an origin summary. The document writer keeps one problem per identifying key and counts
+repeats: the key is the kind and the subject, for a failed figure also the reason, for a raster fallback also the feature.
 
 | Problem | Subject | Raised when |
 |---|---|---|
 | `GtPdfwMissingGlyph` | face, character | a character has no glyph and the face's missing-glyph policy records it (§W7.3) |
 | `GtPdfwNestingTooDeep` | the depth | graphics states nest deeper than the conformance allows (§W5.11) |
 | `GtPdfwDuplicateDestination` | name | a destination is defined twice (§W5.6) |
-| `GtPdfwUndefinedDestination` | name | a link names a destination never defined (§W5.6) |
-| `GtPdfwOverfullBox` | the block summary | a table row is taller than a frame (§W8.4) |
+| `GtPdfwUndefinedDestination` | name | a link or an outline item names a destination never defined (§W5.6) |
+| `GtPdfwOverfullBox` | the block summary | a box that never splits does not fit in a frame: a placeholder, a figure with its caption, a table row or a table header (§W8.4) |
 | `GtPdfwPageNotExported`, `GtPdfwUnresolvedPageLink` | the link's title and database | §W11.5 |
-| `GtPdfwMissingCode` | the class or method name | §W11.4 |
+| `GtPdfwUnresolvedCodeReference` | the class, method or package name | an annotation names a class, method or package that does not exist (§W11.4) |
 | `GtPdfwUnsupportedSnippet`, `GtPdfwUnsupportedAnnotation` | the class name / the annotation source | §W11.4 |
 | `GtPdfwUnsupportedImageFormat` | the file name | §W11.7 |
-| `GtPdfwFigureFailed`, `GtPdfwFigureTimeout`, `GtPdfwFigureRasterFallback` | the snippet uid (and the feature) | §W11.7, §W11.8 |
+| `GtPdfwFigureFailed`, `GtPdfwFigureTimeout`, `GtPdfwFigureRasterFallback` | the snippet uid | §W11.7, §W11.8 |
 
-Errors (`GtPdfwWriterError`, `GtPdfwCommandError`, `GtPdfwUnsupportedFontError`) are for misuse and broken invariants; they stop the
-execution.
+Errors (`GtPdfwWriterError`, `GtPdfwCommandError`, `GtPdfwUnsupportedFontError`, `GtPdfwUnsupportedImageError`) are for misuse, broken
+invariants and input files the writer cannot use; they stop the execution.
 
 ---
 
@@ -1239,18 +1268,18 @@ of W2–W4 are added in W5.
 | `GtPdfwFileWriter` (W1) | Objects (number, offset, kind, size = next offset − offset) |
 | `GtPdfwDocumentWriter` (W1; each view from the phase of its concept) | Summary; Pages; Fonts (W3); Images and forms (W4); Destinations, Outline (W4); Problems; Retained state |
 | `GtPdfwScript`, `GtPdfwPageSource` (W2) | Commands (index, command, description, origin; items spawn a `GtPdfwScriptEntry` of the script and the index); Preview (W5) |
-| `GtPdfwScriptEntry` (W2) | Description; Preview (W5: the page up to and including the command, highlighted) |
+| `GtPdfwScriptEntry` (W2) | Description; Preview (W5: the page up to and including the command, highlighted; for a command before the first page or between two pages, a `GtPdfwNoPagePreview` that says so) |
 | `GtPdfwCommand` (every class, W2–W4) | Description; Origin (forward to the origin) |
 | `GtPdfwPath` (W2) | Segments; Drawing (W5) |
-| `GtPdfwExecution` (W2) | Commands (the current page's records: index, command, bytes, operators; then next, and pending from the source); Content bytes (the current page's decoded content so far, last command's bytes highlighted); Graphics state; Objects written; Problems; Page preview (W5) |
+| `GtPdfwExecution` (W2) | Commands (the current page's records: index, command, bytes, operators; then next, and pending from the source); Next command (§W10.5); Content bytes (the current page's decoded content so far, last command's bytes highlighted); Graphics state; Objects written; Problems; Page preview (W5) |
 | `GtPdfwPageRecord`, `GtPdfwCommandRecord`, `GtPdfwFormRecord` (W2, W4) | Commands; Bytes (the content with the interval highlighted); Operators; Preview (W5) |
 | `GtPdfwTrueTypeFile`, `GtPdfwFontFace` (W3) | Summary (names, units per em, glyphs, metrics, fsType; for faces also the three settings of §W7.2); Tables (tag, offset, length, checksum); Character map (code point, character, glyph, advance); Glyphs (outlines in a grid) |
 | `GtPdfwGlyphRun` (W3) | Glyphs (character, code point, glyph, advance); Drawing (W5) |
 | `GtPdfwFontResource` (W3) | Codes (code, glyph, text, width, first command index); Subset (tables and sizes, once built) |
-| `GtPdfwImage`, `GtPdfwForm` (W4) | Picture (forms: W5); Summary (size, components, filter, bytes); Commands (forms) |
+| `GtPdfwImage`, `GtPdfwForm` (W4) | Picture (forms: W5; a form without width or height shows a `GtPdfwNoPagePreview` that says so); Summary (size, components, filter, bytes); Commands (forms) |
 | `GtPdfwPagePreview`, `GtPdfwPlayer` (W5) | Preview; the player: Commands, Page preview, Content bytes, Graphics state, Objects written (forward to its execution) |
 | `GtPdfwInspection` (W5, Tools) | Commands (command, operators, operations); Pages (forward to the document) |
-| `GtPdfwFlowDocument`, `GtPdfwChapterSource` (W6) | Chapters (index, level, title, destination); Style |
+| `GtPdfwFlowDocument`, `GtPdfwChapterSource` (W6) | Chapters (index, level, title, destination); Style; Template (the flow document: forward to its template's Values) |
 | `GtPdfwChapter`, blocks (W6) | Blocks (tree); Laid out (the chapter's laid-out pages, each a preview with block boxes); Origin |
 | `GtPdfwLaidOutPage` (W6) | Preview with boxes (block, line); Boxes (block, line, rectangle) |
 | `GtPdfwStyle`, `GtPdfwPageTemplate` (W6) | Values (every number of §W8.1 / §W8.5) |
@@ -1272,7 +1301,8 @@ of W2–W4 are added in W5.
 All rules of §C4 apply. Package `GtPdfw-Examples`: `GtPdfwValueExamples` (W1), `GtPdfwFileWriterExamples` (W1), `GtPdfwDrawingExamples`
 (W2), `GtPdfwExecutionExamples` (W2, W5), `GtPdfwFontExamples` (W3), `GtPdfwTextExamples` (W3), `GtPdfwImageExamples` (W4),
 `GtPdfwNavigationExamples` (W4), `GtPdfwPlayerExamples` (W5), `GtPdfwLayoutExamples` (W6), `GtPdfwFlowExamples` (W6),
-`GtPdfwLepiterExamples` (W7), `GtPdfwFigureExamples` (W7, W8), `GtPdfwBookExamples` (W9), `GtPdfwViewsExamples` (every phase, §C4.3).
+`GtPdfwLepiterExamples` (W7), `GtPdfwFigureExamples` (W7, W8), `GtPdfwBookExamples` (W9), `GtPdfwConformanceExamples` (PDF/A-2b,
+§W5.11), `GtPdfwViewsExamples` (every phase, §C4.3).
 
 ### W14.2 The oracle
 `GtPdfwOracle` (package `GtPdfw-Examples`) checks written bytes with Part A. `GtPdfwOracle check: aByteArray pageCount: n` runs checks 1
@@ -1323,7 +1353,7 @@ larger than one cell row; no cell may differ. Without mutool, "not run".
   `currentPagePdfBytes` passes the oracle after every step from the first begin page on; the inspection maps every operation of the
   shapes page to its command; the debugger example of §W10.5; one geometry-check example (§W14.2).
 - **W6**: one example per pagination rule of §W8.4 (split with 2/2 lines, heading with next, code split, table split with header
-  repeated, figure moved, overfull row, page break at the top of a frame); a three-chapter document's table of contents, outline and labels;
+  repeated, figure moved, overfull row, overfull placeholder, page break at the top of a frame); a three-chapter document's table of contents, outline and labels;
   **streaming**: a `GtPdfwGeneratedChapterSource` of 50 chapters of 2 pages each, written with `GtPdfwNoRecording`: `retainedState` grows
   by one page reference per page, one destination per chapter and per heading, one outline item per chapter and per heading of level
   2–3, nothing else (a smaller variant of 5 chapters, `streamingFiveChapters`, is fast enough for documentation), and
@@ -1337,7 +1367,9 @@ larger than one cell row; no cell may differ. Without mutool, "not run".
   nested transformed and clipped elements (groups), of a translucent fill (a graphics state), and of an element with a shadow (raster
   fallback and its problem); the oracle passes on each, including check 4 inside the forms.
 - **W9**: `GtPdfwBookExamples` exports, with `GtPdfwNoFigures`, the first 20 pages of the Glamorous Toolkit Book in table-of-contents
-  order that have at least one text snippet and no more than 40 snippets (record the titles found), within 30 s, and asserts its counts.
+  order that have at least one text snippet and no more than 40 snippets (record the titles found), within 30 s, and asserts its pages
+  and chapters. The numbers of links and figures change with the version of the book, so it asserts only that every figure is skipped
+  and that every link to a page not exported is counted as a problem.
   The whole book is exported by phase W9 (§W15.9), not by an example.
 
 ### W14.4 Lepiter fixtures
@@ -1423,21 +1455,22 @@ gradients, filters and translucent layers (raster fallback).
 ## W17. Documentation (phase W10)
 
 In the documentation database `gt4pdf` (folder `lepiter-gt4pdf/`), following §C5 entirely. W10 adds a section "Writing PDFs" to the
-start page, which links these pages, and changes the start page's sentence about the specification to say that it is in `spec/`
-(`COMMON.md`, `INSTRUCTIONS.md`, `WRITER.md`); it changes nothing else of the existing pages. Sizes are upper bounds in text snippets;
+start page, which links these pages, changes the start page's sentence about the specification to say that it is in `spec/`
+(`COMMON.md`, `INSTRUCTIONS.md`, `WRITER.md`), and its first sentence to say that gt4pdf also writes PDFs (GtPdfw); it changes nothing
+else of the existing pages. Sizes are upper bounds in text snippets;
 live content uses only fast examples that run no mutool (§C5.3):
 
 | Page | At most | Live content |
 |---|---|---|
 | Writing PDFs with gt4pdf | 6 | the shapes script's Preview; a small flow document's Chapters |
-| How a PDF is written | 8 | a script's Commands; its execution's Content bytes; the inspection's Commands |
+| How a PDF is written | 9 | a script's Commands; its execution's Content bytes; the inspection's Commands; a write mode's Settings; the PDF/A-2b example's Objects written |
 | Scripts and commands | 8 | a command record's Bytes; the state-tracker example's execution |
-| Fonts and text | 8 | a face's Glyphs; a font resource's Codes |
+| Fonts and text | 8 | a face's Glyphs; a font resource's Codes; the glyph run of a face with a limited coverage |
 | Flow documents | 8 | a laid-out page's Preview with boxes; `streamingFiveChapters`'s Retained state |
 | Stepping through a PDF | 6 | the player on the shapes page (collapsed); the debugger in prose |
 | Exporting Lepiter pages and databases | 10 | the fixture export with `GtPdfwNoFigures`: its result's Chapters and Problems; a raster figure example named by annotation, not previewed |
 | The Glamorous Toolkit Book as a PDF | 6 | the book example and the full export's settings (`{{gtMethod:GtPdfwLepiterExport class>>gtBook}}`) by annotation, never run from the page |
-| Design decisions of the writer | 8 | none (prose, no entry numbers) |
+| Design decisions of the writer | 11 | none (prose, no entry numbers) |
 
 Numbers appear only as §C5 allows; no measurement of W9 appears as text. Log in `DECISIONS.md` every page added, merged or left out
 compared with this table.

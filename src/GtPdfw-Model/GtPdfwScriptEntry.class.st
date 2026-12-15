@@ -6,7 +6,8 @@ Class {
 	#superclass : 'Object',
 	#instVars : [
 		'script',
-		'index'
+		'index',
+		'command'
 	],
 	#category : 'GtPdfw-Model',
 	#package : 'GtPdfw-Model'
@@ -14,13 +15,15 @@ Class {
 
 { #category : 'views' }
 GtPdfwScriptEntry class >> listOf: aScriptOrPageSource question: aString on: aView [
+	"The commands are asked for once: a page source makes them page by page"
 	^(aView columnedList)
 		title: 'Commands';
 		question: aString;
 		priority: 10;
 		items: 
-				[(1 to: aScriptOrPageSource commands size)
-					collect: [:each | self script: aScriptOrPageSource index: each]];
+				[aScriptOrPageSource commands asArray withIndexCollect: 
+						[:each :index |
+						self script: aScriptOrPageSource index: index command: each]];
 		column: 'Index'
 			text: [:each | each index]
 			width: 50;
@@ -35,12 +38,20 @@ GtPdfwScriptEntry class >> listOf: aScriptOrPageSource question: aString on: aVi
 
 { #category : 'instance creation' }
 GtPdfwScriptEntry class >> script: aScriptOrPageSource index: anInteger [
-	^self new setScript: aScriptOrPageSource index: anInteger
+	^self
+		script: aScriptOrPageSource
+		index: anInteger
+		command: (aScriptOrPageSource commands at: anInteger)
+]
+
+{ #category : 'instance creation' }
+GtPdfwScriptEntry class >> script: aScriptOrPageSource index: anInteger command: aCommand [
+	^self new setScript: aScriptOrPageSource index: anInteger command: aCommand
 ]
 
 { #category : 'accessing' }
 GtPdfwScriptEntry >> command [
-	^script commands at: index
+	^command
 ]
 
 { #category : 'views' }
@@ -91,7 +102,8 @@ GtPdfwScriptEntry >> script [
 ]
 
 { #category : 'initialization' }
-GtPdfwScriptEntry >> setScript: aScriptOrPageSource index: anInteger [
+GtPdfwScriptEntry >> setScript: aScriptOrPageSource index: anInteger command: aCommand [
 	script := aScriptOrPageSource.
-	index := anInteger
+	index := anInteger.
+	command := aCommand
 ]

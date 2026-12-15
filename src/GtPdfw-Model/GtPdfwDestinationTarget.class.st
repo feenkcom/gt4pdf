@@ -33,8 +33,8 @@ GtPdfwDestinationTarget >> name [
 ]
 
 { #category : 'writing' }
-GtPdfwDestinationTarget >> registerWith: aDocumentWriter origin: anOriginSummary [
-	aDocumentWriter noteLinkToDestination: name origin: anOriginSummary
+GtPdfwDestinationTarget >> registerWith: aDocumentWriter originSummary: anOriginSummary [
+	aDocumentWriter noteLinkToDestination: name originSummary: anOriginSummary
 ]
 
 { #category : 'initialization' }

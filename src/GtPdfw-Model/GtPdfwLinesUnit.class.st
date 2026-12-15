@@ -1,5 +1,5 @@
 "
-I place the lines of a paragraph, splitting it between lines as WRITER.md §W8.4 says.
+I place the lines of a paragraph, a heading or a chapter title, splitting them between lines as WRITER.md §W8.4 says; I am the superclass of the heading and title units.
 "
 Class {
 	#name : 'GtPdfwLinesUnit',
@@ -13,9 +13,9 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwLinesUnit class >> block: aBlock context: aFlowContext spaceBefore: aSpaceBefore spaceAfter: aSpaceAfter lines: aCollection lineHeight: aLineHeight [
+GtPdfwLinesUnit class >> block: aFlowBlock context: aFlowContext spaceBefore: aSpaceBefore spaceAfter: aSpaceAfter lines: aCollection lineHeight: aLineHeight [
 	^(self
-		block: aBlock
+		block: aFlowBlock
 		context: aFlowContext
 		spaceBefore: aSpaceBefore
 		spaceAfter: aSpaceAfter) setLines: aCollection asArray
@@ -35,17 +35,17 @@ GtPdfwLinesUnit >> addCommandsBeforeLine: anIndex top: aTop in: aLayout to: aCol
 				origin: anOrigin]
 ]
 
+{ #category : 'accessing' }
+GtPdfwLinesUnit >> height [
+	^lines size * lineHeight
+]
+
 { #category : 'placing' }
-GtPdfwLinesUnit >> countOfLinesFittingFrom: anIndex in: aLayout [
+GtPdfwLinesUnit >> lineCountToPlaceFrom: anIndex in: aLayout [
 	^self
 		linesToTake: lines size - anIndex + 1
 		fitting: (aLayout lineCountFitting: lineHeight)
 		atTop: aLayout isAtTop
-]
-
-{ #category : 'accessing' }
-GtPdfwLinesUnit >> height [
-	^lines size * lineHeight
 ]
 
 { #category : 'accessing' }
@@ -65,7 +65,7 @@ GtPdfwLinesUnit >> linesToTake: aCount fitting: aFittingCount atTop: aBoolean [
 { #category : 'placing' }
 GtPdfwLinesUnit >> placeIn: aLayout at: anIndex [
 	aLayout beginUnit: self.
-	self placeLinesIn: aLayout.
+	self placeInParts: lines size in: aLayout.
 	aLayout endUnit: self
 ]
 
@@ -100,13 +100,8 @@ GtPdfwLinesUnit >> placeLine: anIndex in: aLayout [
 ]
 
 { #category : 'placing' }
-GtPdfwLinesUnit >> placeLines: anInterval in: aLayout [
+GtPdfwLinesUnit >> placePart: anInterval in: aLayout [
 	anInterval do: [:each | self placeLine: each in: aLayout]
-]
-
-{ #category : 'placing' }
-GtPdfwLinesUnit >> placeLinesIn: aLayout [
-	self placeLinesInParts: lines size in: aLayout
 ]
 
 { #category : 'initialization' }

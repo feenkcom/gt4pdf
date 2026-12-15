@@ -170,7 +170,7 @@ GtPdfwViewsExamples >> lepiterRepresentatives [
 	origin summary.
 	lepiter originSummaryOfABookSnippet.
 	(lepiter fixtureChapterSource chapterAt: 3) origin.
-	lepiter cachedExportFigureCache.
+	lepiter secondExportReadsTheFigureCache.
 	figures rasterFigureOfRedElement.
 	figures failedFigure.
 	result problems first.
@@ -188,7 +188,7 @@ GtPdfwViewsExamples >> navigationRepresentatives [
 	{writer.
 	writer outline.
 	writer outline roots first.
-	navigation informationWithEveryEntry target documentWriter information.
+	navigation everyEntryInformation.
 	navigation deferredPagesScript commands second}
 ]
 
@@ -196,9 +196,9 @@ GtPdfwViewsExamples >> navigationRepresentatives [
 GtPdfwViewsExamples >> nullObjectRepresentatives [
 	| writer fileWriter |
 	writer := GtPdfwDocumentWriter
-				on: (GtPdfwFileWriter on: GtPdfwMemorySink new mode: GtPdfwReadableMode new).
-	fileWriter := GtPdfwFileWriter on: GtPdfwMemorySink new
-				mode: GtPdfwCompactMode new.
+				on: (GtPdfwFileWriter on: (GtPdfwMemorySink mode: GtPdfwReadableMode new)).
+	fileWriter := GtPdfwFileWriter
+				on: (GtPdfwMemorySink mode: GtPdfwCompactMode new).
 	fileWriter reserve.
 	^
 	{writer.

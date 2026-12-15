@@ -1,5 +1,5 @@
 "
-Examples on the Glamorous Toolkit Book: the export of its first twenty short pages without figures, and the settings of the whole-book export, which no example runs.
+I show examples on the Glamorous Toolkit Book: the export of its first twenty short pages without figures, and the settings of the whole-book export, which no example runs.
 "
 Class {
 	#name : 'GtPdfwBookExamples',
@@ -8,7 +8,7 @@ Class {
 	#package : 'GtPdfw-Examples'
 }
 
-{ #category : 'accessing' }
+{ #category : 'helpers' }
 GtPdfwBookExamples >> bookDatabase [
 	^LeDatabasesRegistry defaultLogicalDatabase
 		databaseNamed: 'Glamorous Toolkit Book'
@@ -34,41 +34,37 @@ GtPdfwBookExamples >> firstTwentyBookPages [
 
 { #category : 'examples' }
 GtPdfwBookExamples >> firstTwentyBookPagesExport [
-	"WRITER.md §W14.3 (W9): the twenty pages exported without figures within 30 s; the oracle passes"
+	"WRITER.md §W14.3 (W9): the twenty pages exported without figures within 30 s; the oracle passes. The numbers of links and figures depend on the version of the book, so the example checks that every figure is skipped and every link to a page that is not exported is counted as a problem"
 	<gtExample>
-	| result milliseconds |
+	| result milliseconds linkCounts figureCounts |
 	milliseconds := Time millisecondsToRun: 
 					[result := (GtPdfwLepiterExport pages: self firstTwentyBookPages
 								title: 'Glamorous Toolkit Book')
 								figures: GtPdfwNoFigures new;
 								exportToBytes].
 	self assert: milliseconds < 30000.
-	self assert: (GtPdfwOracle check: result execution) isSuccess.
+	GtPdfwOracle assertedCheckOf: result execution.
 	self assert: result pageCount equals: 22.
 	self assert: (result chapters collect: [:each | each title]) asArray
 		equals: self expectedFirstTwentyTitles.
 	self assert: (result chapters collect: [:each | each firstPage]) asArray
 		equals: (2 to: 21) asArray.
 	self assert: result chapters last lastPage equals: 21.
-	self assert: (result statistics linkCounts collect: [:each | each value])
-				asArray
-		equals: #(21 0 0 60).
-	self
-		assert: ((result statistics figureCounts collect: 
-					[:each |
-					
-					{each kind.
-					each count.
-					each skipped}])
-				asSortedCollection: [:a :b | a first <= b first]) asArray
-		equals: #(#('element' 4 4) #('example' 7 7)).
+	linkCounts := (result statistics linkCounts collect: [:each | each value])
+				asArray.
+	self assert: (linkCounts first: 3) equals: #(21 0 0).
+	self assert: linkCounts last > 0.
+	figureCounts := result statistics figureCounts.
+	self assert: (figureCounts collect: [:each | each kind]) asSet
+		equals: #('element' 'example') asSet.
+	self assert: (figureCounts
+				allSatisfy: [:each | each count > 0 and: [each skipped = each count]]).
 	self
 		assert: (result problems collect: [:each | each class name]) asSet asArray
 		equals: #(#GtPdfwPageNotExported).
-	self assert: result problems size equals: 42.
 	self
 		assert: (result problems inject: 0 into: [:sum :each | sum + each count])
-		equals: 60.
+		equals: linkCounts last.
 	(FileLocator temp / 'gtpdfw' / 'w9-twenty-pages.pdf')
 		ensureDelete;
 		binaryWriteStreamDo: [:aStream | aStream nextPutAll: result bytes].

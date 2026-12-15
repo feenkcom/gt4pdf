@@ -18,8 +18,8 @@ GtPdfwLepiterPageEntry class >> page: aLePage level: anInteger [
 ]
 
 { #category : 'building' }
-GtPdfwLepiterPageEntry >> chapterIn: aChapterSource [
-	^aChapterSource chapterOfPage: page level: level
+GtPdfwLepiterPageEntry >> chapterIn: aLepiterChapterRun [
+	^aLepiterChapterRun chapterOfPage: page level: level
 ]
 
 { #category : 'accessing' }

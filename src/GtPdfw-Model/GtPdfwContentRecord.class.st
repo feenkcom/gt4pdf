@@ -16,7 +16,7 @@ Class {
 GtPdfwContentRecord >> add: aCommandRecord bytes: aByteArray [
 	content nextPutAll: aByteArray.
 	commandRecords add: aCommandRecord.
-	aCommandRecord pageRecord: self
+	aCommandRecord contentRecord: self
 ]
 
 { #category : 'accessing' }
@@ -140,7 +140,7 @@ GtPdfwContentRecord >> preview [
 
 { #category : 'previewing' }
 GtPdfwContentRecord >> previewHighlighting: aCommand [
-	^self previewTarget highlighting: aCommand after: self commands
+	^self previewTarget previewOf: self commands thenHighlighting: aCommand
 ]
 
 { #category : 'previewing' }
@@ -152,8 +152,8 @@ GtPdfwContentRecord >> previewTarget [
 GtPdfwContentRecord >> previewUpTo: aCommandRecord [
 	| position |
 	position := commandRecords indexOf: aCommandRecord.
-	^self previewTarget upTo: aCommandRecord command
-		after: (self commands first: position - 1)
+	^self previewTarget previewOf: (self commands first: position - 1)
+		thenDrawingHighlighted: aCommandRecord command
 ]
 
 { #category : 'accessing' }

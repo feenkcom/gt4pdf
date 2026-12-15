@@ -26,7 +26,7 @@ GtPdfwCommandError >> command [
 
 { #category : 'accessing' }
 GtPdfwCommandError >> messageText [
-	^reason , ': ' , command description
+	^reason , command errorMessageSuffix
 ]
 
 { #category : 'accessing' }

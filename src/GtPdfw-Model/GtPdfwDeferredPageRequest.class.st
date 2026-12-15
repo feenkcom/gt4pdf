@@ -6,6 +6,7 @@ Class {
 	#superclass : 'Object',
 	#instVars : [
 		'command',
+		'number',
 		'pageIndex'
 	],
 	#category : 'GtPdfw-Model',
@@ -13,15 +14,19 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwDeferredPageRequest class >> command: aDeferredPagesCommand pageIndex: anInteger [
-	^self new setCommand: aDeferredPagesCommand pageIndex: anInteger
+GtPdfwDeferredPageRequest class >> command: aDeferredPagesCommand number: aNumber pageIndex: anIndex [
+	"aNumber is the page's place within aDeferredPagesCommand, anIndex its place in the document"
+	^self new
+		setCommand: aDeferredPagesCommand
+		number: aNumber
+		pageIndex: anIndex
 ]
 
 { #category : 'accessing' }
 GtPdfwDeferredPageRequest >> commandsIn: aDeferredContext [
 	"WRITER.md §W5.10: resume the page, its content commands, and an end page"
 	^{GtPdfwResumeDeferredPageCommand pageIndex: pageIndex}
-		, (command content commandsForPage: pageIndex context: aDeferredContext)
+		, (command content commandsForPage: number context: aDeferredContext)
 				asArray
 			, {GtPdfwEndPageCommand new}
 ]
@@ -30,13 +35,16 @@ GtPdfwDeferredPageRequest >> commandsIn: aDeferredContext [
 GtPdfwDeferredPageRequest >> printOn: aStream [
 	aStream
 		nextPutAll: 'deferred page ';
-		print: pageIndex;
+		print: number;
 		nextPutAll: ' of ';
-		nextPutAll: command description
+		nextPutAll: command description;
+		nextPutAll: ', page ';
+		print: pageIndex
 ]
 
 { #category : 'initialization' }
-GtPdfwDeferredPageRequest >> setCommand: aDeferredPagesCommand pageIndex: anInteger [
+GtPdfwDeferredPageRequest >> setCommand: aDeferredPagesCommand number: aNumber pageIndex: anIndex [
 	command := aDeferredPagesCommand.
-	pageIndex := anInteger
+	number := aNumber.
+	pageIndex := anIndex
 ]

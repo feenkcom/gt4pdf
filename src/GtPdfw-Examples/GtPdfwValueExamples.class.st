@@ -40,15 +40,10 @@ GtPdfwValueExamples >> assertValues: aCollectionOfPairs [
 { #category : 'examples' }
 GtPdfwValueExamples >> compactDictionary [
 	<gtExample>
-	| dictionary fourEntries |
+	| dictionary |
 	dictionary := self fiveEntryDictionary.
 	self assert: (dictionary pdfBytesIn: GtPdfwCompactMode new) asString
 		equals: '<< /A 1 /B 2 /C 3 /D 4 /E << /X 1 /Y [1 2] >> >>'.
-	fourEntries := GtPdfwDictionary new.
-	#('A' 'B' 'C' 'D')
-		doWithIndex: [:each :index | fourEntries at: each put: (GtPdfwInteger value: index)].
-	self assert: (fourEntries pdfBytesIn: GtPdfwReadableMode new) asString
-		equals: '<< /A 1 /B 2 /C 3 /D 4 >>'.
 	^dictionary
 ]
 
@@ -225,8 +220,10 @@ GtPdfwValueExamples >> integers [
 
 { #category : 'examples' }
 GtPdfwValueExamples >> jpegStream [
+	"WRITER.md §W4.2 rule 10: the DCT data is written as it is, between stream and endstream"
 	<gtExample>
-	| stream |
+	| data stream dictionaryLine |
+	data := ByteArray new: 10 withAll: 7.
 	stream := GtPdfwStream
 				dictionary: ((GtPdfwDictionary new)
 						at: 'Type' put: (GtPdfwName named: 'XObject');
@@ -236,12 +233,15 @@ GtPdfwValueExamples >> jpegStream [
 						at: 'ColorSpace' put: (GtPdfwName named: 'DeviceRGB');
 						at: 'BitsPerComponent' put: (GtPdfwInteger value: 8);
 						yourself)
-				data: (ByteArray new: 10 withAll: 7)
+				data: data
 				encoding: GtPdfwDctEncoding new.
-	self assert: (self dictionaryLineOf: stream in: GtPdfwCompactMode new)
+	dictionaryLine := self dictionaryLineOf: stream in: GtPdfwCompactMode new.
+	self assert: dictionaryLine
 		equals: '<< /Type /XObject /Subtype /Image /Width 1 /Height 1 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Length 10 /Filter /DCTDecode >>'.
 	self assert: ((stream pdfBytesIn: GtPdfwCompactMode new)
-				includesAll: (ByteArray new: 10 withAll: 7)).
+				allButFirst: dictionaryLine size + 1)
+		equals: ('stream' , String lf) asByteArray , data
+				, (String lf , 'endstream') asByteArray.
 	^stream
 ]
 
@@ -296,8 +296,9 @@ GtPdfwValueExamples >> names [
 
 { #category : 'examples' }
 GtPdfwValueExamples >> readableDictionary [
+	"WRITER.md §W4.2 rule 7: five entries go one per line in readable mode, four stay on one line"
 	<gtExample>
-	| dictionary bytes |
+	| dictionary bytes fourEntries |
 	dictionary := self fiveEntryDictionary.
 	bytes := dictionary pdfBytesIn: GtPdfwReadableMode new.
 	self assert: bytes asString
@@ -306,11 +307,16 @@ GtPdfwValueExamples >> readableDictionary [
 	self assert: bytes size equals: 48.
 	self assert: (MD5 hashMessage: bytes) hex asUppercase
 		equals: 'F6210E6BA71F6989F386B664B637AA4A'.
+	fourEntries := GtPdfwDictionary new.
+	#('A' 'B' 'C' 'D')
+		doWithIndex: [:each :index | fourEntries at: each put: (GtPdfwInteger value: index)].
+	self assert: (fourEntries pdfBytesIn: GtPdfwReadableMode new) asString
+		equals: '<< /A 1 /B 2 /C 3 /D 4 >>'.
 	^dictionary
 ]
 
 { #category : 'examples' }
-GtPdfwValueExamples >> realRule [
+GtPdfwValueExamples >> reals [
 	<gtExample>
 	^self assertValues: 
 			{
@@ -386,7 +392,7 @@ GtPdfwValueExamples >> realsMustBeFinite [
 ]
 
 { #category : 'examples' }
-GtPdfwValueExamples >> realsTakeTheExactRuleAtEveryTie [
+GtPdfwValueExamples >> realsTakeTheExactRule [
 	"WRITER.md §W4.2 rule 2: the direct computation gives the ten-thousandths of the exact value, also next to ties and for large or exact numbers"
 	<gtExample>
 	| random values |
@@ -407,7 +413,7 @@ GtPdfwValueExamples >> realsTakeTheExactRuleAtEveryTie [
 		add: 1 / 3.
 	values do: 
 			[:each |
-			self assert: (GtPdfwReal unitsOf: each)
+			self assert: (GtPdfwReal tenThousandthsOf: each)
 				equals: (each asFraction * 10000) rounded].
 	^values
 ]
@@ -472,7 +478,7 @@ GtPdfwValueExamples >> writerErrorOf: aBlock equals: aString [
 		do: 
 			[:anError |
 			self assert: anError messageText equals: aString.
-			^anError messageText].
+			^anError].
 	self assert: false description: 'a GtPdfwWriterError was expected'
 ]
 
@@ -480,8 +486,8 @@ GtPdfwValueExamples >> writerErrorOf: aBlock equals: aString [
 GtPdfwValueExamples >> writtenValuesCannotChange [
 	<gtExample>
 	| fileWriter dictionary kids reference |
-	fileWriter := GtPdfwFileWriter on: GtPdfwMemorySink new
-				mode: GtPdfwReadableMode new.
+	fileWriter := GtPdfwFileWriter
+				on: (GtPdfwMemorySink mode: GtPdfwReadableMode new).
 	kids := GtPdfwArray withAll: {GtPdfwInteger value: 1}.
 	dictionary := (GtPdfwDictionary new)
 				at: 'Kids' put: kids;

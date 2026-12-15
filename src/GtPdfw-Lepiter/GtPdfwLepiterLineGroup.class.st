@@ -17,11 +17,11 @@ GtPdfwLepiterLineGroup class >> ofKind: aSymbol [
 	| classes |
 	classes := Dictionary new.
 	classes
-		at: #plain put: GtPdfwLepiterParagraphLines;
-		at: #ul put: GtPdfwLepiterBulletLines;
-		at: #ol put: GtPdfwLepiterNumberedLines;
-		at: #quote put: GtPdfwLepiterQuoteLines.
-	^(classes at: aSymbol ifAbsent: [GtPdfwLepiterParagraphLines]) new
+		at: #plain put: GtPdfwLepiterParagraphLineGroup;
+		at: #ul put: GtPdfwLepiterBulletLineGroup;
+		at: #ol put: GtPdfwLepiterNumberedLineGroup;
+		at: #quote put: GtPdfwLepiterQuoteLineGroup.
+	^(classes at: aSymbol ifAbsent: [GtPdfwLepiterParagraphLineGroup]) new
 ]
 
 { #category : 'testing' }

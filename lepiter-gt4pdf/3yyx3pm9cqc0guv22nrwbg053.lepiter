@@ -296,7 +296,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T09:14:36.564+01:00"
+						"dateAndTimeString" : "2026-12-15T18:36:59.974+01:00"
 					}
 				},
 				"uid" : {
@@ -306,7 +306,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Provenance\nEach recorded page has a {{gtClass:GtPdfwPageRecord}} with one {{gtClass:GtPdfwCommandRecord}} per command: the interval of its bytes in the decoded content, its operators, and the objects written while it ran. The records answer which bytes a command wrote, and which command wrote a given byte ({{gtMethod:GtPdfwPageRecord>>#recordAt:|label=#selector}})."
+				"string" : "## Provenance\nEach recorded page has a {{gtClass:GtPdfwPageRecord}} with one {{gtClass:GtPdfwCommandRecord}} per command: the interval of its bytes in the decoded content, its operators, and the objects written while it ran. The records answer which bytes a command wrote, and which command wrote a given byte ({{gtMethod:GtPdfwContentRecord>>#recordAt:|label=#selector}})."
 			},
 			{
 				"__type" : "textSnippet",
@@ -530,7 +530,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-07T12:08:47.417+01:00"
+						"dateAndTimeString" : "2026-12-15T18:36:59.969+01:00"
 					}
 				},
 				"uid" : {
@@ -540,7 +540,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## PDF/A-2b\nWith the conformance {{gtClass:GtPdfwPdfA2b}}, the document is written for archiving: when it finishes, an XMP metadata stream repeats the information entries and names the standard, and an output intent declares sRGB with a colour profile that {{gtClass:GtPdfwSrgbProfile}} builds from the numbers of the sRGB standard. The rest of what GtPdfw writes already follows the rules of PDF/A-2b, such as embedded fonts and printable links. A mode that cannot be PDF/A-2b, without a file identifier or with a newer header, is refused. The Objects view of the example shows the two objects before the catalog."
+				"string" : "## PDF/A-2b\nWith the conformance {{gtClass:GtPdfwPdfA2b}}, the document is written for archiving: when it finishes, an XMP metadata stream repeats the information entries and names the standard, and an output intent declares sRGB with a colour profile that {{gtClass:GtPdfwSrgbProfile}} builds from the numbers of the sRGB standard. The rest of what GtPdfw writes already follows the rules of PDF/A-2b, such as embedded fonts and printable links. A mode that cannot be PDF/A-2b, without a file identifier or with a newer header, is refused. The Objects written view of the example shows the two objects before the catalog."
 			}
 		]
 	},

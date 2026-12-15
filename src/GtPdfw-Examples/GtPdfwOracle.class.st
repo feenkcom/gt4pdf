@@ -24,6 +24,17 @@ GtPdfwOracle class >> assertedCheckOf: aFinishedExecution [
 	^result
 ]
 
+{ #category : 'checking' }
+GtPdfwOracle class >> assertedCheckWithMutoolOf: aFinishedExecution [
+	"For the mutool examples (WRITER.md §W14.2): checks 1-5 run and pass, check 5 as not run without mutool, or the failed assertion lists the mismatches"
+	| result |
+	result := self checkWithMutool: aFinishedExecution.
+	self assert: result isSuccess description: [result mismatches printString].
+	self assert: (result checks collect: [:each | each number])
+		equals: #(1 2 3 4 5).
+	^result
+]
+
 { #category : 'instance creation' }
 GtPdfwOracle class >> bytes: aByteArray pageCount: anInteger [
 	^self new setBytes: aByteArray pageCount: anInteger records: #()
@@ -39,6 +50,16 @@ GtPdfwOracle class >> check: aFinishedExecution [
 GtPdfwOracle class >> check: aByteArray pageCount: anInteger [
 	^GtPdfwOracleResult
 		checks: (self bytes: aByteArray pageCount: anInteger) scanChecks
+]
+
+{ #category : 'checking' }
+GtPdfwOracle class >> check: aByteArray pageCount: anInteger records: aCollection [
+	"Checks 1-4 on bytes and records that may come from different documents, for the examples that show what checks 3 and 4 reject"
+	^GtPdfwOracleResult
+		checks: (self new
+				setBytes: aByteArray
+				pageCount: anInteger
+				records: aCollection) executionChecks
 ]
 
 { #category : 'checking' }

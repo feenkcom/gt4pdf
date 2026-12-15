@@ -59,8 +59,8 @@ GtPdfwSubstituteForMissingGlyphs >> isShownIn: aFace [
 { #category : 'printing' }
 GtPdfwSubstituteForMissingGlyphs >> printOn: aStream [
 	aStream
-		nextPutAll: 'substitute U+';
-		nextPutAll: (character asInteger printPaddedWith: $0 to: 4 base: 16).
+		nextPutAll: 'substitute ';
+		nextPutAll: (GtPdfwDescriptionText codePoint: character asInteger).
 	hasZeroAdvance ifTrue: [aStream nextPutAll: ', zero advance'].
 	keepsOriginalText ifTrue: [aStream nextPutAll: ', original text'].
 	recordsProblem ifTrue: [aStream nextPutAll: ', problem recorded']

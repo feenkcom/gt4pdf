@@ -15,9 +15,9 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwPlayer class >> on: aScriptOrPageSource [
+GtPdfwPlayer class >> on: aCommandSource [
 	"WRITER.md §W10.3: the commands are materialized once"
-	^self new setScript: aScriptOrPageSource materializedScript
+	^self new setScript: aCommandSource materializedScript
 ]
 
 { #category : 'private' }

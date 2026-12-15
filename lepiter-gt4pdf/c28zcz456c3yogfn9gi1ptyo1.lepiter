@@ -140,7 +140,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-06T22:27:04.155+01:00"
+						"dateAndTimeString" : "2026-12-15T18:37:52.566+01:00"
 					}
 				},
 				"uid" : {
@@ -150,7 +150,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "**Whole-number widths.** Glyph widths and the other font metrics are whole thousandths of an em ({{gtMethod:GtPdfwFontFace>>#thousandthsOf:|label=#selector}}), and the layout measures with the same numbers that the file states. Viewers disagree about fractional widths: some round them, some cut them off, some keep them. With whole numbers, every viewer puts each glyph where the layout did; for the fonts that GT ships, whose em has 1000 units, nothing is rounded at all."
+				"string" : "**Whole-number widths.** Glyph widths and the other font metrics are whole thousandths of an em ({{gtMethod:GtPdfwFontFace>>#thousandthsOf:|label=#selector}}), and the layout measures with the same numbers that the file states. Viewers disagree about fractional widths: some round them, some cut them off, some keep them. With whole numbers, every viewer puts each glyph where the layout did; for the fonts that GT ships, whose metrics already are thousandths of an em, nothing is rounded at all."
 			},
 			{
 				"__type" : "textSnippet",

@@ -1,5 +1,5 @@
 "
-Examples of flow documents: the flow builder, the table of contents, outline and labels, single chapters, the player and streaming.
+I show examples of flow documents: the flow builder, the table of contents, outline and labels, single chapters, the player and streaming.
 "
 Class {
 	#name : 'GtPdfwFlowExamples',
@@ -27,6 +27,21 @@ GtPdfwFlowExamples >> assertRetainedStateFrom: anEarlierState to: aLaterState ch
 			growth := (aLaterState countOf: each key) - each value.
 			self assert: growth = (expected at: each key ifAbsent: [0])
 				description: [each key , ' grew by ' , growth printString]]
+]
+
+{ #category : 'examples' }
+GtPdfwFlowExamples >> boldItalicRun [
+	"WRITER.md §W8.2: boldItalic: writes its run in the bold italic face of the paragraph's family"
+	<gtExample>
+	| document paragraph |
+	document := GtPdfwFlowDocument new.
+	document chapter: 'Faces'
+		do: [:flow | flow paragraph: [:builder | builder boldItalic: 'both']].
+	paragraph := (document chapterSource chapterAt: 1) blocks first.
+	self assert: paragraph runs first style face postScriptName
+		equals: 'SourceSansPro-BoldItalic'.
+	GtPdfwOracle assertedCheckOf: document execution.
+	^paragraph
 ]
 
 { #category : 'examples' }
@@ -69,7 +84,7 @@ GtPdfwFlowExamples >> chapterPlayer [
 
 { #category : 'examples' }
 GtPdfwFlowExamples >> chapterTitlesWithoutTextOrWithControlCharacters [
-	"WRITER.md §W8.4, §W8.5, §W8.7: a chapter with an empty title still has its destination and outline item, and a title with a line end and a tab is one line in the table of contents and the header, as on its page, without missing glyphs"
+	"WRITER.md §W8.4, §W8.5, §W8.7: a chapter with an empty title still has its destination and outline item, and a title with a line end and a tab is one line in the table of contents and the header, without missing glyphs"
 	<gtExample>
 	| document execution writer |
 	document := GtPdfwFlowDocument new.
@@ -90,10 +105,9 @@ GtPdfwFlowExamples >> chapterTitlesWithoutTextOrWithControlCharacters [
 	self assert: writer outline itemCount equals: 2.
 	self assert: (writer destinations collect: [:each | each name]) asArray
 		equals: #('chapter-1' 'chapter-2').
-	self assert: (GtPdfwStyle default contentsStyle
-				cut: 'First' , (String with: Character lf) , 'line'
-						, (String with: Character tab) , 'tab'
-				toWidth: 1000)
+	self
+		assert: ((self textsOfPage: 1 in: execution) includes: 'First line tab').
+	self assert: (self textsOfPage: 4 in: execution) first
 		equals: 'First line tab'.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
@@ -129,6 +143,23 @@ GtPdfwFlowExamples >> figureWithAZeroSide [
 	self assert: formCommand transform d equals: 1.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
+]
+
+{ #category : 'examples' }
+GtPdfwFlowExamples >> headingLevelsStayBetweenTwoAndSix [
+	"WRITER.md §W8.2: a heading block has a level from 2 to 6, so a lower level becomes 2 and a deeper one 6"
+	<gtExample>
+	| document chapter |
+	document := GtPdfwFlowDocument new.
+	document chapter: 'Levels'
+		do: 
+			[:flow |
+			flow heading: 'one' level: 1.
+			flow heading: 'seven' level: 7].
+	chapter := document chapterSource chapterAt: 1.
+	self assert: (chapter blocks collect: [:each | each level]) asArray
+		equals: #(2 6).
+	^chapter
 ]
 
 { #category : 'examples' }
@@ -200,22 +231,26 @@ GtPdfwFlowExamples >> orangeForm [
 
 { #category : 'examples' }
 GtPdfwFlowExamples >> overfullRowDocument [
-	"The layout's problems are the execution's problems, after the target's"
+	"The layout's problems are the execution's problems, after the target's: the link to an undefined destination comes before the overfull row"
 	<gtExample>
 	| document execution |
 	document := GtPdfwFlowDocument new.
-	document chapters: ((GtPdfwListChapterSource new)
+	document chapterSource: ((GtPdfwListChapterSource new)
 				addChapterTitled: 'Overfull'
 					style: document style
 					do: 
 						[:flow |
+						flow
+							paragraph: [:paragraph | paragraph link: 'nowhere' toDestination: 'nowhere'].
 						GtPdfwLayoutExamples new overfullTableRowChapter blocks
 							do: [:each | flow add: each]];
 				yourself).
 	execution := document execution.
 	self assert: execution pageCount equals: 3.
 	self assert: (execution problems collect: [:each | each class])
-		equals: {GtPdfwOverfullBox}.
+		equals: 
+			{GtPdfwUndefinedDestination.
+			GtPdfwOverfullBox}.
 	self assert: execution source problems size equals: 1.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
@@ -253,7 +288,7 @@ GtPdfwFlowExamples >> playerKeepsTheLayoutProblems [
 						header: #('Name' 'Value');
 						row: 
 								{'tall'.
-								String lf join: ((1 to: 70) collect: [:each | each printString])}]].
+								GtPdfwLayoutExamples new tallCell}]].
 	self
 		assert: (document asScript execution problems collect: [:each | each class])
 				asArray
@@ -269,11 +304,11 @@ GtPdfwFlowExamples >> playerKeepsTheLayoutProblems [
 ]
 
 { #category : 'helpers' }
-GtPdfwFlowExamples >> run: anExecution toEndOfPage: aPageCount [
+GtPdfwFlowExamples >> run: anExecution toEndOfPageNumber: aPageNumber [
 	
 	[anExecution isFinished or: 
 			[anExecution currentCommand isEndPage
-				and: [anExecution target documentWriter pageCount = aPageCount]]]
+				and: [anExecution target documentWriter pageCount = aPageNumber]]]
 			whileFalse: [anExecution step]
 ]
 
@@ -366,12 +401,7 @@ GtPdfwFlowExamples >> smallBookExecution [
 GtPdfwFlowExamples >> smallBookWithMutool [
 	"Oracle check 5 with mutool on the small book; without mutool it answers not run"
 	<gtExample>
-	| result |
-	result := GtPdfwOracle checkWithMutool: self smallBookExecution.
-	self assert: result isSuccess description: [result mismatches printString].
-	self assert: (result checks collect: [:each | each number])
-		equals: #(1 2 3 4 5).
-	^result
+	^GtPdfwOracle assertedCheckWithMutoolOf: self smallBookExecution
 ]
 
 { #category : 'examples' }
@@ -384,6 +414,8 @@ GtPdfwFlowExamples >> smallBookWrittenToFile [
 	file ensureDelete.
 	execution := self smallBook writeTo: file.
 	self assert: file exists.
+	self assert: (file binaryReadStreamDo: [:aStream | aStream upToEnd])
+		equals: (self smallBook pdfBytesIn: GtPdfwCompactMode new).
 	self assert: execution pageCount equals: 3.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
@@ -412,7 +444,7 @@ GtPdfwFlowExamples >> smallBookWrittenToFileWithAMode [
 GtPdfwFlowExamples >> streamingExecutionOf: aGeneratedChapterSource [
 	^GtPdfwExecution
 		inMemorySource: ((GtPdfwFlowDocument new)
-				chapters: aGeneratedChapterSource;
+				chapterSource: aGeneratedChapterSource;
 				commands)
 		mode: GtPdfwReadableMode new
 		recording: GtPdfwNoRecording new
@@ -427,9 +459,9 @@ GtPdfwFlowExamples >> streamingFiftyChapters [
 	execution := self streamingExecutionOf: source.
 	writer := execution target documentWriter.
 	toc := 2.
-	self run: execution toEndOfPage: toc + (2 * 10).
+	self run: execution toEndOfPageNumber: toc + (2 * 10).
 	earlier := writer retainedState.
-	self run: execution toEndOfPage: toc + (2 * 50).
+	self run: execution toEndOfPageNumber: toc + (2 * 50).
 	later := writer retainedState.
 	self
 		assertRetainedStateFrom: earlier
@@ -453,9 +485,9 @@ GtPdfwFlowExamples >> streamingFiveChapters [
 	source := GtPdfwGeneratedChapterSource chapters: 5.
 	execution := self streamingExecutionOf: source.
 	writer := execution target documentWriter.
-	self run: execution toEndOfPage: 1 + 2.
+	self run: execution toEndOfPageNumber: 1 + 2.
 	earlier := writer retainedState.
-	self run: execution toEndOfPage: 1 + 10.
+	self run: execution toEndOfPageNumber: 1 + 10.
 	later := writer retainedState.
 	self
 		assertRetainedStateFrom: earlier
@@ -567,7 +599,7 @@ GtPdfwFlowExamples >> threeChaptersExecution [
 	self assert: ((self objectBytesOf: 1 in: execution)
 				includesSubstring: '/PageLabels << /Nums [0 << /S /r >> 1 << /S /D >>] >>').
 	self
-		assert: (writer sortedDestinations collect: 
+		assert: (writer destinations collect: 
 					[:each |
 					
 					{each name.

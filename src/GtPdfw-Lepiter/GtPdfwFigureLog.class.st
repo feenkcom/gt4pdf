@@ -29,6 +29,7 @@ GtPdfwFigureLog >> file [
 { #category : 'logging' }
 GtPdfwFigureLog >> logFigureOf: aSnippetUidString example: aString [
 	"WRITER.md §W11.1: written before the figure is built, so the last line names the figure when the image dies"
+	file parent ensureCreateDirectory.
 	file writeStreamDo: 
 			[:aStream |
 			aStream

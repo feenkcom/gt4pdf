@@ -8,14 +8,19 @@ Class {
 	#package : 'GtPdfw-Model'
 }
 
+{ #category : 'executing' }
+GtPdfwNoCommand >> becomeNextIn: anExecution [
+	anExecution finishTarget
+]
+
 { #category : 'accessing' }
 GtPdfwNoCommand >> description [
 	^'no command'
 ]
 
-{ #category : 'executing' }
-GtPdfwNoCommand >> executeIn: anExecution [
-	anExecution finishTarget
+{ #category : 'printing' }
+GtPdfwNoCommand >> errorMessageSuffix [
+	^''
 ]
 
 { #category : 'executing' }
@@ -24,6 +29,6 @@ GtPdfwNoCommand >> executeOn: aTarget [
 ]
 
 { #category : 'executing' }
-GtPdfwNoCommand >> whenNextIn: anExecution [
+GtPdfwNoCommand >> stepIn: anExecution [
 	anExecution finishTarget
 ]

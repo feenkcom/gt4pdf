@@ -1,5 +1,5 @@
 "
-I am the origin of commands written directly in a script.
+I am the origin of what is not made from a Lepiter snippet: commands written in a script, blocks made with the flow builder, page decorations and the table of contents.
 "
 Class {
 	#name : 'GtPdfwNoOrigin',

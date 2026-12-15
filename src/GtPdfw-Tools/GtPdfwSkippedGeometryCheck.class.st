@@ -25,8 +25,8 @@ GtPdfwSkippedGeometryCheck >> cells [
 GtPdfwSkippedGeometryCheck >> gtReasonFor: aView [
 	<gtView>
 	^(aView textEditor)
-		title: 'Cells';
-		question: 'Which cells of 16 x 16 pixels differ between the preview and the mutool raster?';
+		title: 'Reason';
+		question: 'Why did the geometry check not run?';
 		priority: 10;
 		text: [reason asRopedText]
 ]

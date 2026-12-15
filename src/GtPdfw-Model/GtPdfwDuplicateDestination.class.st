@@ -10,6 +10,8 @@ Class {
 
 { #category : 'accessing' }
 GtPdfwDuplicateDestination >> statement [
-	^'Destination ' , (GtPdfwDescriptionText quoted: subject)
-		, ' is defined more than once; the first definition is kept'
+	"Repeats count the later definitions"
+	^'A later definition of destination '
+		, (GtPdfwDescriptionText quoted: subject)
+			, ' is ignored; the first definition is kept'
 ]

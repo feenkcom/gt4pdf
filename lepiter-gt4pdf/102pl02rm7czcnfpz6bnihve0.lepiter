@@ -29,7 +29,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T09:14:56.048+01:00"
+						"dateAndTimeString" : "2026-12-15T18:36:43.54+01:00"
 					}
 				},
 				"uid" : {
@@ -39,7 +39,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## The page builder\n{{gtMethod:GtPdfwScript>>#page:do:|label=#selector}} hands a {{gtClass:GtPdfwPageBuilder}} to its block. The builder holds the current fill and stroke colours, line style and font, and each drawing message creates a command with that state. A nested builder for a group starts from its parent's state, and what it changes stays inside the group. {{gtMethod:GtPdfwDrawingExamples>>#shapesScript|label=#selector}} uses many of its messages."
+				"string" : "## The page builder\n{{gtMethod:GtPdfwScript>>#page:do:|label=#selector}} hands a {{gtClass:GtPdfwPageBuilder}} to its block. The builder holds the current fill and stroke colours, stroke style and font, and each drawing message creates a command with that state. A nested builder for a group starts from its parent's state, and what it changes stays inside the group. {{gtMethod:GtPdfwDrawingExamples>>#shapesScript|label=#selector}} uses many of its messages."
 			},
 			{
 				"__type" : "textSnippet",
@@ -327,7 +327,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T09:14:56.081+01:00"
+						"dateAndTimeString" : "2026-12-15T18:36:43.546+01:00"
 					}
 				},
 				"uid" : {
@@ -337,7 +337,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## The state tracker\nA state operator is written only when the value in effect changes. The tracker knows the colours, alphas, line style and font in effect; the start of a group pushes them and its end pops them. In the shapes page, the fill that follows the red rotated square writes no colour operator, because the end of its group brought the blue back. The execution's Commands view shows the operators each command wrote."
+				"string" : "## The state tracker\nA state operator is written only when the value in effect changes. The tracker knows the colours, alphas, stroke style and font in effect; the start of a group pushes them and its end pops them. In the shapes page, the fill that follows the red rotated square writes no colour operator, because the end of its group brought the blue back. The execution's Commands view shows the operators each command wrote."
 			},
 			{
 				"__type" : "textSnippet",

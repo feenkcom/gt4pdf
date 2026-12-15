@@ -33,12 +33,12 @@ GtPdfwFontResource class >> toUnicodeHeader [
 
 { #category : 'codes' }
 GtPdfwFontResource >> addCodeForGlyph: aGlyph text: aString commandIndex: anInteger [
-	"WRITER.md §W7.4: codes are two bytes, so a resource has at most 65,535 codes besides .notdef"
+	"WRITER.md §W7.4: with .notdef a font holds at most 65,535 glyphs, so a resource has at most 65,534 codes"
 	| code |
-	codes size >= 65535
+	codes size >= 65534
 		ifTrue: 
 			[GtPdfwWriterError
-				signal: 'More than 65535 codes in the font resource ' , name , ' of '
+				signal: 'More than 65534 codes in the font resource ' , name , ' of '
 						, face postScriptName].
 	code := GtPdfwFontCode
 				code: codes size + 1

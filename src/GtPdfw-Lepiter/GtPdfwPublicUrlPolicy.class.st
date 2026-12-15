@@ -14,7 +14,7 @@ GtPdfwPublicUrlPolicy >> description [
 ]
 
 { #category : 'linking' }
-GtPdfwPublicUrlPolicy >> linkRunTo: aFileName label: aString style: anInlineStyle ifNone: aBlock [
+GtPdfwPublicUrlPolicy >> linkRunTo: aFileName label: aString style: anInlineStyle [
 	"WRITER.md §W11.5: the run of a link to a page that is not exported"
 	self subclassResponsibility
 ]

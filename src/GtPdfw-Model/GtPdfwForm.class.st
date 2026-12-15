@@ -133,6 +133,10 @@ GtPdfwForm >> nestingDepth [
 
 { #category : 'previewing' }
 GtPdfwForm >> preview [
+	(bounds width = 0 or: [bounds height = 0])
+		ifTrue: 
+			[^GtPdfwNoPagePreview
+				reason: 'A form without width or height draws nothing visible.'].
 	^(self previewTarget)
 		run: commands;
 		preview
@@ -152,8 +156,8 @@ GtPdfwForm >> previewTarget [
 
 { #category : 'previewing' }
 GtPdfwForm >> previewUpTo: anIndex [
-	^self previewTarget upTo: (commands at: anIndex)
-		after: (commands first: anIndex - 1)
+	^self previewTarget previewOf: (commands first: anIndex - 1)
+		thenDrawingHighlighted: (commands at: anIndex)
 ]
 
 { #category : 'printing' }

@@ -45,8 +45,8 @@ GtPdfwDestinationCommand >> name [
 ]
 
 { #category : 'previewing' }
-GtPdfwDestinationCommand >> overlayOn: aPreviewPainter width: aNumber [
-	aPreviewPainter drawDestinationOverlay: self width: aNumber
+GtPdfwDestinationCommand >> overlayOn: aPreviewPainter pageWidth: aNumber [
+	aPreviewPainter drawDestinationOverlay: self pageWidth: aNumber
 ]
 
 { #category : 'initialization' }

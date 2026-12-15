@@ -80,7 +80,7 @@ GtPdfwConformanceExamples >> pdfA2bDocumentScript [
 GtPdfwConformanceExamples >> pdfA2bDocumentToFile [
 	"WRITER.md §W3.3: writeTo:mode: writes a file with the options of the mode, here compact PDF/A-2b; the conformance entries come last in the catalog; the oracle and mutool read the file"
 	<gtExample>
-	| file execution bytes |
+	| file execution bytes result |
 	file := FileLocator temp / 'gtpdfw' / 'pdfa-2b.pdf'.
 	file ensureDelete.
 	execution := self pdfA2bDocumentScript writeTo: file
@@ -88,7 +88,10 @@ GtPdfwConformanceExamples >> pdfA2bDocumentToFile [
 	bytes := file binaryReadStreamDo: [:aStream | aStream upToEnd].
 	self assert: (bytes asString
 				includesSubstring: '/PageLabels << /Nums [0 << /S /D >> 1 << /S /r >>] >> /Outlines 19 0 R /PageMode /UseOutlines /Names << /Dests 21 0 R >> /Metadata 23 0 R /OutputIntents [<< /Type /OutputIntent /S /GTS_PDFA1 ').
-	self assert: (GtPdfwOracle checkWithMutool: bytes pageCount: 2) isSuccess.
+	result := GtPdfwOracle checkWithMutool: bytes pageCount: 2.
+	self assert: result isSuccess description: [result mismatches printString].
+	self assert: (result checks collect: [:each | each number])
+		equals: #(1 2 5).
 	^execution
 ]
 
@@ -155,7 +158,7 @@ GtPdfwConformanceExamples >> pdfA2bMode [
 	<gtExample>
 	| mode |
 	mode := GtPdfwReadableMode new withConformance: GtPdfwPdfA2b new.
-	self assert: mode conformance printString equals: 'PDF/A-2b'.
+	self assert: mode conformance class equals: GtPdfwPdfA2b.
 	self assert: mode description equals: 'readable'.
 	^mode
 ]
@@ -175,6 +178,7 @@ GtPdfwConformanceExamples >> pdfA2bRecordsDeepNesting [
 		equals: {GtPdfwNestingTooDeep -> 29}.
 	self assert: execution problems first statement
 		equals: 'Graphics states are nested 29 deep, more than the conformance allows'.
+	GtPdfwOracle assertedCheckOf: execution.
 	self assert: page execution problems isEmpty.
 	image := GtPdfwScript new.
 	image page: GtPdfwPageSize a4
@@ -189,6 +193,7 @@ GtPdfwConformanceExamples >> pdfA2bRecordsDeepNesting [
 	execution := self executionOf: image in: self pdfA2bMode.
 	self assert: (execution problems collect: [:each | each subject]) asArray
 		equals: #(29).
+	GtPdfwOracle assertedCheckOf: execution.
 	form := GtPdfwForm bounds: (0 @ 0 extent: 50 @ 50)
 				do: [:builder | self nest: 27 groupsIn: builder].
 	self assert: form nestingDepth equals: 27.
@@ -202,6 +207,7 @@ GtPdfwConformanceExamples >> pdfA2bRecordsDeepNesting [
 	execution := self executionOf: drawn in: self pdfA2bMode.
 	self assert: (execution problems collect: [:each | each subject]) asArray
 		equals: #(29).
+	GtPdfwOracle assertedCheckOf: execution.
 	^execution
 ]
 
@@ -243,9 +249,8 @@ GtPdfwConformanceExamples >> pdfA2bWithInformation [
 	"WRITER.md §W5.11: every entry of the information dictionary is repeated as its XMP property, with the same value; & < > and CR are escaped, the date is written the XMP way"
 	<gtExample>
 	| information script execution xmp |
-	information := GtPdfwNavigationExamples new informationWithEveryEntry
-				target documentWriter
-				information withTitle: 'Grüße & <Maß>'.
+	information := GtPdfwNavigationExamples new everyEntryInformation
+				withTitle: 'Grüße & <Maß>'.
 	script := GtPdfwScript new.
 	script information: information.
 	script page: GtPdfwPageSize a4 do: [:page | ].
@@ -279,6 +284,7 @@ GtPdfwConformanceExamples >> pdfA2bWithoutProducer [
 	xmp := self xmpLinesOf: execution object: 6.
 	self assert: (xmp copyFrom: 7 to: 8) asArray
 		equals: #('<dc:title><rdf:Alt><rdf:li xml:lang="x-default">Report</rdf:li></rdf:Alt></dc:title>' '</rdf:Description>').
+	GtPdfwOracle assertedCheckOf: execution.
 	^execution
 ]
 

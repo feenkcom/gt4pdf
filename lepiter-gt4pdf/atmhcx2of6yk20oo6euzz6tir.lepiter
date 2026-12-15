@@ -140,7 +140,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T13:05:58.883+01:00"
+						"dateAndTimeString" : "2026-12-15T18:36:33.164+01:00"
 					}
 				},
 				"uid" : {
@@ -150,7 +150,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Pages\nBlocks are placed from top to bottom, separated by the largest of the spaces asked for around them. A paragraph splits between lines but never leaves a lone line on either side of the break; a heading moves to the next page together with the start of what follows it; a table repeats its header row on each page it continues on; a figure and its caption move to the next page as a whole. A table row taller than a page is placed anyway and reported as a problem. When the header row alone is taller than a page, it is reported too, and so is every row that then lands below the bottom of its page."
+				"string" : "## Pages\nBlocks are placed from top to bottom, separated by the largest of the spaces asked for around them. A paragraph splits between lines but never leaves a lone line on either side of the break; a heading moves to the next page together with the start of what follows it; a table repeats its header row on each page it continues on; a figure and its caption move to the next page as a whole. A table row, a placeholder or a figure with its caption that is taller than a page is placed anyway and reported as a problem, {{gtClass:GtPdfwOverfullBox}}. When the header row alone is taller than a page, it is reported too, and so is every row that then lands below the bottom of its page."
 			},
 			{
 				"__type" : "textSnippet",

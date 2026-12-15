@@ -24,7 +24,7 @@ GtPdfwLinkRun >> addLinkOver: aRectangle to: aCollection origin: anOrigin [
 ]
 
 { #category : 'layout' }
-GtPdfwLinkRun >> addSpansTo: aCollection link: aLinkRunOrNoLink [
+GtPdfwLinkRun >> addSpansTo: aCollection link: aLinkRunOrNoLinkRun [
 	runs do: [:each | each addSpansTo: aCollection link: self]
 ]
 
@@ -60,9 +60,6 @@ GtPdfwLinkRun >> text [
 
 { #category : 'copying' }
 GtPdfwLinkRun >> withoutLeadingSpaces [
-	^runs isEmpty
-		ifTrue: [self]
-		ifFalse: 
-			[GtPdfwLinkRun runs: {runs first withoutLeadingSpaces} , runs allButFirst
-				target: target]
+	^GtPdfwLinkRun runs: (GtPdfwInlineRun withoutLeadingSpaces: runs)
+		target: target
 ]

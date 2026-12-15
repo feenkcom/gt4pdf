@@ -74,8 +74,8 @@ GtPdfwDocumentInformation class >> xmlTextOf: aString [
 					(self isXmlCharacter: each)
 						ifFalse: 
 							[GtPdfwWriterError
-								signal: 'An information text has the character U+'
-										, (each asInteger printPaddedWith: $0 to: 4 base: 16)
+								signal: 'An information text has the character '
+										, (GtPdfwDescriptionText codePoint: each asInteger)
 											, ', which XMP metadata cannot hold'].
 					aStream nextPutAll: (escapes at: each ifAbsent: [String with: each])]]
 ]
@@ -201,7 +201,17 @@ GtPdfwDocumentInformation >> title [
 ]
 
 { #category : 'copying' }
-GtPdfwDocumentInformation >> with: aKey value: aString [
+GtPdfwDocumentInformation >> withAuthor: aString [
+	^self withEntry: 'Author' value: aString
+]
+
+{ #category : 'copying' }
+GtPdfwDocumentInformation >> withCreationDate: aDateAndTime [
+	^self withEntry: 'CreationDate' value: (self class pdfDateOf: aDateAndTime)
+]
+
+{ #category : 'private' }
+GtPdfwDocumentInformation >> withEntry: aKey value: aString [
 	"I am a value: every change answers a new information"
 	^self class new setEntries: ((entries copy)
 				at: aKey put: aString;
@@ -209,36 +219,26 @@ GtPdfwDocumentInformation >> with: aKey value: aString [
 ]
 
 { #category : 'copying' }
-GtPdfwDocumentInformation >> withAuthor: aString [
-	^self with: 'Author' value: aString
-]
-
-{ #category : 'copying' }
-GtPdfwDocumentInformation >> withCreationDate: aDateAndTime [
-	^self with: 'CreationDate' value: (self class pdfDateOf: aDateAndTime)
-]
-
-{ #category : 'copying' }
 GtPdfwDocumentInformation >> withKeywords: aString [
-	^self with: 'Keywords' value: aString
+	^self withEntry: 'Keywords' value: aString
 ]
 
-{ #category : 'accessing' }
+{ #category : 'copying' }
 GtPdfwDocumentInformation >> withProducer: aString [
-	^self with: 'Producer' value: aString
+	^self withEntry: 'Producer' value: aString
 ]
 
 { #category : 'copying' }
 GtPdfwDocumentInformation >> withSubject: aString [
-	^self with: 'Subject' value: aString
+	^self withEntry: 'Subject' value: aString
 ]
 
 { #category : 'copying' }
 GtPdfwDocumentInformation >> withTitle: aString [
-	^self with: 'Title' value: aString
+	^self withEntry: 'Title' value: aString
 ]
 
-{ #category : 'accessing' }
+{ #category : 'copying' }
 GtPdfwDocumentInformation >> withoutProducer [
 	^self class new setEntries: ((entries copy)
 				removeKey: 'Producer' ifAbsent: [];

@@ -34,11 +34,6 @@ GtPdfwDeferredPagesCommand >> description [
 ]
 
 { #category : 'executing' }
-GtPdfwDeferredPagesCommand >> executeIn: anExecution [
-	anExecution executeDeferredPages: self
-]
-
-{ #category : 'executing' }
 GtPdfwDeferredPagesCommand >> executeOn: aTarget [
 	aTarget executeDeferredPages: self
 ]
@@ -53,4 +48,9 @@ GtPdfwDeferredPagesCommand >> setCount: anInteger pageSize: aPageSize content: a
 	count := anInteger.
 	pageSize := aPageSize.
 	content := aDeferredContent
+]
+
+{ #category : 'executing' }
+GtPdfwDeferredPagesCommand >> stepIn: anExecution [
+	anExecution executeNotingDeferredPages: self
 ]

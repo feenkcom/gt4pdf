@@ -113,7 +113,7 @@ GtPdfwExecution >> currentCommand [
 { #category : 'current page' }
 GtPdfwExecution >> currentPageExecution [
 	"WRITER.md §W10.2: a new, finished execution of the current page so far; the running execution is not changed"
-	^currentPageRecord pageExecutionClosing: target groupDepth
+	^currentPageRecord pageExecutionClosingGroups: target groupDepth
 ]
 
 { #category : 'accessing' }
@@ -166,17 +166,19 @@ GtPdfwExecution >> executeCommand: aCommand [
 	currentCommand := aCommand.
 	nextIndex := nextIndex + 1.
 	nextCommand := self takeNextCommand.
-	nextCommand whenNextIn: self
+	nextCommand becomeNextIn: self
 ]
 
 { #category : 'private' }
-GtPdfwExecution >> executeDeferredPages: aCommand [
-	"The pages are noted before the command runs, because the next command is taken at the end of its step"
+GtPdfwExecution >> executeNotingDeferredPages: aCommand [
+	"The pages are noted before the command runs, because the next command is taken at the end of its step; they take the places after the pages written so far"
 	1 to: aCommand count
 		do: 
 			[:each |
-			deferredRequests
-				add: (GtPdfwDeferredPageRequest command: aCommand pageIndex: each)].
+			deferredRequests add: (GtPdfwDeferredPageRequest
+						command: aCommand
+						number: each
+						pageIndex: self pageCount + each)].
 	self executeCommand: aCommand
 ]
 
@@ -194,9 +196,9 @@ GtPdfwExecution >> gtCommandsFor: aView [
 	^GtPdfwCommandRecord
 		listOf: 
 			[currentPageRecord commandRecords
-				, {GtPdfwPendingEntry label: 'next' command: nextCommand}
+				, {GtPdfwPendingCommandRecord label: 'next' command: nextCommand}
 					, (source pendingCommands
-							collect: [:each | GtPdfwPendingEntry label: 'pending' command: each])]
+							collect: [:each | GtPdfwPendingCommandRecord label: 'pending' command: each])]
 		question: 'Which commands of the current page ran, which bytes and operators did each write, and which come next?'
 		on: aView
 ]
@@ -388,7 +390,7 @@ GtPdfwExecution >> startPageRecord [
 GtPdfwExecution >> step [
 	isFinished ifTrue: [^self].
 	(haltPolicy haltsBefore: self) ifTrue: [self haltBeforeNextCommand].
-	nextCommand executeIn: self
+	nextCommand stepIn: self
 ]
 
 { #category : 'private' }

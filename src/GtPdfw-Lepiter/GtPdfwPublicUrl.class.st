@@ -27,7 +27,7 @@ GtPdfwPublicUrl >> description [
 ]
 
 { #category : 'linking' }
-GtPdfwPublicUrl >> linkRunTo: aFileName label: aString style: anInlineStyle ifNone: aBlock [
+GtPdfwPublicUrl >> linkRunTo: aFileName label: aString style: anInlineStyle [
 	"WRITER.md §W11.5: a link to <base URL><file name>, followed by an arrow in monoRegular"
 	^GtPdfwLinkRun runs: 
 			{GtPdfwTextRun string: aString style: anInlineStyle.

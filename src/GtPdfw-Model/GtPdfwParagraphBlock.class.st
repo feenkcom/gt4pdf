@@ -29,7 +29,7 @@ GtPdfwParagraphBlock >> kindName [
 { #category : 'layout' }
 GtPdfwParagraphBlock >> linesAt: aWidth [
 	"WRITER.md §W8.3: the lines of this paragraph at an available width"
-	^(GtPdfwLineBreaker runs: runs tabWidth: 1) linesAt: aWidth
+	^GtPdfwLineBreaker linesOfRuns: runs width: aWidth
 ]
 
 { #category : 'accessing' }

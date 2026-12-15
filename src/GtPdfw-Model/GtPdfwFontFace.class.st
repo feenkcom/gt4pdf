@@ -245,7 +245,7 @@ GtPdfwFontFace >> printOn: aStream [
 	aStream nextPutAll: self postScriptName
 ]
 
-{ #category : 'private' }
+{ #category : 'initialization' }
 GtPdfwFontFace >> setCoverage: aCharacterCoverage [
 	coverage := aCharacterCoverage
 ]
@@ -320,20 +320,20 @@ GtPdfwFontFace >> widthOfGlyph: aGlyph [
 	^self thousandthsOf: (file advanceOf: aGlyph)
 ]
 
-{ #category : 'configuring' }
+{ #category : 'copying' }
 GtPdfwFontFace >> withCoverage: aCharacterCoverage [
-	"Faces are shared (GtPdfwFonts): a coverage gives a new face on the same file"
+	"Faces are shared (GtPdfwFonts): a coverage gives a new face on the same file, with its own font resource; configure a face once and reuse the answer"
 	^self copy setCoverage: aCharacterCoverage
 ]
 
 { #category : 'copying' }
 GtPdfwFontFace >> withMissingGlyphPolicy: aMissingGlyphPolicy [
-	"Faces are shared (GtPdfwFonts): a policy gives a new face on the same file"
+	"Faces are shared (GtPdfwFonts): a policy gives a new face on the same file, with its own font resource; configure a face once and reuse the answer"
 	^self copy setMissingGlyphPolicy: aMissingGlyphPolicy
 ]
 
 { #category : 'copying' }
 GtPdfwFontFace >> withWidthRule: aWidthRule [
-	"Faces are shared (GtPdfwFonts): a width rule gives a new face on the same file"
+	"Faces are shared (GtPdfwFonts): a width rule gives a new face on the same file, with its own font resource; configure a face once and reuse the answer"
 	^self copy setWidthRule: aWidthRule
 ]

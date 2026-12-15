@@ -1,5 +1,5 @@
 "
-I record that a link refers to a destination name that the document never defines; the link stays.
+I record that a link or an outline item refers to a destination name that the document never defines; the link or item stays.
 "
 Class {
 	#name : 'GtPdfwUndefinedDestination',

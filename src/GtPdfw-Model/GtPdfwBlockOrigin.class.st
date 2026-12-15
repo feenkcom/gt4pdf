@@ -13,8 +13,8 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwBlockOrigin class >> block: aBlock line: anIndex [
-	^self new setBlock: aBlock line: anIndex
+GtPdfwBlockOrigin class >> block: aFlowBlock line: anIndex [
+	^self new setBlock: aFlowBlock line: anIndex
 ]
 
 { #category : 'accessing' }
@@ -49,8 +49,8 @@ GtPdfwBlockOrigin >> lineIndex [
 ]
 
 { #category : 'initialization' }
-GtPdfwBlockOrigin >> setBlock: aBlock line: anIndex [
-	block := aBlock.
+GtPdfwBlockOrigin >> setBlock: aFlowBlock line: anIndex [
+	block := aFlowBlock.
 	lineIndex := anIndex
 ]
 

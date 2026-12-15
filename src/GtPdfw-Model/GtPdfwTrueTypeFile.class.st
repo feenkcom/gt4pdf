@@ -17,7 +17,6 @@ Class {
 		'numberOfGlyphs',
 		'advances',
 		'leftSideBearings',
-		'postVersion',
 		'italicAngle',
 		'isFixedPitch',
 		'weightClass',
@@ -240,15 +239,28 @@ GtPdfwTrueTypeFile >> componentsOf: aGlyph [
 { #category : 'outlines' }
 GtPdfwTrueTypeFile >> contoursOf: aGlyph [
 	"WRITER.md §W7.7: composite glyphs are flattened with their offsets and transforms"
+	^self contoursOf: aGlyph within: #()
+]
+
+{ #category : 'private' }
+GtPdfwTrueTypeFile >> contoursOf: aGlyph within: aCollectionOfGlyphs [
+	"aCollectionOfGlyphs are the composite glyphs being flattened: a component among them would make the flattening endless"
 	| interval |
+	(aCollectionOfGlyphs includes: aGlyph)
+		ifTrue: 
+			[GtPdfwUnsupportedFontError
+				signal: 'The composite glyph ' , aCollectionOfGlyphs last printString
+						, ' refers to glyph ' , aGlyph printString
+						, ', which contains it'].
 	interval := self glyphIntervalOf: aGlyph.
 	interval size < 10 ifTrue: [^#()].
 	^(self isCompositeGlyph: aGlyph)
 		ifTrue: 
 			[(self componentsOf: aGlyph) flatCollect: 
 					[:component |
-					(self contoursOf: component glyphIndex)
-						collect: [:each | each transformedBy: component matrix]]]
+					(self contoursOf: component glyphIndex
+						within: aCollectionOfGlyphs , {aGlyph})
+							collect: [:each | each transformedBy: component matrix]]]
 		ifFalse: 
 			[self simpleContoursAt: interval first - 1
 				count: (self signedShortAt: interval first - 1)]
@@ -357,10 +369,7 @@ GtPdfwTrueTypeFile >> gtCharacterMapFor: aView [
 		priority: 30;
 		items: [self codePoints];
 		column: 'Code point'
-			text: 
-				[:each |
-				'U+'
-					, (GtPdfwValue hexOf: each digits: (each > 16rFFFF ifTrue: [6] ifFalse: [4]))]
+			text: [:each | GtPdfwDescriptionText codePoint: each]
 			width: 90;
 		column: 'Character'
 			text: [:each | String with: (Character value: each)]
@@ -527,11 +536,6 @@ GtPdfwTrueTypeFile >> postScriptName [
 	^postScriptName
 ]
 
-{ #category : 'accessing' }
-GtPdfwTrueTypeFile >> postVersion [
-	^postVersion
-]
-
 { #category : 'printing' }
 GtPdfwTrueTypeFile >> printOn: aStream [
 	aStream
@@ -693,7 +697,6 @@ GtPdfwTrueTypeFile >> readPost [
 	"TrueType post: the italic angle is a 16.16 fixed-point number of degrees"
 	| post |
 	post := self offsetOf: 'post'.
-	postVersion := self unsignedLongAt: post.
 	italicAngle := (self signedLongAt: post + 4) / 65536.
 	isFixedPitch := (self unsignedLongAt: post + 12) ~= 0
 ]
@@ -816,7 +819,7 @@ GtPdfwTrueTypeFile >> simpleContoursAt: aGlyphOffset count: aContourCount [
 				sameBit: 16r20.
 	points := (1 to: pointCount) collect: 
 					[:each |
-					GtPdfwOutlinePoint point: (xs key at: each) @ (ys key at: each)
+					GtPdfwGlyphPoint point: (xs key at: each) @ (ys key at: each)
 						isOnCurve: ((flags at: each) bitAnd: 16r01) ~= 0].
 	start := 1.
 	^endPoints collect: 

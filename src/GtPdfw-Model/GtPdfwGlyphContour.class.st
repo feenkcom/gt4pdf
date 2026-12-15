@@ -13,21 +13,20 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwGlyphContour class >> points: aCollectionOfOutlinePoints [
+GtPdfwGlyphContour class >> points: aCollectionOfGlyphPoints [
 	"WRITER.md §W7.7: a contour that starts off-curve starts at its last point when that one is on-curve, otherwise at the midpoint of the last and the first"
 	| first last |
-	first := aCollectionOfOutlinePoints first.
-	last := aCollectionOfOutlinePoints last.
+	first := aCollectionOfGlyphPoints first.
+	last := aCollectionOfGlyphPoints last.
 	^first isOnCurve
 		ifTrue: 
-			[self start: first point through: aCollectionOfOutlinePoints allButFirst]
+			[self start: first point through: aCollectionOfGlyphPoints allButFirst]
 		ifFalse: 
 			[last isOnCurve
-				ifTrue: 
-					[self start: last point through: aCollectionOfOutlinePoints allButLast]
+				ifTrue: [self start: last point through: aCollectionOfGlyphPoints allButLast]
 				ifFalse: 
 					[self start: (first point + last point) / 2
-						through: aCollectionOfOutlinePoints]]
+						through: aCollectionOfGlyphPoints]]
 ]
 
 { #category : 'instance creation' }
@@ -36,13 +35,13 @@ GtPdfwGlyphContour class >> start: aPoint segments: anArray [
 ]
 
 { #category : 'instance creation' }
-GtPdfwGlyphContour class >> start: aPoint through: aCollectionOfOutlinePoints [
+GtPdfwGlyphContour class >> start: aPoint through: aCollectionOfGlyphPoints [
 	"TrueType glyf: an on-curve point is implied midway between two consecutive off-curve points; the contour closes at its start"
 	| segments controls |
 	segments := OrderedCollection new.
 	controls := OrderedCollection new.
-	(aCollectionOfOutlinePoints asArray
-		copyWith: (GtPdfwOutlinePoint point: aPoint isOnCurve: true)) do: 
+	(aCollectionOfGlyphPoints asArray
+		copyWith: (GtPdfwGlyphPoint point: aPoint isOnCurve: true)) do: 
 				[:each |
 				each isOnCurve
 					ifTrue: 

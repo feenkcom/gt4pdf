@@ -21,11 +21,11 @@ GtPdfwLepiterSnippetVisitor class >> build: aLepiterBuild [
 
 { #category : 'visiting' }
 GtPdfwLepiterSnippetVisitor >> addMissingExample: aName [
-	"WRITER.md §W11.4: an example that does not exist is a failed figure and missing code"
+	"WRITER.md §W11.4: an example that does not exist is a failed figure and an unresolved code reference"
 	blocks
 		addAll: (build placeholderBlocks: 'Figure failed: the example ' , aName
 						, ' does not exist').
-	build addProblem: (GtPdfwMissingCode subject: aName
+	build addProblem: (GtPdfwUnresolvedCodeReference subject: aName
 				originSummary: build currentSummary)
 ]
 
@@ -90,7 +90,6 @@ GtPdfwLepiterSnippetVisitor >> visitElementSnippet: aLeElementSnippet [
 		addAll: (build figureBlocksOf: (GtPdfwLepiterElementRequest
 						build: build
 						snippet: aLeElementSnippet
-						kindName: 'element'
 						height: aLeElementSnippet elementHeight))
 ]
 
@@ -201,7 +200,6 @@ GtPdfwLepiterSnippetVisitor >> visitWardleyMapSnippet: aLeWardleyMapSnippet [
 		addAll: (build figureBlocksOf: (GtPdfwLepiterWardleyRequest
 						build: build
 						snippet: aLeWardleyMapSnippet
-						kindName: 'Wardley map'
 						height: aLeWardleyMapSnippet height))
 ]
 

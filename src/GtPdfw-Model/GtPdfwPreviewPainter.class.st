@@ -25,7 +25,7 @@ GtPdfwPreviewPainter >> drawCommands: aCollection [
 ]
 
 { #category : 'drawing' }
-GtPdfwPreviewPainter >> drawDestinationOverlay: aDestinationCommand width: aNumber [
+GtPdfwPreviewPainter >> drawDestinationOverlay: aDestinationCommand pageWidth: aNumber [
 	| path |
 	path := (GtPdfwPath build: 
 					[:aPath |
@@ -141,7 +141,7 @@ GtPdfwPreviewPainter >> drawPreview: aPagePreview scale: aNumber showingOverlay:
 			aBoolean
 				ifTrue: 
 					[aPagePreview commands
-						do: [:each | each overlayOn: self width: pageSize width]].
+						do: [:each | each overlayOn: self pageWidth: pageSize width]].
 			aPagePreview highlight drawOn: self]
 ]
 

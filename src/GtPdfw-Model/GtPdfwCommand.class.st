@@ -17,6 +17,11 @@ GtPdfwCommand class >> stonAllInstVarNames [
 	^super stonAllInstVarNames reject: [:each | each asString = 'origin']
 ]
 
+{ #category : 'executing' }
+GtPdfwCommand >> becomeNextIn: anExecution [
+	
+]
+
 { #category : 'accessing' }
 GtPdfwCommand >> bounds [
 	^GtPdfwNoBounds new
@@ -27,9 +32,10 @@ GtPdfwCommand >> description [
 	self subclassResponsibility
 ]
 
-{ #category : 'executing' }
-GtPdfwCommand >> executeIn: anExecution [
-	anExecution executeCommand: self
+{ #category : 'printing' }
+GtPdfwCommand >> errorMessageSuffix [
+	"What an error about this command adds after its reason"
+	^': ' , self description
 ]
 
 { #category : 'executing' }
@@ -76,7 +82,7 @@ GtPdfwCommand >> initialize [
 
 { #category : 'nesting' }
 GtPdfwCommand >> innerNesting [
-	"WRITER.md §W6.4: how much deeper than where it starts the command nests q while it draws"
+	"WRITER.md §W5.11: how much deeper than where it starts the command nests q while it draws"
 	^0
 ]
 
@@ -98,7 +104,7 @@ GtPdfwCommand >> isEndPage [
 
 { #category : 'nesting' }
 GtPdfwCommand >> nestingChange [
-	"WRITER.md §W6.4: how much the q nesting is deeper after the command"
+	"WRITER.md §W5.11: how much the q nesting is deeper after the command"
 	^0
 ]
 
@@ -108,7 +114,7 @@ GtPdfwCommand >> origin [
 ]
 
 { #category : 'previewing' }
-GtPdfwCommand >> overlayOn: aPreviewPainter width: aNumber [
+GtPdfwCommand >> overlayOn: aPreviewPainter pageWidth: aNumber [
 	
 ]
 
@@ -128,8 +134,8 @@ GtPdfwCommand >> setOrigin: anOrigin [
 ]
 
 { #category : 'executing' }
-GtPdfwCommand >> whenNextIn: anExecution [
-	
+GtPdfwCommand >> stepIn: anExecution [
+	anExecution executeCommand: self
 ]
 
 { #category : 'copying' }

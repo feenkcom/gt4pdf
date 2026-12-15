@@ -22,7 +22,14 @@ GtPdfwPageBuilder class >> script: aScript [
 		fillColor: Color black
 		strokeColor: Color black
 		strokeStyle: GtPdfwStrokeStyle default
-		font: GtPdfwNoFont new
+		font: GtPdfwNoFontChoice new
+]
+
+{ #category : 'private' }
+GtPdfwPageBuilder >> addGroup: aBeginGroupCommand do: aBlock [
+	script add: aBeginGroupCommand.
+	aBlock value: self nested.
+	script add: GtPdfwEndGroupCommand new
 ]
 
 { #category : 'groups' }
@@ -43,7 +50,7 @@ GtPdfwPageBuilder >> clip: aRectangle rule: aFillRule do: aBlock [
 
 { #category : 'private' }
 GtPdfwPageBuilder >> clipTo: aPath rule: aFillRule do: aBlock [
-	self group: (GtPdfwBeginGroupCommand transform: GtPdfwMatrix identity
+	self addGroup: (GtPdfwBeginGroupCommand transform: GtPdfwMatrix identity
 				clip: (GtPdfwClip path: aPath rule: aFillRule))
 		do: aBlock
 ]
@@ -103,16 +110,9 @@ GtPdfwPageBuilder >> glyphRun: aGlyphRun at: aPoint [
 
 { #category : 'groups' }
 GtPdfwPageBuilder >> group: aBlock [
-	self group: (GtPdfwBeginGroupCommand transform: GtPdfwMatrix identity
+	self addGroup: (GtPdfwBeginGroupCommand transform: GtPdfwMatrix identity
 				clip: GtPdfwNoClip new)
 		do: aBlock
-]
-
-{ #category : 'groups' }
-GtPdfwPageBuilder >> group: aBeginGroupCommand do: aBlock [
-	script add: aBeginGroupCommand.
-	aBlock value: self nested.
-	script add: GtPdfwEndGroupCommand new
 ]
 
 { #category : 'drawing' }
@@ -229,6 +229,6 @@ GtPdfwPageBuilder >> text: aString at: aPoint [
 { #category : 'groups' }
 GtPdfwPageBuilder >> transform: aMatrix do: aBlock [
 	self
-		group: (GtPdfwBeginGroupCommand transform: aMatrix clip: GtPdfwNoClip new)
+		addGroup: (GtPdfwBeginGroupCommand transform: aMatrix clip: GtPdfwNoClip new)
 		do: aBlock
 ]

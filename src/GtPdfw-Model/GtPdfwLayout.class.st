@@ -1,5 +1,5 @@
 "
-I lay out the blocks of one chapter into GtPdfwLaidOutPages by the rules of WRITER.md §W8.3 and §W8.4: I turn the blocks into units, then place them top to bottom in the frames of the template.
+I lay out the blocks of one chapter into laid-out pages (GtPdfwLaidOutPage) by the rules of WRITER.md §W8.3 and §W8.4: I turn the blocks into units, then place them top to bottom in the frames of the template.
 "
 Class {
 	#name : 'GtPdfwLayout',
@@ -66,18 +66,18 @@ GtPdfwLayout >> addBox: aLayoutBox top: aTop bottom: aBottom for: aUnit [
 ]
 
 { #category : 'units' }
-GtPdfwLayout >> addCode: aBlock context: aFlowContext [
+GtPdfwLayout >> addCode: aFlowBlock context: aFlowContext [
 	"WRITER.md §W8.1: the text width is the available width minus the padding on both sides"
 	| width lines |
 	width := aFlowContext width - (2 * style codePadding).
-	lines := aBlock lines flatCollect: 
+	lines := aFlowBlock lines flatCollect: 
 					[:each |
 					(GtPdfwLineBreaker runs: each tabWidth: style codeTabWidth)
 						codeLinesAt: width
 						continuationSpaces: style codeContinuationSpaces].
 	lines isEmpty ifTrue: [^self].
 	units add: (GtPdfwCodeUnit
-				block: aBlock
+				block: aFlowBlock
 				context: aFlowContext
 				spaceBefore: style codeSpaceBefore
 				spaceAfter: style codeSpaceAfter
@@ -101,26 +101,29 @@ GtPdfwLayout >> addFigure: aFigureBlock context: aFlowContext [
 ]
 
 { #category : 'units' }
-GtPdfwLayout >> addHeading: aBlock context: aFlowContext [
-	self addHeading: aBlock context: aFlowContext unitClass: GtPdfwHeadingUnit
+GtPdfwLayout >> addHeading: aFlowBlock context: aFlowContext [
+	self
+		addHeading: aFlowBlock
+		context: aFlowContext
+		unitClass: GtPdfwHeadingUnit
 ]
 
 { #category : 'units' }
-GtPdfwLayout >> addHeading: aBlock context: aFlowContext unitClass: aUnitClass [
+GtPdfwLayout >> addHeading: aFlowBlock context: aFlowContext unitClass: aUnitClass [
 	self
-		addHeading: aBlock
-		lines: (self linesOfRuns: aBlock runs width: aFlowContext width)
+		addHeading: aFlowBlock
+		lines: (self linesOfRuns: aFlowBlock runs width: aFlowContext width)
 		context: aFlowContext
 		unitClass: aUnitClass
 ]
 
 { #category : 'units' }
-GtPdfwLayout >> addHeading: aBlock lines: aCollectionOfLines context: aFlowContext unitClass: aUnitClass [
+GtPdfwLayout >> addHeading: aFlowBlock lines: aCollectionOfLines context: aFlowContext unitClass: aUnitClass [
 	| level |
-	level := aBlock level.
+	level := aFlowBlock level.
 	self
 		addLines: aCollectionOfLines
-		of: aBlock
+		of: aFlowBlock
 		context: aFlowContext
 		unitClass: aUnitClass
 		lineHeight: (style headingLineHeightOfLevel: level)
@@ -136,11 +139,11 @@ GtPdfwLayout >> addIndent: anIndentBlock context: aFlowContext [
 ]
 
 { #category : 'units' }
-GtPdfwLayout >> addLines: aCollection of: aBlock context: aFlowContext unitClass: aUnitClass lineHeight: aLineHeight spaceBefore: aSpaceBefore spaceAfter: aSpaceAfter [
+GtPdfwLayout >> addLines: aCollection of: aFlowBlock context: aFlowContext unitClass: aUnitClass lineHeight: aLineHeight spaceBefore: aSpaceBefore spaceAfter: aSpaceAfter [
 	"WRITER.md §W8.3: a paragraph without text takes no space"
 	aCollection isEmpty ifTrue: [^self].
 	units add: (aUnitClass
-				block: aBlock
+				block: aFlowBlock
 				context: aFlowContext
 				spaceBefore: aSpaceBefore
 				spaceAfter: aSpaceAfter
@@ -183,10 +186,10 @@ GtPdfwLayout >> addPageBreak: aPageBreakBlock context: aFlowContext [
 ]
 
 { #category : 'units' }
-GtPdfwLayout >> addParagraph: aBlock context: aFlowContext [
+GtPdfwLayout >> addParagraph: aFlowBlock context: aFlowContext [
 	self
-		addLines: (aBlock linesAt: aFlowContext width)
-		of: aBlock
+		addLines: (aFlowBlock linesAt: aFlowContext width)
+		of: aFlowBlock
 		context: aFlowContext
 		unitClass: GtPdfwLinesUnit
 		lineHeight: style bodyLineHeight
@@ -368,7 +371,7 @@ GtPdfwLayout >> lineCountFitting: aLineHeight [
 
 { #category : 'units' }
 GtPdfwLayout >> linesOfRuns: aCollectionOfRuns width: aNumber [
-	^(GtPdfwLineBreaker runs: aCollectionOfRuns tabWidth: 1) linesAt: aNumber
+	^GtPdfwLineBreaker linesOfRuns: aCollectionOfRuns width: aNumber
 ]
 
 { #category : 'placing' }
@@ -499,16 +502,6 @@ GtPdfwLayout >> spaceLeft [
 	^self frameBottom - self top
 ]
 
-{ #category : 'placing' }
-GtPdfwLayout >> startAfter: anIndex space: aSpace [
-	"WRITER.md §W8.4: the start of what follows the unit at anIndex, with the gap before it"
-	anIndex >= units size ifTrue: [^0].
-	^(units at: anIndex + 1)
-		startIn: self
-		at: anIndex + 1
-		after: aSpace
-]
-
 { #category : 'initialization' }
 GtPdfwLayout >> startChapterTitled: aString level: anInteger destination: aName pageIndex: anIndex pageNumber: aNumber [
 	chapterTitle := aString.
@@ -522,6 +515,16 @@ GtPdfwLayout >> startChapterTitled: aString level: anInteger destination: aName 
 	pendingAnchors := OrderedCollection new.
 	pendingSpace := 0.
 	headingCount := 0
+]
+
+{ #category : 'placing' }
+GtPdfwLayout >> startHeightAfter: anIndex space: aSpace [
+	"WRITER.md §W8.4: the start of what follows the unit at anIndex, with the gap before it"
+	anIndex >= units size ifTrue: [^0].
+	^(units at: anIndex + 1)
+		startHeightIn: self
+		at: anIndex + 1
+		after: aSpace
 ]
 
 { #category : 'placing' }

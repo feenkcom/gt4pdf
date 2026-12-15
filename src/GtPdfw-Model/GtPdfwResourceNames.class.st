@@ -5,9 +5,9 @@ Class {
 	#name : 'GtPdfwResourceNames',
 	#superclass : 'Object',
 	#instVars : [
-		'graphicsStates',
 		'fonts',
-		'xObjects'
+		'xObjects',
+		'extGStates'
 	],
 	#category : 'GtPdfw-Model',
 	#package : 'GtPdfw-Model'
@@ -15,7 +15,7 @@ Class {
 
 { #category : 'accessing' }
 GtPdfwResourceNames >> count [
-	^graphicsStates size + fonts size + xObjects size
+	^extGStates size + fonts size + xObjects size
 ]
 
 { #category : 'writing' }
@@ -24,7 +24,7 @@ GtPdfwResourceNames >> dictionary [
 	| resources |
 	resources := GtPdfwDictionary new.
 	
-	{'ExtGState' -> graphicsStates.
+	{'ExtGState' -> extGStates.
 	'Font' -> fonts.
 	'XObject' -> xObjects}
 			do: 
@@ -44,13 +44,13 @@ GtPdfwResourceNames >> dictionaryOf: aCollection [
 
 { #category : 'accessing' }
 GtPdfwResourceNames >> entries [
-	^(graphicsStates , fonts , xObjects) asArray
+	^(extGStates , fonts , xObjects) asArray
 ]
 
 { #category : 'initialization' }
 GtPdfwResourceNames >> initialize [
 	super initialize.
-	graphicsStates := OrderedCollection new.
+	extGStates := OrderedCollection new.
 	fonts := OrderedCollection new.
 	xObjects := OrderedCollection new
 ]
@@ -68,6 +68,12 @@ GtPdfwResourceNames >> nameOf: aReference in: aCollection prefix: aString [
 ]
 
 { #category : 'naming' }
+GtPdfwResourceNames >> nameOfExtGState: aReference [
+	"WRITER.md §W5.1: graphics-state names are per content stream, in first-use order"
+	^self nameOf: aReference in: extGStates prefix: 'GS'
+]
+
+{ #category : 'naming' }
 GtPdfwResourceNames >> nameOfFont: aFontResource [
 	"WRITER.md §W5.1: font names are document-wide; each content stream lists the fonts it uses once, in first-use order"
 	(fonts anySatisfy: [:each | each key = aFontResource name])
@@ -79,12 +85,6 @@ GtPdfwResourceNames >> nameOfFont: aFontResource [
 GtPdfwResourceNames >> nameOfForm: aReference [
 	"WRITER.md §W5.1: form names are per content stream, /Fm1, /Fm2, ... in first-use order"
 	^self nameOfXObject: aReference prefix: 'Fm'
-]
-
-{ #category : 'naming' }
-GtPdfwResourceNames >> nameOfGraphicsState: aReference [
-	"WRITER.md §W5.1: graphics-state names are per content stream, in first-use order"
-	^self nameOf: aReference in: graphicsStates prefix: 'GS'
 ]
 
 { #category : 'naming' }

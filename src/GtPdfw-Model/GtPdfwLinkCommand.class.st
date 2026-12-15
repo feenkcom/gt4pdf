@@ -45,7 +45,7 @@ GtPdfwLinkCommand >> isContent [
 ]
 
 { #category : 'previewing' }
-GtPdfwLinkCommand >> overlayOn: aPreviewPainter width: aNumber [
+GtPdfwLinkCommand >> overlayOn: aPreviewPainter pageWidth: aNumber [
 	aPreviewPainter drawLinkOverlay: self
 ]
 

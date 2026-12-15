@@ -1,5 +1,5 @@
 "
-I am a document described by chapters of blocks. My commands are a GtPdfwLayoutCommandSource that lays my chapters out one at a time; with more than one chapter I start with a table of contents.
+I am a document described by chapters of blocks. My commands are a GtPdfwLayoutCommandSource that lays my chapters out one at a time; with more than one chapter I start with a table of contents, unless tableOfContents: false.
 "
 Class {
 	#name : 'GtPdfwFlowDocument',
@@ -8,19 +8,19 @@ Class {
 		'style',
 		'template',
 		'information',
-		'tableOfContents',
-		'chapterSource'
+		'chapterSource',
+		'wantsTableOfContents'
 	],
 	#category : 'GtPdfw-Model',
 	#package : 'GtPdfw-Model'
 }
 
 { #category : 'instance creation' }
-GtPdfwFlowDocument class >> style: aStyle template: aPageTemplate chapters: aChapterSource [
+GtPdfwFlowDocument class >> style: aStyle template: aPageTemplate chapterSource: aChapterSource [
 	^(self new)
 		style: aStyle;
 		template: aPageTemplate;
-		chapters: aChapterSource;
+		chapterSource: aChapterSource;
 		yourself
 ]
 
@@ -46,7 +46,7 @@ GtPdfwFlowDocument >> chapterAt: anIndex [
 	^(GtPdfwFlowDocument
 		style: style
 		template: template
-		chapters: (GtPdfwSingleChapterSource source: chapterSource index: anIndex))
+		chapterSource: (GtPdfwSingleChapterSource source: chapterSource index: anIndex))
 		tableOfContents: false;
 		yourself
 ]
@@ -57,7 +57,7 @@ GtPdfwFlowDocument >> chapterSource [
 ]
 
 { #category : 'accessing' }
-GtPdfwFlowDocument >> chapters: aChapterSource [
+GtPdfwFlowDocument >> chapterSource: aChapterSource [
 	"WRITER.md §W8.6: chapters built on demand"
 	chapterSource := aChapterSource
 ]
@@ -109,7 +109,7 @@ GtPdfwFlowDocument >> gtTemplateFor: aView [
 { #category : 'contents' }
 GtPdfwFlowDocument >> hasTableOfContents [
 	"WRITER.md §W8.7: with more than one chapter, unless turned off"
-	^tableOfContents and: [chapterSource size > 1]
+	^wantsTableOfContents and: [chapterSource size > 1]
 ]
 
 { #category : 'accessing' }
@@ -127,8 +127,8 @@ GtPdfwFlowDocument >> initialize [
 	super initialize.
 	style := GtPdfwStyle default.
 	template := GtPdfwPageTemplate a4.
-	information := GtPdfwNoInfo new.
-	tableOfContents := true.
+	information := GtPdfwNoDocumentInformation new.
+	wantsTableOfContents := true.
 	chapterSource := GtPdfwListChapterSource new
 ]
 
@@ -194,7 +194,7 @@ GtPdfwFlowDocument >> style: aStyle [
 
 { #category : 'accessing' }
 GtPdfwFlowDocument >> tableOfContents: aBoolean [
-	tableOfContents := aBoolean
+	wantsTableOfContents := aBoolean
 ]
 
 { #category : 'contents' }

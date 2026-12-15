@@ -81,14 +81,6 @@ GtPdfwPreviewTarget >> highlight: aCommand [
 				matrix: (aCommand highlightMatrixIn: matrices last))
 ]
 
-{ #category : 'running' }
-GtPdfwPreviewTarget >> highlighting: aCommand after: aCollection [
-	"The commands of aCollection, then aCommand highlighted but not drawn"
-	self run: aCollection.
-	self highlight: aCommand.
-	^preview
-]
-
 { #category : 'initialization' }
 GtPdfwPreviewTarget >> initialize [
 	super initialize.
@@ -98,6 +90,23 @@ GtPdfwPreviewTarget >> initialize [
 
 { #category : 'accessing' }
 GtPdfwPreviewTarget >> preview [
+	^preview
+]
+
+{ #category : 'running' }
+GtPdfwPreviewTarget >> previewOf: aCollection thenDrawingHighlighted: aCommand [
+	"The commands of aCollection, then aCommand highlighted and drawn"
+	self run: aCollection.
+	self highlight: aCommand.
+	self run: {aCommand}.
+	^preview
+]
+
+{ #category : 'running' }
+GtPdfwPreviewTarget >> previewOf: aCollection thenHighlighting: aCommand [
+	"The commands of aCollection, then aCommand highlighted but not drawn"
+	self run: aCollection.
+	self highlight: aCommand.
 	^preview
 ]
 
@@ -118,13 +127,4 @@ GtPdfwPreviewTarget >> setPageSize: aPageSize [
 	preview := GtPdfwPagePreview pageSize: aPageSize.
 	currentPageSize := aPageSize.
 	isInsidePage := true
-]
-
-{ #category : 'running' }
-GtPdfwPreviewTarget >> upTo: aCommand after: aCollection [
-	"The commands of aCollection, then aCommand highlighted and drawn"
-	self run: aCollection.
-	self highlight: aCommand.
-	self run: {aCommand}.
-	^preview
 ]

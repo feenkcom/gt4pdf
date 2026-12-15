@@ -93,7 +93,7 @@ GtPdfwRasterImage class >> rgb: aByteArray width: aWidth height: aHeight identit
 ]
 
 { #category : 'writing' }
-GtPdfwRasterImage >> addPendingObjectsAs: aReference to: aPage with: aFileWriter [
+GtPdfwRasterImage >> addPendingObjectsAs: aReference on: aPage reservingWith: aFileWriter [
 	"WRITER.md §W5.4: the RGB samples, then the soft mask of the alpha samples when a pixel is not fully opaque"
 	| dictionary |
 	dictionary := self imageDictionaryWithColorSpace: 'DeviceRGB'.
@@ -106,9 +106,9 @@ GtPdfwRasterImage >> addPendingObjectsAs: aReference to: aPage with: aFileWriter
 				kind: 'Image').
 	softMask
 		addTo: dictionary
-		pendingIn: aPage
-		with: aFileWriter
 		of: self
+		on: aPage
+		reservingWith: aFileWriter
 ]
 
 { #category : 'converting' }

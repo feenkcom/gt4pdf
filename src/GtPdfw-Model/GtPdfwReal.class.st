@@ -6,7 +6,7 @@ Class {
 	#superclass : 'GtPdfwValue',
 	#instVars : [
 		'number',
-		'units'
+		'tenThousandths'
 	],
 	#category : 'GtPdfw-Model',
 	#package : 'GtPdfw-Model'
@@ -21,7 +21,7 @@ GtPdfwReal class >> isUnambiguous: aScaledNumber nearest: anInteger [
 ]
 
 { #category : 'private' }
-GtPdfwReal class >> unitsOf: aNumber [
+GtPdfwReal class >> tenThousandthsOf: aNumber [
 	"WRITER.md §W4.2 rule 2: ten-thousandths of the exact value, rounded half away from zero; computed directly when that gives the same result"
 	| scaled nearest |
 	(aNumber isNaN or: [aNumber isInfinite])
@@ -37,7 +37,8 @@ GtPdfwReal class >> unitsOf: aNumber [
 
 { #category : 'instance creation' }
 GtPdfwReal class >> value: aNumber [
-	^self new setNumber: aNumber units: (self unitsOf: aNumber)
+	^self new setNumber: aNumber
+		tenThousandths: (self tenThousandthsOf: aNumber)
 ]
 
 { #category : 'private' }
@@ -53,22 +54,22 @@ GtPdfwReal >> number [
 ]
 
 { #category : 'initialization' }
-GtPdfwReal >> setNumber: aNumber units: anInteger [
+GtPdfwReal >> setNumber: aNumber tenThousandths: anInteger [
 	number := aNumber.
-	units := anInteger
+	tenThousandths := anInteger
 ]
 
 { #category : 'accessing' }
-GtPdfwReal >> units [
-	^units
+GtPdfwReal >> tenThousandths [
+	^tenThousandths
 ]
 
 { #category : 'writing' }
 GtPdfwReal >> writeOn: aByteSink [
 	| magnitude remainder |
-	units = 0 ifTrue: [^aByteSink nextPutAscii: '0'].
-	units < 0 ifTrue: [aByteSink nextPutAscii: '-'].
-	magnitude := units abs.
+	tenThousandths = 0 ifTrue: [^aByteSink nextPutAscii: '0'].
+	tenThousandths < 0 ifTrue: [aByteSink nextPutAscii: '-'].
+	magnitude := tenThousandths abs.
 	aByteSink nextPutAscii: (magnitude // 10000) printString.
 	remainder := magnitude \\ 10000.
 	remainder = 0

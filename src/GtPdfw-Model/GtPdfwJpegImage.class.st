@@ -34,11 +34,14 @@ GtPdfwJpegImage class >> frameAt: anOffset in: aByteArray [
 	"JPEG SOFn segment: length, precision, height, width, component count"
 	| components |
 	anOffset + 9 <= aByteArray size
-		ifFalse: [GtPdfwWriterError signal: 'Not a JPEG: the frame header is cut off'].
+		ifFalse: 
+			[GtPdfwUnsupportedImageError
+				signal: 'Not a JPEG: the frame header is cut off'].
 	components := aByteArray at: anOffset + 9.
 	(#(1 3) includes: components)
 		ifFalse: 
-			[GtPdfwWriterError signal: 'A JPEG with ' , components printString
+			[GtPdfwUnsupportedImageError
+				signal: 'A JPEG with ' , components printString
 						, ' components is not supported (only 1 or 3)'].
 	^
 	{aByteArray unsignedShortAt: anOffset + 7 bigEndian: true.
@@ -48,35 +51,40 @@ GtPdfwJpegImage class >> frameAt: anOffset in: aByteArray [
 
 { #category : 'private' }
 GtPdfwJpegImage class >> frameOf: aByteArray [
-	"WRITER.md §W5.4: width, height and component count from the first SOF0–SOF2 marker; markers without a length are skipped, and the scan comes after the frame header"
+	"WRITER.md §W5.4: width, height and component count from the first SOF0–SOF2 marker; fill bytes (16rFF) before a marker and markers without a length are skipped, and the scan comes after the frame header"
 	| offset |
 	(aByteArray size >= 2
 		and: [(aByteArray at: 1) = 16rFF and: [(aByteArray at: 2) = 16rD8]])
-			ifFalse: [GtPdfwWriterError signal: 'Not a JPEG: no start-of-image marker'].
+			ifFalse: 
+				[GtPdfwUnsupportedImageError signal: 'Not a JPEG: no start-of-image marker'].
 	offset := 3.
 	[offset + 3 <= aByteArray size] whileTrue: 
 			[| marker |
 			(aByteArray at: offset) = 16rFF
 				ifFalse: 
-					[GtPdfwWriterError
+					[GtPdfwUnsupportedImageError
 						signal: 'Not a JPEG: no marker at byte ' , (offset - 1) printString].
 			marker := aByteArray at: offset + 1.
 			(marker between: 16rC0 and: 16rC2)
 				ifTrue: [^self frameAt: offset in: aByteArray].
 			marker = 16rDA
 				ifTrue: 
-					[^GtPdfwWriterError
+					[^GtPdfwUnsupportedImageError
 						signal: 'Not a supported JPEG: no SOF0–SOF2 marker before the scan'].
-			offset := (marker = 16rD8
-						or: [marker = 16r01 or: [marker between: 16rD0 and: 16rD7]])
-							ifTrue: [offset + 2]
-							ifFalse: 
-								[offset + 2 + (aByteArray unsignedShortAt: offset + 2 bigEndian: true)]].
-	^GtPdfwWriterError signal: 'Not a supported JPEG: no SOF0–SOF2 marker'
+			offset := marker = 16rFF
+						ifTrue: [offset + 1]
+						ifFalse: 
+							[(marker = 16rD8
+								or: [marker = 16r01 or: [marker between: 16rD0 and: 16rD7]])
+									ifTrue: [offset + 2]
+									ifFalse: 
+										[offset + 2 + (aByteArray unsignedShortAt: offset + 2 bigEndian: true)]]].
+	^GtPdfwUnsupportedImageError
+		signal: 'Not a supported JPEG: no SOF0–SOF2 marker'
 ]
 
 { #category : 'writing' }
-GtPdfwJpegImage >> addPendingObjectsAs: aReference to: aPage with: aFileWriter [
+GtPdfwJpegImage >> addPendingObjectsAs: aReference on: aPage reservingWith: aFileWriter [
 	aPage addPendingObject: (GtPdfwPendingObject
 				value: (GtPdfwStream
 						dictionary: (self imageDictionaryWithColorSpace: self colorSpaceName)

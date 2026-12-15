@@ -1,5 +1,5 @@
 "
-I write the ASCII parts of command descriptions: numbers by the real rule, rectangles, colours and quoted text.
+I write the ASCII parts of descriptions and view texts: numbers by the real rule, rectangles, colours and quoted text.
 "
 Class {
 	#name : 'GtPdfwDescriptionText',
@@ -13,6 +13,13 @@ GtPdfwDescriptionText class >> alphaPartOf: aColor [
 	^aColor alpha < 1
 		ifTrue: [' alpha ' , (self real: aColor alpha)]
 		ifFalse: ['']
+]
+
+{ #category : 'text' }
+GtPdfwDescriptionText class >> codePoint: anInteger [
+	"U+ and 4 hexadecimal digits, or 6 outside the Basic Multilingual Plane"
+	^'U+' , (GtPdfwValue hexOf: anInteger
+				digits: (anInteger > 16rFFFF ifTrue: [6] ifFalse: [4]))
 ]
 
 { #category : 'text' }

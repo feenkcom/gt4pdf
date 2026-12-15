@@ -2,14 +2,14 @@
 I make numbered lines one numbered list that starts at the first line's number.
 "
 Class {
-	#name : 'GtPdfwLepiterNumberedLines',
+	#name : 'GtPdfwLepiterNumberedLineGroup',
 	#superclass : 'GtPdfwLepiterLineGroup',
 	#category : 'GtPdfw-Lepiter',
 	#package : 'GtPdfw-Lepiter'
 }
 
 { #category : 'building' }
-GtPdfwLepiterNumberedLines >> blocksWith: aParagraphStyle [
+GtPdfwLepiterNumberedLineGroup >> blocksWith: aParagraphStyle [
 	"WRITER.md §W11.4: a numbered list starts at the number of its first line"
 	^
 	{GtPdfwListBlock
@@ -18,6 +18,6 @@ GtPdfwLepiterNumberedLines >> blocksWith: aParagraphStyle [
 ]
 
 { #category : 'accessing' }
-GtPdfwLepiterNumberedLines >> kind [
+GtPdfwLepiterNumberedLineGroup >> kind [
 	^#ol
 ]

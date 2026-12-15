@@ -13,9 +13,9 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwFigureUnit class >> block: aBlock context: aFlowContext spaceBefore: aSpaceBefore spaceAfter: aSpaceAfter size: aPoint captionLines: aCollection [
+GtPdfwFigureUnit class >> block: aFlowBlock context: aFlowContext spaceBefore: aSpaceBefore spaceAfter: aSpaceAfter size: aPoint captionLines: aCollection [
 	^(self
-		block: aBlock
+		block: aFlowBlock
 		context: aFlowContext
 		spaceBefore: aSpaceBefore
 		spaceAfter: aSpaceAfter) setSize: aPoint captionLines: aCollection asArray
@@ -93,6 +93,8 @@ GtPdfwFigureUnit >> placeIn: aLayout at: anIndex [
 				top: top + size y + style captionSpaceBefore
 						+ ((index - 1) * style captionLineHeight)
 				in: aLayout].
+	top + (self heightIn: aLayout) > aLayout frameBottom
+		ifTrue: [self addOverfullProblemOfLine: 0 in: aLayout].
 	aLayout advanceTo: top + (self heightIn: aLayout).
 	aLayout endUnit: self
 ]

@@ -1,19 +1,19 @@
 "
-I am the absence of lines: no block.
+I am the absence of a line group: I make no block.
 "
 Class {
-	#name : 'GtPdfwLepiterNoLines',
+	#name : 'GtPdfwLepiterNoLineGroup',
 	#superclass : 'GtPdfwLepiterLineGroup',
 	#category : 'GtPdfw-Lepiter',
 	#package : 'GtPdfw-Lepiter'
 }
 
 { #category : 'building' }
-GtPdfwLepiterNoLines >> blocksWith: aParagraphStyle [
+GtPdfwLepiterNoLineGroup >> blocksWith: aParagraphStyle [
 	^#()
 ]
 
 { #category : 'accessing' }
-GtPdfwLepiterNoLines >> kind [
+GtPdfwLepiterNoLineGroup >> kind [
 	^#none
 ]

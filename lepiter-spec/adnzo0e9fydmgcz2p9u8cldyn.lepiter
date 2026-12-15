@@ -177,7 +177,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:56:29.521+01:00"
+						"dateAndTimeString" : "2026-12-15T18:28:13.001+01:00"
 					}
 				},
 				"uid" : {
@@ -187,7 +187,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W5.4 Images (phase W4)\n`GtPdfwImage` (abstract): `GtPdfwRasterImage` and `GtPdfwJpegImage`.\n- `GtPdfwRasterImage form: aForm` (32-bit, non-premultiplied ARGB, as `PNGReadWriter` answers), `pngBytes: aByteArray` (read with\n  `PNGReadWriter formFromStream:`) and `rgb: aByteArray width: w height: h` (3 bytes per pixel, rows top to bottom, opaque). Written as\n  `<< /Type /XObject /Subtype /Image /Width w /Height h /ColorSpace /DeviceRGB /BitsPerComponent 8 /SMask r /Length n /Filter\n  /FlateDecode >>` with the RGB samples (`/SMask r` only when a pixel is not fully opaque); the soft mask is `<< /Type /XObject /Subtype\n  /Image /Width w /Height h /ColorSpace /DeviceGray /BitsPerComponent 8 /Length n /Filter /FlateDecode >>` with the alpha samples.\n- `GtPdfwJpegImage bytes: aByteArray`: `<< /Type /XObject /Subtype /Image /Width w /Height h /ColorSpace c /BitsPerComponent 8 /Length n\n  /Filter /DCTDecode >>` with the bytes as they are; width, height and component count from the first SOF0–SOF2 marker: 1 →\n  `/DeviceGray`, 3 → `/DeviceRGB`; other counts raise `GtPdfwWriterError`.\n- Identity: the MD5 of the image's kind name, width, height and source bytes (the PNG or JPEG bytes, the RGB samples, or the form's\n  `bits asByteArray`). The same picture drawn twice is one object. Figures (§W11.7) give their images the figure-cache key as identity\n  instead (`GtPdfwRasterImage rgb:width:height:identity:`), so no MD5 runs over their samples."
+				"string" : "### W5.4 Images (phase W4)\n`GtPdfwImage` (abstract): `GtPdfwRasterImage` and `GtPdfwJpegImage`.\n- `GtPdfwRasterImage form: aForm` (32-bit, non-premultiplied ARGB, as `PNGReadWriter` answers), `pngBytes: aByteArray` (read with\n  `PNGReadWriter formFromStream:`) and `rgb: aByteArray width: w height: h` (3 bytes per pixel, rows top to bottom, opaque). Written as\n  `<< /Type /XObject /Subtype /Image /Width w /Height h /ColorSpace /DeviceRGB /BitsPerComponent 8 /SMask r /Length n /Filter\n  /FlateDecode >>` with the RGB samples (`/SMask r` only when a pixel is not fully opaque); the soft mask is `<< /Type /XObject /Subtype\n  /Image /Width w /Height h /ColorSpace /DeviceGray /BitsPerComponent 8 /Length n /Filter /FlateDecode >>` with the alpha samples.\n- `GtPdfwJpegImage bytes: aByteArray`: `<< /Type /XObject /Subtype /Image /Width w /Height h /ColorSpace c /BitsPerComponent 8 /Length n\n  /Filter /DCTDecode >>` with the bytes as they are; width, height and component count from the first SOF0–SOF2 marker (fill bytes\n  `16rFF` before a marker are skipped): 1 → `/DeviceGray`, 3 → `/DeviceRGB`. Bytes that are not a JPEG, a JPEG without an SOF0–SOF2\n  frame before its scan, and other component counts raise `GtPdfwUnsupportedImageError`.\n- Identity: the MD5 of the image's kind name, width, height and source bytes (the PNG or JPEG bytes, the RGB samples, or the form's\n  `bits asByteArray`). The same picture drawn twice is one object. Figures (§W11.7) give their images the figure-cache key as identity\n  instead (`GtPdfwRasterImage rgb:width:height:identity:`), so no MD5 runs over their samples."
 			},
 			{
 				"__type" : "textSnippet",
@@ -251,7 +251,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:56:29.533+01:00"
+						"dateAndTimeString" : "2026-12-15T18:28:13.057+01:00"
 					}
 				},
 				"uid" : {
@@ -261,7 +261,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W5.6 Destinations and links (phase W2)\n- A destination is a name (a `String`) defined on the current page at a top y. Defining records `name → (page reference, top)`. Names\n  are unique: a second definition is a problem (`GtPdfwDuplicateDestination`) and keeps the first. At finish the name tree is one object\n  `<< /Names [ (name) [page /XYZ 0 top 0] … ] >>`, names sorted by their UTF-8 bytes.\n- A link is a rectangle in page coordinates (never transformed by an enclosing group) and a target: `GtPdfwUriTarget uri: aString`\n  (`/A << /S /URI /URI (…) >>`) or `GtPdfwDestinationTarget name: aString` (`/Dest (name)`). The annotation is\n  `<< /Type /Annot /Subtype /Link /Rect [x1 y1 x2 y2] /Border [0 0 0] /F 4 /A … >>` or `… /F 4 /Dest (…) >>`. The writer keeps the set of\n  destination names that links referred to; at finish each one never defined is a problem (`GtPdfwUndefinedDestination`); the annotation\n  stays."
+				"string" : "### W5.6 Destinations and links (phase W2)\n- A destination is a name (a `String`) defined on the current page at a top y. Defining records `name → (page reference, top)`. Names\n  are unique: a second definition is a problem (`GtPdfwDuplicateDestination`) and keeps the first. At finish the name tree is one object\n  `<< /Names [ (name) [page /XYZ 0 top 0] … ] >>`, names sorted by their UTF-8 bytes.\n- A link is a rectangle in page coordinates (never transformed by an enclosing group) and a target: `GtPdfwUriTarget uri: aString`\n  (`/A << /S /URI /URI (…) >>`) or `GtPdfwDestinationTarget name: aString` (`/Dest (name)`). The annotation is\n  `<< /Type /Annot /Subtype /Link /Rect [x1 y1 x2 y2] /Border [0 0 0] /F 4 /A … >>` or `… /F 4 /Dest (…) >>`. The writer keeps the set of\n  destination names that links and outline items referred to; at finish each one never defined is a problem (`GtPdfwUndefinedDestination`;\n  an outline item's problem has no origin, §W10.6); the annotation or item stays."
 			},
 			{
 				"__type" : "textSnippet",
@@ -362,7 +362,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-07T12:06:32.024+01:00"
+						"dateAndTimeString" : "2026-12-15T18:28:13.062+01:00"
 					}
 				},
 				"uid" : {
@@ -372,7 +372,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W5.9 Information (phase W4)\n`GtPdfwDocumentInformation` (title, author, subject, keywords, all optional; `creationDate:` a `DateAndTime`). Without an information\ncommand a document has no `/Info`. With one, the information dictionary holds the given entries in the order Title, Author, Subject,\nKeywords, CreationDate, then `/Producer (GtPdfw)`, unless\n`withProducer: aString` changed it or `withoutProducer` left it out; the description (§W6.2) does not show the producer. Text strings by §W4.2 rule 6; the date as `D:YYYYMMDDHHmmSS+HH'mm` (or `Z` for\nUTC)."
+				"string" : "### W5.9 Information (phase W4)\n`GtPdfwDocumentInformation` is a value: `title: aString` (class side) and the options `withTitle:`, `withAuthor:`, `withSubject:`,\n`withKeywords:`, `withCreationDate: aDateAndTime`, `withProducer:` and `withoutProducer` each answer a new information; every entry is\noptional. Without an information\ncommand a document has no `/Info`. With one, the information dictionary holds the given entries in the order Title, Author, Subject,\nKeywords, CreationDate, then `/Producer (GtPdfw)`, unless\n`withProducer: aString` changed it or `withoutProducer` left it out; the description (§W6.2) does not show the producer. Text strings by §W4.2 rule 6; the date as `D:YYYYMMDDHHmmSS+HH'mm` (or `Z` for\nUTC)."
 			},
 			{
 				"__type" : "textSnippet",
@@ -399,7 +399,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:56:29.558+01:00"
+						"dateAndTimeString" : "2026-12-15T18:28:13.065+01:00"
 					}
 				},
 				"uid" : {
@@ -409,7 +409,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W5.10 Deferred pages (phase W4)\n`GtPdfwDeferredPagesCommand count: n size: aPageSize content: aDeferredContent` adds n pages whose content is known only at finish (the\ntable of contents, §W8.7). The content is an immutable value. At the command, the target reserves and writes the page objects (§W4.5\nitem 5) with `/Resources r /Contents r /Annots r`. At finish, before the fonts, the execution asks, for k = 1…n, `aDeferredContent\ncommandsForPage: k context: aDeferredContext` — the context answers `destinationPageIndexOf: aName` and `labelTextOfPageIndex:` from the\ndocument writer; the execution gets it from its target (`aTarget deferredContext`: the PDF target's comes from its document writer, the\nvalidating target answers `GtPdfwNoDeferredContext`, page index 0, empty label) — and runs for page k a `GtPdfwResumeDeferredPageCommand` (made by the execution; description `resume deferred page k`),\nthe answered content commands, and an end page. They are recorded and stepped like any other commands (§W6.6), and write the reserved\ncontent stream, annotation array (`[]` without links) and resource dictionary."
+				"string" : "### W5.10 Deferred pages (phase W4)\n`GtPdfwDeferredPagesCommand count: n size: aPageSize content: aDeferredContent` adds n pages whose content is known only at finish (the\ntable of contents, §W8.7). The content is an immutable value. At the command, the target reserves and writes the page objects (§W4.5\nitem 5) with `/Resources r /Contents r /Annots r`. At finish, before the fonts, the execution asks, for k = 1…n, `aDeferredContent\ncommandsForPage: k context: aDeferredContext` — the context answers `destinationPageIndexOf: aName` and `labelTextOfPageIndex:` from the\ndocument writer; the execution gets it from its target (`aTarget deferredContext`: the PDF target's comes from its document writer, the\nvalidating target answers `GtPdfwNoDeferredContext`, page index 0, empty label) — and runs for page k a `GtPdfwResumeDeferredPageCommand`\n(made by the execution; its `pageIndex` is the index of that page in the document, description `resume deferred page <page index>`),\nthe answered content commands, and an end page. They are recorded and stepped like any other commands (§W6.6), and write the reserved\ncontent stream, annotation array (`[]` without links) and resource dictionary."
 			},
 			{
 				"__type" : "textSnippet",

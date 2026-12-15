@@ -81,7 +81,7 @@ GtPdfwLepiterExport class >> gtBook [
 		publicBaseUrl: 'https://book.gtoolkit.com/';
 		measuringMemory: true;
 		figureLog: (GtPdfwFigureLog
-					file: FileLocator imageDirectory / 'gt-book-figures.log');
+					file: FileLocator temp / 'gtpdfw' / 'gt-book-figures.log');
 		skippedExamples: #('PatternScripterExamples>>moldableDataWrapperWrappedGitHubOrganizationDataScript');
 		yourself
 ]
@@ -154,7 +154,7 @@ GtPdfwLepiterExport >> exportWith: aByteSink output: anOutputBlock [
 	^aByteSink abandonIfCurtailed: 
 			[| commands execution milliseconds |
 			commands := self flowDocument commands.
-			commands chapterSource memory: memory.
+			commands chapterRun memory: memory.
 			execution := GtPdfwExecution
 						source: commands
 						sink: aByteSink
@@ -164,7 +164,7 @@ GtPdfwLepiterExport >> exportWith: aByteSink output: anOutputBlock [
 			GtPdfwLepiterExportResult
 				output: (anOutputBlock value: execution)
 				execution: execution
-				chapterSource: commands chapterSource
+				chapterRun: commands chapterRun
 				totalTime: (Duration milliSeconds: milliseconds)
 				memory: memory]
 ]
@@ -205,7 +205,7 @@ GtPdfwLepiterExport >> flowDocument [
 	^(GtPdfwFlowDocument
 		style: style
 		template: template
-		chapters: self chapterSource)
+		chapterSource: self chapterSource)
 		title: title;
 		yourself
 ]
@@ -316,16 +316,21 @@ GtPdfwLepiterExport >> printOn: aStream [
 ]
 
 { #category : 'settings' }
-GtPdfwLepiterExport >> publicBaseUrl: aStringOrNoPublicUrl [
-	"WRITER.md §W11.1: a URL string, or GtPdfwNoPublicUrl new, which is empty like an empty string"
-	publicUrl := aStringOrNoPublicUrl isEmpty
+GtPdfwLepiterExport >> publicBaseUrl: aString [
+	"WRITER.md §W11.1: the base URL of the public pages; an empty string means none"
+	publicUrl := aString isEmpty
 				ifTrue: [GtPdfwNoPublicUrl new]
-				ifFalse: [GtPdfwPublicUrl baseUrl: aStringOrNoPublicUrl]
+				ifFalse: [GtPdfwPublicUrl baseUrl: aString]
 ]
 
 { #category : 'accessing' }
 GtPdfwLepiterExport >> publicUrl [
 	^publicUrl
+]
+
+{ #category : 'settings' }
+GtPdfwLepiterExport >> publicUrl: aPublicUrlOrNoPublicUrl [
+	publicUrl := aPublicUrlOrNoPublicUrl
 ]
 
 { #category : 'settings' }

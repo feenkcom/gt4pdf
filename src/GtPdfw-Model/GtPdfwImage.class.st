@@ -29,7 +29,7 @@ GtPdfwImage class >> identityOfKind: aString width: aWidth height: aHeight sourc
 ]
 
 { #category : 'writing' }
-GtPdfwImage >> addPendingObjectsAs: aReference to: aPage with: aFileWriter [
+GtPdfwImage >> addPendingObjectsAs: aReference on: aPage reservingWith: aFileWriter [
 	self subclassResponsibility
 ]
 

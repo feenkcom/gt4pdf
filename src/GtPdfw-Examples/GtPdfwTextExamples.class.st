@@ -100,7 +100,7 @@ GtPdfwTextExamples >> groupRestoresTheFont [
 GtPdfwTextExamples >> helloWorldCompact [
 	"WRITER.md §W4.4: compact mode writes the same operators without comment lines"
 	<gtExample>
-	| execution bytes |
+	| execution |
 	execution := (GtPdfwExecution
 				inMemorySource: self helloWorldScript commandSource
 				mode: GtPdfwCompactMode new
@@ -110,10 +110,9 @@ GtPdfwTextExamples >> helloWorldCompact [
 	GtPdfwOracle assertedCheckOf: execution.
 	self assert: (execution records first content asString lines
 				noneSatisfy: [:each | each beginsWith: '%']).
-	bytes := execution bytes.
-	self assert: bytes
+	self assert: execution bytes
 		equals: (self helloWorldScript pdfBytesIn: GtPdfwCompactMode new).
-	^bytes
+	^execution
 ]
 
 { #category : 'examples' }
@@ -189,12 +188,7 @@ GtPdfwTextExamples >> helloWorldScript [
 { #category : 'examples' }
 GtPdfwTextExamples >> helloWorldWithMutool [
 	<gtExample>
-	| result |
-	result := GtPdfwOracle checkWithMutool: self helloWorldExecution.
-	self assert: result isSuccess description: [result mismatches printString].
-	self assert: (result checks collect: [:each | each number])
-		equals: #(1 2 3 4 5).
-	^result
+	^GtPdfwOracle assertedCheckWithMutoolOf: self helloWorldExecution
 ]
 
 { #category : 'examples' }
@@ -264,6 +258,7 @@ GtPdfwTextExamples >> manyMissingGlyphs [
 		equals: 'No glyph for U+4E00 in SourceSansPro-Regular (2 times)'.
 	self assert: execution problems last description
 		equals: 'No glyph for U+55CF in SourceSansPro-Regular (2 times)'.
+	GtPdfwOracle assertedCheckOf: execution.
 	^execution
 ]
 
@@ -377,6 +372,7 @@ GtPdfwTextExamples >> subsetWithTooManyGlyphs [
 
 { #category : 'examples' }
 GtPdfwTextExamples >> textDescriptions [
+	"WRITER.md §W6.2: the colour is described unless it is opaque black"
 	<gtExample>
 	| face commands expected |
 	face := GtPdfwFonts sansRegular.
@@ -407,32 +403,29 @@ GtPdfwTextExamples >> textDescriptions [
 			'text "Gr' , (self escapeOf: '00FC') , (self escapeOf: '00DF') , 'e '
 				, (self escapeOf: '0022') , 'x'
 				, (self escapeOf: '0022') , '" SourceSansPro-Regular 12 at 72 700'.
-			'text "" SourceCodePro-Bold 9 at 0 0'}.
+			'text "" SourceCodePro-Bold 9 at 0 0 rgb 0 0 0 alpha 0.498'}.
 	self assert: (commands collect: [:each | each description])
 		equals: expected.
 	^commands
 ]
 
 { #category : 'examples' }
-GtPdfwTextExamples >> textOutsidePageIsAnError [
+GtPdfwTextExamples >> textOutsidePage [
 	<gtExample>
 	| error |
-	error := 
-			[(GtPdfwScript commands: 
+	error := GtPdfwDrawingExamples new errorOf: 
 					{GtPdfwTextCommand
 						glyphRun: (GtPdfwFonts sansRegular glyphRunFor: 'x' size: 12)
 						at: 0 @ 0
-						color: Color black})
-				execution]
-					on: GtPdfwCommandError
-					do: [:anError | anError].
-	self assert: error class equals: GtPdfwCommandError.
-	self assert: (error messageText includesSubstring: 'outside a page').
+						color: Color black}.
+	self assert: error reason equals: 'outside a page'.
+	self assert: error command class equals: GtPdfwTextCommand.
 	^error
 ]
 
 { #category : 'examples' }
 GtPdfwTextExamples >> textWithAdjustments [
+	"WRITER.md §W7.3: an adjustment of 120 on the first glyph is written in the TJ array and makes the run 120/1000 of the size narrower"
 	<gtExample>
 	| face run execution |
 	face := GtPdfwFonts sansRegular.
@@ -452,25 +445,27 @@ GtPdfwTextExamples >> textWithAdjustments [
 	self assert: ((self contentOf: execution) lines
 				select: [:each | each endsWith: 'TJ'])
 		equals: #('[<0001> 120 <00020001>] TJ').
-	self assert: run width equals: (face glyphRunFor: 'AVA' size: 12) width.
+	self assert: run width
+		equals: (face glyphRunFor: 'AVA' size: 12) width - (120 * 12 / 1000).
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
 ]
 
 { #category : 'examples' }
-GtPdfwTextExamples >> textWithoutFontIsAnError [
+GtPdfwTextExamples >> textWithoutFont [
 	<gtExample>
 	| error |
 	error := [self executionOfPage: [:page | page text: 'No font' at: 72 @ 700]]
 				on: GtPdfwCommandError
 				do: [:anError | anError].
 	self assert: error class equals: GtPdfwCommandError.
-	self assert: (error messageText includesSubstring: 'no font').
+	self assert: error reason equals: 'no font is set for the text "No font"'.
 	^error
 ]
 
 { #category : 'examples' }
 GtPdfwTextExamples >> tooManyCodes [
+	"WRITER.md §W7.4: with .notdef a font holds at most 65,535 glyphs, so the 65,535th code of a resource is an error and a known pair still has its code"
 	<gtExample>
 	| resource face error |
 	face := GtPdfwFonts sansRegular.
@@ -479,12 +474,12 @@ GtPdfwTextExamples >> tooManyCodes [
 				name: 'F1'
 				references: ((5 to: 9) collect: [:each | GtPdfwReference number: each]).
 	resource
-		codesOf: (face glyphRunFor: ((16r20000 to: 16r20000 + 65534)
+		codesOf: (face glyphRunFor: ((16r20000 to: 16r20000 + 65533)
 						collect: [:each | Character value: each]
 						as: String)
 				size: 12)
 		commandIndex: 2.
-	self assert: resource codeCount equals: 65535.
+	self assert: resource codeCount equals: 65534.
 	error := 
 			[resource
 				codeOfGlyph: 0
@@ -493,7 +488,7 @@ GtPdfwTextExamples >> tooManyCodes [
 					on: GtPdfwWriterError
 					do: [:anError | anError].
 	self assert: error class equals: GtPdfwWriterError.
-	self assert: resource codeCount equals: 65535.
+	self assert: resource codeCount equals: 65534.
 	self assert: (resource
 				codeOfGlyph: 0
 				text: (String with: (Character value: 16r20000))

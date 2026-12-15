@@ -100,7 +100,7 @@ GtPdfwWriteMode >> printOn: aStream [
 	aStream nextPutAll: self description
 ]
 
-{ #category : 'private' }
+{ #category : 'initialization' }
 GtPdfwWriteMode >> setConformance: aConformance [
 	conformance := aConformance
 ]
@@ -110,33 +110,33 @@ GtPdfwWriteMode >> setDeflater: aDeflater [
 	deflater := aDeflater
 ]
 
-{ #category : 'private' }
+{ #category : 'initialization' }
 GtPdfwWriteMode >> setDocumentIdRule: aDocumentIdRule [
 	documentIdRule := aDocumentIdRule
 ]
 
-{ #category : 'private' }
+{ #category : 'initialization' }
 GtPdfwWriteMode >> setHeaderVersion: aString [
 	headerVersion := aString
 ]
 
-{ #category : 'options' }
+{ #category : 'copying' }
 GtPdfwWriteMode >> withConformance: aConformance [
 	^(self copy setConformance: aConformance) checked
 ]
 
-{ #category : 'options' }
+{ #category : 'copying' }
 GtPdfwWriteMode >> withDeflater: aDeflater [
 	"A mode is a value: every option answers a new mode"
 	^(self copy setDeflater: aDeflater) checked
 ]
 
-{ #category : 'options' }
+{ #category : 'copying' }
 GtPdfwWriteMode >> withDocumentId: aDocumentIdRule [
 	^(self copy setDocumentIdRule: aDocumentIdRule) checked
 ]
 
-{ #category : 'options' }
+{ #category : 'copying' }
 GtPdfwWriteMode >> withHeaderVersion: aString [
 	"WRITER.md §W4.4: GtPdfw uses soft masks and constant alpha, which need PDF 1.4"
 	(self class headerVersions includes: aString)

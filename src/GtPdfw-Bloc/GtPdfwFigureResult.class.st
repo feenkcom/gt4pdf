@@ -1,5 +1,5 @@
 "
-What building a figure answers (WRITER.md §W11.7): a GtPdfwFigure drawn from an element or read from a picture, or a GtPdfwFigurePlaceholder when no figure could be made. Both give the blocks of the flow, their problems, and say whether they may be cached.
+I am what building a figure answers (WRITER.md §W11.7): a GtPdfwFigure drawn from an element or read from a picture, or a GtPdfwFailedFigure when no figure could be made. Both give the blocks of the flow and their problems, and say whether they may be cached.
 "
 Class {
 	#name : 'GtPdfwFigureResult',
@@ -33,5 +33,11 @@ GtPdfwFigureResult >> problems [
 
 { #category : 'copying' }
 GtPdfwFigureResult >> withCommandOrigin: anOrigin [
+	self subclassResponsibility
+]
+
+{ #category : 'copying' }
+GtPdfwFigureResult >> withProblems: aCollection [
+	"A copy with aCollection added to its problems"
 	self subclassResponsibility
 ]

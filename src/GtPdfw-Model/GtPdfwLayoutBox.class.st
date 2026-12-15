@@ -15,9 +15,9 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwLayoutBox class >> block: aBlock lineIndex: anInteger rectangle: aRectangle commands: aCollection [
+GtPdfwLayoutBox class >> block: aFlowBlock lineIndex: anInteger rectangle: aRectangle commands: aCollection [
 	^self new
-		setBlock: aBlock
+		setBlock: aFlowBlock
 		lineIndex: anInteger
 		rectangle: aRectangle
 		commands: aCollection asArray
@@ -49,7 +49,7 @@ GtPdfwLayoutBox >> gtCommandsFor: aView [
 
 { #category : 'accessing' }
 GtPdfwLayoutBox >> lineIndex [
-	"0 for a box of the whole block"
+	"The line of the block; for a table the row, header rows first; for a figure 0 is the picture and the caption lines follow; 0 for a box of the whole block"
 	^lineIndex
 ]
 
@@ -83,8 +83,8 @@ GtPdfwLayoutBox >> rectangle [
 ]
 
 { #category : 'initialization' }
-GtPdfwLayoutBox >> setBlock: aBlock lineIndex: anInteger rectangle: aRectangle commands: anArray [
-	block := aBlock.
+GtPdfwLayoutBox >> setBlock: aFlowBlock lineIndex: anInteger rectangle: aRectangle commands: anArray [
+	block := aFlowBlock.
 	lineIndex := anInteger.
 	rectangle := aRectangle.
 	commands := anArray

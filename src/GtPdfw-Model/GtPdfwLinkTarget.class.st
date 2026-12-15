@@ -24,6 +24,6 @@ GtPdfwLinkTarget >> printOn: aStream [
 ]
 
 { #category : 'writing' }
-GtPdfwLinkTarget >> registerWith: aDocumentWriter origin: anOriginSummary [
+GtPdfwLinkTarget >> registerWith: aDocumentWriter originSummary: anOriginSummary [
 	self subclassResponsibility
 ]

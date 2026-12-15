@@ -20,14 +20,9 @@ GtPdfwListMarker class >> text: aString right: aNumber [
 { #category : 'placing' }
 GtPdfwListMarker >> addCommandTo: aCollection baseline: aBaseline style: anInlineStyle origin: anOrigin [
 	"WRITER.md §W8.1: right-aligned before the item's text"
-	| markerStyle |
-	markerStyle := GtPdfwInlineStyle
-				face: anInlineStyle face
-				size: anInlineStyle fontSize
-				color: Color black.
-	aCollection add: (markerStyle
+	aCollection add: (anInlineStyle
 				textCommand: text
-				at: (right - (markerStyle widthOfString: text)) @ aBaseline
+				at: (right - (anInlineStyle widthOfString: text)) @ aBaseline
 				origin: anOrigin)
 ]
 

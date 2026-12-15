@@ -14,6 +14,11 @@ GtPdfwFigureCachePolicy >> captionedFiguresAt: aKey ifPresent: aPresentBlock ifA
 	self subclassResponsibility
 ]
 
+{ #category : 'accessing' }
+GtPdfwFigureCachePolicy >> description [
+	self subclassResponsibility
+]
+
 { #category : 'printing' }
 GtPdfwFigureCachePolicy >> printOn: aStream [
 	aStream nextPutAll: self description

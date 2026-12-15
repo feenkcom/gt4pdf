@@ -1,5 +1,5 @@
 "
-I decide how the figures of a Lepiter export are drawn: as raster images (W7), as vector forms (W8), or not at all.
+I decide how an element figure is drawn: as a raster image, as a vector form, or not at all (WRITER.md §W11.7, §W11.8).
 "
 Class {
 	#name : 'GtPdfwFigurePolicy',

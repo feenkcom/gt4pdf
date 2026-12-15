@@ -1,5 +1,5 @@
 "
-I am the abstract target that commands execute on, with one execute method per command class.
+I am the abstract target that commands execute on, with one execute method per command class. An execution also asks its target what the last command did (content size, command bytes and operators, written objects, the current page, the group depth, the problems); GtPdfwValidatingTarget answers that, and every other target refines it.
 "
 Class {
 	#name : 'GtPdfwTarget',

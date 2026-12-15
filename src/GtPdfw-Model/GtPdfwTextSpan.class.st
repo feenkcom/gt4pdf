@@ -13,8 +13,8 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwTextSpan class >> run: aTextRun link: aLinkRunOrNoLink [
-	^self new setRun: aTextRun link: aLinkRunOrNoLink
+GtPdfwTextSpan class >> run: aTextRun link: aLinkRunOrNoLinkRun [
+	^self new setRun: aTextRun link: aLinkRunOrNoLinkRun
 ]
 
 { #category : 'accessing' }
@@ -33,9 +33,9 @@ GtPdfwTextSpan >> run [
 ]
 
 { #category : 'initialization' }
-GtPdfwTextSpan >> setRun: aTextRun link: aLinkRunOrNoLink [
+GtPdfwTextSpan >> setRun: aTextRun link: aLinkRunOrNoLinkRun [
 	run := aTextRun.
-	link := aLinkRunOrNoLink
+	link := aLinkRunOrNoLinkRun
 ]
 
 { #category : 'accessing' }

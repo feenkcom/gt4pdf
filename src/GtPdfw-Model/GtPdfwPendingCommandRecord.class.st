@@ -1,8 +1,8 @@
 "
-I am a command of an execution that has not run yet, as its Commands view lists it.
+I am a command of an execution that has not run yet, as its Commands view lists it next to the records of the commands that ran.
 "
 Class {
-	#name : 'GtPdfwPendingEntry',
+	#name : 'GtPdfwPendingCommandRecord',
 	#superclass : 'Object',
 	#instVars : [
 		'label',
@@ -13,37 +13,37 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwPendingEntry class >> label: aString command: aCommand [
+GtPdfwPendingCommandRecord class >> label: aString command: aCommand [
 	^self new setLabel: aString command: aCommand
 ]
 
 { #category : 'accessing' }
-GtPdfwPendingEntry >> command [
+GtPdfwPendingCommandRecord >> command [
 	^command
 ]
 
 { #category : 'accessing' }
-GtPdfwPendingEntry >> index [
+GtPdfwPendingCommandRecord >> index [
 	^label
 ]
 
 { #category : 'printing' }
-GtPdfwPendingEntry >> intervalText [
+GtPdfwPendingCommandRecord >> intervalText [
 	^''
 ]
 
 { #category : 'printing' }
-GtPdfwPendingEntry >> objectsText [
+GtPdfwPendingCommandRecord >> objectsText [
 	^''
 ]
 
 { #category : 'accessing' }
-GtPdfwPendingEntry >> operators [
+GtPdfwPendingCommandRecord >> operators [
 	^#()
 ]
 
 { #category : 'printing' }
-GtPdfwPendingEntry >> printOn: aStream [
+GtPdfwPendingCommandRecord >> printOn: aStream [
 	aStream
 		nextPutAll: label;
 		space;
@@ -51,12 +51,12 @@ GtPdfwPendingEntry >> printOn: aStream [
 ]
 
 { #category : 'initialization' }
-GtPdfwPendingEntry >> setLabel: aString command: aCommand [
+GtPdfwPendingCommandRecord >> setLabel: aString command: aCommand [
 	label := aString.
 	command := aCommand
 ]
 
 { #category : 'accessing' }
-GtPdfwPendingEntry >> spawned [
+GtPdfwPendingCommandRecord >> spawned [
 	^command
 ]

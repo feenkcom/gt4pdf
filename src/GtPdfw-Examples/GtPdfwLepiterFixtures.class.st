@@ -272,6 +272,7 @@ GtPdfwLepiterFixtures >> addSnippetsTo: aDatabase [
 
 { #category : 'pages' }
 GtPdfwLepiterFixtures >> addTablesTo: aDatabase [
+	"WRITER.md §W14.4: a table, with bold text and code in its cells"
 	| page |
 	page := self page: 'Tables' number: 3 in: aDatabase.
 	self
@@ -285,6 +286,7 @@ GtPdfwLepiterFixtures >> addTablesTo: aDatabase [
 
 { #category : 'pages' }
 GtPdfwLepiterFixtures >> addTextNodesTo: aDatabase [
+	"WRITER.md §W14.4: text with every node kind: inline styles, links, a header, lists, quotes, a picture and paragraphs"
 	| page |
 	page := self page: 'Text nodes' number: 2 in: aDatabase.
 	self

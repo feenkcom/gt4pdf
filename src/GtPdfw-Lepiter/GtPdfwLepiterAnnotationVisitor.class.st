@@ -21,16 +21,16 @@ GtPdfwLepiterAnnotationVisitor class >> textVisitor: aTextVisitor documenterNode
 ]
 
 { #category : 'building' }
-GtPdfwLepiterAnnotationVisitor >> addMissingCode: aName label: aLabel [
-	"WRITER.md §W11.4: the same run, without appendix link"
-	self addRun: (self codeRun: aLabel).
-	self build addProblem: (GtPdfwMissingCode subject: aName
-				originSummary: self build currentSummary)
+GtPdfwLepiterAnnotationVisitor >> addRun: anInlineRun [
+	textVisitor addRun: anInlineRun
 ]
 
 { #category : 'building' }
-GtPdfwLepiterAnnotationVisitor >> addRun: anInlineRun [
-	textVisitor addRun: anInlineRun
+GtPdfwLepiterAnnotationVisitor >> addUnresolvedCodeReference: aName label: aLabel [
+	"WRITER.md §W11.4: the same run, without appendix link"
+	self addRun: (self codeRun: aLabel).
+	self build addProblem: (GtPdfwUnresolvedCodeReference subject: aName
+				originSummary: self build currentSummary)
 ]
 
 { #category : 'building' }
@@ -100,7 +100,8 @@ GtPdfwLepiterAnnotationVisitor >> visitClassAnnotation: anAnnotationNode [
 	theClass := anAnnotationNode imageObject.
 	theClass isNil
 		ifTrue: 
-			[^self addMissingCode: anAnnotationNode referencedClassName asString
+			[^self
+				addUnresolvedCodeReference: anAnnotationNode referencedClassName asString
 				label: (self rawLabelOf: anAnnotationNode
 						default: anAnnotationNode referencedClassName asString)].
 	label := anAnnotationNode hasLabel
@@ -112,9 +113,9 @@ GtPdfwLepiterAnnotationVisitor >> visitClassAnnotation: anAnnotationNode [
 				in: self build).
 	anAnnotationNode expanded
 		ifTrue: 
-			[textVisitor addAfterBlock: 
+			[textVisitor addAfterLine: 
 					{GtPdfwCodeBlock
-						lines: (self build highlighter plainLines: theClass definitionString)}]
+						lines: (self build highlighter snippetLines: theClass definitionString)}]
 ]
 
 { #category : 'visiting' }
@@ -134,7 +135,7 @@ GtPdfwLepiterAnnotationVisitor >> visitExampleAnnotation: anAnnotationNode [
 			anAnnotationNode previewExpanded
 				ifTrue: 
 					[textVisitor
-						addAfterBlock: (self build figureBlocksOf: (GtPdfwLepiterPreviewRequest
+						addAfterLine: (self build figureBlocksOf: (GtPdfwLepiterPreviewRequest
 										build: self build
 										method: method
 										name: name
@@ -167,7 +168,7 @@ GtPdfwLepiterAnnotationVisitor >> visitMethodAnnotation: anAnnotationNode [
 						in: self build).
 			anAnnotationNode expanded
 				ifTrue: 
-					[textVisitor addAfterBlock: 
+					[textVisitor addAfterLine: 
 							{GtPdfwCodeBlock lines: (self build highlighter methodLines: method)}]]
 ]
 
@@ -178,10 +179,17 @@ GtPdfwLepiterAnnotationVisitor >> visitObjectReferenceAnnotation: anAnnotationNo
 
 { #category : 'visiting' }
 GtPdfwLepiterAnnotationVisitor >> visitPackageAnnotation: anAnnotationNode [
+	| thePackage name |
+	thePackage := anAnnotationNode imageObject.
+	name := anAnnotationNode packageAndTagName asString.
+	thePackage isNil
+		ifTrue: 
+			[^self addUnresolvedCodeReference: name
+				label: (self rawLabelOf: anAnnotationNode default: name)].
 	self
 		addRun: (self codeRun: (anAnnotationNode hasLabel
-						ifTrue: [anAnnotationNode labelNode labelFor: anAnnotationNode imageObject]
-						ifFalse: [anAnnotationNode packageAndTagName asString]))
+						ifTrue: [anAnnotationNode labelNode labelFor: thePackage]
+						ifFalse: [name]))
 ]
 
 { #category : 'visiting' }
@@ -246,7 +254,7 @@ GtPdfwLepiterAnnotationVisitor >> withMethodOf: anAnnotationNode do: aBlock [
 	behavior := nameNode behavior.
 	(behavior isNil or: [(behavior canUnderstand: nameNode methodName) not])
 		ifTrue: 
-			[^self addMissingCode: name
+			[^self addUnresolvedCodeReference: name
 				label: (self rawLabelOf: anAnnotationNode default: name)].
 	aBlock value: (behavior lookupSelector: nameNode methodName) value: name
 ]

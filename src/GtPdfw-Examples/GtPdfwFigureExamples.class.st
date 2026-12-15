@@ -36,7 +36,7 @@ GtPdfwFigureExamples >> failedFigure [
 	"WRITER.md §W11.7: an error while settling or drawing gives a failed figure and GtPdfwFigureFailed"
 	<gtExample>
 	| figure |
-	figure := GtPdfwElementFigure
+	figure := GtPdfwElementFigureBuilder
 				element: Object new
 				width: 600
 				policy: GtPdfwRasterFigures new.
@@ -102,7 +102,7 @@ GtPdfwFigureExamples >> figureOfAnElementWithAHandledError [
 				size: 200 @ 100;
 				addChild: child;
 				yourself.
-	figure := GtPdfwElementFigure
+	figure := GtPdfwElementFigureBuilder
 				element: parent
 				width: 600
 				policy: GtPdfwVectorFigures new.
@@ -111,6 +111,20 @@ GtPdfwFigureExamples >> figureOfAnElementWithAHandledError [
 	self assert: (figure reason includesSubstring: 'drawing failed').
 	self assert: (figure problems collect: [:each | each class]) asArray
 		equals: {GtPdfwFigureFailed}.
+	^figure
+]
+
+{ #category : 'examples' }
+GtPdfwFigureExamples >> figureOfAnElementWithoutFigures [
+	"WRITER.md §W11.7: with GtPdfwNoFigures an element gives a failed figure that says figures are not exported"
+	<gtExample>
+	| figure |
+	figure := GtPdfwElementFigureBuilder
+				element: BlElement new
+				width: 600
+				policy: GtPdfwNoFigures new.
+	self assert: figure isFailed.
+	self assert: figure reason equals: 'figures are not exported'.
 	^figure
 ]
 
@@ -170,7 +184,7 @@ GtPdfwFigureExamples >> rasterFallbackOfAMissingGlyph [
 	"WRITER.md §W11.8: a text run with glyph 0 would show .notdef with no character to report, so the whole figure is raster and the problem names the reason"
 	<gtExample>
 	| figure |
-	figure := GtPdfwElementFigure
+	figure := GtPdfwElementFigureBuilder
 				element: self textElementWithAMissingGlyph
 				width: 600
 				policy: GtPdfwVectorFigures new.
@@ -180,7 +194,7 @@ GtPdfwFigureExamples >> rasterFallbackOfAMissingGlyph [
 	self assert: figure problems first feature
 		equals: 'a glyph its font does not have'.
 	self
-		assert: (GtPdfwElementFigure
+		assert: (GtPdfwElementFigureBuilder
 				element: self textElement
 				width: 600
 				policy: GtPdfwVectorFigures new) isVector.
@@ -192,7 +206,7 @@ GtPdfwFigureExamples >> rasterFallbackOfShadow [
 	"WRITER.md §W11.8: a box shadow makes the whole figure raster, with the problem naming it (EXPECTED-FACTS W8.1)"
 	<gtExample>
 	| figure |
-	figure := GtPdfwElementFigure
+	figure := GtPdfwElementFigureBuilder
 				element: self shadowElement
 				width: 600
 				policy: GtPdfwVectorFigures new.
@@ -216,7 +230,7 @@ GtPdfwFigureExamples >> rasterFigureOfRedElement [
 	"WRITER.md §W14.3 (W7): 400 × 200 pixels, red at the centre, 200 × frame width / 600 points wide"
 	<gtExample>
 	| figure picture centre |
-	figure := GtPdfwElementFigure
+	figure := GtPdfwElementFigureBuilder
 				element: self redElement
 				width: 600
 				policy: GtPdfwRasterFigures new.
@@ -249,7 +263,7 @@ GtPdfwFigureExamples >> rasterFigureOnPage [
 				size: figure naturalSize
 				caption: 'A red element'].
 	execution := document execution.
-	self assert: (GtPdfwOracle check: execution) isSuccess.
+	GtPdfwOracle assertedCheckOf: execution.
 	self assert: execution pageCount equals: 1.
 	^execution
 ]
@@ -259,11 +273,7 @@ GtPdfwFigureExamples >> recordingOfShadowElement [
 	"The recording canvas after drawing the shadow element: its commands and the box shadow it could not record"
 	<gtExample>
 	| element canvas |
-	element := self shadowElement.
-	GtPdfwElementFigure
-		element: element
-		width: 600
-		policy: GtPdfwRasterFigures new.
+	element := self settled: self shadowElement.
 	canvas := GtPdfwVectorFigures new recordingOf: element
 				bounds: element boundsInLocal.
 	self assert: canvas fallbackFeatures asArray equals: #('a box shadow').
@@ -279,6 +289,16 @@ GtPdfwFigureExamples >> redElement [
 		background: Color red;
 		size: 200 @ 100;
 		yourself
+]
+
+{ #category : 'support' }
+GtPdfwFigureExamples >> settled: anElement [
+	"A figure builder lays the element out in a space 600 pixels wide before it draws it; the figure it answers is not needed here"
+	GtPdfwElementFigureBuilder
+		element: anElement
+		width: 600
+		policy: GtPdfwRasterFigures new.
+	^anElement
 ]
 
 { #category : 'examples' }
@@ -367,7 +387,7 @@ GtPdfwFigureExamples >> vectorFigureOfNestedElement [
 	"WRITER.md §W14.3 (W8): transformations and clips become nested groups, closed in order"
 	<gtExample>
 	| figure |
-	figure := GtPdfwElementFigure
+	figure := GtPdfwElementFigureBuilder
 				element: self nestedElement
 				width: 600
 				policy: GtPdfwVectorFigures new.
@@ -384,7 +404,7 @@ GtPdfwFigureExamples >> vectorFigureOfTextElement [
 	"WRITER.md §W14.3 (W8): the text becomes a text command whose glyph ids are those of the GT face (EXPECTED-FACTS W8.1)"
 	<gtExample>
 	| figure text |
-	figure := GtPdfwElementFigure
+	figure := GtPdfwElementFigureBuilder
 				element: self textElement
 				width: 600
 				policy: GtPdfwVectorFigures new.
@@ -410,7 +430,7 @@ GtPdfwFigureExamples >> vectorFigureOfTranslucentFill [
 	"WRITER.md §W14.3 (W8): a translucent fill keeps its alpha, which the PDF target writes as a graphics state"
 	<gtExample>
 	| figure |
-	figure := GtPdfwElementFigure
+	figure := GtPdfwElementFigureBuilder
 				element: self translucentElement
 				width: 600
 				policy: GtPdfwVectorFigures new.
@@ -450,7 +470,7 @@ GtPdfwFigureExamples >> vectorFiguresOnPage [
 	<gtExample>
 	| execution formRecords |
 	execution := self vectorFiguresDocument execution.
-	self assert: (GtPdfwOracle check: execution) isSuccess.
+	GtPdfwOracle assertedCheckOf: execution.
 	self assert: execution pageCount equals: 1.
 	formRecords := execution records first formRecords.
 	self assert: formRecords size equals: 3.
@@ -470,9 +490,6 @@ GtPdfwFigureExamples >> vectorFiguresOnPage [
 GtPdfwFigureExamples >> vectorFiguresWithMutool [
 	"Check 5 on the W8 figures; without mutool it is not run"
 	<gtExample>
-	| result |
-	result := GtPdfwOracle
-				checkWithMutool: self vectorFiguresDocument execution.
-	self assert: result isSuccess.
-	^result
+	^GtPdfwOracle
+		assertedCheckWithMutoolOf: self vectorFiguresDocument execution
 ]

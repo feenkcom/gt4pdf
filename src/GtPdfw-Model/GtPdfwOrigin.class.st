@@ -1,5 +1,5 @@
 "
-I am the abstract origin of a command: where it comes from. I give a summary that long-lived objects can keep.
+I am the abstract origin of a command, block or chapter: where it comes from. I give a summary that long-lived objects can keep.
 "
 Class {
 	#name : 'GtPdfwOrigin',
@@ -23,9 +23,9 @@ GtPdfwOrigin >> description [
 ]
 
 { #category : 'layout' }
-GtPdfwOrigin >> forBlock: aBlock line: anIndex [
-	"WRITER.md §W6.7: the origin of the commands the layout makes for a line of aBlock"
-	^GtPdfwBlockOrigin block: aBlock line: anIndex
+GtPdfwOrigin >> forBlock: aFlowBlock line: anIndex [
+	"WRITER.md §W6.7: the origin of the commands the layout makes for a line of aFlowBlock"
+	^GtPdfwBlockOrigin block: aFlowBlock line: anIndex
 ]
 
 { #category : 'views' }

@@ -1,5 +1,5 @@
 "
-I am the TrueType subset of a font resource: the glyphs of its codes and their components, written as the tables WRITER.md section W7.6 lists.
+I am the TrueType subset of a font resource: the glyphs of its codes and their components, written as the tables WRITER.md §W7.6 lists.
 "
 Class {
 	#name : 'GtPdfwFontSubset',
@@ -27,14 +27,18 @@ GtPdfwFontSubset class >> checksumOf: aByteArray [
 { #category : 'glyphs' }
 GtPdfwFontSubset class >> closedGlyphsOf: anArray in: aTrueTypeFile [
 	"WRITER.md §W7.6: glyph 0, the glyph of each code, then the components not yet present, scanning from index 1 and including the glyphs appended while scanning. numGlyphs is 16 bits (OpenType maxp), so a subset holds at most 65,535 glyphs"
-	| glyphs index |
+	| glyphs present index |
 	glyphs := OrderedCollection with: 0.
 	glyphs addAll: anArray.
+	present := glyphs asSet.
 	index := 2.
 	[index <= glyphs size] whileTrue: 
 			[(aTrueTypeFile componentsOf: (glyphs at: index)) do: 
 					[:each |
-					(glyphs includes: each glyphIndex) ifFalse: [glyphs add: each glyphIndex]].
+					(present includes: each glyphIndex)
+						ifFalse: 
+							[glyphs add: each glyphIndex.
+							present add: each glyphIndex]].
 			index := index + 1].
 	glyphs size > 65535
 		ifTrue: 

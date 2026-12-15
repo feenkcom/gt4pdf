@@ -6,7 +6,6 @@ Class {
 	#superclass : 'Object',
 	#instVars : [
 		'sink',
-		'mode',
 		'entries',
 		'writingOrder',
 		'xrefOffset',
@@ -18,12 +17,7 @@ Class {
 
 { #category : 'instance creation' }
 GtPdfwFileWriter class >> on: aByteSink [
-	^self on: aByteSink mode: aByteSink mode
-]
-
-{ #category : 'instance creation' }
-GtPdfwFileWriter class >> on: aByteSink mode: aWriteMode [
-	^self new setSink: aByteSink mode: aWriteMode
+	^self new setSink: aByteSink
 ]
 
 { #category : 'accessing' }
@@ -51,13 +45,13 @@ GtPdfwFileWriter >> entryCount [
 ]
 
 { #category : 'writing' }
-GtPdfwFileWriter >> finishWithRoot: aReference info: aReferenceOrNoInfo [
+GtPdfwFileWriter >> finishWithRoot: aReference info: aReferenceOrNoInformation [
 	entries do: [:each | each ensureWritten].
 	xrefOffset := sink position.
 	self writeXref.
 	documentId := MD5 hashMessage: (ByteArray
 						streamContents: [:aStream | writingOrder do: [:each | aStream nextPutAll: each md5]]).
-	self writeTrailerWithRoot: aReference info: aReferenceOrNoInfo.
+	self writeTrailerWithRoot: aReference info: aReferenceOrNoInformation.
 	sink finish
 ]
 
@@ -91,14 +85,14 @@ GtPdfwFileWriter >> isFinished [
 
 { #category : 'accessing' }
 GtPdfwFileWriter >> mode [
-	^mode
+	^sink mode
 ]
 
 { #category : 'printing' }
 GtPdfwFileWriter >> printOn: aStream [
 	aStream
 		nextPutAll: 'file writer, ';
-		nextPutAll: mode description;
+		nextPutAll: self mode description;
 		nextPutAll: ', ';
 		print: writingOrder size;
 		nextPutAll: ' objects written'
@@ -113,9 +107,8 @@ GtPdfwFileWriter >> reserve [
 ]
 
 { #category : 'initialization' }
-GtPdfwFileWriter >> setSink: aByteSink mode: aWriteMode [
+GtPdfwFileWriter >> setSink: aByteSink [
 	sink := aByteSink.
-	mode := aWriteMode.
 	entries := OrderedCollection new.
 	writingOrder := OrderedCollection new.
 	xrefOffset := 0.
@@ -144,7 +137,7 @@ GtPdfwFileWriter >> write: aValue as: aReference kind: aString [
 	| bytes entry |
 	(self entryAt: aReference number) ensureNotWritten.
 	bytes := (GtPdfwIndirectObject reference: aReference value: aValue)
-				pdfBytesIn: mode.
+				pdfBytesIn: self mode.
 	aValue markWritten.
 	entry := GtPdfwWrittenEntry
 				number: aReference number
@@ -161,20 +154,20 @@ GtPdfwFileWriter >> write: aValue as: aReference kind: aString [
 GtPdfwFileWriter >> writeHeader [
 	"WRITER.md §W4.3: the second line has four bytes above 127, so that tools treat the file as binary"
 	sink
-		nextPutAscii: '%PDF-' , mode headerVersion;
+		nextPutAscii: '%PDF-' , self mode headerVersion;
 		lf;
 		nextPutAll: #[37 16rE2 16rE3 16rCF 16rD3];
 		lf
 ]
 
 { #category : 'writing' }
-GtPdfwFileWriter >> writeTrailerWithRoot: aReference info: aReferenceOrNoInfo [
+GtPdfwFileWriter >> writeTrailerWithRoot: aReference info: aReferenceOrNoInformation [
 	| trailer |
 	trailer := GtPdfwDictionary new.
 	trailer at: 'Size' put: (GtPdfwInteger value: entries size + 1).
 	trailer at: 'Root' put: aReference.
-	aReferenceOrNoInfo addAsInfoTo: trailer.
-	mode documentIdRule addTo: trailer contentId: documentId.
+	aReferenceOrNoInformation addAsInfoTo: trailer.
+	self mode documentIdRule addTo: trailer contentId: documentId.
 	sink
 		nextPutAscii: 'trailer';
 		lf.

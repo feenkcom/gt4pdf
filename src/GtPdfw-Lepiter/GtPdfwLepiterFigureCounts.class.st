@@ -12,7 +12,7 @@ Class {
 		'failed',
 		'skipped',
 		'cached',
-		'time'
+		'milliseconds'
 	],
 	#category : 'GtPdfw-Lepiter',
 	#package : 'GtPdfw-Lepiter'
@@ -42,7 +42,7 @@ GtPdfwLepiterFigureCounts >> addFigure: aFigure [
 
 { #category : 'counting' }
 GtPdfwLepiterFigureCounts >> addMilliseconds: anInteger [
-	time := time + anInteger
+	milliseconds := milliseconds + anInteger
 ]
 
 { #category : 'counting' }
@@ -83,7 +83,7 @@ GtPdfwLepiterFigureCounts >> kind [
 
 { #category : 'accessing' }
 GtPdfwLepiterFigureCounts >> milliseconds [
-	^time
+	^milliseconds
 ]
 
 { #category : 'printing' }
@@ -109,7 +109,7 @@ GtPdfwLepiterFigureCounts >> setKind: aString [
 	failed := 0.
 	skipped := 0.
 	cached := 0.
-	time := 0
+	milliseconds := 0
 ]
 
 { #category : 'accessing' }

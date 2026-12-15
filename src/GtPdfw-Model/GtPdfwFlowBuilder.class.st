@@ -31,8 +31,8 @@ GtPdfwFlowBuilder class >> style: aStyle chapterSource: aChapterSource paragraph
 ]
 
 { #category : 'building' }
-GtPdfwFlowBuilder >> add: aBlock [
-	^blocks add: aBlock
+GtPdfwFlowBuilder >> add: aFlowBlock [
+	^blocks add: aFlowBlock
 ]
 
 { #category : 'building' }

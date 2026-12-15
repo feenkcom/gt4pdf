@@ -88,7 +88,7 @@ GtPdfwExecutionExamples >> currentPagePdfAfterEveryStep [
 	^execution
 ]
 
-{ #category : 'debugger' }
+{ #category : 'examples' }
 GtPdfwExecutionExamples >> debuggerStopsOnACommandError [
 	"WRITER.md §W10.5, §W12: Next command and End of page stop on an error the debugger captured, and never resume it. The session is dropped without terminating it, as in debuggerWithoutAWindow"
 	<gtExample>
@@ -169,13 +169,8 @@ GtPdfwExecutionExamples >> debuggerWithoutAWindow [
 { #category : 'examples' }
 GtPdfwExecutionExamples >> emptyScriptHasNoPages [
 	<gtExample>
-	| error |
-	error := 
-			[GtPdfwScript new execution.
-			nil] on: GtPdfwWriterError
-					do: [:anError | anError messageText].
-	self assert: error equals: 'A document needs at least one page'.
-	^error
+	^GtPdfwValueExamples new writerErrorOf: [GtPdfwScript new execution]
+		equals: 'A document needs at least one page'
 ]
 
 { #category : 'examples' }
@@ -223,8 +218,8 @@ GtPdfwExecutionExamples >> executionRunToEndOfPage [
 	self assert: execution nextIndex equals: 17.
 	self assert: execution isFinished.
 	self assert: execution nextCommand class equals: GtPdfwNoCommand.
-	self assert: (MD5 hashMessage: execution bytes) hex asUppercase
-		equals: '645B9CF5713C1BE3AFACF2F598E31E14'.
+	self assert: execution bytes
+		equals: GtPdfwDrawingExamples new shapesPdf bytes.
 	execution step.
 	self assert: execution nextIndex equals: 17.
 	GtPdfwOracle assertedCheckOf: execution.
@@ -250,29 +245,13 @@ GtPdfwExecutionExamples >> executionRunToFive [
 ]
 
 { #category : 'examples' }
-GtPdfwExecutionExamples >> noRecording [
-	<gtExample>
-	| execution |
-	execution := GtPdfwExecution
-				unrecordedRunOf: self shapesScript commandSource
-				mode: GtPdfwReadableMode new.
-	self assert: execution records isEmpty.
-	self assert: execution currentPageRecord commandRecords isEmpty.
-	self assert: (MD5 hashMessage: execution bytes) hex asUppercase
-		equals: '645B9CF5713C1BE3AFACF2F598E31E14'.
-	GtPdfwOracle assertedCheckOf: execution.
-	^execution
-]
-
-{ #category : 'examples' }
 GtPdfwExecutionExamples >> oracleRejectsOperatorsOfAnotherPage [
 	<gtExample>
 	| result |
-	result := GtPdfwOracleResult
-				checks: (GtPdfwOracle new
-						setBytes: GtPdfwDrawingExamples new fillAlone bytes
-						pageCount: 1
-						records: GtPdfwDrawingExamples new shapesExecution records) executionChecks.
+	result := GtPdfwOracle
+				check: GtPdfwDrawingExamples new fillAlone bytes
+				pageCount: 1
+				records: GtPdfwDrawingExamples new shapesExecution records.
 	self assert: result isSuccess not.
 	self assert: (result checkNumbered: 1) isSuccess.
 	self assert: (result checkNumbered: 2) isSuccess.
@@ -319,7 +298,7 @@ GtPdfwExecutionExamples >> provenanceOfShapesBytes [
 				join: #('% 2 fill rect 72 700 100 50 rgb 0 0 1' '0 0 1 rg' '72 700 100 50 re' 'f' '')).
 	self assert: (pageRecord commandRecords at: 16) bytes isEmpty.
 	self assert: (pageRecord commandRecords
-				allSatisfy: [:each | each pageRecord == pageRecord]).
+				allSatisfy: [:each | each contentRecord == pageRecord]).
 	^pageRecord
 ]
 
@@ -359,7 +338,7 @@ GtPdfwExecutionExamples >> retainedStateWhileWriting [
 	execution runTo: 15.
 	state := execution target documentWriter retainedState.
 	self assert: (state countOf: 'page references') equals: 1.
-	self assert: (state countOf: 'graphics-state references') equals: 2.
+	self assert: (state countOf: 'ExtGState references') equals: 2.
 	self assert: (state countOf: 'destinations') equals: 1.
 	self assert: (state countOf: 'destination names linked') equals: 1.
 	self assert: (state countOf: 'open page: content bytes') equals: 869.
@@ -412,6 +391,21 @@ GtPdfwExecutionExamples >> threePagesWithLinksBetweenThem [
 		equals: 0.
 	self assert: (execution bytes asString lines
 				includes: '<< /Names [(page-1) [3 0 R /XYZ 0 800 0] (page-2) [6 0 R /XYZ 0 800 0] (page-3) [9 0 R /XYZ 0 800 0]] >>').
+	GtPdfwOracle assertedCheckOf: execution.
+	^execution
+]
+
+{ #category : 'examples' }
+GtPdfwExecutionExamples >> unrecordedRunWritesTheSameBytes [
+	<gtExample>
+	| execution |
+	execution := GtPdfwExecution
+				unrecordedRunOf: self shapesScript commandSource
+				mode: GtPdfwReadableMode new.
+	self assert: execution records isEmpty.
+	self assert: execution currentPageRecord commandRecords isEmpty.
+	self assert: execution bytes
+		equals: GtPdfwDrawingExamples new shapesPdf bytes.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
 ]

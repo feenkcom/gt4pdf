@@ -50,7 +50,7 @@ GtPdfwLepiterPreviewRequest >> captionedFigures [
 	result isSuccess
 		ifFalse: 
 			[^
-			{(GtPdfwFigurePlaceholder reason: 'the example ' , self exampleName , ' failed')
+			{(GtPdfwFailedFigure reason: 'the example ' , self exampleName , ' failed')
 				-> ''}].
 	^
 	{(self

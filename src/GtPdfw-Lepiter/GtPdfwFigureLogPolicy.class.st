@@ -8,6 +8,11 @@ Class {
 	#package : 'GtPdfw-Lepiter'
 }
 
+{ #category : 'accessing' }
+GtPdfwFigureLogPolicy >> description [
+	self subclassResponsibility
+]
+
 { #category : 'logging' }
 GtPdfwFigureLogPolicy >> logFigureOf: aSnippetUidString example: aString [
 	self subclassResponsibility

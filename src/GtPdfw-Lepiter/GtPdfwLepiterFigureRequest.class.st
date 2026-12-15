@@ -59,7 +59,7 @@ GtPdfwLepiterFigureRequest >> figureCacheIn: aLepiterExport [
 { #category : 'building' }
 GtPdfwLepiterFigureRequest >> figureOfElement: anElement height: aNumber identity: aByteArray [
 	"WRITER.md §W11.7: 600 logical pixels wide"
-	^GtPdfwElementFigure
+	^GtPdfwElementFigureBuilder
 		element: anElement
 		width: 600
 		height: aNumber

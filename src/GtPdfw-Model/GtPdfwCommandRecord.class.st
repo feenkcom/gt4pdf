@@ -10,8 +10,8 @@ Class {
 		'interval',
 		'operators',
 		'objects',
-		'pageRecord',
-		'formRecord'
+		'formRecord',
+		'contentRecord'
 	],
 	#category : 'GtPdfw-Model',
 	#package : 'GtPdfw-Model'
@@ -62,12 +62,23 @@ GtPdfwCommandRecord class >> listOf: aBlock question: aString on: aView [
 
 { #category : 'accessing' }
 GtPdfwCommandRecord >> bytes [
-	^pageRecord bytesIn: interval
+	^contentRecord bytesIn: interval
 ]
 
 { #category : 'accessing' }
 GtPdfwCommandRecord >> command [
 	^command
+]
+
+{ #category : 'accessing' }
+GtPdfwCommandRecord >> contentRecord [
+	"The record of the page or form content this command wrote into"
+	^contentRecord
+]
+
+{ #category : 'accessing' }
+GtPdfwCommandRecord >> contentRecord: aContentRecord [
+	contentRecord := aContentRecord
 ]
 
 { #category : 'accessing' }
@@ -80,9 +91,9 @@ GtPdfwCommandRecord >> gtBytesFor: aView [
 	<gtView>
 	^(aView textEditor)
 		title: 'Bytes';
-		question: 'Which bytes of the page content did this command write?';
+		question: 'Which bytes of the page or form content did this command write?';
 		priority: 20;
-		text: [pageRecord highlightedTextOf: interval]
+		text: [contentRecord highlightedTextOf: interval]
 ]
 
 { #category : 'views' }
@@ -169,19 +180,9 @@ GtPdfwCommandRecord >> operators [
 	^operators
 ]
 
-{ #category : 'accessing' }
-GtPdfwCommandRecord >> pageRecord [
-	^pageRecord
-]
-
-{ #category : 'accessing' }
-GtPdfwCommandRecord >> pageRecord: aPageRecord [
-	pageRecord := aPageRecord
-]
-
 { #category : 'previewing' }
 GtPdfwCommandRecord >> preview [
-	^pageRecord previewUpTo: self
+	^contentRecord previewUpTo: self
 ]
 
 { #category : 'printing' }
@@ -207,7 +208,7 @@ GtPdfwCommandRecord >> setIndex: anInteger command: aCommand interval: anInterva
 	interval := anInterval.
 	operators := anArray.
 	objects := aCollection asArray.
-	pageRecord := GtPdfwNoPageRecord new.
+	contentRecord := GtPdfwNoPageRecord new.
 	formRecord := GtPdfwNoFormRecord new
 ]
 

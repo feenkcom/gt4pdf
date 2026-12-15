@@ -1,5 +1,5 @@
 "
-I am the problem of a character that a face has no glyph for; it is shown as .notdef and keeps its text.
+I am the problem of a character that a face has no glyph for; the face's missing-glyph policy decides how it is shown (WRITER.md §W7.3).
 "
 Class {
 	#name : 'GtPdfwMissingGlyph',
@@ -28,9 +28,7 @@ GtPdfwMissingGlyph >> postScriptName [
 
 { #category : 'accessing' }
 GtPdfwMissingGlyph >> statement [
-	| codePoint |
-	codePoint := self character asInteger.
-	^'No glyph for U+' , (GtPdfwValue hexOf: codePoint
-				digits: (codePoint > 16rFFFF ifTrue: [6] ifFalse: [4]))
-		, ' in ' , self postScriptName
+	^'No glyph for '
+		, (GtPdfwDescriptionText codePoint: self character asInteger) , ' in '
+		, self postScriptName
 ]

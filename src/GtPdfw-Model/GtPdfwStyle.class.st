@@ -332,9 +332,7 @@ GtPdfwStyle >> inlineCodeBackground [
 GtPdfwStyle >> inlineCodeOf: anInlineStyle [
 	"WRITER.md §W8.1: inline code uses mono with the run's weight (400 or 700) and slant, at 0.9 of the size"
 	^GtPdfwInlineStyle
-		face: (GtPdfwFonts
-				face: self monoFamilyName
-				weight: (anInlineStyle face weight >= 600 ifTrue: [700] ifFalse: [400])
+		face: (self monoFaceOfWeight: anInlineStyle face weight
 				italic: anInlineStyle face isItalic)
 		size: anInlineStyle fontSize * self inlineCodeSizeFactor
 		color: anInlineStyle color
@@ -382,6 +380,15 @@ GtPdfwStyle >> listSpaceAfter [
 { #category : 'lists' }
 GtPdfwStyle >> listSpaceBefore [
 	^0
+]
+
+{ #category : 'inline' }
+GtPdfwStyle >> monoFaceOfWeight: aWeight italic: aBoolean [
+	"WRITER.md §W8.1: the mono family has two weights: 600 and more is bold (700), less is regular (400)"
+	^GtPdfwFonts
+		face: self monoFamilyName
+		weight: (aWeight >= 600 ifTrue: [700] ifFalse: [400])
+		italic: aBoolean
 ]
 
 { #category : 'inline' }
@@ -566,6 +573,12 @@ GtPdfwStyle >> tableStyle [
 		face: self tableFace
 		size: self tableSize
 		color: self bodyColor
+]
+
+{ #category : 'inline' }
+GtPdfwStyle >> unresolvedLinkColor [
+	"WRITER.md §W11.5: the colour of the label of a link that cannot be followed"
+	^Color gray: 0.4
 ]
 
 { #category : 'views' }

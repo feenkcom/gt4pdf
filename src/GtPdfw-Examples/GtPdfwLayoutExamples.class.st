@@ -1,5 +1,5 @@
 "
-Examples of line breaking and of each pagination rule of the layout.
+I show examples of line breaking and of each pagination rule of the layout.
 "
 Class {
 	#name : 'GtPdfwLayoutExamples',
@@ -219,14 +219,15 @@ GtPdfwLayoutExamples >> fillers: aCount into: aFlowBuilder [
 GtPdfwLayoutExamples >> gapsAreTheLargestSpace [
 	"WRITER.md §W8.4: between leaf blocks the gap is the largest space after and before at that place; containers add theirs"
 	<gtExample>
-	| chapter pages tops |
+	| style chapter pages tops paragraph heading item code |
+	style := self style.
 	chapter := self chapterWith: 
 					[:flow |
-					flow paragraph: [:paragraph | paragraph text: 'A paragraph'].
+					flow paragraph: [:aParagraph | aParagraph text: 'A paragraph'].
 					flow heading: 'A heading' level: 3.
 					flow bulletList: [:list | list item: 'an item'].
 					flow code: 'code'.
-					flow paragraph: [:paragraph | paragraph text: 'After']].
+					flow paragraph: [:aParagraph | aParagraph text: 'After']].
 	pages := self pagesOf: chapter.
 	tops := chapter blocks collect: 
 					[:each |
@@ -236,13 +237,24 @@ GtPdfwLayoutExamples >> gapsAreTheLargestSpace [
 									box block == each or: 
 											[each children notEmpty
 												and: [box block == each children first children first]]])].
+	paragraph := (style headingLineHeightOfLevel: 1)
+				+ ((style headingSpaceAfterOfLevel: 1) max: style bodySpaceBefore).
+	heading := paragraph + style bodyLineHeight
+				+ (style bodySpaceAfter max: (style headingSpaceBeforeOfLevel: 3)).
+	item := heading + (style headingLineHeightOfLevel: 3)
+				+ ((style headingSpaceAfterOfLevel: 3) max: style listSpaceBefore).
+	code := item + style bodyLineHeight
+				+ (style listSpaceAfter max: style codeSpaceBefore).
 	self assert: (tops collect: [:each | each - self template frameTop])
 		equals: 
-			{26 + 14.
-			26 + 14 + 14 + 12.
-			26 + 14 + 14 + 12 + 17 + 4.
-			26 + 14 + 14 + 12 + 17 + 4 + 14 + 6.
-			26 + 14 + 14 + 12 + 17 + 4 + 14 + 6 + 8 + 11 + 6}.
+			{paragraph.
+			heading.
+			item.
+			code.
+			code + (2 * style codePadding) + style codeLineHeight
+				+ (style codeSpaceAfter max: style bodySpaceBefore)}.
+	self assert: (tops collect: [:each | each - self template frameTop])
+		equals: #(40 66 87 107 132).
 	^pages
 ]
 
@@ -389,7 +401,7 @@ GtPdfwLayoutExamples >> lineBreaksLeadingSpacesBeforeTooWideWord [
 
 { #category : 'examples' }
 GtPdfwLayoutExamples >> lineBreaksOfHardLines [
-	"EXPECTED-FACTS W6.1 P6: a hard line keeps its leading spaces, two line ends make an empty line, a final line end adds none"
+	"EXPECTED-FACTS W6.1 P6: a hard line keeps its leading spaces, two line ends make an empty line, a final line end adds none; an empty paragraph has no line"
 	<gtExample>
 	| block |
 	block := self
@@ -400,6 +412,7 @@ GtPdfwLayoutExamples >> lineBreaksOfHardLines [
 		assertLines: (block linesAt: 100)
 		texts: #('First' '  second keeps two' 'spaces' '' 'after an empty line')
 		widths: #('18.44' '78.74' '28.49' '0' '78.57').
+	self assert: ((self paragraphOf: '') linesAt: 100) isEmpty.
 	^block
 ]
 
@@ -519,6 +532,33 @@ GtPdfwLayoutExamples >> nestingStopsAtFiveLevels [
 ]
 
 { #category : 'examples' }
+GtPdfwLayoutExamples >> overfullPlaceholder [
+	"WRITER.md §W8.4: a placeholder of 90 lines is taller than the frame: it never splits, so it overflows, and is a problem"
+	<gtExample>
+	| chapter problems pages |
+	chapter := self chapterWith: 
+					[:flow |
+					flow placeholder: 
+							[:builder |
+							builder
+								text: (self linesOf: ((1 to: 90) collect: [:each | each printString]))]].
+	problems := GtPdfwProblemList new.
+	pages := (GtPdfwLayout
+				style: self style
+				template: self template
+				problems: problems)
+					pagesOfChapter: chapter
+					firstPageIndex: 1
+					firstPageNumber: 1.
+	self assert: pages size equals: 2.
+	self assert: (problems asArray collect: [:each | each class])
+		equals: {GtPdfwOverfullBox}.
+	self assert: (problems asArray first description
+				beginsWith: 'A box does not fit in the frame and overflows the page: placeholder').
+	^problems asArray first
+]
+
+{ #category : 'examples' }
 GtPdfwLayoutExamples >> overfullTableHeader [
 	"WRITER.md §W8.4, §W1 (no silent loss): a header row taller than the frame overflows on every part of the table, so every row it pushes below the frame overflows as well; the header is reported once, and each row"
 	<gtExample>
@@ -530,21 +570,15 @@ GtPdfwLayoutExamples >> overfullTableHeader [
 							builder
 								header: 
 										{'tall'.
-										self linesOf: ((1 to: 70) collect: [:each | each printString])};
+										self tallCell};
 								row: #('one' 'row');
 								row: #('two' 'rows')]].
 	problems := GtPdfwProblemList new.
-	pages := (GtPdfwLayout
-				style: self style
-				template: self template
-				problems: problems)
-					pagesOfChapter: chapter
-					firstPageIndex: 1
-					firstPageNumber: 1.
+	pages := self pagesOf: chapter problems: problems.
 	self assert: pages size equals: 3.
 	self assert: (problems asArray collect: [:each | each description])
-		equals: #('A table row does not fit in the frame and overflows the page: table 1 header and 2 rows, 2 columns, line 1' 'A table row does not fit in the frame and overflows the page: table 1 header and 2 rows, 2 columns, line 2' 'A table row does not fit in the frame and overflows the page: table 1 header and 2 rows, 2 columns, line 3').
-	^problems
+		equals: #('A box does not fit in the frame and overflows the page: table 1 header and 2 rows, 2 columns, line 1' 'A box does not fit in the frame and overflows the page: table 1 header and 2 rows, 2 columns, line 2' 'A box does not fit in the frame and overflows the page: table 1 header and 2 rows, 2 columns, line 3').
+	^pages
 ]
 
 { #category : 'examples' }
@@ -555,13 +589,7 @@ GtPdfwLayoutExamples >> overfullTableRow [
 	chapter := self overfullTableRowChapter.
 	table := chapter blocks first.
 	problems := GtPdfwProblemList new.
-	pages := (GtPdfwLayout
-				style: self style
-				template: self template
-				problems: problems)
-					pagesOfChapter: chapter
-					firstPageIndex: 1
-					firstPageNumber: 1.
+	pages := self pagesOf: chapter problems: problems.
 	self assert: pages size equals: 3.
 	self assert: (pages collect: [:each | self lineIndexesOf: table in: each])
 		equals: #(#(1 2 0) #(1 3 0) #(1 4 0)).
@@ -571,8 +599,8 @@ GtPdfwLayoutExamples >> overfullTableRow [
 	self assert: problems size equals: 1.
 	self assert: problems asArray first class equals: GtPdfwOverfullBox.
 	self assert: problems asArray first description
-		equals: 'A table row does not fit in the frame and overflows the page: table 1 header and 3 rows, 2 columns, line 3'.
-	^problems asArray first
+		equals: 'A box does not fit in the frame and overflows the page: table 1 header and 3 rows, 2 columns, line 3'.
+	^pages
 ]
 
 { #category : 'examples' }
@@ -587,7 +615,7 @@ GtPdfwLayoutExamples >> overfullTableRowChapter [
 						row: #('short' 'row');
 						row: 
 								{'tall'.
-								self linesOf: ((1 to: 70) collect: [:each | each printString])};
+								self tallCell};
 						row: #('after' 'it')]]
 ]
 
@@ -620,6 +648,17 @@ GtPdfwLayoutExamples >> pagesOf: aChapter [
 		pagesOfChapter: aChapter
 		firstPageIndex: 1
 		firstPageNumber: 1
+]
+
+{ #category : 'helpers' }
+GtPdfwLayoutExamples >> pagesOf: aChapter problems: aProblemList [
+	^(GtPdfwLayout
+		style: self style
+		template: self template
+		problems: aProblemList)
+			pagesOfChapter: aChapter
+			firstPageIndex: 1
+			firstPageNumber: 1
 ]
 
 { #category : 'helpers' }
@@ -767,19 +806,25 @@ GtPdfwLayoutExamples >> tableSplitsWithHeaderRepeated [
 GtPdfwLayoutExamples >> tabsBecomeSpaces [
 	"WRITER.md §W8.3: tabs become one space in text and four in code; other characters below U+0020 are dropped"
 	<gtExample>
-	| style text |
+	| style text line codeLine |
 	style := self style.
 	text := 'a' , String tab , 'b' , (String with: (Character value: 7)) , 'c'.
-	self assert: ((self paragraphOf: text) linesAt: 200) first text
-		equals: 'a bc'.
-	self
-		assert: ((GtPdfwLineBreaker
+	line := ((self paragraphOf: text) linesAt: 200) first.
+	self assert: line text equals: 'a bc'.
+	codeLine := ((GtPdfwLineBreaker
 				runs: {GtPdfwTextRun string: text style: style codeStyle}
 				tabWidth: style codeTabWidth) codeLinesAt: 200 continuationSpaces: 2)
-				first text
-		equals: 'a    bc'.
-	self assert: ((self paragraphOf: '') linesAt: 200) isEmpty.
-	^text
+				first.
+	self assert: codeLine text equals: 'a    bc'.
+	^
+	{line.
+	codeLine}
+]
+
+{ #category : 'helpers' }
+GtPdfwLayoutExamples >> tallCell [
+	"A table cell of 70 lines, taller than the A4 frame"
+	^self linesOf: ((1 to: 70) collect: [:each | each printString])
 ]
 
 { #category : 'helpers' }

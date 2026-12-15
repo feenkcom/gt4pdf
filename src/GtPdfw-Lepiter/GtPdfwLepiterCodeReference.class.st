@@ -1,5 +1,5 @@
 "
-I am an entry of the code appendix: a named class or method with its destination.
+I am one reference of the code appendix: a class or method that an annotation names, with its destination.
 "
 Class {
 	#name : 'GtPdfwLepiterCodeReference',

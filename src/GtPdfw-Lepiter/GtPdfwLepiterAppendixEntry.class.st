@@ -9,8 +9,8 @@ Class {
 }
 
 { #category : 'building' }
-GtPdfwLepiterAppendixEntry >> chapterIn: aChapterSource [
-	^aChapterSource appendixChapter
+GtPdfwLepiterAppendixEntry >> chapterIn: aLepiterChapterRun [
+	^aLepiterChapterRun appendixChapter
 ]
 
 { #category : 'accessing' }

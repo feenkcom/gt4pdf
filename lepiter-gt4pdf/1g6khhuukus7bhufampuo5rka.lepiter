@@ -29,7 +29,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T09:13:51.059+01:00"
+						"dateAndTimeString" : "2026-12-15T18:38:00.758+01:00"
 					}
 				},
 				"uid" : {
@@ -39,7 +39,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "gt4pdf (GtPdfi) is a Glamorous Toolkit tool that explains a PDF at the level of its file format and compares two PDFs object by object, operator by operator and pixel by pixel. Its full specification is in `spec/` in the gt4pdf repository: `COMMON.md`, `INSTRUCTIONS.md` and `WRITER.md`."
+				"string" : "gt4pdf is a Glamorous Toolkit tool that explains a PDF at the level of its file format and compares two PDFs object by object, operator by operator and pixel by pixel (GtPdfi), and writes PDFs whose every step can be explored (GtPdfw). Its full specification is in `spec/` in the gt4pdf repository: `COMMON.md`, `INSTRUCTIONS.md` and `WRITER.md`."
 			},
 			{
 				"__type" : "textSnippet",

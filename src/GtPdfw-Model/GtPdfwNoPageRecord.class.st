@@ -45,7 +45,7 @@ GtPdfwNoPageRecord >> highlightedTextOfLastCommand [
 ]
 
 { #category : 'current page' }
-GtPdfwNoPageRecord >> pageExecutionClosing: anInteger [
+GtPdfwNoPageRecord >> pageExecutionClosingGroups: anInteger [
 	^GtPdfwNoPageExecution
 		reason: 'No recorded page: no page has begun yet, or the current page is not recorded.'
 ]

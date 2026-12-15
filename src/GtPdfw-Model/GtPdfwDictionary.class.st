@@ -1,5 +1,5 @@
 "
-I am a PDF dictionary with string keys in insertion order. My write mode decides whether I am written on one line or one entry per line; once written by the file writer I can no longer change.
+I am a PDF dictionary with string keys in insertion order. The write mode of the sink I am written on decides whether I am written on one line or one entry per line; once written by the file writer I can no longer change.
 "
 Class {
 	#name : 'GtPdfwDictionary',

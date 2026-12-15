@@ -66,7 +66,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-07T12:31:27.038+01:00"
+						"dateAndTimeString" : "2026-12-15T18:30:22.923+01:00"
 					}
 				},
 				"uid" : {
@@ -76,7 +76,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W7.2 Faces\n`GtPdfwFontFace file: aTrueTypeFile` gives metrics in whole thousandths of an em: `(value * 1000 / unitsPerEm + (1/2)) floor`, rounded half up as MuPDF reads widths (the GT fonts have\nunitsPerEm 1000, so their metrics are the font's values). Widths, advances and line metrics use these integers in the layout and in the PDF alike: viewers read fractional widths differently (MuPDF rounds them, PDFium truncates them, pdf.js keeps them), and whole numbers make every viewer place each glyph where the layout put it (a substitute with zero advance, §W7.3, is the one\ndeliberate exception). A face also has three settings, each set by an option that answers a copy on the same file (faces are shared: the cached face never\nchanges, and the copy gets its own font resource, §W7.4): `withMissingGlyphPolicy:` (§W7.3), `withWidthRule:` — `GtPdfwRoundedWidths`\n(the default, the rule above) or `GtPdfwTruncatedWidths` (`(value * 1000 / unitsPerEm) floor`), followed by every metric in thousandths,\nin the layout and in the PDF — and `withCoverage:` — `GtPdfwFullCoverage` (the default) or `GtPdfwLimitedCoverage characters:\naCollection`, outside which `glyphOf:` answers 0 as if the cmap did not map the character. The Summary view shows the three.\n`GtPdfwFonts` (class side, cached, §W1) answers faces from `BrGlamorousFonts fontSpecifications`:\n`face: aFamilyName weight: aNumber italic: aBoolean` answers the face of that family and style whose weight is nearest to `aNumber` (ties:\nthe lighter); shortcuts `sansRegular` (Source Sans Pro 400), `sansItalic`, `sansBold` (700), `sansBoldItalic`, `monoRegular`\n(Source Code Pro 400), `monoItalic`, `monoBold`, `monoBoldItalic`. `GtPdfwFontFace fromFile: aFileReference` reads any other TrueType\nfile. `glyphOf: aCharacter` (cmap; 0 when unmapped or outside the coverage), `textOfGlyph: aGlyphIndex` (the lowest code point the cmap maps to the glyph, as a\none-character string; empty when none)."
+				"string" : "### W7.2 Faces\n`GtPdfwFontFace file: aTrueTypeFile` gives metrics in whole thousandths of an em: `(value * 1000 / unitsPerEm + (1/2)) floor`, rounded half up as MuPDF reads widths (the GT fonts have\nunitsPerEm 1000, so their metrics are the font's values). Widths, advances and line metrics use these integers in the layout and in the PDF alike: viewers read fractional widths differently (MuPDF rounds them, PDFium truncates them, pdf.js keeps them), and whole numbers make every viewer place each glyph where the layout put it (a substitute with zero advance, §W7.3, is the one\ndeliberate exception). A face also has three settings, each set by an option that answers a copy on the same file (faces are shared: the cached face never\nchanges, and the copy gets its own font resource, §W7.4): `withMissingGlyphPolicy:` (§W7.3), `withWidthRule:` — `GtPdfwRoundedWidths`\n(the default, the rule above) or `GtPdfwFloorWidths` (`(value * 1000 / unitsPerEm) floor`, rounding down also negative metrics), followed by every metric in thousandths,\nin the layout and in the PDF — and `withCoverage:` — `GtPdfwFullCoverage` (the default) or `GtPdfwLimitedCoverage characters:\naCollection`, outside which `glyphOf:` answers 0 as if the cmap did not map the character. The Summary view shows the three.\n`GtPdfwFonts` (class side, cached, §W1) answers faces from `BrGlamorousFonts fontSpecifications`:\n`face: aFamilyName weight: aNumber italic: aBoolean` answers the face of that family and style whose weight is nearest to `aNumber` (ties:\nthe lighter); shortcuts `sansRegular` (Source Sans Pro 400), `sansItalic`, `sansBold` (700), `sansBoldItalic`, `monoRegular`\n(Source Code Pro 400), `monoItalic`, `monoBold`, `monoBoldItalic`. `GtPdfwFontFace fromFile: aFileReference` reads any other TrueType\nfile. `glyphOf: aCharacter` (cmap; 0 when unmapped or outside the coverage), `textOfGlyph: aGlyphIndex` (the lowest code point the cmap maps to the glyph, as a\none-character string; empty when none)."
 			},
 			{
 				"__type" : "textSnippet",
@@ -103,7 +103,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-07T12:31:27.102+01:00"
+						"dateAndTimeString" : "2026-12-15T18:30:22.937+01:00"
 					}
 				},
 				"uid" : {
@@ -113,7 +113,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W7.3 Glyph runs\n`aFace glyphRunFor: aString size: aNumber` answers a `GtPdfwGlyphRun` (face, size, entries): one entry per character (a Pharo\n`Character` is a code point): the glyph from the cmap, the character's text, the advance (font units from `hmtx`) and an adjustment (0;\nnothing sets it in this version). A character without a glyph gets its entry from the face's **missing-glyph policy** (`GtPdfwMissingGlyphPolicy`,\n`entryFor:of:missing:` and `advanceIn:`): `GtPdfwNotdefForMissingGlyphs new` (the default) gives glyph 0 (`.notdef`) with the\ncharacter's text and the advance of glyph 0, and `GtPdfwNotdefForMissingGlyphs withoutText` the same with an empty text (no ToUnicode\nentry); both record the character as missing. `GtPdfwSubstituteForMissingGlyphs character: aCharacter zeroAdvance: aBoolean\noriginalText: aBoolean recordsProblem: aBoolean` gives the glyph of the substitute, with the original character's text or the\nsubstitute's, an advance of 0 or the substitute's, and records the character as missing only when asked; a zero advance changes only\nthe layout and the run's width, the PDF still advances by the substitute's `/W`. A substitute the face cannot show itself (unmapped,\nor outside the coverage) gives what `GtPdfwNotdefForMissingGlyphs new` gives, problem included, whatever the policy says. The layout\nmeasures a character with `widthOfCharacter:`, so it uses the policy's advance. The run records the missing characters;\nexecuting a text command on the PDF target records a `GtPdfwMissingGlyph` (face, character) with the command's origin summary in the\ndocument writer. `GtPdfwGlyphRun glyphs: anArray face: aFace size: aNumber` builds a run from glyph ids, each with the\ntext `textOfGlyph:` gives (vector figures, §W11.8). `width` answers the sum of the advances in points (each advance in whole thousandths, §W7.2, `× size / 1000`);\n`ascent` and `descent` the face's `hhea` values at the size, in whole thousandths the same way. No kerning, ligatures or shaping (§W16)."
+				"string" : "### W7.3 Glyph runs\n`aFace glyphRunFor: aString size: aNumber` answers a `GtPdfwGlyphRun` (face, size, entries): one entry per character (a Pharo\n`Character` is a code point): the glyph from the cmap, the character's text, the advance (font units from `hmtx`) and an adjustment (0;\nonly a run built from its entries, `GtPdfwGlyphRun face:size:entries:missingCharacters:`, has others). A character without a glyph gets its entry from the face's **missing-glyph policy** (`GtPdfwMissingGlyphPolicy`,\n`entryFor:of:missing:` and `advanceIn:`): `GtPdfwNotdefForMissingGlyphs new` (the default) gives glyph 0 (`.notdef`) with the\ncharacter's text and the advance of glyph 0, and `GtPdfwNotdefForMissingGlyphs withoutText` the same with an empty text (no ToUnicode\nentry); both record the character as missing. `GtPdfwSubstituteForMissingGlyphs character: aCharacter zeroAdvance: aBoolean\noriginalText: aBoolean recordsProblem: aBoolean` gives the glyph of the substitute, with the original character's text or the\nsubstitute's, an advance of 0 or the substitute's, and records the character as missing only when asked; a zero advance changes only\nthe layout and the run's width, the PDF still advances by the substitute's `/W`. A substitute the face cannot show itself (unmapped,\nor outside the coverage) gives what `GtPdfwNotdefForMissingGlyphs new` gives, problem included, whatever the policy says. The layout\nmeasures a character with `widthOfCharacter:`, so it uses the policy's advance. The run records the missing characters;\nexecuting a text command on the PDF target records a `GtPdfwMissingGlyph` (face, character) with the command's origin summary in the\ndocument writer. `GtPdfwGlyphRun glyphs: anArray face: aFace size: aNumber` builds a run from glyph ids, each with the\ntext `textOfGlyph:` gives (vector figures, §W11.8). `width` answers the width as the `TJ` operator draws it, in points: the sum of the advances (each advance in whole thousandths, §W7.2, `× size / 1000`)\nless the adjustments (`adjustment × size / 1000`);\n`ascent` and `descent` the face's `hhea` values at the size, in whole thousandths the same way. No kerning, ligatures or shaping (§W16)."
 			},
 			{
 				"__type" : "textSnippet",
@@ -140,7 +140,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-07T12:31:27.138+01:00"
+						"dateAndTimeString" : "2026-12-15T18:30:22.943+01:00"
 					}
 				},
 				"uid" : {
@@ -150,7 +150,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W7.4 Font resources and codes\nFor each face a document uses, the document writer keeps a `GtPdfwFontResource`: its resource name (§W5.1), the five references of §W4.5,\nand its **codes**. A code is assigned to each distinct pair (glyph, text) in first-use order, starting at 1; code 0 is never written; every pair\nused, glyph 0 included, gets a code from 1. The content of a page never changes later, and copying text from the PDF gives back the characters, also those the face cannot\nshow (with the default policy, each gets its own code on glyph 0). Per code the resource keeps the glyph, the text and the index of the first command that used it\n(an integer). A text command writes its codes as 2-byte big-endian values in one hex string. More than 65,535 codes in one resource\nraises `GtPdfwWriterError`."
+				"string" : "### W7.4 Font resources and codes\nFor each face a document uses, the document writer keeps a `GtPdfwFontResource`: its resource name (§W5.1), the five references of §W4.5,\nand its **codes**. A code is assigned to each distinct pair (glyph, text) in first-use order, starting at 1; code 0 is never written; every pair\nused, glyph 0 included, gets a code from 1. The content of a page never changes later, and copying text from the PDF gives back the characters, also those the face cannot\nshow (with the default policy, each gets its own code on glyph 0). Per code the resource keeps the glyph, the text and the index of the first command that used it\n(an integer). A text command writes its codes as 2-byte big-endian values in one hex string. A subset holds at most 65,535 glyphs,\n`.notdef` included, so more than 65,534 codes in one resource raises `GtPdfwWriterError`."
 			},
 			{
 				"__type" : "textSnippet",
@@ -251,7 +251,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:56:29.708+01:00"
+						"dateAndTimeString" : "2026-12-15T18:30:22.945+01:00"
 					}
 				},
 				"uid" : {
@@ -261,7 +261,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W7.7 Outlines (for the preview and the Glyphs views)\n`aFace outlineOf: aGlyphIndex` answers a `GtPdfwGlyphOutline`: contours of line and quadratic segments in font units (an implied on-curve\npoint between two off-curve points; a contour starting off-curve starts at the midpoint), composite glyphs flattened with their offsets\nand transforms (point-matched components placed at offset 0)."
+				"string" : "### W7.7 Outlines (for the preview and the Glyphs views)\n`aFace outlineOf: aGlyphIndex` answers a `GtPdfwGlyphOutline`: contours of line and quadratic segments in font units (an implied on-curve\npoint between two off-curve points; a contour starting off-curve starts at the midpoint), composite glyphs flattened with their offsets\nand transforms (point-matched components placed at offset 0); a composite glyph that contains itself, directly or through its\ncomponents, raises `GtPdfwUnsupportedFontError`."
 			}
 		]
 	},

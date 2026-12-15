@@ -2,7 +2,7 @@
 I am one point of a simple TrueType glyph while it is turned into contours: a point in font units and whether it is on the curve.
 "
 Class {
-	#name : 'GtPdfwOutlinePoint',
+	#name : 'GtPdfwGlyphPoint',
 	#superclass : 'Object',
 	#instVars : [
 		'point',
@@ -13,29 +13,29 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwOutlinePoint class >> point: aPoint isOnCurve: aBoolean [
+GtPdfwGlyphPoint class >> point: aPoint isOnCurve: aBoolean [
 	^self new setPoint: aPoint isOnCurve: aBoolean
 ]
 
 { #category : 'accessing' }
-GtPdfwOutlinePoint >> isOnCurve [
+GtPdfwGlyphPoint >> isOnCurve [
 	^isOnCurve
 ]
 
 { #category : 'accessing' }
-GtPdfwOutlinePoint >> point [
+GtPdfwGlyphPoint >> point [
 	^point
 ]
 
 { #category : 'printing' }
-GtPdfwOutlinePoint >> printOn: aStream [
+GtPdfwGlyphPoint >> printOn: aStream [
 	aStream
 		print: point;
 		nextPutAll: (isOnCurve ifTrue: [' on'] ifFalse: [' off'])
 ]
 
 { #category : 'initialization' }
-GtPdfwOutlinePoint >> setPoint: aPoint isOnCurve: aBoolean [
+GtPdfwGlyphPoint >> setPoint: aPoint isOnCurve: aBoolean [
 	point := aPoint.
 	isOnCurve := aBoolean
 ]

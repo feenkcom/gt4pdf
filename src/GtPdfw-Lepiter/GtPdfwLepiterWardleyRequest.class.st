@@ -22,3 +22,8 @@ GtPdfwLepiterWardleyRequest >> captionedFiguresOf: aSnippetElement [
 GtPdfwLepiterWardleyRequest >> code [
 	^snippet contentAsString
 ]
+
+{ #category : 'accessing' }
+GtPdfwLepiterWardleyRequest >> kindName [
+	^'Wardley map'
+]

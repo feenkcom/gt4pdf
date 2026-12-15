@@ -38,7 +38,7 @@ GtPdfwLiteralString class >> percentEncoded: aString [
 										nextPutAll: (GtPdfwValue hexOf: byte digits: 2)]]]]
 ]
 
-{ #category : 'converting' }
+{ #category : 'private' }
 GtPdfwLiteralString class >> put16: anInteger on: aStream [
 	aStream
 		nextPut: (anInteger bitShift: -8);

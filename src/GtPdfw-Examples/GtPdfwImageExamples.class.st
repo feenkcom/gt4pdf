@@ -26,7 +26,11 @@ GtPdfwImageExamples >> dictionaryLinesOf: aNumber in: anExecution [
 
 { #category : 'support' }
 GtPdfwImageExamples >> errorOf: aBlock [
-	^aBlock on: GtPdfwWriterError , GtPdfwCommandError do: [:anError | anError]
+	^
+	[aBlock value.
+	self assert: false description: 'an error of the writer was expected']
+			on: GtPdfwWriterError , GtPdfwUnsupportedImageError , GtPdfwCommandError
+			do: [:anError | anError]
 ]
 
 { #category : 'support' }
@@ -194,12 +198,7 @@ Q
 GtPdfwImageExamples >> formUsedTwiceWithMutool [
 	"Oracle check 5 with mutool on the pages that draw a form; without mutool it answers not run"
 	<gtExample>
-	| result |
-	result := GtPdfwOracle checkWithMutool: self formUsedTwice.
-	self assert: result isSuccess description: [result mismatches printString].
-	self assert: (result checks collect: [:each | each number])
-		equals: #(1 2 3 4 5).
-	^result
+	^GtPdfwOracle assertedCheckWithMutoolOf: self formUsedTwice
 ]
 
 { #category : 'examples' }
@@ -324,12 +323,7 @@ Q
 GtPdfwImageExamples >> jpegOnTwoPagesWithMutool [
 	"Oracle check 5 with mutool on the JPEG pages; without mutool it answers not run"
 	<gtExample>
-	| result |
-	result := GtPdfwOracle checkWithMutool: self jpegOnTwoPages.
-	self assert: result isSuccess description: [result mismatches printString].
-	self assert: (result checks collect: [:each | each number])
-		equals: #(1 2 3 4 5).
-	^result
+	^GtPdfwOracle assertedCheckWithMutoolOf: self jpegOnTwoPages
 ]
 
 { #category : 'examples' }
@@ -368,13 +362,27 @@ Q
 ]
 
 { #category : 'examples' }
+GtPdfwImageExamples >> jpegWithAFillByte [
+	"WRITER.md §W5.4: a fill byte (16rFF) before a marker is skipped, as ITU T.81 §B.1.1.2 allows"
+	<gtExample>
+	| bytes image |
+	bytes := (self tinyJpegBytes first: 2) , #[255]
+				, (self tinyJpegBytes allButFirst: 2).
+	image := GtPdfwJpegImage bytes: bytes.
+	self assert: image width equals: 1.
+	self assert: image height equals: 1.
+	self assert: image componentCount equals: 3.
+	^image
+]
+
+{ #category : 'examples' }
 GtPdfwImageExamples >> jpegWithFourComponents [
-	"WRITER.md §W5.4: component counts other than 1 and 3 raise GtPdfwWriterError"
+	"WRITER.md §W5.4: component counts other than 1 and 3 raise GtPdfwUnsupportedImageError"
 	<gtExample>
 	| error |
 	error := self
 				errorOf: [GtPdfwJpegImage bytes: (self jpegBytesWithComponents: 4)].
-	self assert: error class equals: GtPdfwWriterError.
+	self assert: error class equals: GtPdfwUnsupportedImageError.
 	self assert: error messageText
 		equals: 'A JPEG with 4 components is not supported (only 1 or 3)'.
 	^error
@@ -390,7 +398,7 @@ GtPdfwImageExamples >> notAJpeg [
 	<gtExample>
 	| error |
 	error := self errorOf: [GtPdfwJpegImage bytes: #[137 80 78 71]].
-	self assert: error class equals: GtPdfwWriterError.
+	self assert: error class equals: GtPdfwUnsupportedImageError.
 	self assert: error messageText
 		equals: 'Not a JPEG: no start-of-image marker'.
 	^error
@@ -449,7 +457,7 @@ GtPdfwImageExamples >> opaqueRasterPage [
 	GtPdfwFileWriterExamples assert: execution
 		writes: #(#(4 'Content') #(5 'Image') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
 	self assert: ((self dictionaryLinesOf: 5 in: execution)
-				copyWithout: ((self dictionaryLinesOf: 5 in: execution) at: 9))
+				reject: [:each | each beginsWith: '/Length'])
 		equals: #('5 0 obj' '<<' '/Type /XObject' '/Subtype /Image' '/Width 3' '/Height 2' '/ColorSpace /DeviceRGB' '/BitsPerComponent 8' '/Filter /FlateDecode' '>>').
 	self
 		assert: execution records first commandRecords second command description
@@ -464,11 +472,10 @@ GtPdfwImageExamples >> oracleRejectsOperatorsOfAnotherForm [
 	<gtExample>
 	| other result formMismatches |
 	other := self formStartsFromUnknownState.
-	result := GtPdfwOracleResult
-				checks: (GtPdfwOracle new
-						setBytes: other bytes
-						pageCount: 1
-						records: (self formUsedTwice records first: 1)) executionChecks.
+	result := GtPdfwOracle
+				check: other bytes
+				pageCount: 1
+				records: (self formUsedTwice records first: 1).
 	self assert: result isSuccess not.
 	formMismatches := result mismatches
 				select: [:each | each description beginsWith: 'operators of the record of form'].

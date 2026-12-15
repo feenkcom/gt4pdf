@@ -5,7 +5,6 @@ Class {
 	#name : 'GtPdfwLepiterElementRequest',
 	#superclass : 'GtPdfwLepiterFigureRequest',
 	#instVars : [
-		'kindName',
 		'height'
 	],
 	#category : 'GtPdfw-Lepiter',
@@ -13,10 +12,10 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwLepiterElementRequest class >> build: aLepiterBuild snippet: aLeSnippet kindName: aString height: aNumber [
+GtPdfwLepiterElementRequest class >> build: aLepiterBuild snippet: aLeSnippet height: aNumber [
 	^(self new)
 		setBuild: aLepiterBuild snippet: aLeSnippet;
-		setKindName: aString height: aNumber;
+		setHeight: aNumber;
 		yourself
 ]
 
@@ -33,7 +32,7 @@ GtPdfwLepiterElementRequest >> captionedFiguresOf: aSnippetElement [
 	| display |
 	aSnippetElement exception isNil
 		ifFalse: 
-			[^{(GtPdfwFigurePlaceholder reason: aSnippetElement exception description) -> ''}].
+			[^{(GtPdfwFailedFigure reason: aSnippetElement exception description) -> ''}].
 	display := aSnippetElement displayElement.
 	^(display isKindOf: GtPresenterSlideShowElement)
 		ifTrue: [self captionedSlidesOf: display]
@@ -72,12 +71,11 @@ GtPdfwLepiterElementRequest >> code [
 
 { #category : 'accessing' }
 GtPdfwLepiterElementRequest >> kindName [
-	^kindName
+	^'element'
 ]
 
 { #category : 'initialization' }
-GtPdfwLepiterElementRequest >> setKindName: aString height: aNumber [
-	kindName := aString.
+GtPdfwLepiterElementRequest >> setHeight: aNumber [
 	height := aNumber
 ]
 

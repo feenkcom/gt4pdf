@@ -18,6 +18,31 @@ GtPdfwLepiterExamples >> addSummaryOfBlocks: aCollection to: lines [
 ]
 
 { #category : 'examples' }
+GtPdfwLepiterExamples >> annotationOfAMissingPackage [
+	"WRITER.md §W11.4: a package annotation of a package that does not exist is written as its raw label, and is a problem, like a missing class"
+	<gtExample>
+	| database page export run blocks |
+	database := LeDatabase new.
+	page := LePage named: 'Missing package'.
+	database addPage: page.
+	page addSnippet: (LeTextSnippet
+				string: 'see {{gtPackage:GtPdfwNoSuchPackage|label=#name}}').
+	export := (GtPdfwLepiterExport page: page)
+				codeAppendix: false;
+				figures: GtPdfwNoFigures new;
+				yourself.
+	run := export chapterSource newRun.
+	blocks := (run chapterAt: 1) blocks.
+	self assert: (blocks first runs collect: [:each | each text]) asArray
+		equals: #('see ' '#name').
+	self
+		assert: (run problems collect: [:each | each class name -> each subject])
+				asArray
+		equals: {#GtPdfwUnresolvedCodeReference -> 'GtPdfwNoSuchPackage'}.
+	^run
+]
+
+{ #category : 'examples' }
 GtPdfwLepiterExamples >> appendixOfAnInheritedMethod [
 	"WRITER.md §W11.6: one entry per distinct method: an inherited method named through its subclass and through its class is one entry, under the first name, and both annotations link to it"
 	<gtExample>
@@ -83,25 +108,6 @@ GtPdfwLepiterExamples >> cacheDependsOnTheFrameWidth [
 ]
 
 { #category : 'examples' }
-GtPdfwLepiterExamples >> cachedExportFigureCache [
-	"WRITER.md §W11.7: the second export takes every figure but the failed one from the cache and writes the same bytes; answers the cache both exports used"
-	<gtExample>
-	| export first second |
-	export := self elementsExport.
-	first := export exportToBytes.
-	second := export exportToBytes.
-	self assert: (self summaryOfFigures: first statistics)
-		equals: #(#('element' 5 4 0 1 0 0)).
-	self assert: (self summaryOfFigures: second statistics)
-		equals: #(#('element' 5 4 0 1 0 4)).
-	self assert: second bytes equals: first bytes.
-	GtPdfwOracle assertedCheckOf: second execution.
-	self assert: (self summaryOfProblems: second problems)
-		equals: (self summaryOfProblems: first problems).
-	^export figureCache
-]
-
-{ #category : 'examples' }
 GtPdfwLepiterExamples >> chapterRunAfterOneChapter [
 	"WRITER.md §W8.6: a run keeps the problems of the chapters built in it; a chapter the source builds goes into a run of its own"
 	<gtExample>
@@ -154,15 +160,15 @@ GtPdfwLepiterExamples >> expectedProblemsWithRasterFigures [
 	'{{gtTodo'.
 	1}.
 
-	{'GtPdfwMissingCode'.
+	{'GtPdfwUnresolvedCodeReference'.
 	'GtPdfwNoSuchClass'.
 	1}.
 
-	{'GtPdfwMissingCode'.
+	{'GtPdfwUnresolvedCodeReference'.
 	'GtPdfwLepiterFixtures>>noSuchMethod'.
 	1}.
 
-	{'GtPdfwMissingCode'.
+	{'GtPdfwUnresolvedCodeReference'.
 	'GtPdfwFigureExamples>>noSuchExample'.
 	2}.
 
@@ -209,7 +215,7 @@ GtPdfwLepiterExamples >> expectedProblemsWithRasterFigures [
 
 { #category : 'examples' }
 GtPdfwLepiterExamples >> exportFailingBeforeItsFirstCommandLeavesNoPartFile [
-	"WRITER.md §W4.3: an export that fails after its part file is opened, while it prepares its commands (here the table of contents asks a template that is not one), closes and deletes the part file"
+	"WRITER.md §W4.3: an export that fails after its part file is opened, while it prepares its commands (here the table of contents asks a template that fails), closes and deletes the part file"
 	<gtExample>
 	| fixtures file export |
 	fixtures := self fixtures.
@@ -220,14 +226,13 @@ GtPdfwLepiterExamples >> exportFailingBeforeItsFirstCommandLeavesNoPartFile [
 					fixtures pageTitled: 'Tables'}
 				title: 'Failing')
 				figures: GtPdfwNoFigures new;
-				template: Object new;
+				template: GtPdfwExamplesFailingTemplate new;
 				yourself.
-	self
-		assert: (
+	self assert: (
 			[export exportTo: file.
-			#written] on: MessageNotUnderstood
-					do: [:anError | #failed])
-		equals: #failed.
+			'written'] on: Error
+					do: [:anError | anError messageText])
+		equals: 'The template fails'.
 	self assert: (file parent / 'failed-export.pdf.part') exists not.
 	self assert: file exists not.
 	^file
@@ -301,7 +306,7 @@ GtPdfwLepiterExamples >> figureLogOfALabelledExample [
 
 { #category : 'examples' }
 GtPdfwLepiterExamples >> fixtureAppendix [
-	"EXPECTED-FACTS W7.4: one entry per class or method referenced, in the order first referenced"
+	"EXPECTED-FACTS W7.3: one entry per class or method referenced, in the order first referenced"
 	<gtExample>
 	| run chapter |
 	run := self fixtureBlocksPerSnippet.
@@ -379,13 +384,11 @@ GtPdfwLepiterExamples >> fixtureExport [
 GtPdfwLepiterExamples >> fixtureExportWithMutool [
 	"Oracle check 5 on the fixture export; without mutool it answers not run"
 	<gtExample>
-	| result oracle |
+	| result |
 	result := (self fixtureExport)
 				recording: GtPdfwRecordAll new;
 				exportToBytes.
-	oracle := GtPdfwOracle checkWithMutool: result execution.
-	self assert: oracle isSuccess.
-	^oracle
+	^GtPdfwOracle assertedCheckWithMutoolOf: result execution
 ]
 
 { #category : 'examples' }
@@ -396,7 +399,7 @@ GtPdfwLepiterExamples >> fixtureExportWithRasterFigures [
 	result := (self fixtureExport)
 				recording: GtPdfwRecordAll new;
 				exportToBytes.
-	self assert: (GtPdfwOracle check: result execution) isSuccess.
+	GtPdfwOracle assertedCheckOf: result execution.
 	self assert: result pageCount equals: 16.
 	self assert: (self summaryOfProblems: result problems)
 		equals: self expectedProblemsWithRasterFigures.
@@ -427,7 +430,7 @@ GtPdfwLepiterExamples >> fixtureExportWithVectorFigures [
 				figures: GtPdfwVectorFigures new;
 				recording: GtPdfwRecordAll new;
 				exportToBytes.
-	self assert: (GtPdfwOracle check: result execution) isSuccess.
+	GtPdfwOracle assertedCheckOf: result execution.
 	self assert: result pageCount equals: 16.
 	self assert: (self summaryOfFigures: result statistics)
 		equals: #(#('picture' 5 3 0 2 0 0) #('annotation preview' 1 0 1 0 0 0) #('Wardley map' 1 1 0 0 0 0) #('example' 6 0 6 0 0 0) #('element' 5 0 4 1 0 0)).
@@ -460,11 +463,8 @@ GtPdfwLepiterExamples >> fixtureExportWithVectorFigures [
 GtPdfwLepiterExamples >> fixtureExportWithVectorFiguresAndMutool [
 	"Check 5 on the fixture export with vector figures; without mutool it is not run"
 	<gtExample>
-	| result |
-	result := GtPdfwOracle
-				checkWithMutool: self fixtureExportWithVectorFigures execution.
-	self assert: result isSuccess.
-	^result
+	^GtPdfwOracle
+		assertedCheckWithMutoolOf: self fixtureExportWithVectorFigures execution
 ]
 
 { #category : 'examples' }
@@ -497,7 +497,7 @@ GtPdfwLepiterExamples >> fixtureExportWithoutFigures [
 
 { #category : 'examples' }
 GtPdfwLepiterExamples >> fixtureRuns [
-	"EXPECTED-FACTS W7.3: the runs of text nodes, annotations and links"
+	"EXPECTED-FACTS W7.2: the runs of text nodes, annotations and links"
 	<gtExample>
 	| source textNodes annotations links |
 	source := self fixtureChapterSource.
@@ -563,6 +563,25 @@ GtPdfwLepiterExamples >> highlightedPharoSnippet [
 	self assert: (runs
 				allSatisfy: [:each | each style face familyName = 'Source Code Pro']).
 	^block
+]
+
+{ #category : 'examples' }
+GtPdfwLepiterExamples >> inlineCodeWithDoubleBackticks [
+	"WRITER.md §W11.4: inline code between two backticks may hold a backtick; both delimiters are removed"
+	<gtExample>
+	| database page export runs |
+	database := LeDatabase new.
+	page := LePage named: 'Inline code'.
+	database addPage: page.
+	page addSnippet: (LeTextSnippet string: 'see ``a`b`` and `c`').
+	export := (GtPdfwLepiterExport page: page)
+				codeAppendix: false;
+				figures: GtPdfwNoFigures new;
+				yourself.
+	runs := (export chapterSource chapterAt: 1) blocks first runs.
+	self assert: (runs collect: [:each | each text]) asArray
+		equals: #('see ' 'a`b' ' and ' 'c').
+	^runs
 ]
 
 { #category : 'examples' }
@@ -707,9 +726,28 @@ GtPdfwLepiterExamples >> publicLinkExport [
 		equals: 'SourceCodePro-Regular'.
 	self assert: source statistics publicLinks equals: 2.
 	self assert: source statistics unresolvedLinks equals: 3.
-	export publicBaseUrl: GtPdfwNoPublicUrl new.
+	export publicBaseUrl: ''.
 	self assert: export publicUrl description equals: 'no public URL'.
 	^source
+]
+
+{ #category : 'examples' }
+GtPdfwLepiterExamples >> secondExportReadsTheFigureCache [
+	"WRITER.md §W11.7: the second export takes every figure but the failed one from the cache and writes the same bytes; answers the cache both exports used"
+	<gtExample>
+	| export first second |
+	export := self elementsExport.
+	first := export exportToBytes.
+	second := export exportToBytes.
+	self assert: (self summaryOfFigures: first statistics)
+		equals: #(#('element' 5 4 0 1 0 0)).
+	self assert: (self summaryOfFigures: second statistics)
+		equals: #(#('element' 5 4 0 1 0 4)).
+	self assert: second bytes equals: first bytes.
+	GtPdfwOracle assertedCheckOf: second execution.
+	self assert: (self summaryOfProblems: second problems)
+		equals: (self summaryOfProblems: first problems).
+	^export figureCache
 ]
 
 { #category : 'examples' }

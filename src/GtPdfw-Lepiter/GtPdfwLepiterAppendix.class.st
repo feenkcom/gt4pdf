@@ -1,5 +1,5 @@
 "
-I collect the classes and methods an export's annotations name, for the Code references chapter.
+I am the abstract code appendix of an export run: the classes and methods its annotations name, for the Code references chapter, or none.
 "
 Class {
 	#name : 'GtPdfwLepiterAppendix',

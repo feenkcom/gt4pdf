@@ -29,7 +29,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T11:02:05.749+01:00"
+						"dateAndTimeString" : "2026-12-15T18:37:26.733+01:00"
 					}
 				},
 				"uid" : {
@@ -39,7 +39,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## The whole book\n{{gtMethod:GtPdfwLepiterExport class>>#gtBook|label=#selector}} answers an export of the Glamorous Toolkit Book database, configured but not run: vector figures, a figure cache in the temporary directory, a figure log, links to the public book on the web for pages outside the export, and memory measurement. Sending it `exportTo:` writes the book. Every example the book shows runs to draw its figure, unless the figure cache already holds that figure; the examples of labelled annotations run every time."
+				"string" : "## The whole book\n{{gtMethod:GtPdfwLepiterExport class>>#gtBook|label=#selector}} answers an export of the Glamorous Toolkit Book database, configured but not run: vector figures, a figure cache in the temporary directory, a figure log, links to the public book on the web for pages outside the export, and memory measurement. Sending it `exportTo:` writes the book. Every example the book shows runs to draw its figure, except the examples the export skips, unless the figure cache already holds that figure; the examples of labelled annotations run every time."
 			},
 			{
 				"__type" : "textSnippet",
@@ -103,7 +103,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T11:02:05.757+01:00"
+						"dateAndTimeString" : "2026-12-15T18:37:26.739+01:00"
 					}
 				},
 				"uid" : {
@@ -113,7 +113,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## The examples\n{{gtMethod:GtPdfwBookExamples>>#firstTwentyBookPagesExport|label=#selector}} exports, without figures, the first pages of the book in table-of-contents order that have text and are not too long, and checks the written file with the gt4pdf inspector ([[What gt4pdf shows]]). {{gtMethod:GtPdfwBookExamples>>#gtBookExport|label=#selector}} checks the settings of the whole export without running it."
+				"string" : "## The examples\n{{gtMethod:GtPdfwBookExamples>>#firstTwentyBookPagesExport|label=#selector}} exports, without figures, the first pages of the book in table-of-contents order that have text and are not too long, and checks the written file with the gt4pdf inspector ([[What gt4pdf shows]]). The book changes from one GT version to the next, so the example checks that every figure is skipped and that every link to a page outside the export is counted as a problem, not how many there are. {{gtMethod:GtPdfwBookExamples>>#gtBookExport|label=#selector}} checks the settings of the whole export without running it."
 			},
 			{
 				"__type" : "textSnippet",

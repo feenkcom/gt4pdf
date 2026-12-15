@@ -6,13 +6,13 @@ Class {
 	#superclass : 'GtPdfwCommandSource',
 	#instVars : [
 		'document',
-		'chapterSource',
 		'tableOfContentsPages',
 		'pending',
 		'chapterIndex',
 		'pageCount',
 		'laidOutPages',
-		'problems'
+		'problems',
+		'chapterRun'
 	],
 	#category : 'GtPdfw-Model',
 	#package : 'GtPdfw-Model'
@@ -23,36 +23,36 @@ GtPdfwLayoutCommandSource class >> document: aFlowDocument [
 	^self new setDocument: aFlowDocument
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 GtPdfwLayoutCommandSource >> atEnd [
 	"WRITER.md §W8.6: a chapter is built and laid out only when the last command of the previous one has been taken"
 	[pending isEmpty] whileTrue: 
 			[laidOutPages isEmpty
 				ifTrue: 
-					[chapterIndex >= chapterSource size ifTrue: [^true].
+					[chapterIndex >= chapterRun size ifTrue: [^true].
 					self layOutNextChapter]
 				ifFalse: [pending addAll: laidOutPages removeFirst commands]].
 	^false
 ]
 
 { #category : 'accessing' }
-GtPdfwLayoutCommandSource >> chapterSource [
+GtPdfwLayoutCommandSource >> chapterRun [
 	"The run of the document's chapter source that this command source builds its chapters in"
-	^chapterSource
+	^chapterRun
 ]
 
 { #category : 'accessing' }
 GtPdfwLayoutCommandSource >> description [
-	^'layout of ' , chapterSource size printString , ' chapters, '
+	^'layout of ' , chapterRun size printString , ' chapters, '
 		, chapterIndex printString , ' laid out'
 ]
 
-{ #category : 'accessing' }
+{ #category : 'private' }
 GtPdfwLayoutCommandSource >> layOutNextChapter [
 	"The source keeps the laid-out pages until their commands are taken, never the chapter"
 	chapterIndex := chapterIndex + 1.
 	laidOutPages addAll: ((document layoutWithProblems: problems)
-				pagesOfChapter: (chapterSource chapterAt: chapterIndex)
+				pagesOfChapter: (chapterRun chapterAt: chapterIndex)
 				firstPageIndex: tableOfContentsPages + pageCount + 1
 				firstPageNumber: pageCount + 1).
 	pageCount := pageCount + laidOutPages size
@@ -72,13 +72,13 @@ GtPdfwLayoutCommandSource >> pendingCommands [
 
 { #category : 'accessing' }
 GtPdfwLayoutCommandSource >> problems [
-	^problems asArray , chapterSource problems
+	^problems asArray , chapterRun problems
 ]
 
 { #category : 'initialization' }
 GtPdfwLayoutCommandSource >> setDocument: aFlowDocument [
 	document := aFlowDocument.
-	chapterSource := aFlowDocument chapterSource newRun.
+	chapterRun := aFlowDocument chapterSource newRun.
 	tableOfContentsPages := aFlowDocument tableOfContentsPageCount.
 	pending := OrderedCollection withAll: aFlowDocument startCommands.
 	chapterIndex := 0.

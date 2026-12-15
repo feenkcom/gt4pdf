@@ -22,7 +22,7 @@ GtPdfwPageRecord class >> pageIndex: anInteger pageReference: aReference pageSiz
 ]
 
 { #category : 'current page' }
-GtPdfwPageRecord >> pageExecutionClosing: anInteger [
+GtPdfwPageRecord >> pageExecutionClosingGroups: anInteger [
 	"WRITER.md §W10.2: a begin page, the recorded content commands so far, one end group per open group, an end page"
 	| commands |
 	commands := OrderedCollection new.

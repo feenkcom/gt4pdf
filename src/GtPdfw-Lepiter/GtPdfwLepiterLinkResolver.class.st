@@ -25,10 +25,10 @@ GtPdfwLepiterLinkResolver >> destinationOfPage: aLePage [
 
 { #category : 'linking' }
 GtPdfwLepiterLinkResolver >> grayRun: aLabel style: anInlineStyle in: aBuild [
-	"WRITER.md §W11.5: a link that cannot be followed shows its label in gray 0.4"
+	"WRITER.md §W11.5: a link that cannot be followed shows its label in the unresolved link colour, gray 0.4"
 	aBuild statistics addUnresolvedLink.
 	^GtPdfwTextRun string: aLabel
-		style: (anInlineStyle withColor: (Color gray: 0.4))
+		style: (anInlineStyle withColor: aBuild style unresolvedLinkColor)
 ]
 
 { #category : 'accessing' }
@@ -66,13 +66,7 @@ GtPdfwLepiterLinkResolver >> runForPage: aLePage label: aLabel style: anInlineSt
 					publicUrl
 						linkRunTo: fileName
 						label: aLabel
-						style: (aBuild style linkOf: anInlineStyle)
-						ifNone: 
-							[self
-								notExportedRunFor: aLePage
-								label: aLabel
-								style: anInlineStyle
-								in: aBuild]]
+						style: (aBuild style linkOf: anInlineStyle)]
 				ifAbsent: 
 					[self
 						notExportedRunFor: aLePage

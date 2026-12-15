@@ -160,6 +160,9 @@ GtPdfwFileWriterExamples >> emptyPageOracle [
 	result := GtPdfwOracle check: (self bytesOf: self emptyPage) pageCount: 1.
 	self assert: result isSuccess.
 	self assert: (result checks collect: [:each | each number]) equals: #(1 2).
+	self
+		assert: (GtPdfwOracle check: (self bytesOf: self emptyPageCompact)
+				pageCount: 1) isSuccess.
 	^result
 ]
 
@@ -181,9 +184,8 @@ GtPdfwFileWriterExamples >> emptyPageToFile [
 	| file writer bytes |
 	file := FileLocator temp / 'gtpdfw' / 'empty-page.pdf'.
 	file ensureDelete.
-	writer := GtPdfwDocumentWriter
-				on: (GtPdfwFileWriter on: (GtPdfwFileSink on: file)
-						mode: GtPdfwReadableMode new).
+	writer := GtPdfwDocumentWriter on: (GtPdfwFileWriter
+						on: (GtPdfwFileSink on: file mode: GtPdfwReadableMode new)).
 	writer beginPage: GtPdfwPageSize a4.
 	writer endPage.
 	self assert: file exists not.
@@ -237,6 +239,7 @@ GtPdfwFileWriterExamples >> everyFlateStreamGoesThroughTheModeDeflater [
 	self assert: compact inputSizes size equals: 5.
 	self assert: (bytes asString allRangesOfSubstring: '/FlateDecode') size
 		equals: 5.
+	self assert: (GtPdfwOracle check: bytes pageCount: 1) isSuccess.
 	readable := GtPdfwExamplesCountingDeflater new.
 	bytes := script
 				pdfBytesIn: (GtPdfwReadableMode new withDeflater: readable).
@@ -244,13 +247,15 @@ GtPdfwFileWriterExamples >> everyFlateStreamGoesThroughTheModeDeflater [
 	self assert: readable inputSizes size equals: 4.
 	self assert: (bytes asString allRangesOfSubstring: '/FlateDecode') size
 		equals: 4.
+	self assert: (GtPdfwOracle check: bytes pageCount: 1) isSuccess.
 	archived := GtPdfwExamplesCountingDeflater new.
-	script
-		pdfBytesIn: ((GtPdfwCompactMode new withConformance: GtPdfwPdfA2b new)
-				withDeflater: archived).
+	bytes := script
+				pdfBytesIn: ((GtPdfwCompactMode new withConformance: GtPdfwPdfA2b new)
+						withDeflater: archived).
 	self assert: archived inputSizes size equals: 6.
 	self
 		assert: (archived inputSizes includes: GtPdfwSrgbProfile new bytes size).
+	self assert: (GtPdfwOracle check: bytes pageCount: 1) isSuccess.
 	^compact
 ]
 
@@ -290,8 +295,8 @@ GtPdfwFileWriterExamples >> fixedAndNoDocumentId [
 						withDocumentId: (GtPdfwFixedDocumentId bytes: #[1 2 171])).
 	self assert: ((self bytesOf: fixed) asString lines
 				includes: '<< /Size 5 /Root 1 0 R /ID [<0102AB> <0102AB>] >>').
-	self assert: fixed fileWriter documentId hex asUppercase
-		equals: '81739308C3566D06494397373E9C0275'.
+	self assert: fixed fileWriter documentId
+		equals: self emptyPage fileWriter documentId.
 	none := self writerOfEmptyPages: 1
 				in: (GtPdfwReadableMode new withDocumentId: GtPdfwNoDocumentId new).
 	self assert: ((self bytesOf: none) asString lines
@@ -313,8 +318,8 @@ GtPdfwFileWriterExamples >> headerVersion15 [
 	bytes := self bytesOf: writer.
 	self assert: (bytes first: 9) asString equals: '%PDF-1.5' , String lf.
 	self assert: bytes size equals: 523.
-	self assert: writer fileWriter documentId hex asUppercase
-		equals: '81739308C3566D06494397373E9C0275'.
+	self assert: writer fileWriter documentId
+		equals: self emptyPage fileWriter documentId.
 	self writerErrorOf: [GtPdfwReadableMode new withHeaderVersion: '1.3']
 		equals: 'The header version ''1.3'' is not one of 1.4, 1.5, 1.6, 1.7, 2.0'.
 	^writer
@@ -329,8 +334,8 @@ GtPdfwFileWriterExamples >> md5Of: aByteArray [
 GtPdfwFileWriterExamples >> numberNeverReserved [
 	<gtExample>
 	| fileWriter |
-	fileWriter := GtPdfwFileWriter on: GtPdfwMemorySink new
-				mode: GtPdfwReadableMode new.
+	fileWriter := GtPdfwFileWriter
+				on: (GtPdfwMemorySink mode: GtPdfwReadableMode new).
 	^self writerErrorOf: 
 			[fileWriter
 				write: (GtPdfwInteger value: 1)
@@ -343,8 +348,8 @@ GtPdfwFileWriterExamples >> numberNeverReserved [
 GtPdfwFileWriterExamples >> numberWrittenTwice [
 	<gtExample>
 	| fileWriter reference |
-	fileWriter := GtPdfwFileWriter on: GtPdfwMemorySink new
-				mode: GtPdfwReadableMode new.
+	fileWriter := GtPdfwFileWriter
+				on: (GtPdfwMemorySink mode: GtPdfwReadableMode new).
 	reference := fileWriter reserve.
 	fileWriter
 		write: (GtPdfwInteger value: 1)
@@ -359,13 +364,17 @@ GtPdfwFileWriterExamples >> numberWrittenTwice [
 ]
 
 { #category : 'examples' }
-GtPdfwFileWriterExamples >> oracleRejectsShiftedXref [
+GtPdfwFileWriterExamples >> oracleRejectsAnXrefEntryToAnotherObject [
+	"Object 4 renumbered 5 in its header: its xref entry now points at another object, the one finding of check 1"
 	<gtExample>
-	| bytes result |
+	| bytes result mismatches |
 	bytes := (self bytesOf: self emptyPage) copy.
 	bytes at: 16 put: $5 asInteger.
 	result := GtPdfwOracle check: bytes pageCount: 1.
-	self assert: (result checkNumbered: 1) isSuccess not.
+	mismatches := (result checkNumbered: 1) mismatches.
+	self assert: mismatches size equals: 1.
+	self assert: mismatches first subject class
+		equals: GtPdfiXrefOffsetDriftFinding.
 	^result
 ]
 
@@ -385,7 +394,7 @@ GtPdfwFileWriterExamples >> pageNotEnded [
 	<gtExample>
 	| writer |
 	writer := GtPdfwDocumentWriter
-				on: (GtPdfwFileWriter on: GtPdfwMemorySink new mode: GtPdfwReadableMode new).
+				on: (GtPdfwFileWriter on: (GtPdfwMemorySink mode: GtPdfwReadableMode new)).
 	writer beginPage: GtPdfwPageSize a4.
 	self writerErrorOf: [writer beginPage: GtPdfwPageSize a4]
 		equals: 'Page 1 is still open'.
@@ -396,8 +405,8 @@ GtPdfwFileWriterExamples >> pageNotEnded [
 GtPdfwFileWriterExamples >> reservedNumberNotWritten [
 	<gtExample>
 	| fileWriter |
-	fileWriter := GtPdfwFileWriter on: GtPdfwMemorySink new
-				mode: GtPdfwReadableMode new.
+	fileWriter := GtPdfwFileWriter
+				on: (GtPdfwMemorySink mode: GtPdfwReadableMode new).
 	fileWriter
 		write: GtPdfwDictionary new
 		as: fileWriter reserve
@@ -405,7 +414,7 @@ GtPdfwFileWriterExamples >> reservedNumberNotWritten [
 	fileWriter reserve.
 	^self writerErrorOf: 
 			[fileWriter finishWithRoot: (GtPdfwReference number: 1)
-				info: GtPdfwNoInfo new]
+				info: GtPdfwNoDocumentInformation new]
 		equals: 'Object 2 was reserved but never written'
 ]
 
@@ -435,7 +444,9 @@ GtPdfwFileWriterExamples >> twoEmptyPagesCompactWithMutool [
 	| writer result |
 	writer := self writerOfEmptyPages: 2 in: GtPdfwCompactMode new.
 	result := GtPdfwOracle checkWithMutool: (self bytesOf: writer) pageCount: 2.
-	self assert: result isSuccess.
+	self assert: result isSuccess description: [result mismatches printString].
+	self assert: (result checks collect: [:each | each number])
+		equals: #(1 2 5).
 	^result
 ]
 
@@ -446,9 +457,6 @@ GtPdfwFileWriterExamples >> twoEmptyPagesOracle [
 	result := GtPdfwOracle check: (self bytesOf: self twoEmptyPages)
 				pageCount: 2.
 	self assert: result isSuccess.
-	self
-		assert: (GtPdfwOracle check: (self bytesOf: self emptyPageCompact)
-				pageCount: 1) isSuccess.
 	^result
 ]
 
@@ -463,12 +471,12 @@ GtPdfwFileWriterExamples >> writeModeOptionsAnswerNewModes [
 				withDocumentId: GtPdfwNoDocumentId new) withDeflater: deflater.
 	self assert: configured description equals: 'compact'.
 	self assert: configured headerVersion equals: '1.6'.
-	self assert: configured documentIdRule printString equals: 'none'.
+	self assert: configured documentIdRule class equals: GtPdfwNoDocumentId.
 	self assert: configured deflater == deflater.
 	self assert: mode headerVersion equals: '1.7'.
-	self assert: mode documentIdRule printString equals: 'MD5 of the content'.
-	self assert: mode deflater printString equals: 'ZLibWriteStream'.
-	self assert: mode conformance printString equals: 'none'.
+	self assert: mode documentIdRule class equals: GtPdfwContentDocumentId.
+	self assert: mode deflater class equals: GtPdfwSmalltalkDeflater.
+	self assert: mode conformance class equals: GtPdfwNoConformance.
 	^configured
 ]
 
@@ -481,7 +489,7 @@ GtPdfwFileWriterExamples >> writerErrorOf: aBlock equals: aString [
 GtPdfwFileWriterExamples >> writerOfEmptyPages: anInteger in: aWriteMode [
 	| writer |
 	writer := GtPdfwDocumentWriter
-				on: (GtPdfwFileWriter on: GtPdfwMemorySink new mode: aWriteMode).
+				on: (GtPdfwFileWriter on: (GtPdfwMemorySink mode: aWriteMode)).
 	anInteger timesRepeat: 
 			[writer beginPage: GtPdfwPageSize a4.
 			writer endPage].

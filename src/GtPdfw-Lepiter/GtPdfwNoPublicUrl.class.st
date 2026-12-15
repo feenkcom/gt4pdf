@@ -13,15 +13,10 @@ GtPdfwNoPublicUrl >> description [
 	^'no public URL'
 ]
 
-{ #category : 'testing' }
-GtPdfwNoPublicUrl >> isEmpty [
-	"publicBaseUrl: takes this or a URL string; this stands for no URL, like an empty string"
-	^true
-]
-
 { #category : 'linking' }
-GtPdfwNoPublicUrl >> linkRunTo: aFileName label: aString style: anInlineStyle ifNone: aBlock [
-	^aBlock value
+GtPdfwNoPublicUrl >> linkRunTo: aFileName label: aString style: anInlineStyle [
+	"Without a public URL no page is linked by its file name: linksToDatabases: answers none"
+	self shouldNotImplement
 ]
 
 { #category : 'linking' }
