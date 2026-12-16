@@ -1,13 +1,12 @@
 "
-I check that commands are executed where they are valid (inside a page, groups balanced, deferred pages resumed after the end of the source) and keep what that needs: the page count and the current page and its size, the deferred page indexes and sizes, and whether the source has ended. The other targets refine me; I write nothing.
+I check that the commands of a document are executed where they are valid (inside a page, groups balanced, deferred pages resumed after the end of the source) and keep what that needs: the page count and the current page and its size, the deferred page indexes and sizes, and whether the source has ended. A form was checked when it was made; the preview target refines me and the PDF target asks me.
 "
 Class {
 	#name : 'GtPdfwValidatingTarget',
-	#superclass : 'GtPdfwTarget',
+	#superclass : 'GtPdfwAbstractValidatingTarget',
 	#instVars : [
 		'pageCount',
 		'isInsidePage',
-		'groupDepth',
 		'currentPageIndex',
 		'deferredPageIndexes',
 		'currentPageSize',
@@ -18,34 +17,9 @@ Class {
 	#package : 'GtPdfw-Model'
 }
 
-{ #category : 'executing' }
-GtPdfwValidatingTarget >> beginCommandIndex: anInteger [
-	
-]
-
 { #category : 'accessing' }
 GtPdfwValidatingTarget >> bytes [
 	^ByteArray new
-]
-
-{ #category : 'accessing' }
-GtPdfwValidatingTarget >> commandBytes [
-	^ByteArray new
-]
-
-{ #category : 'accessing' }
-GtPdfwValidatingTarget >> commandFormRecord [
-	^GtPdfwNoFormRecord new
-]
-
-{ #category : 'accessing' }
-GtPdfwValidatingTarget >> commandOperators [
-	^#()
-]
-
-{ #category : 'accessing' }
-GtPdfwValidatingTarget >> contentSize [
-	^0
 ]
 
 { #category : 'accessing' }
@@ -61,12 +35,6 @@ GtPdfwValidatingTarget >> currentPageReference [
 { #category : 'accessing' }
 GtPdfwValidatingTarget >> currentPageSize [
 	^currentPageSize
-]
-
-{ #category : 'accessing' }
-GtPdfwValidatingTarget >> deferredContext [
-	"WRITER.md §W5.10: a validating target knows no destinations or labels"
-	^GtPdfwNoDeferredContext new
 ]
 
 { #category : 'executing' }
@@ -88,16 +56,10 @@ GtPdfwValidatingTarget >> ensureOutsidePage: aCommand [
 	isInsidePage ifTrue: [self reject: aCommand because: 'inside a page']
 ]
 
-{ #category : 'private' }
-GtPdfwValidatingTarget >> enterContentOfForm [
-	isInsidePage := true.
-	groupDepth := 0
-]
-
 { #category : 'executing' }
 GtPdfwValidatingTarget >> executeBeginGroup: aCommand [
 	self ensureInsidePage: aCommand.
-	groupDepth := groupDepth + 1
+	super executeBeginGroup: aCommand
 ]
 
 { #category : 'executing' }
@@ -128,8 +90,7 @@ GtPdfwValidatingTarget >> executeDestination: aCommand [
 { #category : 'executing' }
 GtPdfwValidatingTarget >> executeEndGroup: aCommand [
 	self ensureInsidePage: aCommand.
-	groupDepth = 0 ifTrue: [self reject: aCommand because: 'no group is open'].
-	groupDepth := groupDepth - 1
+	super executeEndGroup: aCommand
 ]
 
 { #category : 'executing' }
@@ -147,6 +108,7 @@ GtPdfwValidatingTarget >> executeFill: aCommand [
 
 { #category : 'executing' }
 GtPdfwValidatingTarget >> executeForm: aCommand [
+	"WRITER.md §W5.5: a form's commands were checked once, when the form was made"
 	self ensureInsidePage: aCommand
 ]
 
@@ -200,16 +162,6 @@ GtPdfwValidatingTarget >> executeText: aCommand [
 	self ensureInsidePage: aCommand
 ]
 
-{ #category : 'executing' }
-GtPdfwValidatingTarget >> finish [
-	
-]
-
-{ #category : 'accessing' }
-GtPdfwValidatingTarget >> groupDepth [
-	^groupDepth
-]
-
 { #category : 'views' }
 GtPdfwValidatingTarget >> gtGraphicsStateFor: aView [
 	<gtView>
@@ -246,7 +198,6 @@ GtPdfwValidatingTarget >> initialize [
 	super initialize.
 	pageCount := 0.
 	isInsidePage := false.
-	groupDepth := 0.
 	currentPageIndex := 0.
 	currentPageSize := GtPdfwPageSize width: 0 height: 0.
 	deferredPageIndexes := OrderedCollection new.
@@ -274,20 +225,5 @@ GtPdfwValidatingTarget >> printOn: aStream [
 
 { #category : 'accessing' }
 GtPdfwValidatingTarget >> problems [
-	^#()
-]
-
-{ #category : 'validating' }
-GtPdfwValidatingTarget >> reject: aCommand because: aString [
-	GtPdfwCommandError signalFor: aCommand reason: aString
-]
-
-{ #category : 'accessing' }
-GtPdfwValidatingTarget >> writtenObjectCount [
-	^0
-]
-
-{ #category : 'accessing' }
-GtPdfwValidatingTarget >> writtenObjectsAfter: anInteger [
 	^#()
 ]

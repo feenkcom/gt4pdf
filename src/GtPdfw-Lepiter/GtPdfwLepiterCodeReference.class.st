@@ -33,6 +33,16 @@ GtPdfwLepiterCodeReference >> destinationName [
 	^'code/' , name
 ]
 
+{ #category : 'building' }
+GtPdfwLepiterCodeReference >> ifLinked: aBlock [
+	^aBlock value: self
+]
+
+{ #category : 'building' }
+GtPdfwLepiterCodeReference >> linkRun: aRun in: aLepiterBuild [
+	^aLepiterBuild appendix linkRun: aRun to: self in: aLepiterBuild
+]
+
 { #category : 'accessing' }
 GtPdfwLepiterCodeReference >> name [
 	^name

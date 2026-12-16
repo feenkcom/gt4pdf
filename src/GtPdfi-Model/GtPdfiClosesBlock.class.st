@@ -1,5 +1,5 @@
 "
-I am the block role of an operator that closes a block (Q, ET, EMC, EX). I hold the names of the operators that may open that block: the builder closes the innermost open block only when its opener has one of these names, otherwise the operation stays a plain, unbalanced one. My top-level depth change is -1, except that the EX operator answers 0 itself.
+I am the block role of an operator that closes a block (Q, ET, EMC, EX). I hold the names of the operators that may open that block: the builder closes the innermost open block of the tree only when its opener has one of these names, otherwise the operation stays a plain operation in the tree; it is unbalanced only when no block of its kind is open. My top-level depth change is -1, except that the EX operator answers 0 itself.
 "
 Class {
 	#name : 'GtPdfiClosesBlock',

@@ -139,15 +139,12 @@ GtPdfwViewsExamples >> imageRepresentatives [
 
 { #category : 'representatives' }
 GtPdfwViewsExamples >> lepiterNullObjectRepresentatives [
-	"A snippet origin before the layout and its block, a figure cache without a directory, no memory measurement"
-	| fixtures page origin |
+	"The W7 objects without content: a figure cache without a directory and no memory measurement; with them a snippet origin, which lepiterRepresentatives, already close to the time limit, does not hold"
+	| fixtures page |
 	fixtures := GtPdfwLepiterFixtures new.
 	page := fixtures pageTitled: 'Tables'.
-	origin := GtPdfwLepiterSnippetOrigin snippet: page children first
-				page: page.
 	^
-	{origin.
-	origin block.
+	{GtPdfwLepiterSnippetOrigin snippet: page children first page: page.
 	GtPdfwFigureCache
 		directory: FileLocator temp / 'gtpdfw' / 'no-such-figure-cache'.
 	GtPdfwNoMemoryMeasurement new}

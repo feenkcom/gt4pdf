@@ -1,5 +1,5 @@
 "
-I am the origin of a command the layout made: the block and the line it was laid out from.
+I am the origin of a command the layout made: the block and the line it was laid out from. The origin of the block says where the block came from, and gives my description and summary.
 "
 Class {
 	#name : 'GtPdfwBlockOrigin',
@@ -25,11 +25,12 @@ GtPdfwBlockOrigin >> block [
 { #category : 'views' }
 GtPdfwBlockOrigin >> chainEntries [
 	^super chainEntries , (block chainEntriesAtLine: lineIndex)
+		, block origin sourceChainEntries
 ]
 
 { #category : 'accessing' }
 GtPdfwBlockOrigin >> description [
-	^block descriptionAtLine: lineIndex
+	^block origin descriptionOfBlock: block line: lineIndex
 ]
 
 { #category : 'views' }
@@ -57,5 +58,5 @@ GtPdfwBlockOrigin >> setBlock: aFlowBlock line: anIndex [
 { #category : 'accessing' }
 GtPdfwBlockOrigin >> summary [
 	"WRITER.md §W6.7: refers to no block"
-	^GtPdfwOriginSummary kind: block kindName description: self description
+	^block origin summaryOfBlock: block line: lineIndex
 ]

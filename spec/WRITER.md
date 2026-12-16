@@ -228,13 +228,14 @@ script execution.                                         "a finished GtPdfwExec
 script writeTo: aFileReference.                           "compact mode, no recording"
 script writeTo: aFileReference mode: aWriteMode.          "with the options of the mode (§W4.4)"
 GtPdfwPageSource                                          "abstract: pages produced on demand for long drawing-level documents (§W6.5)"
+GtPdfwDocument                                            "abstract: what a script and a flow document share (§W6.6)"
 
 "Flow level"
 document := GtPdfwFlowDocument new.
 document title: 'A small book'.
 document chapter: 'Getting started' do: [:flow | flow ... ].   "flow is a GtPdfwFlowBuilder (§W8.2); evaluated at once"
 document chapterSource: aChapterSource.                    "chapters built on demand (§W8.6)"
-document commands.                                         "a GtPdfwLayoutCommandSource: lays out lazily"
+document commandSource.                                    "a new GtPdfwLayoutCommandSource: lays out lazily"
 document pdfBytes. document execution. document writeTo: aFileReference. document writeTo: aFileReference mode: aWriteMode.
 document chapterAt: 3.                                     "a flow document with chapter 3 alone (§W10.7)"
 
@@ -334,7 +335,7 @@ sink's mode.
   empty content stream is written empty (not compressed) in both modes.
 - Compression: the bytes the mode's deflater answers; the default, `GtPdfwSmalltalkDeflater`, answers what `ZLibWriteStream` writes for
   the whole data at its default level. Every Flate stream of a document (content, font files, ToUnicode CMaps, samples, soft masks,
-  the output profile) goes through the deflater of the mode it is written in.
+  the output profile) goes through the deflater of the mode it is written in: a stream asks for Flate with `GtPdfwFlateRequest new`, and when the stream is written the mode resolves it into a `GtPdfwDeflaterEncoding` with its deflater (`aWriteMode flateEncoding`), as it resolves `GtPdfwContentRequest`. A request cannot encode: only the encodings it resolves to (`GtPdfwResolvedEncoding`: `GtPdfwPlainEncoding`, `GtPdfwDeflaterEncoding`, `GtPdfwDctEncoding`) encode data and add the `/Filter` entry.
 - **Options.** A mode is a value; each option answers a new mode with the other settings kept: `withDeflater: aDeflater`
   (`GtPdfwDeflater>>deflate: aByteArray` answers the zlib bytes), `withHeaderVersion: aString` (`1.4`, `1.5`, `1.6`, `1.7` or `2.0`,
   default `1.7`; GtPdfw uses soft masks and constant alpha, which need 1.4; another value raises `GtPdfwWriterError`),
@@ -408,14 +409,14 @@ also applies to images and forms; the state tracker sets fill alpha 1 before dra
   /Filter /DCTDecode >>` with the bytes as they are; width, height and component count from the first SOF0–SOF2 marker (fill bytes
   `16rFF` before a marker are skipped): 1 → `/DeviceGray`, 3 → `/DeviceRGB`. Bytes that are not a JPEG, a JPEG without an SOF0–SOF2
   frame before its scan, and other component counts raise `GtPdfwUnsupportedImageError`.
-- Identity: the MD5 of the image's kind name, width, height and source bytes (the PNG or JPEG bytes, the RGB samples, or the form's
+- Identity (a content key, not `==`; a form, §W5.5, is identified by `==`): the MD5 of the image's kind name, width, height and source bytes (the PNG or JPEG bytes, the RGB samples, or the form's
   `bits asByteArray`). The same picture drawn twice is one object. Figures (§W11.7) give their images the figure-cache key as identity
   instead (`GtPdfwRasterImage rgb:width:height:identity:`), so no MD5 runs over their samples.
 
 ### W5.5 Form XObjects (phase W4)
 `GtPdfwForm bounds: aRectangle commands: aCollection`: reusable content, `<< /Type /XObject /Subtype /Form /BBox [..] /Resources <<…>>
 /Length n >>` and a content stream written by the rules of §W6.4 in its own content-stream resource names (§W5.1). A form may contain
-fills, strokes, text, images and groups, not forms, links or destinations. A form is identified by identity (`==`). Its commands are
+fills, strokes, text, images and balanced groups, not forms, links or destinations; its commands are checked once, when it is made (§W6.3). A form is identified by identity (`==`). Its commands are
 executed when its first form command executes (their images, graphics states and fonts are first used then, and their font codes
 assigned then); its comment lines carry the 1-based index within the form; the form object is written when that page ends. Vector
 figures (§W11.8) are forms.
@@ -562,9 +563,15 @@ commands write nothing in the content, also when they come inside a page. A comm
 place raises `GtPdfwCommandError` with the command and the reason, and so does the end of the source while a page is open.
 
 ### W6.3 Targets
-`GtPdfwTarget` (abstract) has one `execute…:` method per command class and `finish`. `GtPdfwValidatingTarget` checks the placement rules
-of §W6.2 and nothing else; `GtPdfwPdfTarget on: aDocumentWriter` (writes PDF, §W6.4) and `GtPdfwPreviewTarget page: aPageSize` (draws,
-§W10.1; it starts inside a page) are its subclasses.
+`GtPdfwTarget` (abstract) has one `execute…:` method per command class and `finish`. `GtPdfwAbstractValidatingTarget` (abstract)
+checks commands and writes nothing; it counts the open groups. Its subclass `GtPdfwValidatingTarget` checks the placement rules of §W6.2
+and nothing else; `GtPdfwPreviewTarget page: aPageSize` (draws, §W10.1; it starts inside a page) is its subclass. Its other subclass,
+`GtPdfwFormValidatingTarget`, checks the commands of a form once, when `GtPdfwForm bounds:commands:` makes it (§W5.5): it rejects the
+commands a form cannot hold (page commands, links, destinations, nested forms and the other document-level commands) and checks that
+the form's groups are balanced, so a form with a link or an open group cannot be made, and no target checks a form again.
+`GtPdfwContentTarget` (abstract) writes content operators and records what each command wrote; it checks every command first, then
+writes. Its subclasses are `GtPdfwPdfTarget on: aDocumentWriter` (writes PDF, §W6.4; it checks with a `GtPdfwValidatingTarget`) and
+`GtPdfwFormTarget` (writes a form's content the first time the form is drawn, §W5.5; it checks nothing more).
 
 ### W6.4 Bytes written by the PDF target (exact; the facts assert them)
 Every operator is written on its own line ending with LF, operands separated by one space, numbers by §W4.2.
@@ -577,7 +584,7 @@ A URI is written as in its annotation (percent-encoded, §W4.2 rule 4); every ot
 information titles) follows the rule for text. Never `printString`, never CR or LF inside.
 
 **The state tracker** (`GtPdfwGraphicsStateTracker`) knows the fill colour, stroke colour, fill and stroke alpha, the stroke style and
-the font with its size in effect. A page starts from the PDF initial state (black, black, alpha 1, default stroke style, no font); a
+the font with its size in effect (a `GtPdfwTextFont`, resource name and size, or `GtPdfwNoTextFont` before the first `Tf`). A page starts from the PDF initial state (black, black, alpha 1, default stroke style, no font); a
 **form starts from an unknown state**: there, the first value of each is always written. `q` pushes the tracked state and `Q` pops it.
 A state operator is written only when the value differs from the tracked one.
 
@@ -653,8 +660,8 @@ sources have none)): `GtPdfwListCommandSource`, `GtPdfwPageSource` and `GtPdfwLa
   the source's).
 - `haltPolicy:` (§W10.5): `GtPdfwNoHalt` (default), `GtPdfwHaltBeforeFirstCommand`.
 
-Conveniences: `aScript execution` (and `aFlowDocument execution`) answer a finished execution in readable mode with `GtPdfwRecordAll`;
-`pdfBytes`, `pdfBytesIn:` and `writeTo:` use `GtPdfwNoRecording`.
+Conveniences, shared by `GtPdfwScript` and `GtPdfwFlowDocument` through their abstract superclass `GtPdfwDocument` (each answers its own `commandSource`: a `GtPdfwListCommandSource`, a `GtPdfwLayoutCommandSource`): `aScript execution` (and `aFlowDocument execution`) answer a finished execution in readable mode with `GtPdfwRecordAll`;
+`pdfBytes`, `pdfBytesIn:`, `writeTo:` and `writeTo:mode:` use `GtPdfwNoRecording`.
 
 ### W6.7 Recording, provenance and origins
 A recording policy decides which pages are recorded: `GtPdfwNoRecording`, `GtPdfwRecordAll`, `GtPdfwRecordPages pages: anInterval`
@@ -670,7 +677,7 @@ The records answer both provenance questions: which bytes a command wrote (`aCom
 (`aPageRecord recordAt: anOffset`, a 1-based index into the decoded content, like the intervals).
 
 **Origins.** Commands carry their `origin`: `GtPdfwNoOrigin` (script commands), `GtPdfwBlockOrigin` (block, line index; made by the
-layout) and the Lepiter origins (§W11.3), which extend it with the snippet. An origin answers `summary`, a `GtPdfwOriginSummary`
+layout); a block origin asks its block's own origin for its description, its summary and the rest of its chain. A block's origin is `GtPdfwNoOrigin`, or, for a block made from a Lepiter snippet, a `GtPdfwLepiterSnippetOrigin` (snippet, page; §W11.3). An origin answers `summary`, a `GtPdfwOriginSummary`
 (block kind and a one-line description; `GtPdfwLepiterOriginSummary` in `GtPdfw-Lepiter` adds the snippet uid, page uid and page
 title) that refers to no block, command or figure. Problems keep an origin summary; font codes keep the first command's index;
 destinations keep (page reference, top). Nothing long-lived keeps an origin.
@@ -922,7 +929,7 @@ table-of-contents choice (§W8.7) and a chapter source:
 `GtPdfwChapterSource` (abstract; `size`, `titleAt:`, `levelAt:` (default 1), `destinationNameAt:` (default `chapter-<index>`),
 `chapterAt:` answering a newly built `GtPdfwChapter`). `GtPdfwListChapterSource` holds the chapters made with `chapter:do:`; the Lepiter
 export has its own (§W11.2); `GtPdfwGeneratedChapterSource` (examples) generates chapters on demand.
-`document commands` answers a `GtPdfwLayoutCommandSource`: at the start the label, deferred-pages and information commands (§W8.7);
+`document commandSource` answers a new `GtPdfwLayoutCommandSource`: at the start the label, deferred-pages and information commands (§W8.7);
 then it asks for chapter 1, lays it out into `GtPdfwLaidOutPage`s, answers their commands page by page (begin page, decorations, content,
 end page; the outline and destination commands of the chapter and its headings at the place they belong), and builds chapter 2 only when
 chapter 1's last command has been taken. It keeps no reference to a finished chapter, its blocks, laid-out pages or figures.
@@ -981,10 +988,11 @@ never needs the PDF bytes; examples draw it headless with `Bloc preferableSparta
 
 ### W10.2 The PDF of the current page
 `anExecution currentPageExecution` answers a new, finished execution (memory sink, readable mode, `GtPdfwRecordAll`) of: a begin page
-of the current page's size, the page's recorded content commands so far, one end group per open group, and an end page. `currentPagePdfBytes`
-answers its bytes. Outside a page they use the last ended page; before the first page, or when the page is not recorded, they answer
-`GtPdfwNoPageExecution` (its views say why). The running execution is not changed. Font codes and object numbers differ from the real
-document's; the command records of the running execution give the real bytes.
+of the current page's size, the page's recorded content commands so far, one end group per open group, and an end page; its `bytes`
+are the PDF of the current page. Outside a page it uses the last ended page; before the first page, or when the page is not recorded,
+it answers a `GtPdfwNoPageExecution` (its view says why), which has no bytes: callers use `ifPageExecution: aBlock ifNone: aNoneBlock`.
+The running execution is not changed. Font codes and object numbers differ from the real document's; the command records of the
+running execution give the real bytes.
 
 ### W10.3 The command player
 `GtPdfwPlayer on: aScript` (or a page source, or a flow document) materializes the commands **once** into a list (for a flow document,
@@ -1066,7 +1074,7 @@ page, in the given order, the title is the document's), `database: aLeDatabase` 
 - `figureCache:` — `GtPdfwNoFigureCache new` or `GtPdfwFigureCache directory: aFileReference`;
 - `publicBaseUrl:` — a URL string, or an empty string for none (the default, §W11.5); `publicUrl:` takes the policy itself, a
   `GtPdfwPublicUrl` or `GtPdfwNoPublicUrl new`;
-- `codeAppendix:` — true for `page:` and `pages:title:`, false for `database:` (§W11.6);
+- `codeAppendix:` — true for `page:` and `pages:title:`, false for `database:`; the appendix is written only when an annotation of the export names code that exists: `wantsCodeAppendix` answers the setting, `hasCodeAppendix` whether the export has the appendix (§W11.6), as `GtPdfwFlowDocument` has `tableOfContents:` and `hasTableOfContents`;
 - `skippedExamples:` — `'Class>>selector'` strings never executed (their figures and labels are placeholders);
 - `skippedSnippets:` — snippet uid strings whose figures are the placeholder `Figure skipped`;
 - `figureLog:` — `GtPdfwNoFigureLog new`, or `GtPdfwFigureLog file: aFileReference`, which appends a line with the snippet uid (and the
@@ -1074,7 +1082,7 @@ page, in the given order, the title is the document's), `database: aLeDatabase` 
 - `measuringMemory:` — false (§W11.9);
 - `recording:` — `GtPdfwNoRecording new`.
 With `GtPdfwNoFigures`, labelled `{{gtExample:}}` annotations are not run either: they show the raw label.
-`flowDocument` answers the `GtPdfwFlowDocument`; `exportToBytes` and `exportTo:` answer a `GtPdfwLepiterExportResult` (§W11.9).
+`flowDocument` answers the `GtPdfwFlowDocument`, with a table of contents only when the export has more than one page (the code appendix does not count, §W11.6); `exportToBytes` and `exportTo:` answer a `GtPdfwLepiterExportResult` (§W11.9).
 
 ### W11.2 Chapters and their order
 `GtPdfwLepiterChapterSource` holds the ordered pages and builds a chapter only when asked (§W8.6):
@@ -1086,9 +1094,10 @@ With `GtPdfwNoFigures`, labelled `{{gtExample:}}` annotations are not run either
 - A chapter's title is the page title; its destination name is `page-` followed by `aPage uid asString`.
 
 ### W11.3 Origins
-Every block made from a snippet has a `GtPdfwLepiterSnippetOrigin` (snippet, page), a `GtPdfwBlockOrigin` subclass whose summary holds the
-snippet uid, page uid and page title. Its views spawn the snippet and the page. So from any command of a player or of a recorded page the
-chain command → block → snippet → page is one click each.
+Every block made from a snippet has a `GtPdfwLepiterSnippetOrigin` (snippet, page) as its origin; its summary holds the snippet uid,
+page uid and page title, and its views spawn the snippet and the page. A command made from the block has a `GtPdfwBlockOrigin`, which
+asks the snippet origin for its description (page title and snippet uid, then the block's line), its summary and the snippet and page
+entries of its chain. So from any command of a player or of a recorded page the chain command → block → snippet → page is one click each.
 
 ### W11.4 Mapping (exact)
 **Snippets** are visited with Lepiter's visitor (`aSnippet acceptVisitor:`). The export's visitor implements every visitor method of the
@@ -1112,11 +1121,11 @@ visitor methods decide:
 
 Visitor methods not in the table are inherited from `TLeModelVisitor` (the export's visitor uses that trait) and end in a row of the
 table (e.g. `visitPharoRewriteSnippet:`, `visitGQLSnippet:`, `visitWordSnippet:` → `visitSnippet:`, a placeholder;
-`visitSlideshowSnippet:` → `visitTextualSnippet:`, a code block). The visitor also implements `visitGitHubSnippet:`,
+`visitSlideshowSnippet:` → `visitTextualSnippet:`, a code block). Its abstract superclass `GtPdfwLepiterModelVisitor`, which the code-reference scan (§W11.6) shares, implements `visitGitHubSnippet:`,
 `visitGitHubIssueSnippet:` and `visitGitHubTagSnippet:`, which the trait lacks, as the last row. Children of a snippet follow it inside `GtPdfwIndentBlock`s, one level
 per depth, at most 5 (deeper ones stay at 5).
 
-**Text into blocks.** Read the AST (`aLeTextSnippet ast`, `LeContentNode` subclasses), never the styled text. Split its parts into lines
+**Text into blocks.** Read the AST (`aLeTextSnippet ast`, `LeContentNode` subclasses), never the styled text; Lepiter parses a block quote (and a new text snippet) only in a database, so a snippet without AST is parsed with `LeParser parseWithErrors:`, as Lepiter parses it. Split its parts into lines
 at end-of-line text nodes, as `LeHtmlTextSnippetVisitor>>textLinesIn:` does. A `LeHeaderNode`, `LeCodeBlockNode` or `LeTableNode` is a block
 of its own and ends the current block. Classify each other line with `LeHtmlTextLine class>>nodes:eol:` (its `kind`: quote `>`, bullet
 `- `, numbered `N. `, else plain). Consecutive lines of one kind form one block: plain lines one paragraph, their lines separated by line
@@ -1167,11 +1176,13 @@ text is read span by span (`aText iterator`, `nextSpan`). Kept: the foreground c
 BrGlamorousLightTheme new`, so the user's theme does not matter), weight (≥ 600 → bold) and emphasis (italic); faces monoRegular, monoBold,
 monoItalic, monoBoldItalic. Everything else is ignored. A styler error gives a plain code block (no problem).
 
-**Code appendix** (`codeAppendix: true`). A last chapter "Code references" (level 1, destination `code-references`) with one entry per
+**Code appendix** (`codeAppendix: true`). When an annotation of the export names a class or method that exists (`GtPdfwLepiterCodeReferenceScan` visits the text and block-quote snippets of the pages before anything is built; it and the annotation visitor ask one `GtPdfwLepiterAppendixLinkRule` which annotation links to the appendix, so the appendix exists exactly when a run links to it), a last chapter "Code references" (level 1, destination `code-references`) with one entry per
 distinct class or method that an annotation of the export names and that exists, in the order first referenced: an anchor
 (destination `code/<Class>>selector>` or `code/<Class>`), a heading of level 2 (`Class>>selector` or the class name, with the usual
 heading destination, §W8.7) and a highlighted code block (the method source; for a class its `definitionString` then its comment as a
 paragraph). The annotation's run links to its entry's anchor.
+
+**What is left out.** An export has a table of contents only when it has more than one page, and a code appendix only when the appendix has an entry; the export of a single page without code references is one chapter, with neither.
 
 ### W11.7 Figures
 A figure is built when its chapter is built (§W8.6) and dropped with it. `GtPdfwElementFigureBuilder element: anElement width: aNumber policy:
@@ -1321,12 +1332,14 @@ mutool and are fast; check 5 is used by a few examples per phase (the "mutool ex
 5. when mutool is available (`(GtPdfiMutoolBackend rasterScale: 0) isAvailable`): the document read with that backend is not repaired
    (`backendRepaired`), its dump has no stderr lines, it has no findings beyond those of check 1, and every source rendering of every page
    has no unattributed units. Without mutool check 5 answers "not run" and does not fail.
-Every example that writes a PDF passes checks 1–4, then answers the object it is about. **Geometry check** (`GtPdfw-Tools`, from W5 on,
+Every example that writes a PDF passes checks 1–4, then answers the object it is about: `GtPdfwOracle assertedCheckOf: aFinishedExecution` runs checks 1–4 and fails the example with the mismatches, `assertedCheckWithMutoolOf:` does the same with check 5, and `check: aByteArray pageCount: n records: aCollection` checks bytes against records that may come from another document (the examples of what checks 3 and 4 reject). **Geometry check** (`GtPdfw-Tools`, from W5 on,
 in a few mutool examples): the pages are `GtPdfwPageSize width: 320 height: 320`; the preview is drawn on a canvas of `320 @ 320`
 (`pixelsPerPoint: 1`), the PDF is rasterized with `GtPdfiMutoolBackend rasterScale: 1` (320 × 320 pixels); both rasters are cut into cells
 of 16 × 16 pixels (the cell layout of `GtPdfiPixelDiff`), each cell reduced to the mean of each channel, and a cell differs when a
 channel mean differs by more than 24/255. The example pages are made of fills whose edges lie on multiples of 16 points and of text no
 larger than one cell row; no cell may differ. Without mutool, "not run".
+
+**Written files.** The examples check a written file through one helper, `GtPdfwWrittenFile of: anExecution` (or `ofDocumentWriter:`): `assertSize:md5:id:`, `assertSize:md5:id:startxref:` (also the exact trailer of a document without information: `/Size`, `/Root 1 0 R`, `/ID`, `startxref`), `assertWrites:` (`{number. kind}` in writing order), `assertObjects:` (`{number. kind. offset. object MD5}`), `assertObject:md5:`, `bytesOfObject:` and `textOfObject:` (an object from its number to the LF after `endobj`, as a ByteArray or a String), and `GtPdfwWrittenFile md5Of:` (upper-case hex, as in `EXPECTED-FACTS.md`).
 
 ### W14.3 Facts
 - **W1–W6**: `spec/writer/EXPECTED-FACTS.md` gives them, computed by `spec/writer/check/ref_writer.py` from the rules of this document.
@@ -1350,7 +1363,7 @@ larger than one cell row; no cell may differ. Without mutool, "not run".
   destination (problem).
 - **W5**: the preview element of the shapes page draws headless without error and has the page's ratio; stepping the shapes page to k and
   back once gives records equal, by index, description, byte interval, operators and object numbers, to those of `runTo: k − 1`;
-  `currentPagePdfBytes` passes the oracle after every step from the first begin page on; the inspection maps every operation of the
+  the PDF of the current page (`currentPageExecution`) passes the oracle after every step from the first begin page on; the inspection maps every operation of the
   shapes page to its command; the debugger example of §W10.5; one geometry-check example (§W14.2).
 - **W6**: one example per pagination rule of §W8.4 (split with 2/2 lines, heading with next, code split, table split with header
   repeated, figure moved, overfull row, overfull placeholder, page break at the top of a frame); a three-chapter document's table of contents, outline and labels;

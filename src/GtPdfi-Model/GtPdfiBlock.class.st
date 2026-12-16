@@ -46,6 +46,11 @@ GtPdfiBlock >> blockChildren [
 ]
 
 { #category : 'building' }
+GtPdfiBlock >> checkNestingIn: aBlockBuilder [
+	
+]
+
+{ #category : 'building' }
 GtPdfiBlock >> closeWith: anOperation [
 	closer := anOperation
 ]

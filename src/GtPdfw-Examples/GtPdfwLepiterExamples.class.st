@@ -123,6 +123,32 @@ GtPdfwLepiterExamples >> chapterRunAfterOneChapter [
 ]
 
 { #category : 'examples' }
+GtPdfwLepiterExamples >> codeReferenceScanRules [
+	"WRITER.md §W11.4, §W11.6: the scan says a page names existing code only for an annotation that links to the appendix: not for a labelled or previewed example, nor for a class or method that does not exist; the export's runs agree"
+	<gtExample>
+	| answers |
+	answers := #('{{gtClass:GtPdfwLepiterExport}}' '{{gtClass:GtPdfwNoSuchClass}}' '{{gtMethod:GtPdfwLepiterExport>>flowDocument}}' '{{gtMethod:GtPdfwLepiterExport>>noSuchMethod}}' '{{gtExample:GtPdfwLepiterExamples>>fixtures}}' '{{gtExample:GtPdfwLepiterExamples>>fixtures|label=#database}}' '{{gtExample:GtPdfwLepiterExamples>>fixtures|previewExpanded=true}}' '{{gtExample:GtPdfwLepiterExamples>>noSuchExample}}' '{{gtPackage:GtPdfw-Lepiter}}')
+				collect: 
+					[:each |
+					| database page run |
+					database := LeDatabase new.
+					page := LePage named: 'Scan'.
+					database addPage: page.
+					page addSnippet: (LeTextSnippet string: 'see ' , each).
+					run := ((GtPdfwLepiterExport page: page)
+								figures: GtPdfwNoFigures new;
+								chapterSource) newRun.
+					run chapterAt: 1.
+					self
+						assert: (GtPdfwLepiterCodeReferenceScan pages: {page}) namesExistingCode
+						equals: run statistics appendixLinks > 0.
+					each -> (GtPdfwLepiterCodeReferenceScan pages: {page}) namesExistingCode].
+	self assert: (answers collect: [:each | each value])
+		equals: #(true false true false true false false false false).
+	^answers
+]
+
+{ #category : 'examples' }
 GtPdfwLepiterExamples >> elementsExport [
 	"The page of element snippets alone, with a figure cache"
 	<gtExample>
@@ -623,7 +649,8 @@ GtPdfwLepiterExamples >> memoryMeasured [
 	"WRITER.md §W11.9: with measuringMemory the result has a sample before the export, before each chapter and after it"
 	<gtExample>
 	| result |
-	result := (GtPdfwLepiterExport page: (self fixtures pageTitled: 'Tables'))
+	result := (GtPdfwLepiterExport
+				page: (self fixtures pageTitled: 'Annotations'))
 				figures: GtPdfwNoFigures new;
 				measuringMemory: true;
 				exportToBytes.
@@ -637,24 +664,29 @@ GtPdfwLepiterExamples >> memoryMeasured [
 
 { #category : 'examples' }
 GtPdfwLepiterExamples >> originChain [
-	"WRITER.md §W11.3: command, block, snippet and page are one step each"
+	"WRITER.md §W11.3: command, block, snippet and page are one step each; the command's origin is the block's, the block's origin is the snippet's"
 	<gtExample>
-	| result record command origin |
+	| result record command origin snippetOrigin |
 	result := (GtPdfwLepiterExport page: (self fixtures pageTitled: 'Tables'))
 				figures: GtPdfwNoFigures new;
 				recording: GtPdfwRecordAll new;
 				exportToBytes.
 	GtPdfwOracle assertedCheckOf: result execution.
-	record := result records detect: [:each | each pageIndex = 2].
+	record := result records detect: [:each | each pageIndex = 1].
 	command := (record commandRecords
 				detect: [:each | each command glyphTexts asArray = #('a')]) command.
 	origin := command origin.
+	self assert: origin class equals: GtPdfwBlockOrigin.
 	self assert: origin block kindName equals: 'table'.
-	self assert: origin snippet uidString
+	snippetOrigin := origin block origin.
+	self assert: snippetOrigin class equals: GtPdfwLepiterSnippetOrigin.
+	self assert: snippetOrigin snippet uidString
 		equals: ((self fixtures pageTitled: 'Tables') children at: 1) uidString.
-	self assert: origin page title equals: 'Tables'.
+	self assert: snippetOrigin page title equals: 'Tables'.
 	self assert: origin summary pageTitle equals: 'Tables'.
-	self assert: origin summary snippetUid equals: origin snippet uidString.
+	self assert: origin summary snippetUid
+		equals: snippetOrigin snippet uidString.
+	self assert: origin summary kind equals: 'table'.
 	self assert: (origin description beginsWith: 'page "Tables", snippet ').
 	self assert: (origin chainEntries collect: [:each | each first]) asArray
 		equals: #('origin' 'block' 'snippet' 'page').
@@ -662,8 +694,8 @@ GtPdfwLepiterExamples >> originChain [
 		equals: 
 			{origin.
 			origin block.
-			origin snippet.
-			origin page}.
+			snippetOrigin snippet.
+			snippetOrigin page}.
 	^origin
 ]
 
@@ -689,19 +721,91 @@ GtPdfwLepiterExamples >> originSummaryOfABookSnippet [
 
 { #category : 'examples' }
 GtPdfwLepiterExamples >> pageExport [
-	"WRITER.md §W11.1: page: gives one chapter, and the code appendix after it"
+	"WRITER.md §W11.1: page: gives one chapter, the code appendix after it when the page names existing code, and no table of contents"
 	<gtExample>
 	| export result |
 	export := (GtPdfwLepiterExport
 				page: (self fixtures pageTitled: 'Annotations'))
 				figures: GtPdfwNoFigures new;
 				yourself.
+	self assert: export hasCodeAppendix.
 	self assert: export flowDocument chapterSource size equals: 2.
+	self assert: export flowDocument hasTableOfContents not.
 	result := export exportToBytes.
 	GtPdfwOracle assertedCheckOf: result execution.
 	self assert: (result chapters collect: [:each | each title]) asArray
 		equals: #('Annotations').
 	self assert: result statistics appendixLinks equals: 8.
+	^result
+]
+
+{ #category : 'examples' }
+GtPdfwLepiterExamples >> pageWithAGitHubSnippetExport [
+	"WRITER.md §W11.4, §W11.6: a GitHub snippet, whose visit selector TLeModelVisitor lacks, is a placeholder also when the appendix is on and the page names existing code"
+	<gtExample>
+	| database page export result |
+	database := LeDatabase new.
+	page := LePage named: 'GitHub'.
+	database addPage: page.
+	page
+		addSnippet: (LeTextSnippet string: 'see {{gtClass:GtPdfwLepiterExport}}').
+	page addSnippet: LeGitHubIssueSnippet new.
+	export := (GtPdfwLepiterExport page: page)
+				figures: GtPdfwNoFigures new;
+				yourself.
+	result := export exportToBytes.
+	GtPdfwOracle assertedCheckOf: result execution.
+	self assert: (result chapters collect: [:each | each title]) asArray
+		equals: #('GitHub').
+	self assert: result statistics appendixLinks equals: 1.
+	self
+		assert: (result problems collect: [:each | each class name -> each subject])
+				asArray
+		equals: {#GtPdfwUnsupportedSnippet -> #LeGitHubIssueSnippet}.
+	^result
+]
+
+{ #category : 'examples' }
+GtPdfwLepiterExamples >> pageWithoutCodeReferencesExport [
+	"WRITER.md §W11.1, §W11.6: one page that names no existing code is one chapter, without table of contents and without appendix"
+	<gtExample>
+	| export result |
+	export := (GtPdfwLepiterExport page: (self fixtures pageTitled: 'Tables'))
+				figures: GtPdfwNoFigures new;
+				yourself.
+	self assert: export hasCodeAppendix not.
+	self assert: export flowDocument chapterSource size equals: 1.
+	self assert: export flowDocument hasTableOfContents not.
+	result := export exportToBytes.
+	GtPdfwOracle assertedCheckOf: result execution.
+	self assert: result pageCount equals: 1.
+	self assert: (result chapters collect: [:each | each title]) asArray
+		equals: #('Tables').
+	self assert: result statistics appendixLinks equals: 0.
+	^result
+]
+
+{ #category : 'examples' }
+GtPdfwLepiterExamples >> pagesWithoutCodeReferencesExport [
+	"WRITER.md §W11.1, §W11.6: two pages that name no existing code have a table of contents and no appendix, although the appendix is wanted"
+	<gtExample>
+	| fixtures export result |
+	fixtures := self fixtures.
+	export := (GtPdfwLepiterExport pages: 
+					{fixtures pageTitled: 'Tables'.
+					fixtures pageTitled: 'Text nodes'}
+				title: 'Two pages')
+				figures: GtPdfwNoFigures new;
+				yourself.
+	self assert: export wantsCodeAppendix.
+	self assert: export hasCodeAppendix not.
+	self assert: export flowDocument chapterSource size equals: 2.
+	self assert: export flowDocument hasTableOfContents.
+	result := export exportToBytes.
+	GtPdfwOracle assertedCheckOf: result execution.
+	self assert: (result chapters collect: [:each | each title]) asArray
+		equals: #('Tables' 'Text nodes').
+	self assert: result statistics appendixLinks equals: 0.
 	^result
 ]
 
@@ -786,6 +890,24 @@ GtPdfwLepiterExamples >> snippetNumberOf: anOrigin [
 	^(bytes at: 15) * 256 + (bytes at: 16)
 ]
 
+{ #category : 'examples' }
+GtPdfwLepiterExamples >> snippetOriginOfABlock [
+	"WRITER.md §W11.3: a block made from a snippet has the snippet's origin, which leads to the snippet and its page"
+	<gtExample>
+	| page origin |
+	page := self fixtures pageTitled: 'Tables'.
+	origin := GtPdfwLepiterSnippetOrigin snippet: page children first
+				page: page.
+	self assert: origin summary kind equals: 'snippet'.
+	self assert: origin summary snippetUid
+		equals: page children first uidString.
+	self assert: origin description
+		equals: 'page "Tables", snippet ' , page children first uidString.
+	self assert: (origin chainEntries collect: [:each | each first]) asArray
+		equals: #('origin' 'snippet' 'page').
+	^origin
+]
+
 { #category : 'helpers' }
 GtPdfwLepiterExamples >> summaryOfBlocks: aCollection [
 	"Depth first: '<snippet number> <block kind>'; every block of a page's chapter comes from a snippet"
@@ -825,4 +947,30 @@ GtPdfwLepiterExamples >> summaryOfProblems: aCollection [
 { #category : 'helpers' }
 GtPdfwLepiterExamples >> textsOfRuns: aCollection [
 	^(aCollection collect: [:each | each text]) asArray
+]
+
+{ #category : 'examples' }
+GtPdfwLepiterExamples >> unparsedBlockQuotesExport [
+	"WRITER.md §W11.4: Lepiter parses the text of a block quote only in a database; the export parses it itself, so an empty quote is an empty quote block and a quote's annotation links to the appendix"
+	<gtExample>
+	| page export run blocks |
+	page := LePage named: 'Quotes'.
+	page addSnippet: LeBlockQuoteSnippet new.
+	page addSnippet: (LeBlockQuoteSnippet
+				string: 'see {{gtClass:GtPdfwLepiterExport}}').
+	self assert: page children first ast isNil.
+	export := (GtPdfwLepiterExport page: page)
+				figures: GtPdfwNoFigures new;
+				yourself.
+	run := export chapterSource newRun.
+	blocks := (run chapterAt: 1) blocks.
+	self assert: (blocks collect: [:each | each kindName]) asArray
+		equals: #('quote' 'quote').
+	self assert: blocks first children isEmpty.
+	self assert: (blocks last children collect: [:each | each text]) asArray
+		equals: #('see GtPdfwLepiterExport').
+	self
+		assert: (run appendix references collect: [:each | each name]) asArray
+		equals: #('GtPdfwLepiterExport').
+	^run
 ]

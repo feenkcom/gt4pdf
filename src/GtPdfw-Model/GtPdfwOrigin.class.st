@@ -22,6 +22,12 @@ GtPdfwOrigin >> description [
 	self subclassResponsibility
 ]
 
+{ #category : 'accessing' }
+GtPdfwOrigin >> descriptionOfBlock: aFlowBlock line: anIndex [
+	"The description of a command laid out from a line of aFlowBlock, which has me as its origin"
+	^aFlowBlock descriptionAtLine: anIndex
+]
+
 { #category : 'layout' }
 GtPdfwOrigin >> forBlock: aFlowBlock line: anIndex [
 	"WRITER.md §W6.7: the origin of the commands the layout makes for a line of aFlowBlock"
@@ -60,6 +66,19 @@ GtPdfwOrigin >> printOn: aStream [
 ]
 
 { #category : 'accessing' }
+GtPdfwOrigin >> sourceChainEntries [
+	"The chain entries of where a block with me as its origin was made from"
+	^#()
+]
+
+{ #category : 'accessing' }
 GtPdfwOrigin >> summary [
 	self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+GtPdfwOrigin >> summaryOfBlock: aFlowBlock line: anIndex [
+	"WRITER.md §W6.7: the summary of a command laid out from a line of aFlowBlock, which has me as its origin"
+	^GtPdfwOriginSummary kind: aFlowBlock kindName
+		description: (self descriptionOfBlock: aFlowBlock line: anIndex)
 ]

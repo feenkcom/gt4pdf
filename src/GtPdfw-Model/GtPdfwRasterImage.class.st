@@ -101,7 +101,7 @@ GtPdfwRasterImage >> addPendingObjectsAs: aReference on: aPage reservingWith: aF
 				value: (GtPdfwStream
 						dictionary: dictionary
 						data: samples
-						encoding: GtPdfwFlateEncoding new)
+						encoding: GtPdfwFlateRequest new)
 				reference: aReference
 				kind: 'Image').
 	softMask

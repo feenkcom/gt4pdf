@@ -1,5 +1,5 @@
 "
-I am the abstract image of a PDF: an image XObject identified by the MD5 of its kind, size and source bytes, so that the same picture drawn twice is one object.
+I am the abstract image of a PDF: an image XObject identified by the MD5 of its kind, size and source bytes, so that the same picture drawn twice is one object. My identity is this content key, not ==; forms, in contrast, are identified by ==.
 "
 Class {
 	#name : 'GtPdfwImage',

@@ -193,6 +193,15 @@ GtPdfiViewSupport class >> explanation: aString on: aView title: aTitle priority
 ]
 
 { #category : 'views' }
+GtPdfiViewSupport class >> explanationElementOf: aString [
+	^(BrEditor new)
+		aptitude: BrGlamorousRegularEditorAptitude new;
+		text: aString asRopedText;
+		beReadOnlyWithSelection;
+		matchParent
+]
+
+{ #category : 'views' }
 GtPdfiViewSupport class >> findings: aBlock on: aView priority: aNumber [
 	^(aView columnedList)
 		title: 'Findings';

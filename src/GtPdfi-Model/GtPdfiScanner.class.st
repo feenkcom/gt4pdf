@@ -1,5 +1,5 @@
 "
-I read the bytes of a PDF file myself, without the backend, and build a GtPdfiScan. I split the file into segments, read objects, xref tables and streams, object stream members and trailers, group the segments into revisions and build the object table. I check startxref, /Prev and the xref entries, recording findings; scan: scans again with GtPdfiEncryptedStreamDecoder when the file is encrypted.
+I read the bytes of a PDF file myself, without the backend, and build a GtPdfiScan. I split the file into segments, read objects, xref tables and streams, object stream members and trailers, group the segments into revisions and build the object table; a stream whose /Filter or /DecodeParms refers to objects is decoded once that table exists. I check startxref, /Prev and the xref entries, recording findings; scan: scans again with GtPdfiEncryptedStreamDecoder when the file is encrypted.
 "
 Class {
 	#name : 'GtPdfiScanner',
@@ -41,9 +41,7 @@ GtPdfiScanner >> addDecodeFailure: aReason for: anObject [
 	scan addFinding: (GtPdfiStreamDecodeFailedFinding
 				subject: anObject
 				range: anObject range
-				description: 'object ' , anObject number printString
-						, ': FlateDecode failed (' , aReason
-						, ')')
+				description: 'object ' , anObject number printString , ': ' , aReason)
 ]
 
 { #category : 'objects' }
@@ -248,6 +246,30 @@ GtPdfiScanner >> closeRevisionWithoutEof [
 				description: self missingEofDescription)
 ]
 
+{ #category : 'objects' }
+GtPdfiScanner >> decode: aByteArray dictionary: aDictionary number: anInteger [
+	"PDF 32000-1 §7.3.10: references in /Filter and /DecodeParms resolve in the object table, which exists only at the end of the scan (decodeDeferredStreams)"
+	^(decoder refersToObjects: aDictionary)
+		ifTrue: [GtPdfiUndecodedStream reason: 'decoded at the end of the scan']
+		ifFalse: 
+			[decoder
+				decode: aByteArray
+				dictionary: aDictionary
+				name: (self decodedNameOf: anInteger)]
+]
+
+{ #category : 'finishing' }
+GtPdfiScanner >> decodeDeferredStreams [
+	"PDF 32000-1 §7.3.10: the streams whose /Filter or /DecodeParms refer to objects are decoded once the table they resolve in is built"
+	scan objects
+		do: [:each | each value decodeDeferredWith: decoder for: each to: self]
+]
+
+{ #category : 'objects' }
+GtPdfiScanner >> decodedNameOf: anInteger [
+	^'object ' , anInteger printString , ' decoded'
+]
+
 { #category : 'bytes' }
 GtPdfiScanner >> digitsEndAt: anOffset [
 	| cursor |
@@ -311,6 +333,7 @@ GtPdfiScanner >> finishRevisions [
 { #category : 'finishing' }
 GtPdfiScanner >> finishScan [
 	self buildEffectiveTable.
+	self decodeDeferredStreams.
 	self checkXrefEntries.
 	self checkStartxrefs.
 	self checkPrevOffsets.
@@ -908,10 +931,10 @@ GtPdfiScanner >> valueFrom: aReader [
 		dictionary: aReader value
 		raw: raw
 		rawRange: (self rangeFrom: aReader dataStart to: aReader dataStop)
-		decoded: (decoder
+		decoded: (self
 				decode: raw
 				dictionary: aReader value
-				name: 'object ' , aReader number printString , ' decoded')
+				number: aReader number)
 		range: (self rangeFrom: aReader value range start to: aReader streamStop)
 ]
 

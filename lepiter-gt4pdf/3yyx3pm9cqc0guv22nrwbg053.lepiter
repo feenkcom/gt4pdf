@@ -107,7 +107,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T11:00:54.056+01:00"
+						"dateAndTimeString" : "2026-12-15T23:31:42.144+01:00"
 					}
 				},
 				"uid" : {
@@ -117,7 +117,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Execution\nA {{gtClass:GtPdfwExecution}} takes commands from a command source ({{gtClass:GtPdfwCommandSource}}) one at a time and executes each on a target. The PDF target ({{gtClass:GtPdfwPdfTarget}}) turns a command into operators of the current content stream and into objects of the file; the validating target ({{gtClass:GtPdfwValidatingTarget}}) only checks where a command may appear, and the preview target ({{gtClass:GtPdfwPreviewTarget}}) draws it. A recording policy ({{gtClass:GtPdfwRecordingPolicy}}) chooses the pages whose records the execution keeps."
+				"string" : "## Execution\nA {{gtClass:GtPdfwExecution}} takes commands from a command source ({{gtClass:GtPdfwCommandSource}}) one at a time and executes each on a target. The PDF target ({{gtClass:GtPdfwPdfTarget}}) turns a command into operators of the current content stream and into objects of the file; the validating target ({{gtClass:GtPdfwValidatingTarget}}) only checks where a command may appear, and the preview target ({{gtClass:GtPdfwPreviewTarget}}) draws it. The PDF target has a validating target check each command before writing it, and the commands of a form are checked once, when the form is made ({{gtClass:GtPdfwFormValidatingTarget}}), so a form that holds a link or leaves a group open cannot be made. A recording policy ({{gtClass:GtPdfwRecordingPolicy}}) chooses the pages whose records the execution keeps."
 			},
 			{
 				"__type" : "textSnippet",

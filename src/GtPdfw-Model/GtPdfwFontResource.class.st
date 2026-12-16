@@ -163,7 +163,7 @@ GtPdfwFontResource >> fontFileStream [
 				at: 'Length1' put: (GtPdfwInteger value: subset bytes size);
 				yourself)
 		data: subset bytes
-		encoding: GtPdfwFlateEncoding new
+		encoding: GtPdfwFlateRequest new
 ]
 
 { #category : 'views' }
@@ -270,7 +270,7 @@ GtPdfwFontResource >> toUnicodeStream [
 	^GtPdfwStream
 		dictionary: GtPdfwDictionary new
 		data: self toUnicodeText asByteArray
-		encoding: GtPdfwFlateEncoding new
+		encoding: GtPdfwFlateRequest new
 ]
 
 { #category : 'writing' }

@@ -1,5 +1,5 @@
 "
-I represent a PDF stream value: its dictionary, its raw bytes and their range, and its decoded data or an undecoded stand-in with a reason. A diff compares my content first, then my dictionary key by key; my views show the decoded and raw data, the filters, and /DCTDecode data as an image.
+I represent a PDF stream value: its dictionary, its raw bytes and their range, and its decoded data or an undecoded stand-in with a reason. A diff compares my content first, then my dictionary key by key. My views show the decoded and raw data, the filters, and the encoded data of an image stream: the Image view decides from my filter chain, and decodes only for a backend stream, whose decoded data are image samples.
 "
 Class {
 	#name : 'GtPdfiStream',
@@ -48,6 +48,17 @@ GtPdfiStream >> contentBytes [
 { #category : 'diff' }
 GtPdfiStream >> contentDescription [
 	^self contentBytes size printString , ' bytes'
+]
+
+{ #category : 'scanning' }
+GtPdfiStream >> decodeDeferredWith: aDecoder for: anObject to: aScanner [
+	"PDF 32000-1 §7.3.10: the references of /Filter and /DecodeParms resolve in the table of my owner, which the scanner builds at the end of the scan"
+	(aDecoder refersToObjects: dictionary) ifFalse: [^self].
+	decoded := aDecoder
+				decode: raw
+				dictionary: dictionary
+				name: (aScanner decodedNameOf: anObject number).
+	decoded reportUndecodedFor: anObject to: aScanner
 ]
 
 { #category : 'querying' }
@@ -108,6 +119,15 @@ GtPdfiStream >> effectiveCopyWithScanned: aScannedValue [
 		range: range
 ]
 
+{ #category : 'querying' }
+GtPdfiStream >> encodedImageData [
+	"Only a backend stream comes here: its decoded bytes are the image samples, and its raw bytes are decrypted (MuPDF's raw stream applies the security handler), so the scanner's decoder gives the encoded image data"
+	^GtPdfiStreamDecoder new
+		decode: raw
+		dictionary: dictionary
+		name: 'encoded image data'
+]
+
 { #category : 'views' }
 GtPdfiStream >> gtDecodedFor: aView [
 	<gtView>
@@ -157,24 +177,20 @@ GtPdfiStream >> gtFiltersFor: aView [
 
 { #category : 'views' }
 GtPdfiStream >> gtImageFor: aView [
-	"Only JPEG data (/DCTDecode) can be shown without decoding the image samples"
 	<gtView>
-	((dictionary at: 'Filter') isName: 'DCTDecode')
-		ifFalse: 
-			[^(GtPdfiViewSupport
-				explanation: 'Only streams with /Filter /DCTDecode are shown as an image; the other image formats need the backend to decode them.'
-				on: aView
-				title: 'Image'
-				priority: 40)
-				question: 'What image does this stream show?';
-				yourself].
-	^(aView explicit)
-		title: 'Image';
-		question: 'What image does this stream show?';
-		priority: 40;
-		stencil: 
-				[(ImageReadWriter formFromStream: raw readStream) asElement
-					asScrollableElement]
+	^decoded
+		ifEncodedImage: [:imageData | self imageView: aView of: [imageData]]
+		ifNot: 
+			[self imageFilterChain endsInImageFilter
+				ifTrue: 
+					[decoded
+						ifDecoded: [:samples | self imageView: aView of: [self encodedImageData]]
+						ifUndecoded: 
+							[self imageView: aView
+								explanation: 'The image data could not be decoded: ' , decoded reason]]
+				ifFalse: 
+					[self imageView: aView
+						explanation: 'Only a stream whose last filter is an image filter (/DCTDecode, /CCITTFaxDecode, /JPXDecode or /JBIG2Decode) holds encoded image data.']]
 ]
 
 { #category : 'views' }
@@ -187,6 +203,32 @@ GtPdfiStream >> gtRawStreamFor: aView [
 		priority: 30)
 		question: 'What are the raw, undecoded bytes of this stream?';
 		yourself
+]
+
+{ #category : 'querying' }
+GtPdfiStream >> imageFilterChain [
+	^GtPdfiStreamDecoder new filterChainIn: dictionary
+]
+
+{ #category : 'views' }
+GtPdfiStream >> imageView: aView explanation: aString [
+	^(GtPdfiViewSupport
+		explanation: aString
+		on: aView
+		title: 'Image'
+		priority: 40)
+		question: 'What image does this stream show?';
+		yourself
+]
+
+{ #category : 'views' }
+GtPdfiStream >> imageView: aView of: aBlock [
+	^(aView forward)
+		title: 'Image';
+		question: 'What image does this stream show?';
+		priority: 40;
+		object: aBlock;
+		view: #gtImageFor:
 ]
 
 { #category : 'querying' }

@@ -40,8 +40,7 @@ GtPdfwConformanceExamples >> nest: anInteger groupsIn: aBuilder drawing: aBlock 
 
 { #category : 'helpers' }
 GtPdfwConformanceExamples >> objectOf: aNumber in: anExecution [
-	^(GtPdfwNavigationExamples new objectBytesOf: aNumber in: anExecution)
-		lines
+	^((GtPdfwWrittenFile of: anExecution) textOfObject: aNumber) lines
 ]
 
 { #category : 'examples' }
@@ -99,21 +98,12 @@ GtPdfwConformanceExamples >> pdfA2bDocumentToFile [
 GtPdfwConformanceExamples >> pdfA2bEmptyPage [
 	"WRITER.md §W5.11: an empty page as PDF/A-2b; after the page tree come the metadata stream and the output profile, and the catalog names both"
 	<gtExample>
-	| script execution fileWriter catalog xmp |
+	| script execution catalog xmp |
 	script := GtPdfwScript new.
 	script page: GtPdfwPageSize a4 do: [:page | ].
 	execution := self executionOf: script in: self pdfA2bMode.
-	fileWriter := GtPdfwNavigationExamples new fileWriterOf: execution.
-	self
-		assert: (fileWriter writtenEntries
-				collect: [:each | each number -> each kindText]) asArray
-		equals: 
-			{4 -> 'Content'.
-			3 -> 'Page'.
-			2 -> 'Pages'.
-			5 -> 'Metadata'.
-			6 -> 'OutputProfile'.
-			1 -> 'Catalog'}.
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(5 'Metadata') #(6 'OutputProfile') #(1 'Catalog')).
 	catalog := self objectOf: 1 in: execution.
 	self assert: catalog asArray
 		equals: #('1 0 obj' '<< /Type /Catalog /Pages 2 0 R /Metadata 5 0 R /OutputIntents [<<' '/Type /OutputIntent' '/S /GTS_PDFA1' '/OutputConditionIdentifier (sRGB IEC61966-2.1)' '/RegistryName (http://www.color.org)' '/Info (sRGB IEC61966-2.1)' '/DestOutputProfile 6 0 R' '>>] >>' 'endobj').
@@ -321,7 +311,7 @@ GtPdfwConformanceExamples >> srgbProfile [
 				bigEndian: true)
 					- ((((512 / 1023) asFloat + 0.055) / 1.055 raisedTo: 2.4) * 65535)) abs
 				< 1.
-	self assert: (GtPdfwFileWriterExamples new md5Of: bytes)
+	self assert: (GtPdfwWrittenFile md5Of: bytes)
 		equals: '1C7986D886C4FF3040AC99D8ECE52FB4'.
 	^profile
 ]
@@ -330,8 +320,7 @@ GtPdfwConformanceExamples >> srgbProfile [
 GtPdfwConformanceExamples >> xmpLinesOf: anExecution object: aNumber [
 	"The lines of the XMP packet of a metadata stream object, decoded from UTF-8; the first is the packet header"
 	| lines start stop |
-	lines := (GtPdfwNavigationExamples new objectBytesOf: aNumber
-				in: anExecution) asByteArray
+	lines := ((GtPdfwWrittenFile of: anExecution) bytesOfObject: aNumber)
 				utf8Decoded lines.
 	start := lines indexOf: 'stream'.
 	stop := lines indexOf: 'endstream'.

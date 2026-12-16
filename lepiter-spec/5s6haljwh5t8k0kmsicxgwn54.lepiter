@@ -66,7 +66,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:56:29.806+01:00"
+						"dateAndTimeString" : "2026-12-15T22:39:35.499+01:00"
 					}
 				},
 				"uid" : {
@@ -76,7 +76,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W10.2 The PDF of the current page\n`anExecution currentPageExecution` answers a new, finished execution (memory sink, readable mode, `GtPdfwRecordAll`) of: a begin page\nof the current page's size, the page's recorded content commands so far, one end group per open group, and an end page. `currentPagePdfBytes`\nanswers its bytes. Outside a page they use the last ended page; before the first page, or when the page is not recorded, they answer\n`GtPdfwNoPageExecution` (its views say why). The running execution is not changed. Font codes and object numbers differ from the real\ndocument's; the command records of the running execution give the real bytes."
+				"string" : "### W10.2 The PDF of the current page\n`anExecution currentPageExecution` answers a new, finished execution (memory sink, readable mode, `GtPdfwRecordAll`) of: a begin page\nof the current page's size, the page's recorded content commands so far, one end group per open group, and an end page; its `bytes`\nare the PDF of the current page. Outside a page it uses the last ended page; before the first page, or when the page is not recorded,\nit answers a `GtPdfwNoPageExecution` (its view says why), which has no bytes: callers use `ifPageExecution: aBlock ifNone: aNoneBlock`.\nThe running execution is not changed. Font codes and object numbers differ from the real document's; the command records of the\nrunning execution give the real bytes."
 			},
 			{
 				"__type" : "textSnippet",

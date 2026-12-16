@@ -2584,8 +2584,9 @@ the book shipped with GT 1.1.725 (690 pages). Each fact names its independent ch
 
 The pages are the first 20 entries of `GtPdfwLepiterExport database:` on the book (table-of-contents order, §W11.2) whose page has
 at least one text snippet and at most 40 snippets, counted at every depth. `GtPdfwBookExamples>>firstTwentyBookPagesExport`
-exports them with `GtPdfwLepiterExport pages: … title: 'Glamorous Toolkit Book'` (so with the code appendix) and
-`GtPdfwNoFigures new`, and writes the bytes to `FileLocator temp / 'gtpdfw' / 'w9-twenty-pages.pdf'`.
+exports them with `GtPdfwLepiterExport pages: … title: 'Glamorous Toolkit Book'` (so with `codeAppendix: true`) and
+`GtPdfwNoFigures new`, and writes the bytes to `FileLocator temp / 'gtpdfw' / 'w9-twenty-pages.pdf'`. None of the 20 pages has an
+annotation that names a class or method that exists, so the export has no "Code references" chapter (§W11.6).
 
 - The titles, in order: Glamorous Toolkit · About this book · What is Glamorous Toolkit? · Get started · A short history of
   Glamorous Toolkit · Engage with the community and contribute · About this version of Glamorous Toolkit · A tour of the
@@ -2594,29 +2595,40 @@ exports them with `GtPdfwLepiterExport pages: … title: 'Glamorous Toolkit Book
   GT GitHub repo in 7' · Lepiter: a single starting point for scripting, linking and documenting · Handling objects through
   contextual views · Managing code with Coder · Searching for code, documents and objects in general. (By hand: the Lepiter pages
   and their snippets.)
-- 22 PDF pages: one table-of-contents page (21 entries ≤ e1 = 49, §W8.7), chapter k on page k + 1, the empty "Code references"
-  appendix on page 22; labels `i`, then decimal from page 2. (By hand; read: `pages 22`, `page labels [0, {'S': 'r'}, 1,
-  {'S': 'D'}]`, destination `code-references page 22`.)
-- Outline: 21 level-1 items and 18 headings of level 2, `/Count 39`; 39 destinations. (Read.)
-- Links: 21 page links to exported pages and 21 table-of-contents lines, so 42 `/Dest` annotations, none to an undefined
+- 21 PDF pages: one table-of-contents page (20 entries ≤ e1 = 49, §W8.7), chapter k on page k + 1; labels `i`, then decimal
+  from page 2. (By hand; read: `pages 21`, `page labels [0, {'S': 'r'}, 1, {'S': 'D'}]`.)
+- Outline: 20 level-1 items and 18 headings of level 2, `/Count 38`; 38 destinations. (By hand; read: `outline count 38`,
+  `destinations 38`.)
+- Links: 21 page links to exported pages and 20 table-of-contents lines, so 41 `/Dest` annotations, none to an undefined
   destination; 30 `/URI` annotations; 60 page links to pages not exported (no public base URL), drawn as gray labels without an
-  annotation: 42 `GtPdfwPageNotExported` problems (one per title and database), 60 occurrences. (Read: `links to destinations 42
+  annotation: 42 `GtPdfwPageNotExported` problems (one per title and database), 60 occurrences. (Read: `links to destinations 41
   undefined []`, `links to URIs 30`; the problems by hand from §W11.5.)
 - Figures: 7 example and 4 element figures, all `Figure not exported` placeholders. (By hand from §W11.1.)
 - The numbers of links, problems and figures above change with the version of the book, so the example does not assert them. It
   asserts what holds in every version: every figure is skipped, and every link to a page not exported is counted as a problem (the
   only problems are `GtPdfwPageNotExported`, and their occurrences add up to the number of those links).
 
-`python -I check/check_w7_fixture.py <temp>/gtpdfw/w9-twenty-pages.pdf` printed (excerpt):
+`python -I check/check_w7_fixture.py <temp>/gtpdfw/w9-twenty-pages.pdf` printed (excerpt), on the book of GT 1.1.725:
 
 ```
-pages 22 22
+pages 21 21
 page labels [0, {'S': 'r'}, 1, {'S': 'D'}]
 title Glamorous Toolkit Book producer GtPdfw
-outline count 39
-destinations 39
-  code-references page 22
-links to destinations 42 undefined []
+outline count 38
+destinations 38
+links to destinations 41 undefined []
+links to URIs 30
+```
+
+On a later version of the book (17 headings of level 2, 59 links to pages not exported):
+
+```
+pages 21 21
+page labels [0, {'S': 'r'}, 1, {'S': 'D'}]
+title Glamorous Toolkit Book producer GtPdfw
+outline count 37
+destinations 37
+links to destinations 41 undefined []
 links to URIs 30
 ```
 

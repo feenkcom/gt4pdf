@@ -1,5 +1,5 @@
 "
-I am the abstract target that commands execute on, with one execute method per command class. An execution also asks its target what the last command did (content size, command bytes and operators, written objects, the current page, the group depth, the problems); GtPdfwValidatingTarget answers that, and every other target refines it.
+I am the abstract target that commands execute on, with one execute method per command class. An execution records each command through me (recordExecutionOf:index:: content size, command bytes and operators, written objects, the form written) and asks for the current page, the group depth and the problems; GtPdfwValidatingTarget and GtPdfwPdfTarget answer that.
 "
 Class {
 	#name : 'GtPdfwTarget',
@@ -10,6 +10,26 @@ Class {
 
 { #category : 'executing' }
 GtPdfwTarget >> beginCommandIndex: anInteger [
+	self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+GtPdfwTarget >> commandBytes [
+	self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+GtPdfwTarget >> commandFormRecord [
+	self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+GtPdfwTarget >> commandOperators [
+	self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+GtPdfwTarget >> contentSize [
 	self subclassResponsibility
 ]
 
@@ -111,5 +131,32 @@ GtPdfwTarget >> executeText: aCommand [
 
 { #category : 'executing' }
 GtPdfwTarget >> finish [
+	self subclassResponsibility
+]
+
+{ #category : 'executing' }
+GtPdfwTarget >> recordExecutionOf: aCommand index: anInteger [
+	"WRITER.md §W6.7: run one command and answer its record: the bytes and operators it wrote, the objects written meanwhile and the form it wrote"
+	| start objectCount |
+	start := self contentSize.
+	objectCount := self writtenObjectCount.
+	self beginCommandIndex: anInteger.
+	aCommand executeOn: self.
+	^GtPdfwCommandRecord
+		index: anInteger
+		command: aCommand
+		interval: (start + 1 to: start + self commandBytes size)
+		operators: self commandOperators
+		objects: (self writtenObjectsAfter: objectCount)
+		formRecord: self commandFormRecord
+]
+
+{ #category : 'accessing' }
+GtPdfwTarget >> writtenObjectCount [
+	self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+GtPdfwTarget >> writtenObjectsAfter: anInteger [
 	self subclassResponsibility
 ]

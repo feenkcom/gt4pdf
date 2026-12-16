@@ -324,7 +324,9 @@ Verified mutool 1.25.0 behaviours you must respect (each one cost time in the pr
 "Range" = `GtPdfiByteRange` (source + start + stop, 0-based, stop exclusive). Null objects are listed with their family.
 
 ### 5.1 Bytes
-- `GtPdfiByteSource` (abstract): `GtPdfiFile` (the PDF bytes and name), `GtPdfiDecodedStream` (decoded bytes of one stream object).
+- `GtPdfiByteSource` (abstract): `GtPdfiFile` (the PDF bytes and name), `GtPdfiDecodedStream` (decoded bytes of one stream object),
+  `GtPdfiEncodedImageData` (the bytes of an image stream after the filters before its image filter, still encoded in that filter, with
+  the filter and its decode parameters; §6 rule 5).
 - `GtPdfiByteRange`; null object `GtPdfiNoRange`.
 
 ### 5.2 As-written layer (§6)
@@ -344,6 +346,13 @@ Verified mutool 1.25.0 behaviours you must respect (each one cost time in the pr
   Each entry answers what it points at: an in-use entry the object segment at its offset, a compressed entry the object found in
   that object stream at that index (an indirect object, not a segment), or `GtPdfiNoTarget`.
 - `GtPdfiObjectParser`: parses COS syntax into values with ranges.
+- `GtPdfiStreamDecoder` and the filter chain of a stream (§6 rule 5): `GtPdfiStreamFilter` (abstract) with `GtPdfiNoFilter` (the end
+  of a chain), `GtPdfiUnsupportedFilter`, `GtPdfiUnresolvedFilter` (a reference that names no object), `GtPdfiDecodingFilter` (abstract: `GtPdfiAsciiHexFilter`, `GtPdfiAscii85Filter`,
+  `GtPdfiRunLengthFilter`, and `GtPdfiFlateFilter` and `GtPdfiLzwFilter` under the abstract `GtPdfiPredictedFilter`) and
+  `GtPdfiImageFilter` (abstract: `GtPdfiDctFilter`, `GtPdfiCcittFaxFilter`, `GtPdfiJpxFilter`, `GtPdfiJbig2Filter`); predictors
+  `GtPdfiPredictor` (abstract) with `GtPdfiNoPredictor`, `GtPdfiUnsupportedPredictor`, `GtPdfiInvalidPredictor`, and `GtPdfiTiffPredictor` and
+  `GtPdfiPngPredictor` under the abstract `GtPdfiRowPredictor`. A filter that meets malformed data signals `GtPdfiFilterError`,
+  which the filter itself turns into a `GtPdfiDecodeFailedStream`; a problem that a filter works around (an unknown PNG row type, a single final ASCII85 digit; a filter signals it as the resumable notification `GtPdfiFilterProblem`) stays with the decoded data (`problems`) and is reported as a finding.
 
 ### 5.3 Values and objects (shared by both layers)
 - `GtPdfiValue` (abstract): `GtPdfiNull`, `GtPdfiBoolean`, `GtPdfiInteger`, `GtPdfiReal`, `GtPdfiName`, `GtPdfiString`
@@ -353,7 +362,7 @@ Verified mutool 1.25.0 behaviours you must respect (each one cost time in the pr
 - `GtPdfiIndirectObject` (number, generation, value, range, owning revision or `GtPdfiNoRevision`, location).
   Locations: `GtPdfiFileLocation` (offset in the file) and `GtPdfiObjectStreamLocation` (object stream number, index); `GtPdfiNoLocation` for backend-only objects.
 - `GtPdfiStream`: the value of a stream object (a `GtPdfiValue` subclass holding its dictionary, its raw bytes, and its decoded bytes as
-  `GtPdfiDecodedStream` or `GtPdfiUndecodedStream` with the reason). A stream is always the value of a `GtPdfiIndirectObject`.
+  `GtPdfiDecodedStream`, `GtPdfiEncodedImageData`, or `GtPdfiUndecodedStream` with the reason, §6 rule 5). A stream is always the value of a `GtPdfiIndirectObject`.
 - `GtPdfiObjectTable` (number → object; `resolve:` answers the object or `GtPdfiMissingObject`; `referrersOf:`).
 - **How references resolve** (no re-binding after construction): every value knows its **owner** — the indirect object it is part of,
   or the trailer it is part of — and every owner knows its table. Owners from the scan (scanned objects of every revision, scan
@@ -425,9 +434,12 @@ Verified mutool 1.25.0 behaviours you must respect (each one cost time in the pr
 - Blocks: `GtPdfiBlock` (abstract) → `GtPdfiSaveBlock` (q…Q), `GtPdfiTextBlock` (BT…ET), `GtPdfiMarkedContentBlock` (BMC/BDC…EMC),
   `GtPdfiCompatibilityBlock` (BX…EX); `GtPdfiFormInvocation` (a `Do` of a form: the operation plus the nested `GtPdfiFormContents`).
   Blocks must nest. A closer that does not match the innermost open block (e.g. `EMC` inside `q` in `BDC q EMC Q`), or that has no open
-  block at all, stays a plain operation in the tree; blocks still open at the end of a source are closed there. A source with such
-  closers or open blocks raises one `GtPdfiUnbalancedBlockFinding` with their count, subject the first of them (real files interleave
-  marked content and `q`…`Q` thousands of times). Form invocations nest at most 10 levels deep: a deeper `Do` (e.g. a form that invokes
+  block at all, stays a plain operation in the tree; blocks still open at the end of a source are closed there. **Balance is checked
+  per kind** (PDF 32000-1 §8.4.2, §9.4.1, §14.6), apart from the tree: a closer closes the most recent open opener of its own kind (`Q`
+  a `q`, `ET` a `BT`, `EMC` a `BMC` or `BDC`, `EX` a `BX`), so kinds may interleave: `BDC q EMC Q` is balanced (real files interleave
+  marked content and `q`…`Q` thousands of times). A source with closers that find no open opener of their kind, with a `BT` inside an open `BT` (text objects do not nest, §9.4.1), or with openers left
+  open at the end, raises one `GtPdfiUnbalancedBlockFinding` with their count, subject the first of them in operation order (in
+  `BDC q EMC Q Q EMC`, the second `Q`). Form invocations nest at most 10 levels deep: a deeper `Do` (e.g. a form that invokes
   itself) is not expanded and raises `GtPdfiUnsupportedFeatureFinding`. A `Do` that names a missing XObject raises
   `GtPdfiUnresolvedResourceFinding` here.
 - `GtPdfiCodespace`; `GtPdfiGraphicsState` and `GtPdfiContentInterpreter` (§7.4).
@@ -514,14 +526,50 @@ Whitespace below means the PDF whitespace bytes (space, tab, CR, LF, FF, NUL); a
    then an EOL, matched **longest first**: `" \r\n"`, then `" \r"`, `" \n"`, `"\r\n"`, then `"\r"`, `"\n"`. Standard (20-byte rows):
    `" \r"`, `" \n"`, `"\r\n"`; the others are accepted with one `GtPdfiNonStandardXrefRowFinding` per section. A trailer `/XRefStm`
    offset: read that xref stream as part of the same revision (no finding).
-5. **Stream decoding**: the scanner decodes **every** stream whose `/Filter` is absent, `/FlateDecode`, or a one-element array
-   `[/FlateDecode]` (`(ZLibReadStream on: aByteArray) upToEnd`, Pharo's Compression package). `/DecodeParms` (a dictionary, or a one-element array holding one) with `/Predictor` 1 (none)
-   or 10–15 (PNG: every row starts with its filter type — 0 None, 1 Sub, 2 Up, 3 Average, 4 Paeth) using `/Columns`, `/Colors`,
-   `/BitsPerComponent` (defaults 1, 1, 8; bytes per pixel = max(1, colors × bits / 8), row length = ⌈columns × colors × bits / 8⌉).
-   Other filters, filter chains of two or more, and other predictor values (2–9, above 15) give `GtPdfiUndecodedStream` with the reason
-   and one `GtPdfiUnsupportedFeatureFinding` per document and filter name (or predictor value). A Flate failure (any `Error` signalled
-   while decoding, e.g. `Unknown compression method` for data that is not zlib, and also the resumable `CRCError` signalled for a
-   missing or wrong Adler-32 checksum — do not resume it) gives `GtPdfiUndecodedStream` and `GtPdfiStreamDecodeFailedFinding`.
+5. **Stream decoding** (PDF 32000-1 §7.4): the scanner decodes **every** stream through its filter chain. The filters of `/Filter`
+   (absent, a name, or an array; an empty array means no filter) apply in order. A filter array takes the dictionaries of a
+   `/DecodeParms` array at the same positions and a single filter a `/DecodeParms` dictionary, as MuPDF and pdf.js pair them; a missing
+   entry, `null`, or a `/DecodeParms` of the other form means the defaults. `/Filter`, `/DecodeParms`, the items of their arrays and the
+   values of a parameter dictionary may be indirect (§7.3.10): they resolve in the table of the stream's owner (§5.3), so the scanner
+   decodes such a stream at the end of the scan, once the effective scanned table exists (rule 10; the members of an object stream
+   decoded so late are not read, rule 7). A reference among them that names no object is malformed (`the /DecodeParms reference 9 0 R
+   names no object`). `GtPdfiStreamDecoder` builds one `GtPdfiStreamFilter` per filter,
+   one class per standard filter, ending in `GtPdfiNoFilter`, which answers the `GtPdfiDecodedStream`:
+   - `/ASCIIHexDecode` (§7.4.2): pairs of hexadecimal digits in either case, whitespace ignored; `>` ends the data (bytes after it are
+     ignored); an odd final digit is followed by an implied 0. Any other byte is malformed.
+   - `/ASCII85Decode` (§7.4.3): five digits `!` to `u` give four bytes (a group above 2^32 − 1 is malformed); `z` gives four zero bytes,
+     only between groups; whitespace is ignored, also inside a group and between `~` and `>`; `~>` ends the data (a `~` followed by anything else is
+     malformed); a final partial group of
+     n digits (2 to 4) gives n − 1 bytes, a single final digit gives no byte and is ignored, as MuPDF does: the bytes before it stay decoded, and the problem gives a `GtPdfiStreamDecodeFailedFinding` (e.g. `object 4: ASCII85Decode: the final group has a single digit, which gives no byte and is ignored`). Any other byte is malformed.
+   - `/LZWDecode` (§7.4.4.2): codes of 9 to 12 bits, most significant bit first; 256 clears the table, 257 ends the data. After each new
+     table entry the code width grows by one when the table size plus `/EarlyChange` (0 or 1, default 1; another value is malformed) reaches 2^width, up to 12; a
+     full table (4096 entries) takes no more entries. A code beyond the next table entry is malformed.
+   - `/FlateDecode`: `(ZLibReadStream on: aByteArray) upToEnd`, Pharo's Compression package, after a check of the zlib header (RFC 1950 §2.2: the first two bytes a multiple of 31, the
+     compression method 8, no preset dictionary). Any `Error` signalled while inflating (also the resumable `CRCError` signalled for a
+     missing or wrong Adler-32 checksum: do not resume it) is malformed data. The reason names the problem (e.g. `the compressed data
+     end too early`), never the text of the Smalltalk error.
+   - `/RunLengthDecode` (§7.4.5): a length byte 0 to 127 copies the next length + 1 bytes, 129 to 255 repeats the next byte 257 − length
+     times, 128 ends the data. A run that goes past the end of the data is malformed.
+   - Data without their end marker (`>`, `~>`, the code 257, the byte 128) end with the stream data, without a finding.
+   - **Predictors** follow `/FlateDecode` and `/LZWDecode` (§7.4.4.4), from the decode parameters of that filter: `/Predictor` 1 (none),
+     2 (TIFF: every component is stored as its difference to the same component of the pixel on its left; 1, 2, 4, 8 or 16 bits per
+     component) or 10–15 (PNG: every row starts with its filter type — 0 None, 1 Sub, 2 Up, 3 Average, 4 Paeth), using `/Columns`,
+     `/Colors`, `/BitsPerComponent` (defaults 1, 1, 8; bytes per pixel = ⌈colors × bits / 8⌉, as MuPDF, pdf.js and xpdf count them;
+     row length = ⌈columns × colors × bits / 8⌉). A value that is not an integer (e.g. `/Columns 1.5`, `/Predictor /Foo`), fewer than one
+     column or colour, another bit depth, and a row (for PNG with its filter-type byte) longer than all the data are malformed: no row is
+     allocated beyond the data, whatever the parameters, and empty data stay empty. A last row cut short is decoded as far as it goes, as
+     MuPDF decodes it. A PNG row filter type above 4 is decoded as None, as MuPDF does; the stream stays decoded, and the problem gives a
+     `GtPdfiStreamDecodeFailedFinding` (e.g. `object 6: the PNG row at offset 0 has the unknown filter type 7 and is decoded as None`).
+   - **Image filters** (`/DCTDecode`, `/CCITTFaxDecode`, `/JPXDecode`, `/JBIG2Decode`) are not decoded: a reader needs no image samples
+     to read the document. When the last filter is an image filter, the filters before it are decoded and the result is kept as
+     `GtPdfiEncodedImageData` (the encoded bytes, the image filter and its decode parameters), without a finding.
+   - Other filter names (`/Crypt`, the abbreviated names, which only inline images use, or any other value), a filter after an image
+     filter, and other predictor values (3–9, above 15) give `GtPdfiUnsupportedEncodingStream`, a `GtPdfiUndecodedStream` with the reason,
+     and one `GtPdfiUnsupportedFeatureFinding` per document and feature (e.g. `filter /Crypt`, `predictor 5`).
+   - Malformed data in a filter or a predictor give `GtPdfiDecodeFailedStream`, a `GtPdfiUndecodedStream` with the reason, and
+     `GtPdfiStreamDecodeFailedFinding` (subject the object), whose description names the object, the filter and the problem, e.g.
+     `object 4: ASCII85Decode failed: the byte 7B at offset 15 is not a base-85 digit`. Decoding never signals an error, whatever the data and
+     the parameters.
 6. **Xref streams**: object segments whose dictionary has `/Type /XRef`: decode (rule 5), use `/W`, `/Index` (default `[0 /Size]`),
    `/Size`, `/Prev`. A field of width 0 takes its default: field 1 (type) = 1, fields 2 and 3 = 0.
 7. **Object streams**: objects with `/Type /ObjStm`: decode, read `/N` pairs `num offset` from the start, objects start at
@@ -859,8 +907,8 @@ fixture `source.pdf`s (the fixture dumps have no rasters).
 | `GtPdfiBackendMessageFinding` | Info | one per distinct `run.json` stderr line (first occurrence; lines split as in §4.4), except the lines about a number the dump lists as missing (§4.4) |
 | `GtPdfiBackendFailedFinding` | Error | §4.2, §4.4 (failed or rejected extraction, and one per entry of `failedPages`) |
 | `GtPdfiObjectMismatchFinding` | Warning | an object only in the scan, only in the backend, or a stream in one layer and not in the other |
-| `GtPdfiStreamDecodeFailedFinding` | Warning | dump `decodeError`, or a Flate failure in the scan (§6.5) |
-| `GtPdfiUnbalancedBlockFinding` | Warning | §5.6 blocks (phase 2; one per source, with the count; includes a `Q` with no matching `q`) |
+| `GtPdfiStreamDecodeFailedFinding` | Warning | dump `decodeError`, or malformed data or decode parameters in a filter or predictor of the scan, or a problem a filter decodes around (an unknown PNG row type decoded as None, a single final ASCII85 digit ignored) (§6.5; the description names the filter and the problem) |
+| `GtPdfiUnbalancedBlockFinding` | Warning | §5.6 blocks (phase 2; one per source, with the count; each kind balances on its own, so interleaved kinds are no finding; includes a `Q` with no open `q` and a `BT` inside an open `BT`) |
 | `GtPdfiContentSyntaxFinding` | Warning | §7.1 |
 | `GtPdfiOperatorCrossCheckFinding` | Error | §7.6 |
 | `GtPdfiUnresolvedResourceFinding` | Warning | §7.3 (fonts), §5.6 (a `Do` naming a missing XObject) — both phase 2 |
@@ -868,7 +916,7 @@ fixture `source.pdf`s (the fixture dumps have no rasters).
 | `GtPdfiUnrenderedOperationsFinding` | Warning | §7.5 |
 | `GtPdfiSynthesizedAppearanceFinding` | Info | §7.5 |
 | `GtPdfiHiddenAnnotationFinding` | Info | raised once per hidden annotation by `GtPdfiDocument` (phase 1); §7.5 uses the same fact but raises nothing more |
-| `GtPdfiUnsupportedFeatureFinding` | Info | §6.5, §6.11, §5.6 (form depth), §7.3 |
+| `GtPdfiUnsupportedFeatureFinding` | Info | §6.5 (an unknown filter, a filter after an image filter, an undefined predictor; not image filters), §6.11, §5.6 (form depth), §7.3 |
 
 **Each finding is raised once**: for a given class and subject, only the phase that first detects it raises it; later phases reuse
 that fact and raise nothing again (e.g. a missing XObject found while building form invocations in phase 2 is not raised again by
@@ -898,7 +946,8 @@ appearance → the annotation.
 | `GtPdfiXrefSection`, entries | Entries (number, kind, declared, target, drift) | | | |
 | `GtPdfiIndirectObject` | Value tree (references open the referenced object); Source (bytes of the range, highlighted); Referrers; Location | | | |
 | `GtPdfiValue` (direct values) | Value tree; Source (when the value has a range) | | | |
-| `GtPdfiStream` | Raw; Decoded (text or hex); Filters; Image (only for `DCTDecode`: the raw bytes through `ImageReadWriter formFromStream:`; otherwise an explanatory text) | | | |
+| `GtPdfiStream` | Raw; Decoded (text or hex); Filters; Image (decided from the filter chain, without decoding: when its last filter is an image filter, forward to the Image view of its `GtPdfiEncodedImageData`, which is its decoded data for a scanned stream and, for a backend stream, whose decoded bytes are image samples, is decoded from the raw bytes (MuPDF has decrypted them) by the scanner's decoder only when the view is shown; when decoding failed, an explanatory text with the reason, which names the filter; otherwise an explanatory text) | | | |
+| `GtPdfiEncodedImageData` | Summary (image filter, decode parameters, encoded bytes); Image (`/DCTDecode`: the JPEG through `ImageReadWriter formFromStream:`, or an explanatory text for bytes it cannot read, for which it signals `UnrecognizedImageFormatError`, which is no `Error`; the other image filters: an explanatory text); Hex; Text | | | |
 | `GtPdfiPage` | Summary; Memory (§7.9, forward to the measurement's Parts, with the action Measurement that inspects it); Raster (the backend raster, no overlays); Resources (with inheritance); Boxes (drawn as rectangles); Annotations; Findings | Operations; Structure (block tree, form invocations nested) | Rendered (raster with toggleable overlays per event kind; click → `GtPdfiPointQuery`); Text (glyphs with owner) | |
 | `GtPdfiFont` | Summary (subtype, base font, encoding as data, embedded or not); Used by (pages) | Codespace; Widths; Text map (§7.8: one row per entry of `codeTexts`: code, text, Unicode, origin) | Glyphs used (code, unicode, count) | |
 | `GtPdfiImageXObject`, `GtPdfiFormXObject`, `GtPdfiAnnotation` | Summary; Used by / appearance | Form: Operations | | |
@@ -995,8 +1044,19 @@ page of the page `bounds`.
 - f15–f19 (§11.2): `GtPdfiScanExamples` their byte-scan facts (f19: one `GtPdfiZeroOffsetXrefEntryFinding`, no drift);
   `GtPdfiDumpReaderExamples` their dumps (f17: the direct annotation source, `objectNum` 0, `annotsIndex` 1; f18: four stderr lines);
   `GtPdfiDocumentExamples` f17 (three annotations, two of them direct) and f18 (no findings); `GtPdfiAttributionExamples` the owners
-  of f15, f16 and f17's Square appearance; `GtPdfiContentExamples` an operation that spans two streams (no finding) and one
-  unbalanced-block finding for a source with two unbalanced closers.
+  of f15, f16 and f17's Square appearance; `GtPdfiContentExamples` an operation that spans two streams (no finding), a source that
+  interleaves kinds but balances each, `BDC q EMC Q` (no finding), one unbalanced-block finding for a source with two closers that
+  find no open block of their kind, one for a marked-content block left open, and one for a `BT` inside an open `BT`.
+- `GtPdfiFilterExamples` (§6 rule 5): every filter on bytes built in the example: known strings (`Hello World!` in ASCIIHex
+  and ASCII85, the LZW example of PDF 32000-1 §7.4.4.2), round trips through small encoders of the example class, `z` and a final
+  partial group, an odd final hexadecimal digit, literal and repeat runs; LZW with `/EarlyChange` 0 and 1 over data that reaches
+  12-bit codes and clears a full table; the PNG predictor after LZW, all five PNG row filters at several colour counts and bit depths, the rows of an independent PNG encoder at 3 colours of 4 bits (2 bytes per pixel), and the TIFF predictor at 1, 2, 4, 8 and 16 bits after Flate; partial last rows, an unknown PNG row type (decoded as None, with a problem), rows longer than the data and decode parameter values that are not valid; an LZW table that fills without a clear (the bytes of an independent encoder); ASCII85 with whitespace inside a group and inside `~>`; a single final ASCII85 digit, ignored with a problem, also in a scanned image whose data have no `~>`; an empty filter array; `/DecodeParms` paired with `/Filter` by form; chains
+  whose `/DecodeParms` array holds `null`; malformed data of every filter, each answering its `GtPdfiDecodeFailedStream` (Flate with a readable reason for each problem); the four
+  image filters keeping their data as `GtPdfiEncodedImageData` (a JPEG made in the example, behind ASCII85); unsupported filters and
+  predictors; a one-page PDF built in the example whose contents and images use chains (scan and document without findings; with
+  mutool, the backend decodes the same bytes) one with malformed streams (their findings), and one whose `/Filter`, `/DecodeParms` and their items are indirect (decoded as MuPDF decodes them; a finding for a reference that names no object); and `c05-images.pdf` scanned without a
+  backend (no findings; every image stream decoded or kept as encoded image data). `GtPdfiViewsExamples` checks the encoded image
+  data of the JPEG and of a JPX stream, the JPEG image stream of the built PDF, damaged JPEG data, and backend streams whose Image view decodes when it is shown (also when that decoding fails). `imageViewsOfStreams` checks the Image view of streams that are encrypted, fail before their image filter, or have no image filter.
 - `GtPdfiMemoryExamples` (§7.9): the parts of f2 (dump backend) add up to one walk of the document without stops; the estimate of a
   document of at most 8 pages equals its measurement; a page's measurement has no Document part; the Rasters part is empty at raster
   scale 0 and holds the PNG bytes at raster scale 1 (only with mutool); the f8 diff has a Diff part and `A: `/`B: ` parts.
@@ -1087,7 +1147,7 @@ and so do the checks of §15.7.
 
 ## 13. Out of scope
 
-Editing or writing PDFs; encryption/decryption; filters other than FlateDecode in Smalltalk (the backend decodes everything);
+Editing or writing PDFs; encryption/decryption; decoding image filters (`/DCTDecode`, `/CCITTFaxDecode`, `/JPXDecode`, `/JBIG2Decode`) and `/Crypt` in Smalltalk (their data stay encoded, §6 rule 5; the backend decodes everything);
 Type3 glyph procedures as separate content sources; transparency group semantics beyond listing the markers; text extraction
 quality; making a PDF generator traceable (a later step); a polished UI beyond the views listed.
 Phase 5 in particular does not: move the operators' behaviour (`interpret:with:`, `addExpectedUnitsOf:to:`, `shownStringsOf:`,
@@ -1537,6 +1597,7 @@ The page tree, with exactly these titles:
   - Getting started with gt4pdf
   - gt4pdf architecture
     - The file as written: byte scan
+    - Filters, encoded images and block balance
     - The backend: dumps and mutool
     - Document structure
     - Content streams and operators
@@ -1572,6 +1633,7 @@ that answer them.
 | Getting started with gt4pdf | see below | ≤ 300 | one Pharo snippet, see below |
 | gt4pdf architecture | the file as written (the byte scan) and the file as the backend sees it (the dump), joined by `GtPdfiDocument`; what is derived; the diff on top; the three packages; the links to the pages below it | ≤ 450 | f2's document, Objects |
 | The file as written: byte scan | the sequential scan and its segments, revisions, xref tables and streams, object streams; why the scan never fails | ≤ 400 | f3's scan, Revisions; f6's scan, its xref |
+| Filters, encoded images and block balance | filter chains and predictors; damaged data and unsupported filters; image data kept encoded; per-kind block balance | ≤ 300 | a chain decoded to its text, expanded; a JPEG kept encoded, Image, expanded; the findings of damaged streams and the blocks and findings of interleaved and unbalanced content, collapsed |
 | The backend: dumps and mutool | why there is a backend; the dump as a strict contract; the runner and its per-page fallback; the three backends | ≤ 400 | f2's dump, its pages; one rejected dump of §4.2 |
 | Document structure | the effective object table; pages and inherited attributes; resources, fonts, XObjects, annotations and appearances | ≤ 400 | f5's document, Pages or Object tree; f5's annotation, its appearance |
 | Content streams and operators | operations with byte ranges; operator families; blocks and form invocations; codespace; graphics state; the cross-check | ≤ 450 | f2's page content, Operations and Structure; the graphics state before a fill |
@@ -1584,7 +1646,7 @@ that answer them.
 | Pixel diff | rasters, cells, comparing one cell pixel by pixel | ≤ 300 | f8's pixel diff, its cells (collapsed: it needs mutool) |
 | Operation types and change categories | operation types; effect operations and effect areas; typed changes; categories; the layered pictures | ≤ 450 | f11's content diff, Change categories; the Move map of f11's changed `Td` |
 | Exploring with the views | every object is inspectable; Source views highlight byte ranges; forwarded views; null objects say what is absent; a route from a document to one glyph | ≤ 350 | f2's document, Pages |
-| Examples, fixtures and corpus | examples as checks and as documentation; one line per fixture; the corpus check; running the examples | ≤ 350 | none: annotations only |
+| Examples, fixtures and corpus | examples as checks and as documentation; one line per fixture; the filter examples that build their bytes themselves; the corpus check; running the examples | ≤ 350 | none: annotations only |
 | Design decisions | 8–10 decisions, two sentences each with the reason, e.g. own parser and interpreter, the backend only extracts, a strict dump contract, two layers kept apart and joined, a scan that never fails, variants and absences as classes, examples instead of tests, a deterministic diff, noise as explicit rules | ≤ 450 | none |
 | Showcases | what the pairs are (invented, realistic, not tests); content changes and technical changes; one nested link per pair, in two groups: content changes (01–09) and technical changes (10–16) | ≤ 300 | none |
 | Showcases at a glance | one sentence on what the page shows; then, under the headings Content changes and Technical changes, one text snippet per pair: its link in bold and one sentence on what changed, with its most telling view nested under it | ≤ 450 | one expanded example snippet per pair (§15.5) |
@@ -1650,7 +1712,7 @@ The architecture pages link back to one showcase each:
 | Pixel diff | 04 |
 | Operation types and change categories | 02 |
 
-The backend and Findings pages link to no showcase.
+The backend, Filters, encoded images and block balance, and Findings pages link to no showcase.
 
 **The examples.** The live views come from a new class `GtPdfiShowcaseExamples` in `GtPdfi-Examples`. All its examples are
 `<gtExample>` and `<noTest>`, and assert nothing, because the showcases are not tests.

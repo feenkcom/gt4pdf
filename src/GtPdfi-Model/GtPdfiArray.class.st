@@ -47,6 +47,11 @@ GtPdfiArray >> diffWithArray: anArray at: aPath in: anObjectDiff [
 	^anObjectDiff compareItemsOf: anArray with: self at: aPath
 ]
 
+{ #category : 'querying' }
+GtPdfiArray >> filterItems [
+	^items
+]
+
 { #category : 'accessing' }
 GtPdfiArray >> items [
 	^items
@@ -55,6 +60,11 @@ GtPdfiArray >> items [
 { #category : 'accessing' }
 GtPdfiArray >> kindName [
 	^'array'
+]
+
+{ #category : 'querying' }
+GtPdfiArray >> parameterItemsFrom: aValue [
+	^aValue items
 ]
 
 { #category : 'copying' }

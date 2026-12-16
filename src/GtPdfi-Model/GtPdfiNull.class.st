@@ -27,6 +27,11 @@ GtPdfiNull >> diffWith: aValue at: aPath in: anObjectDiff [
 GtPdfiNull >> diffWithNull: aNull at: aPath in: anObjectDiff [
 ]
 
+{ #category : 'querying' }
+GtPdfiNull >> filterItems [
+	^#()
+]
+
 { #category : 'testing' }
 GtPdfiNull >> isNull [
 	^true
@@ -35,6 +40,11 @@ GtPdfiNull >> isNull [
 { #category : 'accessing' }
 GtPdfiNull >> kindName [
 	^'null'
+]
+
+{ #category : 'querying' }
+GtPdfiNull >> parameterIntegerOr: anInteger ifInvalid: aBlock [
+	^anInteger
 ]
 
 { #category : 'printing' }

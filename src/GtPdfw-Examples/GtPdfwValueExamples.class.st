@@ -54,8 +54,8 @@ GtPdfwValueExamples >> contentStreams [
 	content := GtPdfwStream
 				dictionary: GtPdfwDictionary new
 				data: self sampleData
-				encoding: GtPdfwContentEncoding new.
-	compressed := GtPdfwFlateEncoding new encode: self sampleData.
+				encoding: GtPdfwContentRequest new.
+	compressed := GtPdfwCompactMode new flateEncoding encode: self sampleData.
 	self assert: (self dictionaryLineOf: content in: GtPdfwCompactMode new)
 		equals: '<< /Length ' , compressed size printString
 				, ' /Filter /FlateDecode >>'.
@@ -64,7 +64,7 @@ GtPdfwValueExamples >> contentStreams [
 	empty := GtPdfwStream
 				dictionary: GtPdfwDictionary new
 				data: #[]
-				encoding: GtPdfwContentEncoding new.
+				encoding: GtPdfwContentRequest new.
 	self assert: (empty pdfBytesIn: GtPdfwCompactMode new) asString
 		equals: (String lf join: #('<< /Length 0 >>' 'stream' '' 'endstream')).
 	^content
@@ -150,8 +150,8 @@ GtPdfwValueExamples >> fontFileStream [
 						at: 'Length1' put: (GtPdfwInteger value: 1234);
 						yourself)
 				data: self sampleData
-				encoding: GtPdfwFlateEncoding new.
-	compressed := GtPdfwFlateEncoding new encode: self sampleData.
+				encoding: GtPdfwFlateRequest new.
+	compressed := GtPdfwCompactMode new flateEncoding encode: self sampleData.
 	self assert: (compressed first: 2) equals: #[16r78 16r5E].
 	self assert: (ZLibReadStream on: compressed) upToEnd
 		equals: self sampleData.
@@ -198,7 +198,7 @@ GtPdfwValueExamples >> indirectObjectAndStream [
 		equals: (String lf
 				join: #('7 0 obj' '42' 'endobj' '8 0 obj' '<< /Length 3 >>' 'stream' 'abc' 'endstream' 'endobj' '')).
 	self assert: bytes size equals: 70.
-	self assert: (MD5 hashMessage: bytes) hex asUppercase
+	self assert: (GtPdfwWrittenFile md5Of: bytes)
 		equals: 'FD20CD3D7294314B125664F772C46A27'.
 	^streamObject
 ]
@@ -305,7 +305,7 @@ GtPdfwValueExamples >> readableDictionary [
 		equals: (String lf
 				join: #('<<' '/A 1' '/B 2' '/C 3' '/D 4' '/E << /X 1 /Y [1 2] >>' '>>')).
 	self assert: bytes size equals: 48.
-	self assert: (MD5 hashMessage: bytes) hex asUppercase
+	self assert: (GtPdfwWrittenFile md5Of: bytes)
 		equals: 'F6210E6BA71F6989F386B664B637AA4A'.
 	fourEntries := GtPdfwDictionary new.
 	#('A' 'B' 'C' 'D')

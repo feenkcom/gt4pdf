@@ -1,5 +1,5 @@
 "
-I am the abstract encoding of a stream's data: I encode the data and add the /Filter entry it needs.
+I am the abstract encoding a stream is given. A GtPdfwResolvedEncoding encodes the data; a request (GtPdfwContentRequest, GtPdfwFlateRequest) only resolves, with the write mode, to the resolved encoding the stream is written with.
 "
 Class {
 	#name : 'GtPdfwStreamEncoding',
@@ -8,18 +8,8 @@ Class {
 	#package : 'GtPdfw-Model'
 }
 
-{ #category : 'encoding' }
-GtPdfwStreamEncoding >> addFilterTo: aDictionary [
-	self subclassResponsibility
-]
-
 { #category : 'accessing' }
 GtPdfwStreamEncoding >> description [
-	self subclassResponsibility
-]
-
-{ #category : 'encoding' }
-GtPdfwStreamEncoding >> encode: aByteArray [
 	self subclassResponsibility
 ]
 
@@ -30,5 +20,6 @@ GtPdfwStreamEncoding >> printOn: aStream [
 
 { #category : 'encoding' }
 GtPdfwStreamEncoding >> resolvedFor: aByteArray mode: aWriteMode [
-	^self
+	"The encoding the stream is written with, a GtPdfwResolvedEncoding"
+	self subclassResponsibility
 ]

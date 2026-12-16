@@ -73,18 +73,13 @@ GtPdfwTrackedState >> font [
 ]
 
 { #category : 'accessing' }
-GtPdfwTrackedState >> font: anArray [
-	font := anArray
+GtPdfwTrackedState >> font: aTextFontState [
+	font := aTextFontState
 ]
 
 { #category : 'accessing' }
 GtPdfwTrackedState >> fontDescription [
-	^self text: font
-		by: 
-			[:each |
-			each isEmpty
-				ifTrue: ['none']
-				ifFalse: ['/' , each first , ' ' , (GtPdfwDescriptionText real: each second)]]
+	^font description
 ]
 
 { #category : 'accessing' }
@@ -153,7 +148,7 @@ GtPdfwTrackedState >> setFillColor: aFillArray strokeColor: aStrokeArray fillAlp
 	lineCap := aStrokeStyle cap.
 	lineJoin := aStrokeStyle join.
 	dash := aStrokeStyle dash.
-	font := #()
+	font := GtPdfwNoTextFont new
 ]
 
 { #category : 'initialization' }

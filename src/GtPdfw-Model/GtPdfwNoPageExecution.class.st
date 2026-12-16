@@ -16,12 +16,6 @@ GtPdfwNoPageExecution class >> reason: aString [
 	^self new setReason: aString
 ]
 
-{ #category : 'accessing' }
-GtPdfwNoPageExecution >> bytes [
-	"WRITER.md §W10.2: without a recorded page, the PDF of the current page is this object too"
-	^self
-]
-
 { #category : 'views' }
 GtPdfwNoPageExecution >> gtReasonFor: aView [
 	<gtView>

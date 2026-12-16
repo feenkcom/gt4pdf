@@ -21,6 +21,12 @@ Class {
 	#package : 'GtPdfw-Lepiter'
 }
 
+{ #category : 'parsing' }
+GtPdfwLepiterTextVisitor class >> astOf: aLeSnippet [
+	"WRITER.md §W11.4: Lepiter parses the text of a block quote, and of a new text snippet, only when the snippet is in a database; an unparsed text is parsed as Lepiter parses it"
+	^aLeSnippet ast ifNil: [LeParser parseWithErrors: aLeSnippet string]
+]
+
 { #category : 'instance creation' }
 GtPdfwLepiterTextVisitor class >> build: aLepiterBuild paragraphStyle: anInlineStyle [
 	^self new setBuild: aLepiterBuild paragraphStyle: anInlineStyle

@@ -3,7 +3,7 @@ I am a document described by chapters of blocks. My commands are a GtPdfwLayoutC
 "
 Class {
 	#name : 'GtPdfwFlowDocument',
-	#superclass : 'Object',
+	#superclass : 'GtPdfwDocument',
 	#instVars : [
 		'style',
 		'template',
@@ -28,7 +28,7 @@ GtPdfwFlowDocument class >> style: aStyle template: aPageTemplate chapterSource:
 GtPdfwFlowDocument >> asScript [
 	"WRITER.md §W9: all the commands in one script, for small documents; the problems are known once the source is drained"
 	| source commands |
-	source := self commands.
+	source := self commandSource.
 	commands := OrderedCollection new.
 	[source atEnd] whileFalse: [commands add: source next].
 	^GtPdfwScript commands: commands problems: source problems
@@ -63,14 +63,9 @@ GtPdfwFlowDocument >> chapterSource: aChapterSource [
 ]
 
 { #category : 'commands' }
-GtPdfwFlowDocument >> commands [
+GtPdfwFlowDocument >> commandSource [
 	"WRITER.md §W8.6: a new command source that lays the chapters out one after the other, when they are needed"
 	^GtPdfwLayoutCommandSource document: self
-]
-
-{ #category : 'writing' }
-GtPdfwFlowDocument >> execution [
-	^GtPdfwExecution recordedRunOf: self commands
 ]
 
 { #category : 'views' }
@@ -143,16 +138,6 @@ GtPdfwFlowDocument >> materializedScript [
 	^self asScript
 ]
 
-{ #category : 'writing' }
-GtPdfwFlowDocument >> pdfBytes [
-	^self pdfBytesIn: GtPdfwReadableMode new
-]
-
-{ #category : 'writing' }
-GtPdfwFlowDocument >> pdfBytesIn: aWriteMode [
-	^(GtPdfwExecution unrecordedRunOf: self commands mode: aWriteMode) bytes
-]
-
 { #category : 'printing' }
 GtPdfwFlowDocument >> printOn: aStream [
 	aStream
@@ -220,22 +205,4 @@ GtPdfwFlowDocument >> template [
 { #category : 'accessing' }
 GtPdfwFlowDocument >> template: aPageTemplate [
 	template := aPageTemplate
-]
-
-{ #category : 'accessing' }
-GtPdfwFlowDocument >> title: aString [
-	self information: (GtPdfwDocumentInformation title: aString)
-]
-
-{ #category : 'writing' }
-GtPdfwFlowDocument >> writeTo: aFileReference [
-	^GtPdfwExecution runOf: self commands toFile: aFileReference
-]
-
-{ #category : 'writing' }
-GtPdfwFlowDocument >> writeTo: aFileReference mode: aWriteMode [
-	^GtPdfwExecution
-		runOf: self commands
-		toFile: aFileReference
-		mode: aWriteMode
 ]

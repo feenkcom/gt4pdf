@@ -3,9 +3,7 @@ I turn one annotation of a text snippet into runs, and into blocks that follow i
 "
 Class {
 	#name : 'GtPdfwLepiterAnnotationVisitor',
-	#superclass : 'Object',
-	#traits : 'TLeAnnotationParseNodeVisitor',
-	#classTraits : 'TLeAnnotationParseNodeVisitor classTrait',
+	#superclass : 'GtPdfwLepiterAnnotationNodeVisitor',
 	#instVars : [
 		'textVisitor',
 		'documenterNode'
@@ -41,6 +39,12 @@ GtPdfwLepiterAnnotationVisitor >> addUnsupported [
 				originSummary: self build currentSummary)
 ]
 
+{ #category : 'building' }
+GtPdfwLepiterAnnotationVisitor >> appendixReferenceOf: anAnnotationNode [
+	"WRITER.md §W11.4, §W11.6: the rule the code reference scan follows too, so the export has an appendix exactly when a run links to it"
+	^GtPdfwLepiterAppendixLinkRule new referenceOf: anAnnotationNode
+]
+
 { #category : 'accessing' }
 GtPdfwLepiterAnnotationVisitor >> build [
 	^textVisitor build
@@ -56,14 +60,6 @@ GtPdfwLepiterAnnotationVisitor >> codeRun: aString [
 GtPdfwLepiterAnnotationVisitor >> location [
 	"An annotation preview is identified by its source and position (§W11.7)"
 	^self source , '@' , documenterNode startPosition printString
-]
-
-{ #category : 'building' }
-GtPdfwLepiterAnnotationVisitor >> methodNameOf: aMethodNameNode [
-	"Class>>selector, as written"
-	^aMethodNameNode className asString
-		, (aMethodNameNode classToken isNil ifTrue: [''] ifFalse: [' class'])
-			, '>>' , aMethodNameNode methodName asString
 ]
 
 { #category : 'building' }
@@ -90,11 +86,6 @@ GtPdfwLepiterAnnotationVisitor >> visitAnnotation: anAnnotationNode [
 ]
 
 { #category : 'visiting' }
-GtPdfwLepiterAnnotationVisitor >> visitChangesAnnotation: anAnnotationNode [
-	self addUnsupported
-]
-
-{ #category : 'visiting' }
 GtPdfwLepiterAnnotationVisitor >> visitClassAnnotation: anAnnotationNode [
 	| theClass label |
 	theClass := anAnnotationNode imageObject.
@@ -107,9 +98,8 @@ GtPdfwLepiterAnnotationVisitor >> visitClassAnnotation: anAnnotationNode [
 	label := anAnnotationNode hasLabel
 				ifTrue: [anAnnotationNode labelNode labelFor: theClass]
 				ifFalse: [theClass name].
-	self addRun: (self build appendix
+	self addRun: ((self appendixReferenceOf: anAnnotationNode)
 				linkRun: (self codeRun: label)
-				to: (GtPdfwLepiterClassReference referencedClass: theClass)
 				in: self build).
 	anAnnotationNode expanded
 		ifTrue: 
@@ -120,7 +110,7 @@ GtPdfwLepiterAnnotationVisitor >> visitClassAnnotation: anAnnotationNode [
 
 { #category : 'visiting' }
 GtPdfwLepiterAnnotationVisitor >> visitExampleAnnotation: anAnnotationNode [
-	"WRITER.md §W11.4: a label shows the example's value; previewExpanded adds a figure after the block"
+	"WRITER.md §W11.4: a label shows the example's value; previewExpanded adds a figure after the block; otherwise its name links to the appendix"
 	self withMethodOf: anAnnotationNode
 		do: 
 			[:method :name |
@@ -142,17 +132,9 @@ GtPdfwLepiterAnnotationVisitor >> visitExampleAnnotation: anAnnotationNode [
 										settingsOf: anAnnotationNode
 										location: self location
 										kindName: 'annotation preview'))].
-			(anAnnotationNode hasLabel or: [anAnnotationNode previewExpanded])
-				ifFalse: 
-					[self addRun: (self build appendix
-								linkRun: (self codeRun: name)
-								to: (GtPdfwLepiterMethodReference method: method name: name)
-								in: self build)]]
-]
-
-{ #category : 'visiting' }
-GtPdfwLepiterAnnotationVisitor >> visitFileReferenceAnnotation: anAnnotationNode [
-	self addUnsupported
+			(self appendixReferenceOf: anAnnotationNode) ifLinked: 
+					[:aCodeReference |
+					self addRun: (aCodeReference linkRun: (self codeRun: name) in: self build)]]
 ]
 
 { #category : 'visiting' }
@@ -160,21 +142,15 @@ GtPdfwLepiterAnnotationVisitor >> visitMethodAnnotation: anAnnotationNode [
 	self withMethodOf: anAnnotationNode
 		do: 
 			[:method :name |
-			self addRun: (self build appendix
+			self addRun: ((self appendixReferenceOf: anAnnotationNode)
 						linkRun: (self codeRun: (anAnnotationNode hasLabel
 										ifTrue: [anAnnotationNode labelNode labelFor: method]
 										ifFalse: [name]))
-						to: (GtPdfwLepiterMethodReference method: method name: name)
 						in: self build).
 			anAnnotationNode expanded
 				ifTrue: 
 					[textVisitor addAfterLine: 
 							{GtPdfwCodeBlock lines: (self build highlighter methodLines: method)}]]
-]
-
-{ #category : 'visiting' }
-GtPdfwLepiterAnnotationVisitor >> visitObjectReferenceAnnotation: anAnnotationNode [
-	self addUnsupported
 ]
 
 { #category : 'visiting' }
@@ -206,24 +182,9 @@ GtPdfwLepiterAnnotationVisitor >> visitPageAnnotation: anAnnotationNode [
 ]
 
 { #category : 'visiting' }
-GtPdfwLepiterAnnotationVisitor >> visitPictureAnnotation: anAnnotationNode [
-	self addUnsupported
-]
-
-{ #category : 'visiting' }
 GtPdfwLepiterAnnotationVisitor >> visitPragmaAnnotation: anAnnotationNode [
 	anAnnotationNode pragmaName isNil ifTrue: [^self addUnsupported].
 	self addRun: (self codeRun: anAnnotationNode pragmaName asString)
-]
-
-{ #category : 'visiting' }
-GtPdfwLepiterAnnotationVisitor >> visitSmaCCError: anErrorNode [
-	self addUnsupported
-]
-
-{ #category : 'visiting' }
-GtPdfwLepiterAnnotationVisitor >> visitSmaCCParseNode: aNode [
-	self addUnsupported
 ]
 
 { #category : 'visiting' }
@@ -239,22 +200,17 @@ GtPdfwLepiterAnnotationVisitor >> visitTodoAnnotation: anAnnotationNode [
 				style: (textVisitor style italicOf: textVisitor base))
 ]
 
-{ #category : 'visiting' }
-GtPdfwLepiterAnnotationVisitor >> visitWordAnnotation: anAnnotationNode [
-	self addUnsupported
-]
-
 { #category : 'building' }
 GtPdfwLepiterAnnotationVisitor >> withMethodOf: anAnnotationNode do: aBlock [
 	"aBlock gets the method and its name; a class or method that does not exist gives the missing-code run"
-	| nameNode behavior name |
+	| nameNode name |
 	nameNode := anAnnotationNode nameNode.
 	nameNode isNil ifTrue: [^self addUnsupported].
-	name := self methodNameOf: nameNode.
-	behavior := nameNode behavior.
-	(behavior isNil or: [(behavior canUnderstand: nameNode methodName) not])
-		ifTrue: 
-			[^self addUnresolvedCodeReference: name
-				label: (self rawLabelOf: anAnnotationNode default: name)].
-	aBlock value: (behavior lookupSelector: nameNode methodName) value: name
+	name := GtPdfwLepiterMethodReference nameOf: nameNode.
+	GtPdfwLepiterMethodReference
+		methodOf: nameNode
+		ifFound: [:method | aBlock value: method value: name]
+		ifNone: 
+			[self addUnresolvedCodeReference: name
+				label: (self rawLabelOf: anAnnotationNode default: name)]
 ]

@@ -29,7 +29,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-15T18:37:40.917+01:00"
+						"dateAndTimeString" : "2026-12-15T22:39:54.138+01:00"
 					}
 				},
 				"uid" : {
@@ -39,7 +39,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Entry points\n{{gtMethod:GtPdfwLepiterExport class>>#page:|label=#selector}} exports one page and {{gtMethod:GtPdfwLepiterExport class>>#pages:title:|label=#selector}} a list of pages under a title, both with a closing chapter of code references; {{gtMethod:GtPdfwLepiterExport class>>#database:|label=#selector}} exports a whole database, without that chapter. {{gtMethod:GtPdfwLepiterExport>>#flowDocument|label=#selector}} answers the flow document before anything is built; {{gtMethod:GtPdfwLepiterExport>>#exportToBytes|label=#selector}} and {{gtMethod:GtPdfwLepiterExport>>#exportTo:|label=#selector}} write it in the export's write mode, compact unless {{gtMethod:GtPdfwLepiterExport>>#mode:|label=#selector}} gives another, and answer a {{gtClass:GtPdfwLepiterExportResult}}. A file is written under a temporary name and renamed when it is complete; an export stopped by an error deletes what it had written. The export's Settings view shows the figure policy, the figure cache, the public address and the other choices."
+				"string" : "## Entry points\n{{gtMethod:GtPdfwLepiterExport class>>#page:|label=#selector}} exports one page and {{gtMethod:GtPdfwLepiterExport class>>#pages:title:|label=#selector}} a list of pages under a title, both with a closing chapter of code references when an annotation names a class or method that exists; {{gtMethod:GtPdfwLepiterExport class>>#database:|label=#selector}} exports a whole database, without that chapter. {{gtMethod:GtPdfwLepiterExport>>#flowDocument|label=#selector}} answers the flow document before anything is built; {{gtMethod:GtPdfwLepiterExport>>#exportToBytes|label=#selector}} and {{gtMethod:GtPdfwLepiterExport>>#exportTo:|label=#selector}} write it in the export's write mode, compact unless {{gtMethod:GtPdfwLepiterExport>>#mode:|label=#selector}} gives another, and answer a {{gtClass:GtPdfwLepiterExportResult}}. A file is written under a temporary name and renamed when it is complete; an export stopped by an error deletes what it had written. The export's Settings view shows the figure policy, the figure cache, the public address and the other choices."
 			},
 			{
 				"__type" : "textSnippet",
@@ -66,7 +66,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T13:05:47.027+01:00"
+						"dateAndTimeString" : "2026-12-15T22:39:54.151+01:00"
 					}
 				},
 				"uid" : {
@@ -76,7 +76,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Chapters\nEach page becomes a chapter with the page's title. A database is exported in the order of its table of contents, the depth of each entry giving the chapter's level, followed by the pages the table of contents does not reach, sorted by title. A chapter is built only when the layout asks for it. A chapter opened from a view is built on its own, so looking at it changes nothing in a later export."
+				"string" : "## Chapters\nEach page becomes a chapter with the page's title; an export of more than one page begins with a table of contents. A database is exported in the order of its table of contents, the depth of each entry giving the chapter's level, followed by the pages the table of contents does not reach, sorted by title. A chapter is built only when the layout asks for it. A chapter opened from a view is built on its own, so looking at it changes nothing in a later export."
 			},
 			{
 				"__type" : "textSnippet",

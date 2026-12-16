@@ -34,7 +34,7 @@ GtPdfwSoftMask >> addTo: aDictionary of: anImage on: aPage reservingWith: aFileW
 				value: (GtPdfwStream
 						dictionary: (anImage imageDictionaryWithColorSpace: 'DeviceGray')
 						data: samples
-						encoding: GtPdfwFlateEncoding new)
+						encoding: GtPdfwFlateRequest new)
 				reference: reference
 				kind: 'SoftMask')
 ]

@@ -1,5 +1,5 @@
 "
-I stand for the decoded data of a stream whose decoding failed, in the inflate of the scanner or in the backend, with the failure as reason. decodeFailureDo: evaluates its block with the reason, and during a scan I report a GtPdfiStreamDecodeFailedFinding through the scanner.
+I stand for the decoded data of a stream whose decoding failed, in a filter of the scanner or in the backend, with the failure as reason. decodeFailureDo: evaluates its block with the reason, and during a scan I report a GtPdfiStreamDecodeFailedFinding through the scanner.
 "
 Class {
 	#name : 'GtPdfiDecodeFailedStream',

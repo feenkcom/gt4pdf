@@ -61,6 +61,11 @@ GtPdfiInteger >> numberOr: aDefault [
 	^value
 ]
 
+{ #category : 'querying' }
+GtPdfiInteger >> parameterIntegerOr: anInteger ifInvalid: aBlock [
+	^value
+]
+
 { #category : 'printing' }
 GtPdfiInteger >> printKeyOn: aStream [
 	aStream nextPutAll: (GtPdfiValue keyOfNumber: value)

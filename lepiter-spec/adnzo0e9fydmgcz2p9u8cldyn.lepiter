@@ -177,7 +177,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-15T18:28:13.001+01:00"
+						"dateAndTimeString" : "2026-12-15T22:39:22.174+01:00"
 					}
 				},
 				"uid" : {
@@ -187,7 +187,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W5.4 Images (phase W4)\n`GtPdfwImage` (abstract): `GtPdfwRasterImage` and `GtPdfwJpegImage`.\n- `GtPdfwRasterImage form: aForm` (32-bit, non-premultiplied ARGB, as `PNGReadWriter` answers), `pngBytes: aByteArray` (read with\n  `PNGReadWriter formFromStream:`) and `rgb: aByteArray width: w height: h` (3 bytes per pixel, rows top to bottom, opaque). Written as\n  `<< /Type /XObject /Subtype /Image /Width w /Height h /ColorSpace /DeviceRGB /BitsPerComponent 8 /SMask r /Length n /Filter\n  /FlateDecode >>` with the RGB samples (`/SMask r` only when a pixel is not fully opaque); the soft mask is `<< /Type /XObject /Subtype\n  /Image /Width w /Height h /ColorSpace /DeviceGray /BitsPerComponent 8 /Length n /Filter /FlateDecode >>` with the alpha samples.\n- `GtPdfwJpegImage bytes: aByteArray`: `<< /Type /XObject /Subtype /Image /Width w /Height h /ColorSpace c /BitsPerComponent 8 /Length n\n  /Filter /DCTDecode >>` with the bytes as they are; width, height and component count from the first SOF0–SOF2 marker (fill bytes\n  `16rFF` before a marker are skipped): 1 → `/DeviceGray`, 3 → `/DeviceRGB`. Bytes that are not a JPEG, a JPEG without an SOF0–SOF2\n  frame before its scan, and other component counts raise `GtPdfwUnsupportedImageError`.\n- Identity: the MD5 of the image's kind name, width, height and source bytes (the PNG or JPEG bytes, the RGB samples, or the form's\n  `bits asByteArray`). The same picture drawn twice is one object. Figures (§W11.7) give their images the figure-cache key as identity\n  instead (`GtPdfwRasterImage rgb:width:height:identity:`), so no MD5 runs over their samples."
+				"string" : "### W5.4 Images (phase W4)\n`GtPdfwImage` (abstract): `GtPdfwRasterImage` and `GtPdfwJpegImage`.\n- `GtPdfwRasterImage form: aForm` (32-bit, non-premultiplied ARGB, as `PNGReadWriter` answers), `pngBytes: aByteArray` (read with\n  `PNGReadWriter formFromStream:`) and `rgb: aByteArray width: w height: h` (3 bytes per pixel, rows top to bottom, opaque). Written as\n  `<< /Type /XObject /Subtype /Image /Width w /Height h /ColorSpace /DeviceRGB /BitsPerComponent 8 /SMask r /Length n /Filter\n  /FlateDecode >>` with the RGB samples (`/SMask r` only when a pixel is not fully opaque); the soft mask is `<< /Type /XObject /Subtype\n  /Image /Width w /Height h /ColorSpace /DeviceGray /BitsPerComponent 8 /Length n /Filter /FlateDecode >>` with the alpha samples.\n- `GtPdfwJpegImage bytes: aByteArray`: `<< /Type /XObject /Subtype /Image /Width w /Height h /ColorSpace c /BitsPerComponent 8 /Length n\n  /Filter /DCTDecode >>` with the bytes as they are; width, height and component count from the first SOF0–SOF2 marker (fill bytes\n  `16rFF` before a marker are skipped): 1 → `/DeviceGray`, 3 → `/DeviceRGB`. Bytes that are not a JPEG, a JPEG without an SOF0–SOF2\n  frame before its scan, and other component counts raise `GtPdfwUnsupportedImageError`.\n- Identity (a content key, not `==`; a form, §W5.5, is identified by `==`): the MD5 of the image's kind name, width, height and source bytes (the PNG or JPEG bytes, the RGB samples, or the form's\n  `bits asByteArray`). The same picture drawn twice is one object. Figures (§W11.7) give their images the figure-cache key as identity\n  instead (`GtPdfwRasterImage rgb:width:height:identity:`), so no MD5 runs over their samples."
 			},
 			{
 				"__type" : "textSnippet",
@@ -214,7 +214,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:56:29.527+01:00"
+						"dateAndTimeString" : "2026-12-15T23:29:16.789+01:00"
 					}
 				},
 				"uid" : {
@@ -224,7 +224,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W5.5 Form XObjects (phase W4)\n`GtPdfwForm bounds: aRectangle commands: aCollection`: reusable content, `<< /Type /XObject /Subtype /Form /BBox [..] /Resources <<…>>\n/Length n >>` and a content stream written by the rules of §W6.4 in its own content-stream resource names (§W5.1). A form may contain\nfills, strokes, text, images and groups, not forms, links or destinations. A form is identified by identity (`==`). Its commands are\nexecuted when its first form command executes (their images, graphics states and fonts are first used then, and their font codes\nassigned then); its comment lines carry the 1-based index within the form; the form object is written when that page ends. Vector\nfigures (§W11.8) are forms."
+				"string" : "### W5.5 Form XObjects (phase W4)\n`GtPdfwForm bounds: aRectangle commands: aCollection`: reusable content, `<< /Type /XObject /Subtype /Form /BBox [..] /Resources <<…>>\n/Length n >>` and a content stream written by the rules of §W6.4 in its own content-stream resource names (§W5.1). A form may contain\nfills, strokes, text, images and balanced groups, not forms, links or destinations; its commands are checked once, when it is made (§W6.3). A form is identified by identity (`==`). Its commands are\nexecuted when its first form command executes (their images, graphics states and fonts are first used then, and their font codes\nassigned then); its comment lines carry the 1-based index within the form; the form object is written when that page ends. Vector\nfigures (§W11.8) are forms."
 			},
 			{
 				"__type" : "textSnippet",

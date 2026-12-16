@@ -20,8 +20,25 @@ GtPdfiUndecodedStream class >> reason: aString [
 GtPdfiUndecodedStream >> decodeFailureDo: aBlock [
 ]
 
+{ #category : 'views' }
+GtPdfiUndecodedStream >> gtImageFor: aView [
+	"Not a view of mine: the Image view of a stream forwards here when the encoded image data of a backend stream cannot be decoded"
+	^(GtPdfiViewSupport
+		explanation: 'The image data could not be decoded: ' , reason
+		on: aView
+		title: 'Image'
+		priority: 40)
+		question: 'Which image do these data show?';
+		yourself
+]
+
 { #category : 'decoding' }
 GtPdfiUndecodedStream >> ifDecoded: aBlock ifUndecoded: anotherBlock [
+	^anotherBlock value
+]
+
+{ #category : 'decoding' }
+GtPdfiUndecodedStream >> ifEncodedImage: aBlock ifNot: anotherBlock [
 	^anotherBlock value
 ]
 
@@ -54,4 +71,10 @@ GtPdfiUndecodedStream >> setReason: aString [
 { #category : 'accessing' }
 GtPdfiUndecodedStream >> size [
 	^0
+]
+
+{ #category : 'decoding' }
+GtPdfiUndecodedStream >> withProblem: aString [
+	"My reason is reported, not what an earlier filter repaired"
+	^self
 ]

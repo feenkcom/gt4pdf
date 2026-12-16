@@ -1,5 +1,5 @@
 "
-I am a warning finding, added once per content source by GtPdfiBlockBuilder, about unbalanced block operations: closers that do not match the innermost open block, and blocks still open at the end. The description gives their count and the first three.
+I am a warning finding, added once per content source by GtPdfiBlockBuilder, about block operations that do not balance within their own kind (q/Q, BT/ET, BMC or BDC/EMC, BX/EX): closers with no open block of their kind, a BT inside an open BT (text objects do not nest), and blocks of a kind still open at the end. Kinds may interleave. The description gives their count and the first three.
 "
 Class {
 	#name : 'GtPdfiUnbalancedBlockFinding',

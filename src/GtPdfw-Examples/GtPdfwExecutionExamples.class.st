@@ -14,10 +14,9 @@ GtPdfwExecutionExamples >> currentPageBeforeTheFirstPage [
 	<gtExample>
 	| execution noPage |
 	execution := self unstartedShapesExecution.
-	noPage := execution currentPagePdfBytes.
+	noPage := execution currentPageExecution.
 	self
 		assert: (noPage ifPageExecution: [:each | false] ifNone: [:each | true]).
-	self assert: noPage bytes == noPage.
 	self assert: noPage reason notEmpty.
 	^noPage
 ]
@@ -84,7 +83,7 @@ GtPdfwExecutionExamples >> currentPagePdfAfterEveryStep [
 	self assert: sizes first equals: 523.
 	self assert: sizes asArray
 		equals: #(523 590 650 746 804 804 861 955 1024 1024 1144 1332 1486 1676 1814 1814).
-	self assert: execution currentPagePdfBytes equals: execution bytes.
+	self assert: execution currentPageExecution bytes equals: execution bytes.
 	^execution
 ]
 

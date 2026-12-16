@@ -23,8 +23,8 @@ GtPdfwTextExamples >> colouredAndTranslucentText [
 	self assert: (self contentOf: execution)
 		equals: (String lf
 				join: #('% 2 text "Red" SourceSansPro-Regular 12 at 72 700 rgb 1 0 0 alpha 0.498' '/GS1 gs' '1 0 0 rg' 'BT' '/F1 12 Tf' '1 0 0 1 72 700 Tm' '<000100020003> Tj' 'ET' '% 3 fill rect 72 600 10 10 rgb 1 0 0' '/GS2 gs' '72 600 10 10 re' 'f' '')).
-	self assert: (self writtenObjectsOf: execution)
-		equals: #(#(4 'Content') #(10 'ExtGState') #(11 'ExtGState') #(3 'Page') #(5 'Font') #(6 'CIDFont') #(7 'FontDescriptor') #(8 'FontFile') #(9 'ToUnicode') #(2 'Pages') #(1 'Catalog')).
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(10 'ExtGState') #(11 'ExtGState') #(3 'Page') #(5 'Font') #(6 'CIDFont') #(7 'FontDescriptor') #(8 'FontFile') #(9 'ToUnicode') #(2 'Pages') #(1 'Catalog')).
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
 ]
@@ -47,8 +47,8 @@ GtPdfwTextExamples >> emptyTextUsesNoFont [
 		equals: '% 2 text "" SourceSansPro-Regular 12 at 72 700' , String lf.
 	self
 		assert: execution records first commandRecords second operators isEmpty.
-	self assert: (self writtenObjectsOf: execution)
-		equals: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
 	self assert: (self fontResourcesOf: execution) isEmpty.
 	self assert: (execution bytes asString lines includes: '/Resources << >>').
 	GtPdfwOracle assertedCheckOf: execution.
@@ -67,11 +67,6 @@ GtPdfwTextExamples >> executionOfPage: aBlock [
 	script := GtPdfwScript new.
 	script page: GtPdfwPageSize a4 do: aBlock.
 	^script execution
-]
-
-{ #category : 'support' }
-GtPdfwTextExamples >> fileWriterOf: anExecution [
-	^anExecution target documentWriter fileWriter
 ]
 
 { #category : 'support' }
@@ -118,22 +113,22 @@ GtPdfwTextExamples >> helloWorldCompact [
 { #category : 'examples' }
 GtPdfwTextExamples >> helloWorldExecution [
 	<gtExample>
-	| execution record |
+	| execution record file |
 	execution := self helloWorldScript execution.
 	self assert: (self contentOf: execution)
 		equals: (String lf
 				join: #('% 2 text "Hello, World" SourceSansPro-Regular 12 at 72 700' 'BT' '/F1 12 Tf' '1 0 0 1 72 700 Tm' '<000100020003000300040005000600070004000800030009> Tj' 'ET' '')).
 	self assert: execution records first content size equals: 147.
-	self assert: (self md5Of: execution records first content)
+	self assert: (GtPdfwWrittenFile md5Of: execution records first content)
 		equals: '343DE957D542E1CB49D127D9EDA6C2D1'.
 	record := execution records first commandRecords second.
 	self assert: record interval equals: (1 to: 147).
 	self assert: record operators asArray equals: #('BT' 'Tf' 'Tm' 'Tj' 'ET').
 	self assert: record objects isEmpty.
-	self assert: (self writtenObjectsOf: execution)
-		equals: #(#(4 'Content') #(3 'Page') #(5 'Font') #(6 'CIDFont') #(7 'FontDescriptor') #(8 'FontFile') #(9 'ToUnicode') #(2 'Pages') #(1 'Catalog')).
-	self
-		assert: (#(3 5 6 7) collect: [:each | self md5OfObject: each in: execution])
+	file := GtPdfwWrittenFile of: execution.
+	file
+		assertWrites: #(#(4 'Content') #(3 'Page') #(5 'Font') #(6 'CIDFont') #(7 'FontDescriptor') #(8 'FontFile') #(9 'ToUnicode') #(2 'Pages') #(1 'Catalog')).
+	self assert: (#(3 5 6 7) collect: [:each | file md5OfObject: each])
 		equals: #('AA56E6679FBF05C31CC6F2CC74ABDE66' 'D6A643771E2A0968FF996DAD95613735' 'B697FA39C5A605D07BD9FB0222AA6734' 'C505AFA73E0ECA6CEC6DC0ECC39C9DA1').
 	self assert: execution problems isEmpty.
 	GtPdfwOracle assertedCheckOf: execution.
@@ -154,11 +149,11 @@ GtPdfwTextExamples >> helloWorldFontObjects [
 		assert: (resource codes allSatisfy: [:each | each firstCommandIndex = 2]).
 	fontFile := self streamOfObject: 8 in: execution.
 	self assert: (fontFile at: 'Length1') value equals: 4376.
-	self assert: (self md5Of: fontFile contentBytes)
+	self assert: (GtPdfwWrittenFile md5Of: fontFile contentBytes)
 		equals: 'BAC6B2097770CF0477181F7E1B000D7C'.
 	toUnicode := self streamOfObject: 9 in: execution.
 	self assert: toUnicode contentBytes size equals: 457.
-	self assert: (self md5Of: toUnicode contentBytes)
+	self assert: (GtPdfwWrittenFile md5Of: toUnicode contentBytes)
 		equals: '686F040349E9CE9C4306EC5217A35133'.
 	self assert: resource subset bytes equals: fontFile contentBytes.
 	self assert: (execution bytes asString lines
@@ -260,17 +255,6 @@ GtPdfwTextExamples >> manyMissingGlyphs [
 		equals: 'No glyph for U+55CF in SourceSansPro-Regular (2 times)'.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
-]
-
-{ #category : 'support' }
-GtPdfwTextExamples >> md5Of: aByteArray [
-	^(MD5 hashMessage: aByteArray) hex asUppercase
-]
-
-{ #category : 'support' }
-GtPdfwTextExamples >> md5OfObject: aNumber in: anExecution [
-	^((self fileWriterOf: anExecution) writtenEntries
-		detect: [:each | each number = aNumber]) md5String
 ]
 
 { #category : 'examples' }
@@ -521,21 +505,11 @@ GtPdfwTextExamples >> twoFaces [
 	self assert: ((self contentOf: execution) lines
 				select: [:each | each endsWith: 'Tf'])
 		equals: #('/F1 12 Tf' '/F2 12 Tf' '/F1 12 Tf').
-	self assert: (self writtenObjectsOf: execution)
-		equals: #(#(4 'Content') #(3 'Page') #(5 'Font') #(6 'CIDFont') #(7 'FontDescriptor') #(8 'FontFile') #(9 'ToUnicode') #(10 'Font') #(11 'CIDFont') #(12 'FontDescriptor') #(13 'FontFile') #(14 'ToUnicode') #(2 'Pages') #(1 'Catalog')).
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(3 'Page') #(5 'Font') #(6 'CIDFont') #(7 'FontDescriptor') #(8 'FontFile') #(9 'ToUnicode') #(10 'Font') #(11 'CIDFont') #(12 'FontDescriptor') #(13 'FontFile') #(14 'ToUnicode') #(2 'Pages') #(1 'Catalog')).
 	self assert: (execution bytes asString lines
 				includes: '/Resources << /Font << /F1 5 0 R /F2 10 0 R >> >>').
 	self assert: (execution bytes asString lines includes: '/Flags 33').
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
-]
-
-{ #category : 'support' }
-GtPdfwTextExamples >> writtenObjectsOf: anExecution [
-	^((self fileWriterOf: anExecution) writtenEntries collect: 
-			[:each |
-			
-			{each number.
-			each kind}])
-		asArray
 ]

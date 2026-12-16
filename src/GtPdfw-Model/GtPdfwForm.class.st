@@ -14,8 +14,11 @@ Class {
 
 { #category : 'instance creation' }
 GtPdfwForm class >> bounds: aRectangle commands: aCollection [
-	"A copy: a form shared by commands never changes (WRITER.md §W1)"
-	^self new setBounds: aRectangle commands: (Array withAll: aCollection)
+	"A copy: a form shared by commands never changes (WRITER.md §W1). Its commands are checked here, once, so no target checks them again (§W5.5)"
+	| commands |
+	commands := Array withAll: aCollection.
+	GtPdfwFormValidatingTarget new run: commands.
+	^self new setBounds: aRectangle commands: commands
 ]
 
 { #category : 'instance creation' }

@@ -3,9 +3,7 @@ I visit one Lepiter snippet with Lepiter's visitor and answer its blocks.
 "
 Class {
 	#name : 'GtPdfwLepiterSnippetVisitor',
-	#superclass : 'Object',
-	#traits : 'TLeModelVisitor',
-	#classTraits : 'TLeModelVisitor classTrait',
+	#superclass : 'GtPdfwLepiterModelVisitor',
 	#instVars : [
 		'build',
 		'blocks'
@@ -65,7 +63,7 @@ GtPdfwLepiterSnippetVisitor >> style [
 { #category : 'building' }
 GtPdfwLepiterSnippetVisitor >> textBlocksOf: aLeSnippet paragraphStyle: anInlineStyle [
 	^(GtPdfwLepiterTextVisitor build: build paragraphStyle: anInlineStyle)
-		blocksOfText: aLeSnippet ast
+		blocksOfText: (GtPdfwLepiterTextVisitor astOf: aLeSnippet)
 ]
 
 { #category : 'visiting' }
@@ -122,24 +120,6 @@ GtPdfwLepiterSnippetVisitor >> visitExampleSnippet: aLeExampleSnippet [
 { #category : 'visiting' }
 GtPdfwLepiterSnippetVisitor >> visitGemStoneSnippet: aLeSnippet [
 	self addPlainCode: aLeSnippet contentAsString
-]
-
-{ #category : 'visiting' }
-GtPdfwLepiterSnippetVisitor >> visitGitHubIssueSnippet: aLeSnippet [
-	"Not in TLeModelVisitor; the last row of the mapping"
-	self visitSnippet: aLeSnippet
-]
-
-{ #category : 'visiting' }
-GtPdfwLepiterSnippetVisitor >> visitGitHubSnippet: aLeSnippet [
-	"Not in TLeModelVisitor; the last row of the mapping"
-	self visitSnippet: aLeSnippet
-]
-
-{ #category : 'visiting' }
-GtPdfwLepiterSnippetVisitor >> visitGitHubTagSnippet: aLeSnippet [
-	"Not in TLeModelVisitor; the last row of the mapping"
-	self visitSnippet: aLeSnippet
 ]
 
 { #category : 'visiting' }

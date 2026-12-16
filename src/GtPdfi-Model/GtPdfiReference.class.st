@@ -86,6 +86,12 @@ GtPdfiReference >> objectTreeChildren [
 	^self resolved treeChildren
 ]
 
+{ #category : 'querying' }
+GtPdfiReference >> parameterIntegerOr: anInteger ifInvalid: aBlock [
+	^(self resolvedIfMissing: [^aBlock value]) parameterIntegerOr: anInteger
+		ifInvalid: aBlock
+]
+
 { #category : 'printing' }
 GtPdfiReference >> printPdfOn: aStream [
 	aStream
@@ -113,6 +119,13 @@ GtPdfiReference >> referencesDo: aBlock [
 { #category : 'accessing' }
 GtPdfiReference >> resolved [
 	^self target value
+]
+
+{ #category : 'querying' }
+GtPdfiReference >> resolvedIfMissing: aBlock [
+	| object |
+	object := self target.
+	^object isMissing ifTrue: [aBlock value] ifFalse: [object value]
 ]
 
 { #category : 'initialization' }

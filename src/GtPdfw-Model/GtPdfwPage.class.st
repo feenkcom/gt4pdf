@@ -62,7 +62,7 @@ GtPdfwPage >> contentStream [
 	^GtPdfwStream
 		dictionary: GtPdfwDictionary new
 		data: content contents
-		encoding: GtPdfwContentEncoding new
+		encoding: GtPdfwContentRequest new
 ]
 
 { #category : 'checking' }

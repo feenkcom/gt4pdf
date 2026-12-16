@@ -79,7 +79,7 @@ GtPdfwPdfA2b >> outputProfileStream [
 				at: 'N' put: (GtPdfwInteger value: 3);
 				yourself)
 		data: GtPdfwSrgbProfile new bytes
-		encoding: GtPdfwFlateEncoding new
+		encoding: GtPdfwFlateRequest new
 ]
 
 { #category : 'printing' }

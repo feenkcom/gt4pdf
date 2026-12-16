@@ -106,6 +106,11 @@ GtPdfiValue >> comparedValue [
 	^self
 ]
 
+{ #category : 'scanning' }
+GtPdfiValue >> decodeDeferredWith: aDecoder for: anObject to: aScanner [
+	
+]
+
 { #category : 'querying' }
 GtPdfiValue >> decodeFailureDo: aBlock [
 ]
@@ -197,6 +202,11 @@ GtPdfiValue >> differencesItems [
 { #category : 'copying' }
 GtPdfiValue >> effectiveCopyWithScanned: aScannedValue [
 	^self copy
+]
+
+{ #category : 'querying' }
+GtPdfiValue >> filterItems [
+	^Array with: self
 ]
 
 { #category : 'views' }
@@ -311,6 +321,16 @@ GtPdfiValue >> owner [
 	^owner
 ]
 
+{ #category : 'querying' }
+GtPdfiValue >> parameterIntegerOr: anInteger ifInvalid: aBlock [
+	^aBlock value
+]
+
+{ #category : 'querying' }
+GtPdfiValue >> parameterItemsFrom: aValue [
+	^Array with: aValue
+]
+
 { #category : 'copying' }
 GtPdfiValue >> postCopy [
 	super postCopy.
@@ -380,6 +400,11 @@ GtPdfiValue >> resolved [
 { #category : 'querying' }
 GtPdfiValue >> resolvedAt: aKey [
 	^(self at: aKey) resolved
+]
+
+{ #category : 'querying' }
+GtPdfiValue >> resolvedIfMissing: aBlock [
+	^self
 ]
 
 { #category : 'initialization' }

@@ -8,6 +8,11 @@ Class {
 	#package : 'GtPdfw-Model'
 }
 
+{ #category : 'accessing' }
+GtPdfwUnknownStateParameter >> description [
+	^'unknown'
+]
+
 { #category : 'printing' }
 GtPdfwUnknownStateParameter >> printOn: aStream [
 	aStream nextPutAll: 'unknown'

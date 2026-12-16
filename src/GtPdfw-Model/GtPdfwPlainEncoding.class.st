@@ -3,7 +3,7 @@ I leave stream data as it is, without a filter.
 "
 Class {
 	#name : 'GtPdfwPlainEncoding',
-	#superclass : 'GtPdfwStreamEncoding',
+	#superclass : 'GtPdfwResolvedEncoding',
 	#category : 'GtPdfw-Model',
 	#package : 'GtPdfw-Model'
 }

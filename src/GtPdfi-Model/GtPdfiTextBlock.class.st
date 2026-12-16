@@ -8,6 +8,11 @@ Class {
 	#package : 'GtPdfi-Model'
 }
 
+{ #category : 'building' }
+GtPdfiTextBlock >> checkNestingIn: aBlockBuilder [
+	aBlockBuilder rejectNestedOpener: opener
+]
+
 { #category : 'accessing' }
 GtPdfiTextBlock >> kindName [
 	^'text block BT...ET'

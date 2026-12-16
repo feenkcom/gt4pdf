@@ -18,17 +18,7 @@ GtPdfwDrawingExamples >> assert: anExecution contentSize: anInteger md5: aString
 	| content |
 	content := anExecution records first content.
 	self assert: content size equals: anInteger.
-	self assert: (self md5Of: content) equals: aString
-]
-
-{ #category : 'support' }
-GtPdfwDrawingExamples >> assert: anExecution fileSize: anInteger md5: aString id: anIdString [
-	| bytes |
-	bytes := anExecution bytes.
-	self assert: bytes size equals: anInteger.
-	self assert: (self md5Of: bytes) equals: aString.
-	self assert: (self fileWriterOf: anExecution) documentId hex asUppercase
-		equals: anIdString
+	self assert: (GtPdfwWrittenFile md5Of: content) equals: aString
 ]
 
 { #category : 'support' }
@@ -64,13 +54,11 @@ GtPdfwDrawingExamples >> clipGroupAlone [
 		assert: execution
 		contentSize: 94
 		md5: '5B09A61494C145516C55EAF38652E375'.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
-	self
-		assert: execution
-		fileSize: 618
-		md5: '4355464A4C6599BD881FA3FA08488C9C'
-		id: 'A215C5979004D26ABB17FF526CF22084'.
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog'));
+		assertSize: 618
+			md5: '4355464A4C6599BD881FA3FA08488C9C'
+			id: 'A215C5979004D26ABB17FF526CF22084'.
 	self assertNoProblems: execution.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
@@ -176,14 +164,12 @@ GtPdfwDrawingExamples >> destinationAlone [
 		assert: execution
 		contentSize: 32
 		md5: '776A056CBE9F56003C1305830A762A69'.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(5 'Names') #(1 'Catalog')).
-	self
-		assert: execution
-		fileSize: 661
-		md5: '667E8C11FE5BC7891F0F1E6141FE9FD3'
-		id: '49EFC9E51AA06F34A7E3960E5B853571'.
-	GtPdfwFileWriterExamples assert: execution object: 5 md5: '275FB1D8F10BE763D1B7FFC42CC82FA2'.
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(5 'Names') #(1 'Catalog'));
+		assertSize: 661
+			md5: '667E8C11FE5BC7891F0F1E6141FE9FD3'
+			id: '49EFC9E51AA06F34A7E3960E5B853571';
+		assertObject: 5 md5: '275FB1D8F10BE763D1B7FFC42CC82FA2'.
 	self assertNoProblems: execution.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
@@ -283,8 +269,8 @@ GtPdfwDrawingExamples >> extGStatesSharedAcrossPages [
 						fillRectangle: (0 @ 0 extent: 10 @ 10);
 						strokeRectangle: (0 @ 0 extent: 10 @ 10)]].
 	execution := script execution.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(5 'ExtGState') #(6 'ExtGState') #(3 'Page') #(8 'Content') #(7 'Page') #(2 'Pages') #(1 'Catalog')).
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(5 'ExtGState') #(6 'ExtGState') #(3 'Page') #(8 'Content') #(7 'Page') #(2 'Pages') #(1 'Catalog')).
 	self
 		assert: (execution records collect: [:each | ' ' join: each operators])
 				asArray
@@ -298,11 +284,6 @@ GtPdfwDrawingExamples >> extGStatesSharedAcrossPages [
 				includes: '<< /Type /ExtGState /CA 0.498 >>').
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
-]
-
-{ #category : 'support' }
-GtPdfwDrawingExamples >> fileWriterOf: anExecution [
-	^anExecution target documentWriter fileWriter
 ]
 
 { #category : 'examples' }
@@ -323,14 +304,12 @@ GtPdfwDrawingExamples >> fillAlone [
 		assert: execution
 		contentSize: 66
 		md5: 'FAA12F4EFA8144D652A07E47B02BA822'.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
-	self
-		assert: execution
-		fileSize: 590
-		md5: '8F515EDC6ABDC756F71FE82C68CDEBAB'
-		id: '38A2E99CE0A17523FC706D50E66A0575'.
-	GtPdfwFileWriterExamples assert: execution object: 3 md5: 'EE051CC658A7196FB395088CD81FBD3C'.
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog'));
+		assertSize: 590
+			md5: '8F515EDC6ABDC756F71FE82C68CDEBAB'
+			id: '38A2E99CE0A17523FC706D50E66A0575';
+		assertObject: 3 md5: 'EE051CC658A7196FB395088CD81FBD3C'.
 	self assertNoProblems: execution.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
@@ -348,13 +327,11 @@ GtPdfwDrawingExamples >> fillBlackAlone [
 		assert: execution
 		contentSize: 57
 		md5: 'D78CD07B01C3C17E331BCAEB66B3383F'.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
-	self
-		assert: execution
-		fileSize: 581
-		md5: '39F5C1F344E55809788DF4E3C421E6AB'
-		id: '3D731EE3CA464C5F90D7C04FF42CE054'.
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog'));
+		assertSize: 581
+			md5: '39F5C1F344E55809788DF4E3C421E6AB'
+			id: '3D731EE3CA464C5F90D7C04FF42CE054'.
 	self assertNoProblems: execution.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
@@ -382,13 +359,11 @@ GtPdfwDrawingExamples >> fillEvenOddAlone [
 		assert: execution
 		contentSize: 80
 		md5: 'BA8B24F9470CD89DB5945AA528258A24'.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
-	self
-		assert: execution
-		fileSize: 604
-		md5: '7ED52192903A8162C3A8D2D174C4A423'
-		id: 'E267013CD29B6A4105A53336B383BB5F'.
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog'));
+		assertSize: 604
+			md5: '7ED52192903A8162C3A8D2D174C4A423'
+			id: 'E267013CD29B6A4105A53336B383BB5F'.
 	self assertNoProblems: execution.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
@@ -459,15 +434,13 @@ GtPdfwDrawingExamples >> linkAlone [
 		assert: execution
 		contentSize: 50
 		md5: '8F8363F9BCCFD73989CCBA4AED07749E'.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(5 'Annotation') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
-	self
-		assert: execution
-		fileSize: 748
-		md5: 'BFE18BC1951984F2C75B3248D15CC518'
-		id: '465DE94D1BD24D777E531842D85B29B3'.
-	GtPdfwFileWriterExamples assert: execution object: 5 md5: '99E9626111310C4C90E9C5E4CEB5A6DA'.
-	GtPdfwFileWriterExamples assert: execution object: 3 md5: '97B556E4779B644C3FF0EC333AA3D2E5'.
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(5 'Annotation') #(3 'Page') #(2 'Pages') #(1 'Catalog'));
+		assertSize: 748
+			md5: 'BFE18BC1951984F2C75B3248D15CC518'
+			id: '465DE94D1BD24D777E531842D85B29B3';
+		assertObject: 5 md5: '99E9626111310C4C90E9C5E4CEB5A6DA';
+		assertObject: 3 md5: '97B556E4779B644C3FF0EC333AA3D2E5'.
 	self assertNoProblems: execution.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
@@ -489,15 +462,13 @@ GtPdfwDrawingExamples >> linkToDestinationAlone [
 		assert: execution
 		contentSize: 77
 		md5: '81916F46D184F5B511722931BC944517'.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(5 'Annotation') #(3 'Page') #(2 'Pages') #(6 'Names') #(1 'Catalog')).
-	self
-		assert: execution
-		fileSize: 849
-		md5: '26F11D0B9EA0661DE081C20E009067BA'
-		id: '759060D2E06083C2D41DF139763E61C4'.
-	GtPdfwFileWriterExamples assert: execution object: 5 md5: '287A362534DCB68CB7D3CDFB836BC33C'.
-	GtPdfwFileWriterExamples assert: execution object: 6 md5: '4E38DEE3CEC9B483C922546DE91FA906'.
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(5 'Annotation') #(3 'Page') #(2 'Pages') #(6 'Names') #(1 'Catalog'));
+		assertSize: 849
+			md5: '26F11D0B9EA0661DE081C20E009067BA'
+			id: '759060D2E06083C2D41DF139763E61C4';
+		assertObject: 5 md5: '287A362534DCB68CB7D3CDFB836BC33C';
+		assertObject: 6 md5: '4E38DEE3CEC9B483C922546DE91FA906'.
 	self assertNoProblems: execution.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
@@ -519,14 +490,12 @@ GtPdfwDrawingExamples >> linkToNonAsciiUriAlone [
 		assert: execution
 		contentSize: 72
 		md5: '483B79F489D136EB8070CB6E24A4436F'.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(5 'Annotation') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
-	self
-		assert: execution
-		fileSize: 792
-		md5: 'A69B7754AA917DC7E087F7AB6A88E569'
-		id: '5DA3AD3F09BBC28ABC0F064F1AD19442'.
-	GtPdfwFileWriterExamples assert: execution object: 5 md5: 'EAF765F915C2269CC32B213E7AB5A5E7'.
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(5 'Annotation') #(3 'Page') #(2 'Pages') #(1 'Catalog'));
+		assertSize: 792
+			md5: 'A69B7754AA917DC7E087F7AB6A88E569'
+			id: '5DA3AD3F09BBC28ABC0F064F1AD19442';
+		assertObject: 5 md5: 'EAF765F915C2269CC32B213E7AB5A5E7'.
 	self assertNoProblems: execution.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
@@ -545,14 +514,12 @@ GtPdfwDrawingExamples >> linkToUndefinedDestinationAlone [
 		assert: execution
 		contentSize: 47
 		md5: 'B50C7EBBB90CBDF66A359F93CE272B42'.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(5 'Annotation') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
-	self
-		assert: execution
-		fileSize: 716
-		md5: '72FABE5BB59A2242E9E704A42CFCADA7'
-		id: 'E1D259BA87A4BECA2B888376EFD64618'.
-	GtPdfwFileWriterExamples assert: execution object: 5 md5: '11D368F87D5C6AD94BCBE02B9628A817'.
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(5 'Annotation') #(3 'Page') #(2 'Pages') #(1 'Catalog'));
+		assertSize: 716
+			md5: '72FABE5BB59A2242E9E704A42CFCADA7'
+			id: 'E1D259BA87A4BECA2B888376EFD64618';
+		assertObject: 5 md5: '11D368F87D5C6AD94BCBE02B9628A817'.
 	self assert: execution problems size equals: 1.
 	self assert: execution problems first class
 		equals: GtPdfwUndefinedDestination.
@@ -581,11 +548,6 @@ GtPdfwDrawingExamples >> matrixRotationThenTranslation [
 				description
 		equals: '2 0 0 2 20 0'.
 	^matrix
-]
-
-{ #category : 'support' }
-GtPdfwDrawingExamples >> md5Of: aByteArray [
-	^(MD5 hashMessage: aByteArray) hex asUppercase
 ]
 
 { #category : 'examples' }
@@ -724,22 +686,12 @@ GtPdfwDrawingExamples >> shapesPdf [
 	<gtExample>
 	| execution |
 	execution := self shapesExecution.
-	self
-		assert: execution
-		fileSize: 1814
-		md5: '645B9CF5713C1BE3AFACF2F598E31E14'
-		id: '27A9754318875C05C26BC2CA955F984B'.
-	self assert: (self fileWriterOf: execution) xrefOffset equals: 1494.
-	self
-		assert: ((self fileWriterOf: execution) writtenEntries collect: 
-					[:each |
-					
-					{each number.
-					each kind.
-					each offset.
-					each md5String}])
-				asArray
-		equals: #(#(4 'Content' 15 '265FAE2E40E7ED51544CE91C3DF192EA') #(5 'ExtGState' 935 'D3E6FD34DB21B5F1D9CDD29794C02F26') #(6 'ExtGState' 983 'D4D293776495A4ECA45A08602693CF6A') #(7 'Annotation' 1027 '212995B9EC8731A033A8AC25DA673AD8') #(3 'Page' 1134 '2ADDB68F815C6416C2E4FD26D96134EB') #(2 'Pages' 1303 '19B7D269AC9DC0FB7179433B88F67163') #(8 'Names' 1360 '8659248D1317C2A4750C4FB142E62E10') #(1 'Catalog' 1419 '54B7653410509C5E50D30ECFC3FF4694')).
+	(GtPdfwWrittenFile of: execution)
+		assertSize: 1814
+			md5: '645B9CF5713C1BE3AFACF2F598E31E14'
+			id: '27A9754318875C05C26BC2CA955F984B'
+			startxref: 1494;
+		assertObjects: #(#(4 'Content' 15 '265FAE2E40E7ED51544CE91C3DF192EA') #(5 'ExtGState' 935 'D3E6FD34DB21B5F1D9CDD29794C02F26') #(6 'ExtGState' 983 'D4D293776495A4ECA45A08602693CF6A') #(7 'Annotation' 1027 '212995B9EC8731A033A8AC25DA673AD8') #(3 'Page' 1134 '2ADDB68F815C6416C2E4FD26D96134EB') #(2 'Pages' 1303 '19B7D269AC9DC0FB7179433B88F67163') #(8 'Names' 1360 '8659248D1317C2A4750C4FB142E62E10') #(1 'Catalog' 1419 '54B7653410509C5E50D30ECFC3FF4694')).
 	self assert: (execution bytes asString lines
 				includes: '<< /Type /Catalog /Pages 2 0 R /Names << /Dests 8 0 R >> >>').
 	self assert: self shapesScript pdfBytes equals: execution bytes.
@@ -841,7 +793,8 @@ GtPdfwDrawingExamples >> shapesStateTracker [
 		equals: #('/GS2 gs' '0 0 1 rg').
 	self assert: (execution bytes asString lines
 				includes: '<< /Type /ExtGState /ca 1 >>').
-	GtPdfwFileWriterExamples assert: execution object: 6 md5: 'D4D293776495A4ECA45A08602693CF6A'.
+	(GtPdfwWrittenFile of: execution) assertObject: 6
+		md5: 'D4D293776495A4ECA45A08602693CF6A'.
 	^execution
 ]
 
@@ -901,13 +854,11 @@ GtPdfwDrawingExamples >> strokeAlone [
 		assert: execution
 		contentSize: 119
 		md5: '9617CF676B15D413BF9B03216CF327C0'.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
-	self
-		assert: execution
-		fileSize: 644
-		md5: 'AF1D95A122B9AD9EAB3EB533F8CA9D39'
-		id: 'E59B1C503C65FDF42223F514E09A756F'.
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog'));
+		assertSize: 644
+			md5: 'AF1D95A122B9AD9EAB3EB533F8CA9D39'
+			id: 'E59B1C503C65FDF42223F514E09A756F'.
 	self assertNoProblems: execution.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
@@ -953,13 +904,11 @@ GtPdfwDrawingExamples >> strokeRoundAlone [
 		assert: execution
 		contentSize: 109
 		md5: '771189BF0C82ACC0183609AA8EB58905'.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
-	self
-		assert: execution
-		fileSize: 634
-		md5: '4FA84F0EDA9F6F0C7E22E1839BCE418C'
-		id: '3B406225D25D8847FF026CDF3DA94585'.
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog'));
+		assertSize: 634
+			md5: '4FA84F0EDA9F6F0C7E22E1839BCE418C'
+			id: '3B406225D25D8847FF026CDF3DA94585'.
 	self assertNoProblems: execution.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
@@ -981,13 +930,11 @@ GtPdfwDrawingExamples >> transformGroupAlone [
 		assert: execution
 		contentSize: 96
 		md5: '60D93A4091CAB077DB2A88B7DC670891'.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
-	self
-		assert: execution
-		fileSize: 620
-		md5: '430E88710C9233705DF5AFF3005308D7'
-		id: '57D8C68A7B41D6328A1647405B741BA6'.
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(3 'Page') #(2 'Pages') #(1 'Catalog'));
+		assertSize: 620
+			md5: '430E88710C9233705DF5AFF3005308D7'
+			id: '57D8C68A7B41D6328A1647405B741BA6'.
 	self assertNoProblems: execution.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
@@ -1008,15 +955,13 @@ GtPdfwDrawingExamples >> translucentFillAlone [
 		assert: execution
 		contentSize: 90
 		md5: '79F9FA580B157ED83337C1CE34A57395'.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(5 'ExtGState') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
-	self
-		assert: execution
-		fileSize: 710
-		md5: '0B3927945905BBD6E96E3EF6BAA94000'
-		id: '73CE0EC3CA35AE37C9E370108FEE829E'.
-	GtPdfwFileWriterExamples assert: execution object: 5 md5: 'D3E6FD34DB21B5F1D9CDD29794C02F26'.
-	GtPdfwFileWriterExamples assert: execution object: 3 md5: 'DE7F8AC9C7789E021158C4E334F79950'.
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(5 'ExtGState') #(3 'Page') #(2 'Pages') #(1 'Catalog'));
+		assertSize: 710
+			md5: '0B3927945905BBD6E96E3EF6BAA94000'
+			id: '73CE0EC3CA35AE37C9E370108FEE829E';
+		assertObject: 5 md5: 'D3E6FD34DB21B5F1D9CDD29794C02F26';
+		assertObject: 3 md5: 'DE7F8AC9C7789E021158C4E334F79950'.
 	self assertNoProblems: execution.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution

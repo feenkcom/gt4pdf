@@ -185,7 +185,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-01T09:10:58.213+01:00"
+						"dateAndTimeString" : "2026-12-15T22:32:06.471+01:00"
 					}
 				},
 				"uid" : {
@@ -195,7 +195,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## Blocks and form invocations\n`q`…`Q`, `BT`…`ET`, marked-content and compatibility sections nest into a tree of blocks. A closer that does not fit the innermost open block stays a plain operation and yields a finding. A `Do` of a form XObject becomes a form invocation holding the form's own operations, expanded to a limited depth so that a form drawing itself cannot loop. The blocks of f2 are a saved graphics state around the rectangle and a text object."
+				"string" : "## Blocks and form invocations\n`q`…`Q`, `BT`…`ET`, marked-content and compatibility sections nest into a tree of blocks. A closer that does not fit the innermost open block stays a plain operation in the tree. Balance is a separate question, answered for each kind on its own: interleaving marked content with a saved graphics state is common and correct, while a closer with nothing of its kind to close, or a block never closed, yields a finding ([[Filters, encoded images and block balance]]). A `Do` of a form XObject becomes a form invocation holding the form's own operations, expanded to a limited depth so that a form drawing itself cannot loop. The blocks of f2 are a saved graphics state around the rectangle and a text object."
 			},
 			{
 				"__type" : "textSnippet",

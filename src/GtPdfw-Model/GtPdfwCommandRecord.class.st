@@ -18,23 +18,14 @@ Class {
 }
 
 { #category : 'instance creation' }
-GtPdfwCommandRecord class >> index: anInteger command: aCommand interval: anInterval operators: anArray objects: aCollection [
+GtPdfwCommandRecord class >> index: anInteger command: aCommand interval: anInterval operators: anArray objects: aCollection formRecord: aFormRecord [
 	^self new
 		setIndex: anInteger
 		command: aCommand
 		interval: anInterval
 		operators: anArray
 		objects: aCollection
-]
-
-{ #category : 'instance creation' }
-GtPdfwCommandRecord class >> index: anInteger command: aCommand interval: anInterval operators: anArray objects: aCollection formRecord: aFormRecord [
-	^(self
-		index: anInteger
-		command: aCommand
-		interval: anInterval
-		operators: anArray
-		objects: aCollection) setFormRecord: aFormRecord
+		formRecord: aFormRecord
 ]
 
 { #category : 'views' }
@@ -197,19 +188,14 @@ GtPdfwCommandRecord >> printOn: aStream [
 ]
 
 { #category : 'initialization' }
-GtPdfwCommandRecord >> setFormRecord: aFormRecord [
-	formRecord := aFormRecord
-]
-
-{ #category : 'initialization' }
-GtPdfwCommandRecord >> setIndex: anInteger command: aCommand interval: anInterval operators: anArray objects: aCollection [
+GtPdfwCommandRecord >> setIndex: anInteger command: aCommand interval: anInterval operators: anArray objects: aCollection formRecord: aFormRecord [
 	index := anInteger.
 	command := aCommand.
 	interval := anInterval.
 	operators := anArray.
 	objects := aCollection asArray.
 	contentRecord := GtPdfwNoPageRecord new.
-	formRecord := GtPdfwNoFormRecord new
+	formRecord := aFormRecord
 ]
 
 { #category : 'accessing' }

@@ -34,7 +34,7 @@ GtPdfwBookExamples >> firstTwentyBookPages [
 
 { #category : 'examples' }
 GtPdfwBookExamples >> firstTwentyBookPagesExport [
-	"WRITER.md §W14.3 (W9): the twenty pages exported without figures within 30 s; the oracle passes. The numbers of links and figures depend on the version of the book, so the example checks that every figure is skipped and every link to a page that is not exported is counted as a problem"
+	"WRITER.md §W14.3 (W9): the twenty pages exported without figures within 30 s; the oracle passes. They name no existing code, so there is no code appendix (§W11.6): the table of contents and the twenty chapters. The numbers of links and figures depend on the version of the book, so the example checks that every figure is skipped and every link to a page that is not exported is counted as a problem"
 	<gtExample>
 	| result milliseconds linkCounts figureCounts |
 	milliseconds := Time millisecondsToRun: 
@@ -44,7 +44,7 @@ GtPdfwBookExamples >> firstTwentyBookPagesExport [
 								exportToBytes].
 	self assert: milliseconds < 30000.
 	GtPdfwOracle assertedCheckOf: result execution.
-	self assert: result pageCount equals: 22.
+	self assert: result pageCount equals: 21.
 	self assert: (result chapters collect: [:each | each title]) asArray
 		equals: self expectedFirstTwentyTitles.
 	self assert: (result chapters collect: [:each | each firstPage]) asArray
@@ -78,7 +78,7 @@ GtPdfwBookExamples >> gtBookExport [
 	| export |
 	export := GtPdfwLepiterExport gtBook.
 	self assert: export entries size equals: self bookDatabase pages size.
-	self assert: export hasCodeAppendix not.
+	self assert: export wantsCodeAppendix not.
 	self assert: export isMeasuringMemory.
 	self assert: export skippedExamples
 		equals: #('PatternScripterExamples>>moldableDataWrapperWrappedGitHubOrganizationDataScript').

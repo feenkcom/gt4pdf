@@ -97,11 +97,6 @@ GtPdfwBlock >> origin [
 ]
 
 { #category : 'printing' }
-GtPdfwBlock >> originSuffixAtLine: anIndex [
-	^', ' , (self descriptionAtLine: anIndex)
-]
-
-{ #category : 'printing' }
 GtPdfwBlock >> printOn: aStream [
 	aStream
 		nextPutAll: self kindName;

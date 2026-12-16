@@ -3,7 +3,7 @@ I collect drawing-level commands in order and write them as a PDF. GtPdfwPageBui
 "
 Class {
 	#name : 'GtPdfwScript',
-	#superclass : 'Object',
+	#superclass : 'GtPdfwDocument',
 	#instVars : [
 		'commands',
 		'problems'
@@ -36,11 +36,6 @@ GtPdfwScript >> commandSource [
 { #category : 'accessing' }
 GtPdfwScript >> commands [
 	^commands asArray
-]
-
-{ #category : 'writing' }
-GtPdfwScript >> execution [
-	^GtPdfwExecution recordedRunOf: self commandSource
 ]
 
 { #category : 'views' }
@@ -97,17 +92,6 @@ GtPdfwScript >> pageLabel: aPageLabel [
 	self add: (GtPdfwPageLabelCommand label: aPageLabel)
 ]
 
-{ #category : 'writing' }
-GtPdfwScript >> pdfBytes [
-	^self pdfBytesIn: GtPdfwReadableMode new
-]
-
-{ #category : 'writing' }
-GtPdfwScript >> pdfBytesIn: aWriteMode [
-	^(GtPdfwExecution unrecordedRunOf: self commandSource mode: aWriteMode)
-		bytes
-]
-
 { #category : 'previewing' }
 GtPdfwScript >> previewUpTo: anIndex [
 	^GtPdfwPagePreview of: self commands upTo: anIndex
@@ -130,22 +114,4 @@ GtPdfwScript >> problems [
 GtPdfwScript >> setCommands: aCollection problems: aCollectionOfProblems [
 	commands := OrderedCollection withAll: aCollection.
 	problems := aCollectionOfProblems asArray
-]
-
-{ #category : 'building' }
-GtPdfwScript >> title: aString [
-	self information: (GtPdfwDocumentInformation title: aString)
-]
-
-{ #category : 'writing' }
-GtPdfwScript >> writeTo: aFileReference [
-	^GtPdfwExecution runOf: self commandSource toFile: aFileReference
-]
-
-{ #category : 'writing' }
-GtPdfwScript >> writeTo: aFileReference mode: aWriteMode [
-	^GtPdfwExecution
-		runOf: self commandSource
-		toFile: aFileReference
-		mode: aWriteMode
 ]

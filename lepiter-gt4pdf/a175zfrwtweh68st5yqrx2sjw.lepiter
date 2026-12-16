@@ -107,7 +107,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T11:01:46.784+01:00"
+						"dateAndTimeString" : "2026-12-15T22:39:54.126+01:00"
 					}
 				},
 				"uid" : {
@@ -117,7 +117,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "## The page so far\nAfter any step, {{gtMethod:GtPdfwExecution>>#currentPagePdfBytes|label=#selector}} answers a small PDF of the current page as far as it is written, with its open groups closed. The player's actions render it with mutool, when mutool is installed, or open it in the gt4pdf inspector ([[What gt4pdf shows]]). Its font codes and object numbers are its own; the records of the running execution hold the real bytes."
+				"string" : "## The page so far\nAfter any step, {{gtMethod:GtPdfwExecution>>#currentPageExecution|label=#selector}} answers a small finished execution whose bytes are a PDF of the current page as far as it is written, with its open groups closed; before the first page it answers an object that says why there is none. The player's actions render it with mutool, when mutool is installed, or open it in the gt4pdf inspector ([[What gt4pdf shows]]). Its font codes and object numbers are its own; the records of the running execution hold the real bytes."
 			},
 			{
 				"__type" : "textSnippet",

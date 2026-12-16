@@ -57,7 +57,7 @@ GtPdfwWriteMode >> documentIdRule [
 
 { #category : 'writing' }
 GtPdfwWriteMode >> flateEncoding [
-	^GtPdfwFlateEncoding deflater: deflater
+	^GtPdfwDeflaterEncoding deflater: deflater
 ]
 
 { #category : 'views' }

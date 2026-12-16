@@ -399,6 +399,28 @@ GtPdfiContentExamples >> identityCodespace [
 ]
 
 { #category : 'examples' }
+GtPdfiContentExamples >> interleavedMarkedContentAndSave [
+	"PDF 32000-1 §14.6: marked content and q/Q each balance within their own kind; their interleaving is no finding"
+	<gtExample>
+	| contents marked save |
+	contents := self f2WithContent: '/P <<>> BDC q EMC Q'.
+	self assert: contents operationNames equals: #('BDC' 'q' 'EMC' 'Q').
+	self assert: contents nodes size equals: 1.
+	marked := contents nodes first.
+	self assert: marked class equals: GtPdfiMarkedContentBlock.
+	self assert: marked isClosed not.
+	save := marked nodes first.
+	self assert: save class equals: GtPdfiSaveBlock.
+	self assert: save closer equals: (contents operations at: 4).
+	self assert: save nodes asArray equals: {contents operations at: 3}.
+	self assert: contents findings isEmpty.
+	self
+		assert: (contents document findingsOfClass: GtPdfiUnbalancedBlockFinding)
+				isEmpty.
+	^contents
+]
+
+{ #category : 'examples' }
 GtPdfiContentExamples >> leftoverOperands [
 	<gtExample>
 	| contents finding |
@@ -410,6 +432,20 @@ GtPdfiContentExamples >> leftoverOperands [
 	self assert: finding subject equals: contents.
 	self assert: finding range start equals: 9.
 	^finding
+]
+
+{ #category : 'examples' }
+GtPdfiContentExamples >> markedContentLeftOpen [
+	<gtExample>
+	| contents finding |
+	contents := self f2WithContent: 'q /P <<>> BDC Q'.
+	self assert: contents operationNames equals: #('q' 'BDC' 'Q').
+	self assert: contents findings size equals: 1.
+	finding := contents findings first.
+	self assert: finding subject equals: (contents operations at: 2).
+	self assert: finding description
+		equals: '1 unbalanced block operations: BDC (operation 1) is not closed'.
+	^contents
 ]
 
 { #category : 'examples' }
@@ -451,6 +487,22 @@ endcmap end end'
 			#[16r12 16r34].
 			#[16rFF]}.
 	^codespace
+]
+
+{ #category : 'examples' }
+GtPdfiContentExamples >> nestedTextObjects [
+	"PDF 32000-1 §9.4.1: text objects shall not be nested"
+	<gtExample>
+	| contents finding |
+	contents := self f2WithContent: 'BT BT ET ET'.
+	self assert: contents operationNames equals: #('BT' 'BT' 'ET' 'ET').
+	self assert: contents findings size equals: 1.
+	finding := contents findings first.
+	self assert: finding class equals: GtPdfiUnbalancedBlockFinding.
+	self assert: finding subject equals: (contents operations at: 2).
+	self assert: finding description
+		equals: '1 unbalanced block operations: BT (operation 1) opens inside an open BT'.
+	^contents
 ]
 
 { #category : 'examples' }
@@ -547,29 +599,18 @@ GtPdfiContentExamples >> showBeforeAnyFont [
 ]
 
 { #category : 'examples' }
-GtPdfiContentExamples >> unbalancedMarkedContentAndSave [
+GtPdfiContentExamples >> unbalancedClosersWithinTheirKinds [
 	<gtExample>
-	| contents marked save findings |
-	contents := self f2WithContent: '/P <<>> BDC q EMC Q'.
-	self assert: contents operationNames equals: #('BDC' 'q' 'EMC' 'Q').
-	self assert: contents nodes size equals: 1.
-	marked := contents nodes first.
-	self assert: marked class equals: GtPdfiMarkedContentBlock.
-	self assert: marked isClosed not.
-	save := marked nodes first.
-	self assert: save class equals: GtPdfiSaveBlock.
-	self assert: save closer equals: (contents operations at: 4).
-	self assert: save nodes asArray equals: {contents operations at: 3}.
-	findings := contents findings.
-	self assert: findings size equals: 1.
-	self assert: findings first class equals: GtPdfiUnbalancedBlockFinding.
-	self assert: findings first subject equals: (contents operations at: 3).
-	self assert: (findings first description
-				beginsWith: '2 unbalanced block operations').
-	self
-		assert: (contents document findingsOfClass: GtPdfiUnbalancedBlockFinding)
-				size
-		equals: 1.
+	| contents finding |
+	contents := self f2WithContent: '/P <<>> BDC q EMC Q Q EMC'.
+	self assert: contents operationNames
+		equals: #('BDC' 'q' 'EMC' 'Q' 'Q' 'EMC').
+	self assert: contents findings size equals: 1.
+	finding := contents findings first.
+	self assert: finding class equals: GtPdfiUnbalancedBlockFinding.
+	self assert: finding subject equals: (contents operations at: 5).
+	self assert: finding description
+		equals: '2 unbalanced block operations: Q (operation 4) has no open q to close; EMC (operation 5) has no open BMC or BDC to close'.
 	^contents
 ]
 

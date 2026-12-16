@@ -3,7 +3,7 @@ I pass JPEG data through unchanged, with /Filter /DCTDecode.
 "
 Class {
 	#name : 'GtPdfwDctEncoding',
-	#superclass : 'GtPdfwStreamEncoding',
+	#superclass : 'GtPdfwResolvedEncoding',
 	#category : 'GtPdfw-Model',
 	#package : 'GtPdfw-Model'
 }

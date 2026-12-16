@@ -106,7 +106,7 @@ GtPdfwFontExamples >> faceFiles [
 					
 					{each key.
 					each value file bytes size.
-					self md5Of: each value file bytes}])
+					GtPdfwWrittenFile md5Of: each value file bytes}])
 		equals: #(#('sansRegular' 269108 'C1678B46F7DD3F50CEAC94ED4E0AD01A') #('sansItalic' 94816 '3D7CB86547CE5075625915F2E86D0687') #('sansBold' 267388 '8669B8706BBBDD1482E2FCCC4ED96850') #('sansBoldItalic' 94132 '38845DAEF5AC62CB403040D0017FDD0A') #('monoRegular' 192740 'B484B32FCEC981A533E3B9694953103B') #('monoBold' 191568 '03C11F6B0C0F707075D6483A78824C60')).
 	^faces
 ]
@@ -362,7 +362,7 @@ GtPdfwFontExamples >> helloWorldSubset [
 	subset := self subsetFor: 'Hello, World' in: GtPdfwFonts sansRegular.
 	self assert: subset glyphs equals: #(0 9 32 39 42 1103 1 24 45 31).
 	self assert: subset bytes size equals: 4376.
-	self assert: (self md5Of: subset bytes)
+	self assert: (GtPdfwWrittenFile md5Of: subset bytes)
 		equals: 'BAC6B2097770CF0477181F7E1B000D7C'.
 	back := subset file.
 	self
@@ -431,11 +431,6 @@ GtPdfwFontExamples >> limitedCoverage [
 	self assert: unshown entries first advance equals: (sans advanceOf: 0).
 	self assert: unshown missingCharacters asArray equals: #($W).
 	^run
-]
-
-{ #category : 'support' }
-GtPdfwFontExamples >> md5Of: aByteArray [
-	^(MD5 hashMessage: aByteArray) hex asUppercase
 ]
 
 { #category : 'examples' }
@@ -697,7 +692,7 @@ GtPdfwFontExamples >> subsetOfAAndAdieresis [
 		assert: ((subset file componentsOf: 2) collect: [:each | each glyphIndex])
 		equals: #(1 3).
 	self assert: subset bytes size equals: 3356.
-	self assert: (self md5Of: subset bytes)
+	self assert: (GtPdfwWrittenFile md5Of: subset bytes)
 		equals: '91E6A82DF6F454EAE5A435554CD15D21'.
 	^subset
 ]
@@ -707,7 +702,7 @@ GtPdfwFontExamples >> subsetTags [
 	<gtExample>
 	| resource |
 	resource := self resourceFor: 'Hello, World' in: GtPdfwFonts sansRegular.
-	self assert: (self md5Of: resource subsetTagInput)
+	self assert: (GtPdfwWrittenFile md5Of: resource subsetTagInput)
 		equals: '7D530E5602AA4517478DBC5C31DFDB4E'.
 	self assert: resource subsetTag equals: 'VFOICO'.
 	self
@@ -798,7 +793,7 @@ GtPdfwFontExamples >> toUnicodeOfHello [
 		equals: (String lf
 				join: #('/CIDInit /ProcSet findresource begin' '12 dict begin' 'begincmap' '/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def' '/CMapName /Adobe-Identity-UCS def' '/CMapType 2 def' '1 begincodespacerange' '<0000> <FFFF>' 'endcodespacerange' '4 beginbfchar' '<0001> <0048>' '<0002> <0065>' '<0003> <006C>' '<0004> <006F>' 'endbfchar' 'endcmap' 'CMapName currentdict /CIDResource defineresource pop' 'end' 'end' '')).
 	self assert: text size equals: 387.
-	self assert: (self md5Of: text asByteArray)
+	self assert: (GtPdfwWrittenFile md5Of: text asByteArray)
 		equals: '143A53AE76A6138C40EE2DCC103598B0'.
 	^resource
 ]

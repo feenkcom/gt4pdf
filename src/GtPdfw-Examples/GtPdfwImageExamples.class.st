@@ -13,14 +13,14 @@ GtPdfwImageExamples >> assert: aContentRecord content: aString md5: anMd5String 
 	self assert: aContentRecord content size equals: aString size.
 	self assert: aContentRecord content asString
 		equals: aString withUnixLineEndings.
-	self assert: (self md5Of: aContentRecord content) equals: anMd5String
+	self assert: (GtPdfwWrittenFile md5Of: aContentRecord content) equals: anMd5String
 ]
 
 { #category : 'support' }
 GtPdfwImageExamples >> dictionaryLinesOf: aNumber in: anExecution [
 	"The lines of an object's dictionary, up to the line before stream"
 	| lines |
-	lines := (self objectBytesOf: aNumber in: anExecution) asString lines.
+	lines := ((GtPdfwWrittenFile of: anExecution) textOfObject: aNumber) lines.
 	^(lines copyFrom: 1 to: (lines indexOf: 'stream') - 1) asArray
 ]
 
@@ -41,22 +41,15 @@ GtPdfwImageExamples >> executionOfPages: anArrayOfBlocks [
 	^script execution
 ]
 
-{ #category : 'support' }
-GtPdfwImageExamples >> fileWriterOf: anExecution [
-	^anExecution target documentWriter fileWriter
-]
-
 { #category : 'examples' }
 GtPdfwImageExamples >> formInAForm [
 	<gtExample>
-	| inner outer error |
+	| inner error |
 	inner := GtPdfwForm bounds: (0 @ 0 extent: 10 @ 10)
 				do: [:page | page fillRectangle: (0 @ 0 extent: 10 @ 10)].
-	outer := GtPdfwForm bounds: (0 @ 0 extent: 10 @ 10)
-				do: [:page | page form: inner transform: GtPdfwMatrix identity].
 	error := self errorOf: 
-					[self executionOfPages: 
-							{[:page | page form: outer transform: GtPdfwMatrix identity]}].
+					[GtPdfwForm bounds: (0 @ 0 extent: 10 @ 10)
+						do: [:page | page form: inner transform: GtPdfwMatrix identity]].
 	self assert: error class equals: GtPdfwCommandError.
 	self assert: error reason equals: 'inside a form'.
 	self assert: error command class equals: GtPdfwFormCommand.
@@ -177,8 +170,8 @@ q
 Q
 '
 				withUnixLineEndings.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(5 'Form') #(6 'ExtGState') #(12 'Image') #(13 'SoftMask') #(3 'Page') #(15 'Content') #(14 'Page') #(7 'Font') #(8 'CIDFont') #(9 'FontDescriptor') #(10 'FontFile') #(11 'ToUnicode') #(2 'Pages') #(1 'Catalog')).
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(5 'Form') #(6 'ExtGState') #(12 'Image') #(13 'SoftMask') #(3 'Page') #(15 'Content') #(14 'Page') #(7 'Font') #(8 'CIDFont') #(9 'FontDescriptor') #(10 'FontFile') #(11 'ToUnicode') #(2 'Pages') #(1 'Catalog')).
 	self assert: ((self dictionaryLinesOf: 5 in: execution) copyFrom: 3 to: 6)
 				asArray
 		equals: #('/Type /XObject' '/Subtype /Form' '/BBox [0 0 100 50]' '/Resources << /ExtGState << /GS1 6 0 R >> /Font << /F1 7 0 R >> /XObject << /Im1 12 0 R >> >>').
@@ -203,16 +196,14 @@ GtPdfwImageExamples >> formUsedTwiceWithMutool [
 
 { #category : 'examples' }
 GtPdfwImageExamples >> formWithALink [
-	"WRITER.md §W5.5: a form may not contain links, destinations or forms"
+	"WRITER.md §W5.5: a form may not contain links, destinations or forms; its commands are checked once, when it is made, so no target meets such a form"
 	<gtExample>
-	| form error |
-	form := GtPdfwForm bounds: (0 @ 0 extent: 10 @ 10)
-				commands: 
-					{GtPdfwLinkCommand rectangle: (0 @ 0 extent: 10 @ 10)
-						target: (GtPdfwUriTarget uri: 'https://gtoolkit.com')}.
+	| error |
 	error := self errorOf: 
-					[self
-						executionOfPages: {[:page | page form: form transform: GtPdfwMatrix identity]}].
+					[GtPdfwForm bounds: (0 @ 0 extent: 10 @ 10)
+						commands: 
+							{GtPdfwLinkCommand rectangle: (0 @ 0 extent: 10 @ 10)
+								target: (GtPdfwUriTarget uri: 'https://gtoolkit.com')}].
 	self assert: error class equals: GtPdfwCommandError.
 	self assert: error reason equals: 'inside a form'.
 	self assert: error command class equals: GtPdfwLinkCommand.
@@ -222,14 +213,12 @@ GtPdfwImageExamples >> formWithALink [
 { #category : 'examples' }
 GtPdfwImageExamples >> formWithAnOpenGroup [
 	<gtExample>
-	| form error |
-	form := GtPdfwForm bounds: (0 @ 0 extent: 10 @ 10)
-				commands: 
-					{GtPdfwBeginGroupCommand transform: GtPdfwMatrix identity
-						clip: GtPdfwNoClip new}.
+	| error |
 	error := self errorOf: 
-					[self
-						executionOfPages: {[:page | page form: form transform: GtPdfwMatrix identity]}].
+					[GtPdfwForm bounds: (0 @ 0 extent: 10 @ 10)
+						commands: 
+							{GtPdfwBeginGroupCommand transform: GtPdfwMatrix identity
+								clip: GtPdfwNoClip new}].
 	self assert: error class equals: GtPdfwCommandError.
 	self assert: error reason equals: 'the groups of a form are not balanced'.
 	^error
@@ -306,14 +295,12 @@ q
 Q
 '
 		md5: '60F069773D965F36C65674441AA4020D'.
-	GtPdfwFileWriterExamples assert: execution
-		hasObjects: #(#(4 'Content' 15 '1036100C2BF6AB40C29F60BBCA8FC174') #(5 'ExtGState' 226 'D3E6FD34DB21B5F1D9CDD29794C02F26') #(6 'Image' 274 '4D7EB198F2217F9815F46049FDA17E30') #(7 'ExtGState' 606 '05DB96D0BC68132E4622D94FC1EF5AF3') #(3 'Page' 650 '7CF5956361E975F4AE151080CBF27699') #(9 'Content' 829 '8D7599EE91CA6D25BC5D28B91C01563D') #(8 'Page' 945 '83B60207A8C62C872C63A9E930FAF0FD') #(2 'Pages' 1085 '5CF73F7EE76BDF92CD5B46CDC3C95B93') #(1 'Catalog' 1148 '1F4FAAD23195E75198D65B00D9F478F7')).
-	GtPdfwFileWriterExamples
-		assert: execution
-		fileSize: 1539
-		md5: '71CCA0FA18711C4C265F6C2FCEF5BAC5'
-		id: 'B15404A9985DFB516E3DC55532DF60A2'
-		startxref: 1197.
+	(GtPdfwWrittenFile of: execution)
+		assertObjects: #(#(4 'Content' 15 '1036100C2BF6AB40C29F60BBCA8FC174') #(5 'ExtGState' 226 'D3E6FD34DB21B5F1D9CDD29794C02F26') #(6 'Image' 274 '4D7EB198F2217F9815F46049FDA17E30') #(7 'ExtGState' 606 '05DB96D0BC68132E4622D94FC1EF5AF3') #(3 'Page' 650 '7CF5956361E975F4AE151080CBF27699') #(9 'Content' 829 '8D7599EE91CA6D25BC5D28B91C01563D') #(8 'Page' 945 '83B60207A8C62C872C63A9E930FAF0FD') #(2 'Pages' 1085 '5CF73F7EE76BDF92CD5B46CDC3C95B93') #(1 'Catalog' 1148 '1F4FAAD23195E75198D65B00D9F478F7'));
+		assertSize: 1539
+			md5: '71CCA0FA18711C4C265F6C2FCEF5BAC5'
+			id: 'B15404A9985DFB516E3DC55532DF60A2'
+			startxref: 1197.
 	self assert: execution target documentWriter xObjectEntries size equals: 1.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
@@ -330,7 +317,7 @@ GtPdfwImageExamples >> jpegOnTwoPagesWithMutool [
 GtPdfwImageExamples >> jpegPage [
 	"EXPECTED-FACTS W4.3: the JPEG passes through with the same bytes; fill alpha is 1 at the start of the page, so no gs"
 	<gtExample>
-	| image execution |
+	| image execution file |
 	image := self tinyJpeg.
 	execution := self executionOfPages: 
 					{[:page | page image: image in: (72 @ 600 extent: 100 @ 100)]}.
@@ -347,16 +334,15 @@ Q
 		equals: #('q' 'cm' 'Do' 'Q').
 	self assert: (self dictionaryLinesOf: 5 in: execution)
 		equals: #('5 0 obj' '<<' '/Type /XObject' '/Subtype /Image' '/Width 1' '/Height 1' '/ColorSpace /DeviceRGB' '/BitsPerComponent 8' '/Length 169' '/Filter /DCTDecode' '>>').
-	self assert: ((self objectBytesOf: 5 in: execution) asString
-				includesSubstring: image bytes asString).
-	GtPdfwFileWriterExamples assert: execution
-		hasObjects: #(#(4 'Content' 15 '3238AE585D6A310E27F5A4E78A142CDF') #(5 'Image' 131 '9DEE5DF4688D1A51237EC7C133643F7D') #(3 'Page' 463 '4800E665DB7EE3C528EC84E919D11438') #(2 'Pages' 603 '19B7D269AC9DC0FB7179433B88F67163') #(1 'Catalog' 660 '1F4FAAD23195E75198D65B00D9F478F7')).
-	GtPdfwFileWriterExamples
-		assert: execution
-		fileSize: 968
-		md5: 'B51E3B621DAC0F830197A067FB6EA618'
-		id: '0EC226AE4BBB9BADC5EF4BF98234EF4F'
-		startxref: 709.
+	file := GtPdfwWrittenFile of: execution.
+	self
+		assert: ((file textOfObject: 5) includesSubstring: image bytes asString).
+	file
+		assertObjects: #(#(4 'Content' 15 '3238AE585D6A310E27F5A4E78A142CDF') #(5 'Image' 131 '9DEE5DF4688D1A51237EC7C133643F7D') #(3 'Page' 463 '4800E665DB7EE3C528EC84E919D11438') #(2 'Pages' 603 '19B7D269AC9DC0FB7179433B88F67163') #(1 'Catalog' 660 '1F4FAAD23195E75198D65B00D9F478F7'));
+		assertSize: 968
+			md5: 'B51E3B621DAC0F830197A067FB6EA618'
+			id: '0EC226AE4BBB9BADC5EF4BF98234EF4F'
+			startxref: 709.
 	GtPdfwOracle assertedCheckOf: execution.
 	^execution
 ]
@@ -388,11 +374,6 @@ GtPdfwImageExamples >> jpegWithFourComponents [
 	^error
 ]
 
-{ #category : 'support' }
-GtPdfwImageExamples >> md5Of: aByteArray [
-	^(MD5 hashMessage: aByteArray) hex asUppercase
-]
-
 { #category : 'examples' }
 GtPdfwImageExamples >> notAJpeg [
 	<gtExample>
@@ -402,20 +383,6 @@ GtPdfwImageExamples >> notAJpeg [
 	self assert: error messageText
 		equals: 'Not a JPEG: no start-of-image marker'.
 	^error
-]
-
-{ #category : 'support' }
-GtPdfwImageExamples >> objectBytesOf: aNumber in: anExecution [
-	"The bytes of an object, from its number to the LF after endobj, read back from the file"
-	| fileWriter entries entry index stop |
-	fileWriter := self fileWriterOf: anExecution.
-	entries := fileWriter writtenEntries.
-	entry := entries detect: [:each | each number = aNumber].
-	index := entries indexOf: entry.
-	stop := index < entries size
-				ifTrue: [(entries at: index + 1) offset]
-				ifFalse: [fileWriter xrefOffset].
-	^anExecution bytes copyFrom: entry offset + 1 to: stop
 ]
 
 { #category : 'support' }
@@ -454,8 +421,8 @@ GtPdfwImageExamples >> opaqueRasterPage [
 	| execution |
 	execution := self executionOfPages: 
 					{[:page | page image: self opaqueRasterImage in: (100 @ 100 extent: 48 @ 32)]}.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(5 'Image') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(5 'Image') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
 	self assert: ((self dictionaryLinesOf: 5 in: execution)
 				reject: [:each | each beginsWith: '/Length'])
 		equals: #('5 0 obj' '<<' '/Type /XObject' '/Subtype /Image' '/Width 3' '/Height 2' '/ColorSpace /DeviceRGB' '/BitsPerComponent 8' '/Filter /FlateDecode' '>>').
@@ -551,8 +518,8 @@ GtPdfwImageExamples >> sameRasterImageOnTwoPages [
 	execution := self executionOfPages: 
 					{[:page | page image: self translucentRasterImage in: (0 @ 0 extent: 30 @ 20)].
 					[:page | page image: self translucentRasterImage in: (0 @ 0 extent: 60 @ 40)]}.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(5 'Image') #(6 'SoftMask') #(3 'Page') #(8 'Content') #(7 'Page') #(2 'Pages') #(1 'Catalog')).
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(5 'Image') #(6 'SoftMask') #(3 'Page') #(8 'Content') #(7 'Page') #(2 'Pages') #(1 'Catalog')).
 	self assert: (execution records second content asString lines at: 4)
 		equals: '/Im1 Do'.
 	self assert: (execution target documentWriter retainedState
@@ -594,7 +561,7 @@ GtPdfwImageExamples >> tinyJpeg [
 	| image |
 	image := GtPdfwJpegImage bytes: self tinyJpegBytes.
 	self assert: image bytes size equals: 169.
-	self assert: (self md5Of: image bytes)
+	self assert: (GtPdfwWrittenFile md5Of: image bytes)
 		equals: '8E895B29D5F87BA15DEED5199A019506'.
 	self assert: image width equals: 1.
 	self assert: image height equals: 1.
@@ -651,8 +618,8 @@ GtPdfwImageExamples >> translucentRasterPage [
 	| execution |
 	execution := self executionOfPages: 
 					{[:page | page image: self translucentRasterImage in: (100 @ 100 extent: 48 @ 32)]}.
-	GtPdfwFileWriterExamples assert: execution
-		writes: #(#(4 'Content') #(5 'Image') #(6 'SoftMask') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
+	(GtPdfwWrittenFile of: execution)
+		assertWrites: #(#(4 'Content') #(5 'Image') #(6 'SoftMask') #(3 'Page') #(2 'Pages') #(1 'Catalog')).
 	self assert: ((self dictionaryLinesOf: 5 in: execution) at: 9)
 		equals: '/SMask 6 0 R'.
 	self assert: ((self dictionaryLinesOf: 6 in: execution) first: 8) asArray

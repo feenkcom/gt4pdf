@@ -7,7 +7,8 @@ Class {
 	#instVars : [
 		'export',
 		'entries',
-		'linkResolver'
+		'linkResolver',
+		'hasAppendix'
 	],
 	#category : 'GtPdfw-Lepiter',
 	#package : 'GtPdfw-Lepiter'
@@ -61,6 +62,14 @@ GtPdfwLepiterChapterSource >> linkResolver [
 ]
 
 { #category : 'accessing' }
+GtPdfwLepiterChapterSource >> newAppendix [
+	"WRITER.md §W11.6: the code appendix of one run"
+	^hasAppendix
+		ifTrue: [GtPdfwLepiterCodeAppendix new]
+		ifFalse: [GtPdfwLepiterNoAppendix new]
+]
+
+{ #category : 'accessing' }
 GtPdfwLepiterChapterSource >> newRun [
 	^GtPdfwLepiterChapterRun source: self
 ]
@@ -68,7 +77,8 @@ GtPdfwLepiterChapterSource >> newRun [
 { #category : 'initialization' }
 GtPdfwLepiterChapterSource >> setExport: aLepiterExport [
 	export := aLepiterExport.
-	entries := aLepiterExport entries , aLepiterExport newAppendix entries.
+	hasAppendix := aLepiterExport hasCodeAppendix.
+	entries := aLepiterExport entries , self newAppendix entries.
 	linkResolver := GtPdfwLepiterLinkResolver entries: aLepiterExport entries
 				publicUrl: aLepiterExport publicUrl
 ]

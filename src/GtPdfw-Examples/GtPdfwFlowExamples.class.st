@@ -58,7 +58,7 @@ GtPdfwFlowExamples >> chapterAlone [
 	self assert: (execution problems collect: [:each | each class])
 		equals: {GtPdfwUndefinedDestination}.
 	self
-		assert: ((self objectBytesOf: 1 in: execution)
+		assert: (((GtPdfwWrittenFile of: execution) textOfObject: 1)
 				includesSubstring: '/PageLabels') not.
 	self assert: (self textsOfPage: 1 in: execution) first equals: '1'.
 	GtPdfwOracle assertedCheckOf: execution.
@@ -214,11 +214,6 @@ GtPdfwFlowExamples >> numberedListFromOne [
 	self assert: list kind start equals: 1.
 	self assert: list items size equals: 2.
 	^list
-]
-
-{ #category : 'helpers' }
-GtPdfwFlowExamples >> objectBytesOf: aNumber in: anExecution [
-	^GtPdfwNavigationExamples new objectBytesOf: aNumber in: anExecution
 ]
 
 { #category : 'helpers' }
@@ -445,7 +440,7 @@ GtPdfwFlowExamples >> streamingExecutionOf: aGeneratedChapterSource [
 	^GtPdfwExecution
 		inMemorySource: ((GtPdfwFlowDocument new)
 				chapterSource: aGeneratedChapterSource;
-				commands)
+				commandSource)
 		mode: GtPdfwReadableMode new
 		recording: GtPdfwNoRecording new
 ]
@@ -579,7 +574,7 @@ GtPdfwFlowExamples >> threeChapters [
 	self assert: document hasTableOfContents.
 	self assert: document tableOfContentsPageCount equals: 1.
 	self
-		assert: (document commands pendingCommands
+		assert: (document commandSource pendingCommands
 				collect: [:each | each description]) asArray
 		equals: #('page label lower roman' 'deferred pages 1' 'page label decimal').
 	^document
@@ -596,7 +591,7 @@ GtPdfwFlowExamples >> threeChaptersExecution [
 	self
 		assert: ((1 to: 4) collect: [:each | writer labelTextOfPageIndex: each])
 		equals: #('i' '1' '2' '3').
-	self assert: ((self objectBytesOf: 1 in: execution)
+	self assert: (((GtPdfwWrittenFile of: execution) textOfObject: 1)
 				includesSubstring: '/PageLabels << /Nums [0 << /S /r >> 1 << /S /D >>] >>').
 	self
 		assert: (writer destinations collect: 

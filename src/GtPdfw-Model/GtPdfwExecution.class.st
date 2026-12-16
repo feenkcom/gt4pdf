@@ -121,11 +121,6 @@ GtPdfwExecution >> currentPageIndex [
 	^target currentPageIndex
 ]
 
-{ #category : 'current page' }
-GtPdfwExecution >> currentPagePdfBytes [
-	^self currentPageExecution bytes
-]
-
 { #category : 'accessing' }
 GtPdfwExecution >> currentPageRecord [
 	^currentPageRecord
@@ -145,19 +140,9 @@ GtPdfwExecution >> documentRecords [
 
 { #category : 'private' }
 GtPdfwExecution >> executeCommand: aCommand [
-	| start objectCount wasInsidePage record |
-	start := target contentSize.
-	objectCount := target writtenObjectCount.
+	| wasInsidePage record |
 	wasInsidePage := target isInsidePage.
-	target beginCommandIndex: nextIndex.
-	aCommand executeOn: target.
-	record := GtPdfwCommandRecord
-				index: nextIndex
-				command: aCommand
-				interval: (start + 1 to: start + target commandBytes size)
-				operators: target commandOperators
-				objects: (target writtenObjectsAfter: objectCount)
-				formRecord: target commandFormRecord.
+	record := target recordExecutionOf: aCommand index: nextIndex.
 	(wasInsidePage not and: [target isInsidePage])
 		ifTrue: [self startPageRecord].
 	(wasInsidePage or: [target isInsidePage])

@@ -49,7 +49,7 @@ GtPdfiViewsExamples >> contentRepresentatives [
 		add: (GtPdfiStandaloneFormContents form: invocation contents form);
 		add: f2 nodes first;
 		add: page5 appearanceContents first nodes last;
-		add: GtPdfiContentExamples new unbalancedMarkedContentAndSave nodes first;
+		add: GtPdfiContentExamples new interleavedMarkedContentAndSave nodes first;
 		add: invocation;
 		yourself
 ]
@@ -105,6 +105,21 @@ GtPdfiViewsExamples >> diffRepresentatives [
 { #category : 'support' }
 GtPdfiViewsExamples >> documentsOfFixtures: aCollection [
 	^aCollection collect: [:each | GtPdfiFixtures document: each]
+]
+
+{ #category : 'support' }
+GtPdfiViewsExamples >> filterRepresentatives [
+	| filters streams |
+	filters := GtPdfiFilterExamples new.
+	streams := filters imageViewsOfStreams.
+	^(OrderedCollection new)
+		add: filters encodedJpegImage;
+		add: filters damagedJpegImageView;
+		add: filters encodedJpxImage;
+		add: filters chainedStreamsImage;
+		add: streams first;
+		add: streams second;
+		yourself
 ]
 
 { #category : 'support' }
@@ -254,6 +269,7 @@ GtPdfiViewsExamples >> representatives [
 		addAll: self typedNullObjectRepresentatives;
 		addAll: self textRepresentatives;
 		addAll: self memoryRepresentatives;
+		addAll: self filterRepresentatives;
 		yourself
 ]
 
@@ -425,6 +441,12 @@ GtPdfiViewsExamples >> viewsDiffRepresentativesPart1 [
 GtPdfiViewsExamples >> viewsDiffRepresentativesPart2 [
 	<gtExample>
 	^self assertViewsOf: (self secondHalfOf: self diffRepresentatives)
+]
+
+{ #category : 'examples' }
+GtPdfiViewsExamples >> viewsFilterRepresentatives [
+	<gtExample>
+	^self assertViewsOf: self filterRepresentatives
 ]
 
 { #category : 'examples' }

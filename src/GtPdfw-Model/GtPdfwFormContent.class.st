@@ -78,7 +78,7 @@ GtPdfwFormContent >> stream [
 				at: 'Resources' put: resourceNames dictionary;
 				yourself)
 		data: content contents
-		encoding: GtPdfwContentEncoding new
+		encoding: GtPdfwContentRequest new
 ]
 
 { #category : 'writing' }

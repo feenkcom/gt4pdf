@@ -1,9 +1,9 @@
 "
-I run the commands of a form into its content, starting from an unknown graphics state, reject the commands a form may not contain, and build the form record.
+I write the commands of a form into its content, starting from an unknown graphics state, and build the form record. I check nothing: a form's commands were checked when the form was made.
 "
 Class {
 	#name : 'GtPdfwFormTarget',
-	#superclass : 'GtPdfwPdfTarget',
+	#superclass : 'GtPdfwContentTarget',
 	#instVars : [
 		'formContent',
 		'formCommandIndex',
@@ -21,6 +21,12 @@ GtPdfwFormTarget class >> on: aDocumentWriter content: aFormContent formCommandI
 		formCommandIndex: anInteger
 ]
 
+{ #category : 'validating' }
+GtPdfwFormTarget >> check: aCommand [
+	"WRITER.md §W5.5: checked once, when the form was made (GtPdfwForm class>>bounds:commands:)"
+	
+]
+
 { #category : 'accessing' }
 GtPdfwFormTarget >> codeCommandIndex [
 	"Codes first used inside a form keep the index of the form command of the execution"
@@ -32,54 +38,20 @@ GtPdfwFormTarget >> contentStream [
 	^formContent
 ]
 
-{ #category : 'executing' }
-GtPdfwFormTarget >> executeBeginPage: aCommand [
-	self rejectInForm: aCommand
+{ #category : 'accessing' }
+GtPdfwFormTarget >> deferredContext [
+	"A form has no deferred pages"
+	^GtPdfwNoDeferredContext new
 ]
 
 { #category : 'executing' }
-GtPdfwFormTarget >> executeDeferredPages: aCommand [
-	self rejectInForm: aCommand
+GtPdfwFormTarget >> endOfSource [
+	
 ]
 
 { #category : 'executing' }
-GtPdfwFormTarget >> executeDestination: aCommand [
-	self rejectInForm: aCommand
-]
-
-{ #category : 'executing' }
-GtPdfwFormTarget >> executeEndPage: aCommand [
-	self rejectInForm: aCommand
-]
-
-{ #category : 'executing' }
-GtPdfwFormTarget >> executeForm: aCommand [
-	self rejectInForm: aCommand
-]
-
-{ #category : 'executing' }
-GtPdfwFormTarget >> executeInformation: aCommand [
-	self rejectInForm: aCommand
-]
-
-{ #category : 'executing' }
-GtPdfwFormTarget >> executeLink: aCommand [
-	self rejectInForm: aCommand
-]
-
-{ #category : 'executing' }
-GtPdfwFormTarget >> executeOutline: aCommand [
-	self rejectInForm: aCommand
-]
-
-{ #category : 'executing' }
-GtPdfwFormTarget >> executePageLabel: aCommand [
-	self rejectInForm: aCommand
-]
-
-{ #category : 'executing' }
-GtPdfwFormTarget >> executeResumeDeferredPage: aCommand [
-	self rejectInForm: aCommand
+GtPdfwFormTarget >> finish [
+	
 ]
 
 { #category : 'private' }
@@ -95,46 +67,33 @@ GtPdfwFormTarget >> printOn: aStream [
 		print: formContent
 ]
 
-{ #category : 'validating' }
-GtPdfwFormTarget >> rejectInForm: aCommand [
-	"WRITER.md §W5.5: a form may contain fills, strokes, text, images and groups, not forms, links or destinations"
-	self reject: aCommand because: 'inside a form'
-]
-
 { #category : 'running' }
 GtPdfwFormTarget >> run: aForm [
 	"WRITER.md §W5.5: the comment lines of a form carry the 1-based index within the form"
 	formRecord := GtPdfwFormRecord form: aForm reference: formContent reference.
-	aForm commands
-		doWithIndex: [:each :index | self runCommand: each index: index].
-	groupDepth = 0
-		ifFalse: 
-			[self reject: GtPdfwNoCommand new
-				because: 'the groups of a form are not balanced'].
+	aForm commands doWithIndex: 
+			[:each :index |
+			formRecord add: (self recordExecutionOf: each index: index)
+				bytes: self commandBytes].
 	^formRecord
-]
-
-{ #category : 'running' }
-GtPdfwFormTarget >> runCommand: aCommand index: anInteger [
-	| start |
-	start := formContent contentSize.
-	self beginCommandIndex: anInteger.
-	aCommand executeOn: self.
-	formRecord add: (GtPdfwCommandRecord
-				index: anInteger
-				command: aCommand
-				interval: (start + 1 to: start + self commandBytes size)
-				operators: self commandOperators
-				objects: #())
-		bytes: self commandBytes
 ]
 
 { #category : 'initialization' }
 GtPdfwFormTarget >> setDocumentWriter: aDocumentWriter content: aFormContent formCommandIndex: anInteger [
 	"WRITER.md §W6.4: a form starts from an unknown state"
-	self setDocumentWriter: aDocumentWriter.
+	self setDocumentWriter: aDocumentWriter
+		tracker: GtPdfwGraphicsStateTracker unknown.
 	formContent := aFormContent.
-	formCommandIndex := anInteger.
-	tracker := GtPdfwGraphicsStateTracker unknown.
-	self enterContentOfForm
+	formCommandIndex := anInteger
+]
+
+{ #category : 'accessing' }
+GtPdfwFormTarget >> writtenObjectCount [
+	^0
+]
+
+{ #category : 'accessing' }
+GtPdfwFormTarget >> writtenObjectsAfter: anInteger [
+	"The objects written while a form runs are listed with the form command of the page"
+	^#()
 ]

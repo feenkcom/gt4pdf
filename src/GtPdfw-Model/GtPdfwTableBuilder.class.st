@@ -26,13 +26,8 @@ GtPdfwTableBuilder >> cellsOf: aCollectionOfStrings style: anInlineStyle [
 
 { #category : 'building' }
 GtPdfwTableBuilder >> header: aCollectionOfStrings [
-	self headerCells: (self cellsOf: aCollectionOfStrings
-				style: style tableHeaderStyle)
-]
-
-{ #category : 'building' }
-GtPdfwTableBuilder >> headerCells: aCollectionOfRunCollections [
-	header := GtPdfwTableRow cells: aCollectionOfRunCollections
+	header := GtPdfwTableRow
+				cells: (self cellsOf: aCollectionOfStrings style: style tableHeaderStyle)
 ]
 
 { #category : 'printing' }
@@ -45,13 +40,8 @@ GtPdfwTableBuilder >> printOn: aStream [
 
 { #category : 'building' }
 GtPdfwTableBuilder >> row: aCollectionOfStrings [
-	self
-		rowCells: (self cellsOf: aCollectionOfStrings style: style tableStyle)
-]
-
-{ #category : 'building' }
-GtPdfwTableBuilder >> rowCells: aCollectionOfRunCollections [
-	rows add: (GtPdfwTableRow cells: aCollectionOfRunCollections)
+	rows add: (GtPdfwTableRow
+				cells: (self cellsOf: aCollectionOfStrings style: style tableStyle))
 ]
 
 { #category : 'initialization' }

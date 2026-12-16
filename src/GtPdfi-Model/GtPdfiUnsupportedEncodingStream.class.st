@@ -1,5 +1,5 @@
 "
-I stand for the decoded data of a stream left undecoded because its encoding is not supported: a filter chain, a filter other than /FlateDecode, or a predictor other than none and the PNG predictors 10 to 15. During a scan I report the feature as a GtPdfiUnsupportedFeatureFinding.
+I stand for the decoded data of a stream left undecoded because its encoding is not supported: a filter that is not a standard filter (such as /Crypt), a filter after an image filter, or a /Predictor value that PDF does not define. During a scan I report the feature as a GtPdfiUnsupportedFeatureFinding.
 "
 Class {
 	#name : 'GtPdfiUnsupportedEncodingStream',

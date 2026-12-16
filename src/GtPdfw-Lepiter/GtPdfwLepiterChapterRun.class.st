@@ -124,7 +124,7 @@ GtPdfwLepiterChapterRun >> problems [
 { #category : 'initialization' }
 GtPdfwLepiterChapterRun >> setSource: aLepiterChapterSource [
 	source := aLepiterChapterSource.
-	appendix := aLepiterChapterSource export newAppendix.
+	appendix := aLepiterChapterSource newAppendix.
 	problems := GtPdfwProblemList new.
 	statistics := GtPdfwLepiterStatistics new.
 	memory := GtPdfwNoMemoryMeasurement new

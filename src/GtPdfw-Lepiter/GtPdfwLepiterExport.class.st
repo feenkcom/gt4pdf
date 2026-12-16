@@ -153,7 +153,7 @@ GtPdfwLepiterExport >> exportWith: aByteSink output: anOutputBlock [
 	memory sample: 'before the export'.
 	^aByteSink abandonIfCurtailed: 
 			[| commands execution milliseconds |
-			commands := self flowDocument commands.
+			commands := self flowDocument commandSource.
 			commands chapterRun memory: memory.
 			execution := GtPdfwExecution
 						source: commands
@@ -201,12 +201,13 @@ GtPdfwLepiterExport >> figures: aFigurePolicy [
 
 { #category : 'building' }
 GtPdfwLepiterExport >> flowDocument [
-	"WRITER.md §W11.1: the flow document, before anything is built"
+	"WRITER.md §W11.1: the flow document, before anything is built; a table of contents only for more than one page"
 	^(GtPdfwFlowDocument
 		style: style
 		template: template
 		chapterSource: self chapterSource)
 		title: title;
+		tableOfContents: entries size > 1;
 		yourself
 ]
 
@@ -259,7 +260,10 @@ GtPdfwLepiterExport >> gtSettingsFor: aView [
 
 { #category : 'accessing' }
 GtPdfwLepiterExport >> hasCodeAppendix [
-	^codeAppendix
+	"WRITER.md §W11.6: the appendix is a chapter only when it is wanted and an annotation of the pages names a class or method that exists"
+	^codeAppendix and: 
+			[(GtPdfwLepiterCodeReferenceScan
+				pages: (entries collect: [:each | each page])) namesExistingCode]
 ]
 
 { #category : 'accessing' }
@@ -281,14 +285,6 @@ GtPdfwLepiterExport >> mode [
 GtPdfwLepiterExport >> mode: aWriteMode [
 	"WRITER.md §W11.1: compact by default; a mode with options (a deflater, PDF/A) writes the export with them"
 	mode := aWriteMode
-]
-
-{ #category : 'building' }
-GtPdfwLepiterExport >> newAppendix [
-	"WRITER.md §W11.6: the code appendix of one run"
-	^codeAppendix
-		ifTrue: [GtPdfwLepiterCodeAppendix new]
-		ifFalse: [GtPdfwLepiterNoAppendix new]
 ]
 
 { #category : 'building' }
@@ -401,4 +397,9 @@ GtPdfwLepiterExport >> template: aPageTemplate [
 { #category : 'accessing' }
 GtPdfwLepiterExport >> title [
 	^title
+]
+
+{ #category : 'accessing' }
+GtPdfwLepiterExport >> wantsCodeAppendix [
+	^codeAppendix
 ]
