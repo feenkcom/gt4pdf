@@ -1,0 +1,641 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [
+						{
+							"__type" : "exampleSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-16T17:57:23.089+01:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-16T17:57:23.089+01:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "spJ3modQ+0uPlDciOwghHg=="
+							},
+							"exampleSelector" : "specification",
+							"previewHeight" : 250,
+							"previewShowSelector" : "gtSummaryFor:",
+							"exampleBehaviorName" : "GtPdfsSpecificationExamples",
+							"codeExpanded" : true,
+							"previewExpanded" : true,
+							"noCode" : true
+						}
+					]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T17:57:08.854+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T19:24:52.885+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "e1xZ30P7OkqKU4BKJERvgQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "What of the PDF specification do the reader (GtPdfi) and the writer (GtPdfw) support? {{gtClass:GtPdfsSpecification}} answers with a catalog of ISO 32000-1 (PDF 1.7), with notes where PDF 2.0 differs, and of PDF/A-2b (ISO 19005-2): its chapters and sections, numbered as in the standard, and in them the features. Enumerable parts are listed completely: the 73 operators of Annex A, the 10 standard filters, the colour space families, the font, annotation and action types, the entries of the document catalog. Broad areas, such as transparency or interactive forms, are one row each. The status of every feature on each side is derived from the code when the catalog is built, so it follows the code. The summary counts the statuses per chapter, as reader / writer:"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [
+						{
+							"__type" : "exampleSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-16T17:57:23.099+01:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-16T17:57:23.099+01:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "rx1Lv+E6XUK4yL9VC2Vamg=="
+							},
+							"exampleSelector" : "specification",
+							"previewHeight" : 250,
+							"previewShowSelector" : "gtSupportFor:",
+							"exampleBehaviorName" : "GtPdfsSpecificationExamples",
+							"codeExpanded" : true,
+							"previewExpanded" : true,
+							"noCode" : true
+						}
+					]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T17:57:09.503+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T20:31:21.097+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "HVrWpr3DM0qBlRfwYl+/JQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "The view *Support* shows every feature with its status on each side, its limitations and its notes; click a row for the feature, its status and the methods the status comes from. The view *Gaps* lists the features that are not fully supported on one side at least, *Limitations* every limitation, and *Operators* the operators. Where a section lists only selected entries of a dictionary, its note says so. Some clauses have no rows: functions (§7.10), tiling patterns (§8.7.3), the shading types (§8.7.4.3) and presentations (§12.4.3-12.4.4). Per chapter, in short:"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T17:58:13.765+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T19:24:52.905+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "wNx0LreeQUi+H8Ai0GeDog=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## 7 Syntax and file structure\nThe reader decodes the hexadecimal, base-85, LZW, Flate and run-length filters, with the TIFF and PNG predictors. The data of the image filters stays encoded, and `/Crypt` is reported. It reads cross-reference tables and streams, object streams, incremental updates and hybrid files; it recognises a linearized file but reads it as an ordinary one, and reports encryption ({{gtMethod:GtPdfiScanner>>#finishScan|label=#finishScan}}). The writer writes one revision with a cross-reference table ({{gtMethod:GtPdfwFileWriter>>#writeXref|label=#writeXref}}), Flate and DCT streams, and no object streams or encryption."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T17:58:13.806+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T21:48:18.109+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Q5N9zVywJUeRRF4UYHFWXA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## 8 Graphics\nThe reader knows every graphics operator; forms nest at most 10 levels ({{gtMethod:GtPdfiBlockBuilder class>>#maximumFormDepth|label=#maximumFormDepth}}). It interprets the device colour spaces; every other colour space, the CIE-based ones included, is kept as data, since the reader does not look up a colour space by its resource name ({{gtMethod:GtPdfiContentInterpreter>>#setColorSpace:|label=#setColorSpace:}}): after `cs` or `CS` with such a name, the initial colour is that of DeviceGray, so these two operators are partly supported. The `/ColorSpace` and `/Pattern` entries of a resource dictionary are kept as data: the reader has accessors for them, but nothing sends these. Of a graphics state dictionary it applies the line width, cap, join, miter limit, dash pattern and font, and keeps the other entries as data ({{gtMethod:GtPdfiContentInterpreter>>#applyExtGState:|label=#applyExtGState:}}). The reader does not decode the samples of an image: its width, height, colour space and bits per component are only shown ({{gtMethod:GtPdfiImageXObject>>#summaryItems|label=#summaryItems}}), so they are kept as data; whether it is masked is used to attribute what mutool draws. The writer draws with a subset of the operators (the view *Operators* lists them), in DeviceRGB, and in DeviceGray for gray JPEG images and soft masks; a CMYK JPEG is refused ({{gtMethod:GtPdfwJpegImage class>>#frameAt:in:|label=#frameAt:in:}}). Its graphics state dictionaries hold constant opacity only ({{gtClass:GtPdfwExtGState}})."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T17:58:13.831+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T21:32:49.174+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Ijooph0tmUOP1KRfNQTEnA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## 9 Text and fonts\nThe reader reads simple and composite fonts, with the base encodings WinAnsiEncoding and MacRomanEncoding ({{gtMethod:GtPdfiTextEncodings class>>#baseEncodings|label=#baseEncodings}}); a composite font with a predefined CMap other than Identity-H or Identity-V is read as 2-byte codes, with a finding ({{gtMethod:GtPdfiType0Font>>#setEncoding:|label=#setEncoding:}}). Identity-V codes are decoded as with Identity-H, but vertical writing is not interpreted: glyphs advance horizontally and `/W2` and `/DW2` are not read ({{gtMethod:GtPdfiGraphicsState>>#advanceText:|label=#advanceText:}}). The reader does not read font programs, so it does not know the built-in encoding of a simple font: it takes it to be StandardEncoding for a Type 1 font other than Symbol and ZapfDingbats, and unknown for those two and for TrueType fonts; text comes only from `/Encoding`, `/Differences` and `/ToUnicode` ({{gtMethod:GtPdfiSimpleFont>>#defaultBaseEncodingName|label=#defaultBaseEncodingName}}). Of a Type 3 font it uses the widths, but it does not parse the glyph procedures, so `d0` and `d1` are kept as data ({{gtMethod:GtPdfiPage>>#contentSources|label=#contentSources}}). The writer embeds TrueType fonts as Type0 fonts with a CIDFontType2 descendant, Identity-H encoding and a ToUnicode map. Type 1 fonts, fonts with CFF outlines and font collections are refused ({{gtMethod:GtPdfwTrueTypeFile>>#checkSfntVersion|label=#checkSfntVersion}}), and so are fonts that forbid embedding ({{gtMethod:GtPdfwTrueTypeFile>>#checkEmbedding|label=#checkEmbedding}}); a character the font has no glyph for is drawn as `.notdef`, with a problem."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T17:58:13.842+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T18:03:44.296+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "uosdskcECkSyUGoPF3UMgA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## 10 Rendering, 11 Transparency, 13 Multimedia\nThese chapters are one row each. Rendering parameters and multimedia are kept as data by the reader and not written. Of transparency, the writer writes constant opacity and soft-masked images; the reader notes whether an image has a soft mask ({{gtMethod:GtPdfiImageXObject>>#isMasked|label=#isMasked}}) and keeps transparency groups as data."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T17:58:13.851+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T20:31:21.247+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "F4B2Roa78EGih9xosx8fsA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## 12 Interactive features\nThe writer writes link annotations ({{gtClass:GtPdfwLinkAnnotation}}) with URI actions or destinations, XYZ destinations and named destinations, outlines, and page labels in decimal and lower-case roman style ({{gtClass:GtPdfwPageLabel}}); it writes no viewer preferences and no page layout. The reader models the annotations of a page with their rectangle, flags and appearance, and keeps the entries specific to a subtype as data ({{gtClass:GtPdfiAnnotation}}); it interprets their appearance streams as content ({{gtExample:GtPdfiContentExamples>>#f5AppearanceContents|label=#f5AppearanceContents}}). It keeps outlines, actions, destinations, page labels and interactive forms, widget annotations included, as data."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T17:58:13.858+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T22:22:27.071+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Ef0XvVqtUkG3EQOadz4FVA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## 14 Document interchange and PDF/A-2b\nThe writer writes the document information dictionary, XMP metadata and, for PDF/A-2b ({{gtClass:GtPdfwPdfA2b}}), an sRGB output intent. No PDF/A validator runs in the examples: the PDF/A-2b output is checked by the assertions of its own examples and by reading it back with the reader. The reader knows the marked-content operators and keeps their property lists (`/Properties` of the resources), the logical structure and the metadata as data; the view *PDF features* of a document finds the PDF/A part and level in the metadata."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T17:57:09.46+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T22:22:21.248+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "0BZPV9rUBkKMEvjoi+PCTQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## What the statuses mean\nEach feature has one status per side, a {{gtClass:GtPdfsSupportStatus}} that names every method it comes from:\n- *supported* ({{gtClass:GtPdfsSupported}}): on the reader side, the classes that model the feature interpret it (the reader does not render: pictures of pages come from the mutool backend); on the writer side, the writer writes it;\n- *partly supported* ({{gtClass:GtPdfsPartlySupported}}): supported with limitations, each a short text with the methods that set the limit ({{gtClass:GtPdfsLimitation}}); only real gaps are limitations, not the rules of the standard;\n- *kept as data* ({{gtClass:GtPdfsKeptAsData}}): the reader reads it and shows it as objects, without interpreting it;\n- *reported unsupported* ({{gtClass:GtPdfsReportedUnsupported}}): the reader reports it with a finding;\n- *refused* ({{gtClass:GtPdfsRefused}}): the writer refuses it with an error;\n- *not supported* ({{gtClass:GtPdfsNotSupported}}): the code does not handle it.\n\nThe reader side ({{gtClass:GtPdfsReaderSupport}}): an operator is supported when it is in {{gtMethod:GtPdfiOperator class>>#vocabulary|label=#vocabulary}}, a filter when its class in {{gtMethod:GtPdfiStreamFilter class>>#namedFilterClasses|label=#namedFilterClasses}} decodes, a predictor when {{gtMethod:GtPdfiPredictor class>>#forParameters:|label=#forParameters:}} has one. A name of a type (a subtype, a key, a value, a colour space) is supported when the classes or methods that model the type read it ({{gtMethod:GtPdfsReaderSupport class>>#typeModels|label=#typeModels}}); {{gtClass:GtPdfsLiteralFlow}} follows the string literals to the dictionary lookups and name comparisons. Only a method whose selector GtPdfi-Model sends outside its views and the summaries they show counts: an accessor that only these send, kept for inspection, reads the name as data ({{gtMethod:GtPdfsReaderSupport>>#removeUnsentMethodsFrom:|label=#removeUnsentMethodsFrom:}}). This rule follows selectors and looks at the direct senders only, so the entries of an image, whose accessors share their selectors with other objects, and the property lists of marked content, resolved only for a view through two methods that send each other, are declared as read only to be shown ({{gtMethod:GtPdfsReaderSupport>>#declareEntriesReadOnlyToBeShown|label=#declareEntriesReadOnlyToBeShown}}). Diff, dump and view code does not count: the classes that read keys without interpreting a type are declared as not models ({{gtMethod:GtPdfsReaderSupport class>>#nonModelClasses|label=#nonModelClasses}}). A value also needs its key read in the same method, or a registry of the reader that has it ({{gtMethod:GtPdfsReaderSupport class>>#registeredValues|label=#registeredValues}}). A type without a model is kept as data.\n\nThe writer side ({{gtClass:GtPdfsWriterSupport}}): the literals that reach {{gtMethod:GtPdfwContentTarget>>#writeOperator:operands:|label=#writeOperator:operands:}} are the operators it writes, those that reach `GtPdfwName named:` the names, those that reach `at:put:` the keys. As on the reader side, a key or a value of a type counts as written only where the classes or methods that write the dictionaries of that type write it ({{gtMethod:GtPdfsWriterSupport class>>#typeModels|label=#typeModels}}); a value also needs its key written in the same method. A method that writes a dictionary and the dictionary nested in it writes the keys of both types: the keys found for a type whose catalog entries do not include them are declared ({{gtMethod:GtPdfsWriterSupport class>>#keysWrittenOutsideTheCatalog|label=#keysWrittenOutsideTheCatalog}}), and the one such key that is a catalog entry of the wrong type is declared not supported ({{gtMethod:GtPdfsWriterSupport>>#declareKeysOfNestedDictionaries|label=#declareKeysOfNestedDictionaries}}). The census check below checks the writer in both directions.\n\nWhere nothing can be derived, such as the file structure and the refusals, a status is declared with the code that decides it ({{gtMethod:GtPdfsReaderSupport>>#declareStatuses|label=reader}}, {{gtMethod:GtPdfsWriterSupport>>#declareStatuses|label=writer}}), and so are the limitations ({{gtMethod:GtPdfsReaderSupport>>#declareLimitations|label=reader}}, {{gtMethod:GtPdfsWriterSupport>>#declareLimitations|label=writer}}). An area is partly supported when one of its indicator features is ({{gtMethod:GtPdfsSideSupport>>#statusOfArea:|label=#statusOfArea:}})."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [
+						{
+							"__type" : "exampleSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-16T17:57:45.767+01:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-16T17:57:45.767+01:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "ro6VN7JgYU6uhEoZaCIIew=="
+							},
+							"exampleSelector" : "pdfA2bDocument",
+							"previewHeight" : 250,
+							"previewShowSelector" : "gtPdfFeaturesFor:",
+							"exampleBehaviorName" : "GtPdfsDocumentUsageExamples",
+							"codeExpanded" : true,
+							"previewExpanded" : true,
+							"noCode" : true
+						}
+					]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T17:57:23.11+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T19:26:50.118+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "5QRMTlD3sEKxQfJMhJTo/w=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Features of a document\nThe same catalog says which features a file uses. {{gtClass:GtPdfsDocumentUsage}} collects, once per document, the operators of its pages and of the forms and appearances they draw, its inline images, the types and subtypes of its objects (given by `/Type` or implied by the key that leads to them, see {{gtClass:GtPdfsObjectWalk}}), the keys and name values per type, its filters, predictors, colour spaces, destinations, the facts of its file structure and its PDF/A conformance from the XMP metadata. Every read document shows the features it uses, with their status, in its view *PDF features*. Below, a file written as PDF/A-2b: among its rows, `conformance PDF/A-2b` comes from its metadata, and the writer column says how GtPdfw supports it."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [
+						{
+							"__type" : "pharoSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-16T19:25:45.921+01:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-16T19:25:45.921+01:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "mEAfedFbVEeZQKVTCdamXA=="
+							},
+							"code" : "GtPdfsCensus gt4pdf run"
+						}
+					]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T17:57:45.825+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T22:22:21.273+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "gCid0beyQkGPHH/k1wJ9Zw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## How it is tested: the census\n{{gtClass:GtPdfsCensus}} runs every example of GtPdfi-Examples and GtPdfw-Examples that the example runner runs, and records the files the writer finishes, the documents the reader reads and the checks the oracle performs ({{gtClass:GtPdfwCurrentFileRecorder}}, {{gtClass:GtPdfiCurrentDocumentRecorder}}). After each example it reads every recorded file again with GtPdfi and keeps the features the file uses, not the bytes. For each feature and side ({{gtClass:GtPdfsEvidence}}) it lists the examples that exercise it, most focused first: the examples whose files use the fewest catalog features come first, so the first ones are about that feature. It then sorts them by the kind of evidence they give ({{gtClass:GtPdfsEvidenceLevel}}). A check level ({{gtClass:GtPdfsCheckLevel}}) is made of checks ({{gtClass:GtPdfsCheck}}): a file gives it to a feature only when one of its checks verifies the feature in that file and that check passed on the file. Every other feature of the same file is exercised, not checked:\n- *exercised*: a file the example wrote (writer) or a document it read (reader) uses the feature;\n- *read back by GtPdfi* (writer): GtPdfi read the bytes of that file during the example; this is not a check, since the reader may keep the feature as data;\n- *checked by the oracle* (writer, {{gtClass:GtPdfsCheckedByOracleLevel}}): the oracle ({{gtClass:GtPdfwOracle}}) ran one of its checks 1 to 4 on the bytes of the file during the example, and the check passed. Each counts only for what it verifies: check 1 (GtPdfi reads the file without findings) the file structure, the decoding filters and `Stream /Length` and `/Filter`; check 2 (the page count) what GtPdfi reads to find the pages, `Trailer /Root`, `Catalog /Pages` and `Pages /Kids`; check 3 the content operators; check 4 the fonts with their encoding, descendant fonts and ToUnicode map. Checks 3 and 4 compare only the recorded pages and their forms, so they count only when every page of the file is recorded; without a recorded page, as in a streaming run, they do not run ({{gtMethod:GtPdfsCensusExamples>>#unrecordedPagesGiveNoOperatorCredit|label=#unrecordedPagesGiveNoOperatorCredit}}). A check that fails on purpose gives no credit ({{gtMethod:GtPdfsCensusExamples>>#failedCheckGivesNoCredit|label=#failedCheckGivesNoCredit}});\n- *checked by mutool* (writer, {{gtClass:GtPdfsCheckedByMutoolLevel}}): oracle check 5 ran on every page of the file and passed: mutool read it without repair, messages or findings, and attributed every unit it draws to an operation. It verifies the file structure, the decoding filters, the operators mutool reports for the page contents, and the XObjects and fonts drawn. Reading a file with the mutool backend without check 5 is not a check;\n- *compared with mutool* (reader, {{gtClass:GtPdfsComparedWithMutoolLevel}}): the document was read with a mutool dump whose pages were all read, and the comparison found no mismatch. It verifies the file structure (the object numbers and which objects are streams) and the operators mutool reports for the page contents themselves; an operator found only in a form or an annotation appearance is not compared. Mutool reports no `BI`, `ID`, `EI`, double quote operator or `gs`, and a `Do` only for images, so these are not compared, nor are fonts, colour spaces, graphics states or annotations;\n- *with findings*: GtPdfi found problems in a file that uses the feature;\n- *shows the refusal* (writer): a refused input writes no file, so the examples that show a refusal are declared ({{gtMethod:GtPdfsWriterSupport>>#declareRefusalExamples|label=#declareRefusalExamples}}).\n\nMany examples also compare their output with expected bytes or objects; the census does not see these assertions. The census takes about 13 minutes, so it does not run with the page. Evaluate the snippet below and inspect the result: its views *Summary*, *Reader evidence* and *Writer evidence* (one column per kind of evidence; a chapter or section row counts its features with at least one such example), *Weakly tested* (the supported features no check verifies) and *Examples*. Before the census runs, these views say so."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T17:57:45.863+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T22:22:42.66+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "YfM8A5i6AU6R9+4EfJiC0g=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Keeping it up to date\nThe examples of GtPdfs-Examples fail when the catalog and the code drift apart. They run with the other examples:\n- {{gtMethod:GtPdfsSpecificationExamples>>#catalogHasEveryReaderOperator|label=#catalogHasEveryReaderOperator}} and {{gtMethod:GtPdfsSpecificationExamples>>#catalogHasEveryNamedFilter|label=#catalogHasEveryNamedFilter}}: every operator of the reader vocabulary and every named filter is in the catalog, and the only operators the vocabulary lacks are `ID` and `EI`, which the tokenizer reads as part of `BI`;\n- {{gtMethod:GtPdfsSpecificationExamples>>#featuresAreUnique|label=#featuresAreUnique}} and {{gtMethod:GtPdfsSpecificationExamples>>#sectionNumbersAreWellFormed|label=#sectionNumbersAreWellFormed}}: no feature twice, section numbers well formed, one title per number;\n- {{gtMethod:GtPdfsSpecificationExamples>>#readerDerivation|label=#readerDerivation}} and {{gtMethod:GtPdfsSpecificationExamples>>#writerDerivation|label=#writerDerivation}}: statuses the rules must derive; the catalog knows every operator and name the writer writes, and every key as an entry of the type whose model writes it, except the declared keys written for another type;\n- {{gtMethod:GtPdfsSpecificationExamples>>#typeModelsAreComplete|label=#typeModelsAreComplete}}: every method that reads (reader) or writes (writer) a key of the catalog is in a type model or declared as not a model, so a new reading or writing method fails until it is classified, and every type model is a type of the catalog;\n- {{gtMethod:GtPdfsSpecificationExamples>>#codeReferencesExist|label=#codeReferencesExist}}, {{gtMethod:GtPdfsSpecificationExamples>>#declaredKeysAreInTheCatalog|label=#declaredKeysAreInTheCatalog}}, {{gtMethod:GtPdfsSpecificationExamples>>#limitationsShow|label=#limitationsShow}} and {{gtMethod:GtPdfsSpecificationExamples>>#refusalsHaveExamples|label=#refusalsHaveExamples}}: every class, method and example a status, a limitation, a type model or a refusal names exists, every declaration belongs to a feature of the catalog, every declared limitation shows on a partly supported feature, and every refused feature names the examples that show the refusal;\n- {{gtMethod:GtPdfsCensusExamples>>#failedCheckGivesNoCredit|label=#failedCheckGivesNoCredit}} and {{gtMethod:GtPdfsCensusExamples>>#unrecordedPagesGiveNoOperatorCredit|label=#unrecordedPagesGiveNoOperatorCredit}}: an oracle check that fails, or that compared nothing, gives no credit, while the checks that passed on the same file do;\n- {{gtMethod:GtPdfsDocumentationExamples>>#documentationResolves|label=#documentationResolves}}: every code annotation and example snippet of this documentation and of the database gt4pdf Spec resolves to code, and every page link to a page;\n- {{gtMethod:GtPdfsInstructionsExportExamples>>#specFilesAreUpToDate|label=#specFilesAreUpToDate}}: the instruction files of the spec are those that a fresh export of the database gt4pdf Spec builds ({{gtClass:GtPdfsInstructionsExport}}).\n\nThe census check {{gtMethod:GtPdfsCensusExamples>>#censusCheck|label=#censusCheck}} is slow, so it is marked `<noTest>`; run it on demand. It fails when an example fails, when a feature the writer is found to support is written by no example, when an example writes a feature the writer is not found to support, when a refusal is shown by no example, or when the features the reader is found to support but no example document contains differ from the known reader test gaps ({{gtMethod:GtPdfsCensusExamples>>#knownReaderTestGaps|label=#knownReaderTestGaps}}). It does not check the reader in the other direction: a reader status that is wrongly supported for a feature the examples contain is not found by the census, only by reading the code; {{gtMethod:GtPdfsSpecificationExamples>>#readerDerivation|label=#readerDerivation}} pins such cases."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-16T17:56:49.914+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-16T17:56:49.914+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "PDF specification support"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "69464a00-01f0-5647-8122-6099f26891e9"
+	}
+}

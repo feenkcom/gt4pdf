@@ -799,6 +799,16 @@ GtPdfwFontExamples >> toUnicodeOfHello [
 ]
 
 { #category : 'examples' }
+GtPdfwFontExamples >> type1File [
+	<gtExample>
+	| error |
+	error := self unsupportedFontErrorOf: '%!PS-AdobeFont-1.0' asByteArray.
+	self assert: error messageText
+		equals: 'Not a TrueType file: sfnt version 25215053'.
+	^error
+]
+
+{ #category : 'examples' }
 GtPdfwFontExamples >> unmappedCharacter [
 	<gtExample>
 	| face run |

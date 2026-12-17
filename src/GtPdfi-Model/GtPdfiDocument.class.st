@@ -471,7 +471,8 @@ GtPdfiDocument >> setFile: aFile backend: aBackend [
 	pages := dump pagesFor: self.
 	dump addFindingsTo: self.
 	fonts do: [:each | each addFindingsTo: self].
-	pages do: [:each | each addFindingsTo: self]
+	pages do: [:each | each addFindingsTo: self].
+	GtPdfiCurrentDocumentRecorder value recordDocument: self backend: aBackend
 ]
 
 { #category : 'accessing' }

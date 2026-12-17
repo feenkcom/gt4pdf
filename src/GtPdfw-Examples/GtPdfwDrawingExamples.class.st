@@ -39,6 +39,31 @@ GtPdfwDrawingExamples >> beginPageInsidePage [
 ]
 
 { #category : 'examples' }
+GtPdfwDrawingExamples >> clipEvenOddGroupAlone [
+	"ISO 32000-1 §8.5.4: W* clips by the even-odd rule"
+	<gtExample>
+	| execution |
+	execution := self executionOfPage: 
+					[:page |
+					page
+						clipTo: (GtPdfwPath build: 
+									[:builder |
+									builder
+										moveTo: 0 @ 0;
+										lineTo: 100 @ 0;
+										lineTo: 50 @ 80;
+										close])
+						rule: GtPdfwEvenOddRule new
+						do: [:group | ]].
+	self assert: execution records first content asString
+		equals: (String lf
+				join: #('% 2 group matrix 1 0 0 1 0 0 clip path 4 segments even-odd' 'q' '0 0 m' '100 0 l' '50 80 l' 'h' 'W*' 'n' '% 3 end group' 'Q' '')).
+	self assertNoProblems: execution.
+	GtPdfwOracle assertedCheckOf: execution.
+	^execution
+]
+
+{ #category : 'examples' }
 GtPdfwDrawingExamples >> clipGroupAlone [
 	<gtExample>
 	| execution |

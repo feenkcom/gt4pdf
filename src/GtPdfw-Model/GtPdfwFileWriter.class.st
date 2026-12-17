@@ -52,7 +52,8 @@ GtPdfwFileWriter >> finishWithRoot: aReference info: aReferenceOrNoInformation [
 	documentId := MD5 hashMessage: (ByteArray
 						streamContents: [:aStream | writingOrder do: [:each | aStream nextPutAll: each md5]]).
 	self writeTrailerWithRoot: aReference info: aReferenceOrNoInformation.
-	sink finish
+	sink finish.
+	GtPdfwCurrentFileRecorder value recordFileWriter: self
 ]
 
 { #category : 'views' }

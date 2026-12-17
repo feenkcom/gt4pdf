@@ -1,5 +1,5 @@
 "
-I check bytes written by GtPdfw with the PDF inspector GtPdfi and, when available, with mutool, and answer a GtPdfwOracleResult.
+I check bytes written by GtPdfw with the PDF inspector GtPdfi and, when available, with mutool, and answer a GtPdfwOracleResult. I report each check I run, with the bytes it checked, to the current value of GtPdfwCurrentFileRecorder, which credits the whole file, when the check covered the whole file (performedCheck:title:subject:mismatches:coveringTheFile:). Checks 3 and 4 compare only the recorded pages: they are not run when no page is recorded, and reported only when every page is recorded; check 5 is reported only when it covers every page.
 "
 Class {
 	#name : 'GtPdfwOracle',
@@ -105,8 +105,8 @@ GtPdfwOracle >> executionChecks [
 
 { #category : 'checks' }
 GtPdfwOracle >> findingsCheckOf: aDocument [
-	^GtPdfwPerformedCheck
-		number: 1
+	^self
+		performedCheck: 1
 		title: 'GtPdfi reads the file without findings'
 		subject: aDocument
 		mismatches: ((self unexpectedFindingsOf: aDocument)
@@ -198,14 +198,19 @@ GtPdfwOracle >> glyphTextMismatchesOfPage: aPageRecord in: aDocument [
 
 { #category : 'checks' }
 GtPdfwOracle >> glyphTextsCheckOf: aDocument [
-	^GtPdfwPerformedCheck
-		number: 4
+	^self
+		recordedPagesCheck: 4
 		title: 'the texts of the codes each text operation shows are those of the glyph run its command wrote'
 		subject: aDocument
 		mismatches: (records flatCollect: 
 					[:each |
 					(self glyphTextMismatchesOfPage: each in: aDocument)
 						, (self formGlyphTextMismatchesOf: each in: aDocument)])
+]
+
+{ #category : 'private' }
+GtPdfwOracle >> isEveryPageRecorded [
+	^records size = pageCount
 ]
 
 { #category : 'checks' }
@@ -229,11 +234,12 @@ GtPdfwOracle >> mutoolCheckOfPages: anInterval [
 				title: self mutoolCheckTitle
 				reason: 'not run: mutool is not available'].
 	document := GtPdfiDocument bytes: bytes name: 'GtPdfw' backend: backend.
-	^GtPdfwPerformedCheck
-		number: 5
+	^self
+		performedCheck: 5
 		title: self mutoolCheckTitle
 		subject: document
 		mismatches: (self mutoolMismatchesOf: document pages: anInterval)
+		coveringTheFile: anInterval size = pageCount
 ]
 
 { #category : 'checks' }
@@ -321,8 +327,8 @@ GtPdfwOracle >> operatorMismatchesOf: aRecord operations: aCollectionOfOperation
 
 { #category : 'checks' }
 GtPdfwOracle >> operatorsCheckOf: aDocument [
-	^GtPdfwPerformedCheck
-		number: 3
+	^self
+		recordedPagesCheck: 3
 		title: 'the operators of every recorded page and of its forms are those their command records wrote'
 		subject: aDocument
 		mismatches: (records flatCollect: 
@@ -333,8 +339,8 @@ GtPdfwOracle >> operatorsCheckOf: aDocument [
 
 { #category : 'checks' }
 GtPdfwOracle >> pageCountCheckOf: aDocument [
-	^GtPdfwPerformedCheck
-		number: 2
+	^self
+		performedCheck: 2
 		title: 'GtPdfi finds the expected number of pages'
 		subject: aDocument
 		mismatches: (aDocument pages size = pageCount
@@ -357,6 +363,30 @@ GtPdfwOracle >> pageOf: aPageRecord in: aDocument ifAbsent: aBlock [
 		ifFalse: aBlock
 ]
 
+{ #category : 'private' }
+GtPdfwOracle >> performedCheck: anInteger title: aString subject: anObject mismatches: aCollection [
+	^self
+		performedCheck: anInteger
+		title: aString
+		subject: anObject
+		mismatches: aCollection
+		coveringTheFile: true
+]
+
+{ #category : 'private' }
+GtPdfwOracle >> performedCheck: anInteger title: aString subject: anObject mismatches: aCollection coveringTheFile: aBoolean [
+	"The current file recorder, which credits the whole file, learns which check ran on which bytes and whether it passed, when the check covered the whole file"
+	| check |
+	check := GtPdfwPerformedCheck
+				number: anInteger
+				title: aString
+				subject: anObject
+				mismatches: aCollection.
+	aBoolean
+		ifTrue: [GtPdfwCurrentFileRecorder value recordCheck: check ofBytes: bytes].
+	^check
+]
+
 { #category : 'checks' }
 GtPdfwOracle >> recordedFormsOf: aPageRecord in: aDocument do: aBlock [
 	"A form first written on a page that is not recorded has no form record, and is not checked"
@@ -368,6 +398,23 @@ GtPdfwOracle >> recordedFormsOf: aPageRecord in: aDocument do: aBlock [
 				at: invocation contents form object number
 				ifPresent: [:formRecord | aBlock value: invocation value: formRecord]
 				ifAbsent: [#()]]
+]
+
+{ #category : 'private' }
+GtPdfwOracle >> recordedPagesCheck: anInteger title: aString subject: anObject mismatches: aCollection [
+	"Checks 3 and 4 compare only the recorded pages and their forms: without a recorded page they are not run"
+	records isEmpty
+		ifTrue: 
+			[^GtPdfwSkippedCheck
+				number: anInteger
+				title: aString
+				reason: 'not run: no page is recorded'].
+	^self
+		performedCheck: anInteger
+		title: aString
+		subject: anObject
+		mismatches: aCollection
+		coveringTheFile: self isEveryPageRecorded
 ]
 
 { #category : 'checks' }
@@ -409,7 +456,6 @@ GtPdfwOracle >> shownTextsOf: anOperation [
 
 { #category : 'checks' }
 GtPdfwOracle >> unexpectedFindingsOf: aDocument [
-	"WRITER.md §W14.2 check 1: GtPdfi decodes only Flate, so JPEG data is reported as unsupported"
-	^(aDocument findings
-		reject: [:each | each isUnsupportedFeature: 'filter /DCTDecode']) asArray
+	"WRITER.md §W14.2 check 1: every finding is unexpected; GtPdfi keeps the data of an image filter such as DCTDecode encoded without a finding"
+	^aDocument findings asArray
 ]

@@ -1,5 +1,5 @@
 "
-I am the Metacello baseline of gt4pdf. I load GtPdfi-Model, GtPdfi-Mutool, which requires the model, and GtPdfi-Examples, which requires both; my class-side loadLepiter registers the lepiter-spec and lepiter-gt4pdf directories of the gt4pdf repository in the default Lepiter database and reloads it.
+I am the Metacello baseline of gt4pdf. I load the reader (GtPdfi-Model, GtPdfi-Mutool, GtPdfi-Examples), the writer (GtPdfw-Model, GtPdfw-Bloc, GtPdfw-Lepiter, GtPdfw-Tools, GtPdfw-Examples) and the specification support (GtPdfs-Model, which reads the reader and writer models, and GtPdfs-Examples, which runs the examples of both); my class-side loadLepiter registers the lepiter-spec and lepiter-gt4pdf directories of the gt4pdf repository in the default Lepiter database and reloads it.
 "
 Class {
 	#name : 'BaselineOfGt4PDF',
@@ -45,5 +45,9 @@ BaselineOfGt4PDF >> baseline: spec [
 				package: 'GtPdfw-Examples'
 					with: 
 						[spec
-							requires: #('GtPdfw-Model' 'GtPdfw-Bloc' 'GtPdfw-Lepiter' 'GtPdfw-Tools' 'GtPdfi-Model' 'GtPdfi-Mutool')]]
+							requires: #('GtPdfw-Model' 'GtPdfw-Bloc' 'GtPdfw-Lepiter' 'GtPdfw-Tools' 'GtPdfi-Model' 'GtPdfi-Mutool')];
+				package: 'GtPdfs-Model'
+					with: [spec requires: #('GtPdfi-Model' 'GtPdfi-Mutool' 'GtPdfw-Model')];
+				package: 'GtPdfs-Examples'
+					with: [spec requires: #('GtPdfs-Model' 'GtPdfi-Examples' 'GtPdfw-Examples')]]
 ]

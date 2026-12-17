@@ -211,8 +211,10 @@ commands used.
 | `GtPdfw-Lepiter` | layer 7 | GtPdfw-Model, GtPdfw-Bloc, Lepiter (`Lepiter-Core`, `Lepiter-Export`, `Lepiter-HTML` for `LeHtmlTextLine`), GT coder (`GtPharoStyler`, `GtPharoSnippetCoder`, `GtPharoMethodCoder`), GT (Bloc, Brick, Phlow, Presenter) |
 | `GtPdfw-Tools` | the inspector link, the views and actions that run GtPdfi or mutool | GtPdfw-Model, GtPdfi-Model, GtPdfi-Mutool |
 | `GtPdfw-Examples` | all examples, the oracle (§W14.2), the Lepiter fixtures (§W14.4) | all of the above |
+| `GtPdfs-Model` | the specification catalog, the support derived from the code, the census and their views | GtPdfi-Model, GtPdfi-Mutool, GtPdfw-Model |
+| `GtPdfs-Examples` | the examples and checks of the catalog and the census, and the export of the spec instructions (`GtPdfsInstructionsExport`) | all of the above, GT (`GtLLepiterContentExporter` of Gt4LlmCore, Iceberg) |
 
-`BaselineOfGt4PDF` loads them after the GtPdfi packages, in the order of the table; each phase adds the packages it creates (§W0.3).
+`BaselineOfGt4PDF` loads them after the GtPdfi packages, in the order of the table; each phase adds the packages it creates (§W0.3). The GtPdfs packages are loaded last and belong to no phase. GtPdfw-Model has one hook for them, the current value of `GtPdfwCurrentFileRecorder`, a dynamic variable whose default, `GtPdfwNoFileRecorder`, does nothing: `GtPdfwFileWriter>>finishWithRoot:info:` hands it every finished file writer, and the oracle of GtPdfw-Examples reports to it each check it performs, with the bytes it checked (`recordCheck:ofBytes:`).
 Nothing in GtPdfi refers to GtPdfw.
 
 ### W3.3 Entry points (exact selectors)
@@ -1321,8 +1323,8 @@ and 2; `GtPdfwOracle check: aFinishedExecution` runs checks 1–4 on the executi
 `checkWithMutool:` adds check 5, and `checkWithMutool: anExecution pages: anInterval` runs check 5 on those pages only. Checks 1–4 need no
 mutool and are fast; check 5 is used by a few examples per phase (the "mutool examples", §C5.3). It answers a `GtPdfwOracleResult`
 (views Checks and Mismatches) whose `isSuccess` holds when:
-1. `GtPdfiDocument bytes: aByteArray name: 'GtPdfw' backend: GtPdfiNoBackend new` has no findings, except `GtPdfiUnsupportedFeatureFinding`s
-   for the filter `/DCTDecode` (Part A decodes only Flate in Smalltalk);
+1. `GtPdfiDocument bytes: aByteArray name: 'GtPdfw' backend: GtPdfiNoBackend new` has no findings (Part A keeps the data of an image
+   filter such as `/DCTDecode` encoded, without a finding);
 2. its page count is n;
 3. on every recorded page, the operator names of its operations (`page operations collect: [:each | each name]`) equal the concatenation
    of the `operators` of its command records; the same for every form drawn on it, against the form record;
@@ -1332,6 +1334,7 @@ mutool and are fast; check 5 is used by a few examples per phase (the "mutool ex
 5. when mutool is available (`(GtPdfiMutoolBackend rasterScale: 0) isAvailable`): the document read with that backend is not repaired
    (`backendRepaired`), its dump has no stderr lines, it has no findings beyond those of check 1, and every source rendering of every page
    has no unattributed units. Without mutool check 5 answers "not run" and does not fail.
+When no page is recorded (`GtPdfwNoRecording`), checks 3 and 4 answer "not run" and do not fail. Each check that runs is reported, with the bytes it checked, to the current value of `GtPdfwCurrentFileRecorder` (§W3.2), which credits the whole file: checks 3 and 4 only when every page is recorded, and check 5 only when it covers every page.
 Every example that writes a PDF passes checks 1–4, then answers the object it is about: `GtPdfwOracle assertedCheckOf: aFinishedExecution` runs checks 1–4 and fails the example with the mismatches, `assertedCheckWithMutoolOf:` does the same with check 5, and `check: aByteArray pageCount: n records: aCollection` checks bytes against records that may come from another document (the examples of what checks 3 and 4 reject). **Geometry check** (`GtPdfw-Tools`, from W5 on,
 in a few mutool examples): the pages are `GtPdfwPageSize width: 320 height: 320`; the preview is drawn on a canvas of `320 @ 320`
 (`pixelsPerPoint: 1`), the PDF is rasterized with `GtPdfiMutoolBackend rasterScale: 1` (320 × 320 pixels); both rasters are cut into cells

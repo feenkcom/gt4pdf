@@ -31,6 +31,19 @@ GtPdfiDocumentExamples >> assertNoFindings: aDocument [
 ]
 
 { #category : 'examples' }
+GtPdfiDocumentExamples >> documentRecording [
+	<gtExample>
+	| recorder document |
+	recorder := GtPdfiExamplesDocumentRecorder new.
+	document := GtPdfiCurrentDocumentRecorder value: recorder
+				during: [GtPdfiFixtures document: 'f2-shapes-and-text'].
+	GtPdfiFixtures document: 'f2-shapes-and-text'.
+	self assert: recorder documents size equals: 1.
+	self assert: recorder documents first == document.
+	^recorder
+]
+
+{ #category : 'examples' }
 GtPdfiDocumentExamples >> documentWithCrashingBackend [
 	<gtExample>
 	| backend document invocations page |

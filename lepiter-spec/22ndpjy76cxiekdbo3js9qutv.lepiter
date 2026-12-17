@@ -66,7 +66,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-03T20:56:29.423+01:00"
+						"dateAndTimeString" : "2026-12-16T21:29:47.996+01:00"
 					}
 				},
 				"uid" : {
@@ -76,7 +76,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "### W3.2 Packages\n\n| Package | Contains | May use |\n|---|---|---|\n| `GtPdfw-Model` | layers 1–5, executions and recording, the preview, the command player, the debugger halt (`GtPdfwCommandHalt`) with its debugger views and actions (§W10.5), all their views | Pharo, GT (Bloc, Brick, Phlow, Sparta-Core API, the GT debugger) |\n| `GtPdfw-Bloc` | element figures: raster capture (W7) and the recording Sparta canvas (W8) | GtPdfw-Model, Bloc, Sparta, Skia |\n| `GtPdfw-Lepiter` | layer 7 | GtPdfw-Model, GtPdfw-Bloc, Lepiter (`Lepiter-Core`, `Lepiter-Export`, `Lepiter-HTML` for `LeHtmlTextLine`), GT coder (`GtPharoStyler`, `GtPharoSnippetCoder`, `GtPharoMethodCoder`), GT (Bloc, Brick, Phlow, Presenter) |\n| `GtPdfw-Tools` | the inspector link, the views and actions that run GtPdfi or mutool | GtPdfw-Model, GtPdfi-Model, GtPdfi-Mutool |\n| `GtPdfw-Examples` | all examples, the oracle (§W14.2), the Lepiter fixtures (§W14.4) | all of the above |\n\n`BaselineOfGt4PDF` loads them after the GtPdfi packages, in the order of the table; each phase adds the packages it creates (§W0.3).\nNothing in GtPdfi refers to GtPdfw."
+				"string" : "### W3.2 Packages\n\n| Package | Contains | May use |\n|---|---|---|\n| `GtPdfw-Model` | layers 1–5, executions and recording, the preview, the command player, the debugger halt (`GtPdfwCommandHalt`) with its debugger views and actions (§W10.5), all their views | Pharo, GT (Bloc, Brick, Phlow, Sparta-Core API, the GT debugger) |\n| `GtPdfw-Bloc` | element figures: raster capture (W7) and the recording Sparta canvas (W8) | GtPdfw-Model, Bloc, Sparta, Skia |\n| `GtPdfw-Lepiter` | layer 7 | GtPdfw-Model, GtPdfw-Bloc, Lepiter (`Lepiter-Core`, `Lepiter-Export`, `Lepiter-HTML` for `LeHtmlTextLine`), GT coder (`GtPharoStyler`, `GtPharoSnippetCoder`, `GtPharoMethodCoder`), GT (Bloc, Brick, Phlow, Presenter) |\n| `GtPdfw-Tools` | the inspector link, the views and actions that run GtPdfi or mutool | GtPdfw-Model, GtPdfi-Model, GtPdfi-Mutool |\n| `GtPdfw-Examples` | all examples, the oracle (§W14.2), the Lepiter fixtures (§W14.4) | all of the above |\n| `GtPdfs-Model` | the specification catalog, the support derived from the code, the census and their views | GtPdfi-Model, GtPdfi-Mutool, GtPdfw-Model |\n| `GtPdfs-Examples` | the examples and checks of the catalog and the census, and the export of the spec instructions (`GtPdfsInstructionsExport`) | all of the above, GT (`GtLLepiterContentExporter` of Gt4LlmCore, Iceberg) |\n\n`BaselineOfGt4PDF` loads them after the GtPdfi packages, in the order of the table; each phase adds the packages it creates (§W0.3). The GtPdfs packages are loaded last and belong to no phase. GtPdfw-Model has one hook for them, the current value of `GtPdfwCurrentFileRecorder`, a dynamic variable whose default, `GtPdfwNoFileRecorder`, does nothing: `GtPdfwFileWriter>>finishWithRoot:info:` hands it every finished file writer, and the oracle of GtPdfw-Examples reports to it each check it performs, with the bytes it checked (`recordCheck:ofBytes:`).\nNothing in GtPdfi refers to GtPdfw."
 			},
 			{
 				"__type" : "textSnippet",

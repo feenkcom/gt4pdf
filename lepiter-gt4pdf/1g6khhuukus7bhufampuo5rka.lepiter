@@ -1746,6 +1746,43 @@
 					"__type" : "textStyle"
 				},
 				"string" : "## Writing PDFs\nGtPdfw, the writing side of gt4pdf, produces PDFs in which each step can be explored and replayed, and turns Lepiter pages and databases into PDF books: [[Writing PDFs with gt4pdf]]"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T18:04:04.04+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-16T18:04:04.04+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "wUXwQTrdYkuUIIMke048XA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Specification support\nWhich parts of the PDF specification the reader and the writer support, derived from the code, and which examples test them: [[PDF specification support]]"
 			}
 		]
 	},

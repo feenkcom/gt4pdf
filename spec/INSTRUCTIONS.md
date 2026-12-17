@@ -149,7 +149,7 @@ GtPdfiDocumentDiff compares two GtPdfiDocuments                          ← §8
 
 Packages: `GtPdfi-Model` (everything except the mutool code and the examples, including all `<gtView>` methods),
 `GtPdfi-Mutool` (backend, runner, extractor script, mutool locations), `GtPdfi-Examples` (examples, the fixture access class and the
-corpus classes). Additional instructions (§0.4) may add a package that depends on these three; the three packages never refer to it.
+corpus classes). Additional instructions (§0.4) may add a package that depends on these three; the three packages never refer to it. `GtPdfs-Model` and `GtPdfs-Examples` (the specification catalog and its census) depend on the GtPdfi and GtPdfw packages; no GtPdfi package refers to them. `GtPdfs-Model` extends GtPdfi classes with the view *PDF features* of `GtPdfiDocument` and with small methods (`pdfsReaderStatus` on filters and predictors, `pdfsWalk:type:` on values, `addToPdfsUsage:` on operations, `pdfsIsLiveMutool` on backends). The census records through two hooks, one line each: `GtPdfiDocument>>setFile:backend:` hands every read document and its backend to the current value of `GtPdfiCurrentDocumentRecorder`, and `GtPdfwFileWriter>>finishWithRoot:info:` hands every finished file writer to the current value of `GtPdfwCurrentFileRecorder` (§W3.2). Outside a recording both hold null recorders, which do nothing.
 
 Entry points (exact selectors):
 

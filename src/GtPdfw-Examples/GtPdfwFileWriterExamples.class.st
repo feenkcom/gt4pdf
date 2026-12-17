@@ -193,6 +193,22 @@ GtPdfwFileWriterExamples >> failedWriteToFileLeavesNoPartFile [
 ]
 
 { #category : 'examples' }
+GtPdfwFileWriterExamples >> fileRecording [
+	<gtExample>
+	| recorder writer |
+	recorder := GtPdfwExamplesFileRecorder new.
+	writer := GtPdfwCurrentFileRecorder value: recorder
+				during: [self writerOfEmptyPages: 1 in: GtPdfwReadableMode new].
+	self writerOfEmptyPages: 1 in: GtPdfwReadableMode new.
+	self assert: recorder fileWriters size equals: 1.
+	self assert: recorder fileWriters first == writer fileWriter.
+	self assert: recorder fileWriters first isFinished.
+	self assert: (recorder fileWriters first sink contents first: 5) asString
+		equals: '%PDF-'.
+	^recorder
+]
+
+{ #category : 'examples' }
 GtPdfwFileWriterExamples >> fixedAndNoDocumentId [
 	"WRITER.md §W4.3: the /ID rule of the mode decides what the trailer writes; the writer's documentId stays the MD5 of the content"
 	<gtExample>

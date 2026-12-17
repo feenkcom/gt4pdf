@@ -23,6 +23,11 @@ GtPdfwByteSink >> abandonIfCurtailed: aBlock [
 	^aBlock ifCurtailed: [self abandon]
 ]
 
+{ #category : 'accessing' }
+GtPdfwByteSink >> contents [
+	^self subclassResponsibility
+]
+
 { #category : 'writing' }
 GtPdfwByteSink >> finish [
 	self subclassResponsibility
