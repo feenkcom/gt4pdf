@@ -597,27 +597,6 @@ GtPdfsSpecification >> featureAt: aKey [
 		ifNone: [self error: 'the catalog has no feature ' , aKey]
 ]
 
-{ #category : 'views' }
-GtPdfsSpecification >> featureListOn: aView items: aBlock [
-	"A list of features with their section and their status on each side, shared by the lists of features"
-	| view |
-	view := (aView columnedList)
-				items: aBlock;
-				column: 'Section'
-					text: [:each | each section number]
-					width: 80;
-				column: 'Feature'
-					text: [:each | each key]
-					width: 300.
-	self sides do: 
-			[:side |
-			view
-				column: side sideName
-				text: [:each | each statusTextOn: side]
-				width: 140].
-	^view
-]
-
 { #category : 'accessing' }
 GtPdfsSpecification >> features [
 	^self sections flatCollect: [:each | each features]
@@ -631,42 +610,6 @@ GtPdfsSpecification >> featuresUsedBy: aDocumentUsage [
 { #category : 'accessing' }
 GtPdfsSpecification >> filterFeatures [
 	^self features select: [:each | each isFilter]
-]
-
-{ #category : 'accessing' }
-GtPdfsSpecification >> gaps [
-	^self features select: [:each | each isGap]
-]
-
-{ #category : 'views' }
-GtPdfsSpecification >> gtGapsFor: aView [
-	<gtView>
-	^(self featureListOn: aView items: [self gaps])
-		title: 'Gaps';
-		question: 'Which features are not fully supported on one side at least: partly supported, kept as data, reported unsupported, refused or not supported?';
-		priority: 20;
-		yourself
-]
-
-{ #category : 'views' }
-GtPdfsSpecification >> gtLimitationsFor: aView [
-	<gtView>
-	^(aView columnedList)
-		title: 'Limitations';
-		question: 'Which limitations do the features have that the reader or the writer partly supports, and which code sets each limit?';
-		priority: 15;
-		items: [self limitations];
-		column: 'Feature'
-			text: [:each | each key key]
-			width: 260;
-		column: 'Side'
-			text: [:each | each value key sideName]
-			width: 60;
-		column: 'Limitation' text: [:each | each value value text];
-		column: 'Sources'
-			text: [:each | each value value sourcesText]
-			width: 300;
-		send: [:each | each value value]
 ]
 
 { #category : 'views' }
@@ -693,61 +636,6 @@ GtPdfsSpecification >> gtOperatorsFor: aView [
 	^view
 ]
 
-{ #category : 'views' }
-GtPdfsSpecification >> gtSummaryFor: aView [
-	<gtView>
-	| view sideNames |
-	sideNames := ' / '
-				join: (self sides collect: [:each | each sideName asLowercase]).
-	view := (aView columnedList)
-				title: 'Summary';
-				question: 'How many features of each chapter does gt4pdf support, per status? Each status cell gives the count for the '
-							, sideNames , '.';
-				priority: 5;
-				items: [chapters , {self}];
-				column: 'Chapter'
-					text: [:each | each label]
-					width: 260;
-				column: 'Features'
-					text: [:each | each featureCount printString]
-					width: 70.
-	GtPdfsSupportStatus statusClasses do: 
-			[:status |
-			view
-				column: status label
-				text: 
-					[:each |
-					' / ' join: (self sides
-								collect: [:side | (each countOf: status on: side) printString])]
-				width: 150].
-	^view
-]
-
-{ #category : 'views' }
-GtPdfsSpecification >> gtSupportFor: aView [
-	<gtView>
-	| view |
-	view := (aView columnedTree)
-				title: 'Support';
-				question: 'Which parts of the PDF specification do the gt4pdf reader and writer support, chapter by chapter, with which limitations?';
-				priority: 10;
-				items: [chapters];
-				children: [:each | each treeChildren];
-				column: 'Specification'
-					text: [:each | each treeLabel]
-					width: 300.
-	self sides do: 
-			[:side |
-			view
-				column: side sideName
-				text: [:each | each statusTextOn: side]
-				width: 480].
-	^view
-		column: 'Limitations' text: [:each | each limitationsText];
-		column: 'Notes' text: [:each | each notesText];
-		yourself
-]
-
 { #category : 'accessing' }
 GtPdfsSpecification >> includesFeatureAt: aKey [
 	^self features anySatisfy: [:each | each key = aKey]
@@ -756,13 +644,6 @@ GtPdfsSpecification >> includesFeatureAt: aKey [
 { #category : 'accessing' }
 GtPdfsSpecification >> label [
 	^'All chapters'
-]
-
-{ #category : 'accessing' }
-GtPdfsSpecification >> limitations [
-	"Feature -> (side -> limitation) for every limitation of every feature"
-	^self features
-		flatCollect: [:feature | feature limitations collect: [:each | feature -> each]]
 ]
 
 { #category : 'accessing' }
@@ -796,6 +677,7 @@ GtPdfsSpecification >> sections [
 { #category : 'initialization' }
 GtPdfsSpecification >> setChapters: aCollection [
 	chapters := aCollection asArray.
+	chapters do: [:each | each setSpecification: self].
 	self features do: [:each | each resolveIn: self].
 	readerSupport := GtPdfsReaderSupport new.
 	writerSupport := GtPdfsWriterSupport new.

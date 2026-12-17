@@ -10,14 +10,18 @@ Class {
 
 { #category : 'accessing' }
 GtPdfsViewsExamples >> representatives [
-	| census specification conformance status |
+	| census specification conformance status filter |
 	census := GtPdfsCensusExamples new smallCensus.
 	specification := census specification.
 	conformance := specification featureAt: 'conformance PDF/A-2b'.
 	status := specification writerSupport statusOf: conformance.
+	filter := specification featureAt: 'filter LZWDecode'.
 	^
 	{specification.
-	specification featureAt: 'filter LZWDecode'.
+	filter section chapter.
+	filter section.
+	filter.
+	specification featureAt: 'area optional content'.
 	conformance.
 	status.
 	status limitations first.

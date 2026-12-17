@@ -23,6 +23,16 @@ GtPdfsAreaFeature >> derivedStatusOn: aSideSupport [
 	^aSideSupport statusOfArea: self
 ]
 
+{ #category : 'views' }
+GtPdfsAreaFeature >> gtIndicatorsFor: aView [
+	<gtView>
+	^(section featureListOn: aView items: [indicators])
+		title: 'Indicators';
+		question: 'Which features of the area decide its status: the area is partly supported on a side when one of them is supported there?';
+		priority: 8;
+		yourself
+]
+
 { #category : 'accessing' }
 GtPdfsAreaFeature >> indicators [
 	^indicators

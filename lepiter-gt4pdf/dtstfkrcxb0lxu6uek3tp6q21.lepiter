@@ -148,7 +148,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-16T20:31:21.097+01:00"
+						"dateAndTimeString" : "2026-12-17T11:10:21.043+01:00"
 					}
 				},
 				"uid" : {
@@ -158,7 +158,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "The view *Support* shows every feature with its status on each side, its limitations and its notes; click a row for the feature, its status and the methods the status comes from. The view *Gaps* lists the features that are not fully supported on one side at least, *Limitations* every limitation, and *Operators* the operators. Where a section lists only selected entries of a dictionary, its note says so. Some clauses have no rows: functions (§7.10), tiling patterns (§8.7.3), the shading types (§8.7.4.3) and presentations (§12.4.3-12.4.4). Per chapter, in short:"
+				"string" : "The view *Support* shows every feature with its status on each side, its limitations and its notes; click a row for the feature, its status and the methods the status comes from. The view *Gaps* lists the features that are not fully supported on one side at least, *Limitations* every limitation, and *Operators* the operators. A chapter ({{gtClass:GtPdfsChapter}}) and a section ({{gtClass:GtPdfsSection}}) have the same views *Summary*, *Support*, *Gaps* and *Limitations*, for their own features; a feature shows its chapter and section, its status, its limitations and, in *Sources*, every method its statuses and limitations come from; an area shows the features that decide its status in *Indicators*. Where a section lists only selected entries of a dictionary, its note says so. Some clauses have no rows: functions (§7.10), tiling patterns (§8.7.3), the shading types (§8.7.4.3) and presentations (§12.4.3-12.4.4). Per chapter, in short:"
 			},
 			{
 				"__type" : "textSnippet",

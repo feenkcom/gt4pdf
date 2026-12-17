@@ -7,7 +7,8 @@ Class {
 	#instVars : [
 		'number',
 		'title',
-		'sections'
+		'sections',
+		'specification'
 	],
 	#category : 'GtPdfs-Model',
 	#package : 'GtPdfs-Model'
@@ -42,7 +43,23 @@ GtPdfsChapter >> sections [
 GtPdfsChapter >> setNumber: aString title: aTitleString sections: aCollection [
 	number := aString.
 	title := aTitleString.
-	sections := aCollection asArray
+	sections := aCollection asArray.
+	sections do: [:each | each setChapter: self]
+]
+
+{ #category : 'initialization' }
+GtPdfsChapter >> setSpecification: aSpecification [
+	specification := aSpecification
+]
+
+{ #category : 'accessing' }
+GtPdfsChapter >> sides [
+	^specification sides
+]
+
+{ #category : 'accessing' }
+GtPdfsChapter >> specification [
+	^specification
 ]
 
 { #category : 'accessing' }

@@ -118,6 +118,23 @@ GtPdfsSpecificationExamples >> limitationsShow [
 ]
 
 { #category : 'examples' }
+GtPdfsSpecificationExamples >> partsKnowTheirParents [
+	"Every chapter knows the specification and every section its chapter, so that their views show the reader and writer columns"
+	<gtExample>
+	| specification |
+	specification := self specification.
+	specification chapters do: 
+			[:chapter |
+			self assert: chapter specification == specification.
+			self assert: chapter sides equals: specification sides.
+			chapter sections do: [:section | self assert: section chapter == chapter]].
+	self assert: (specification chapters inject: 0
+				into: [:sum :each | sum + each gaps size])
+		equals: specification gaps size.
+	^specification chapters
+]
+
+{ #category : 'examples' }
 GtPdfsSpecificationExamples >> readerDerivation [
 	"A name is supported when the code that models its type reads it, in a method the reader sends outside its views and summaries, a value only when the same method reads its key, or when a registry of the reader has it; Type 3 glyph procedures are not parsed, a colour space is not looked up by its resource name, the entries of an image and the property lists of marked content are only shown, a widget annotation only picks a display label, and Identity-V is decoded but not written vertically"
 	<gtExample>

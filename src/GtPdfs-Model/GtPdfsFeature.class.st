@@ -45,6 +45,7 @@ GtPdfsFeature >> evidenceTextOf: anEvidenceLevel on: aSideSupport in: aCensus [
 { #category : 'views' }
 GtPdfsFeature >> gtLimitationsFor: aView [
 	<gtView>
+	self limitations isEmpty ifTrue: [^aView empty].
 	^(aView columnedList)
 		title: 'Limitations';
 		question: 'What do the reader and the writer not support of this feature, and which code sets the limit?';
@@ -61,18 +62,37 @@ GtPdfsFeature >> gtLimitationsFor: aView [
 ]
 
 { #category : 'views' }
+GtPdfsFeature >> gtSourcesFor: aView [
+	<gtView>
+	^(aView columnedList)
+		title: 'Sources';
+		question: 'Which code gives this feature its status and its limitations, on each side?';
+		priority: 15;
+		items: [self sourceRows];
+		column: 'Side'
+			text: [:each | each first sideName]
+			width: 60;
+		column: 'Gives'
+			text: [:each | each second]
+			width: 260;
+		column: 'Source' text: [:each | each third description];
+		send: [:each | each third spawnTarget]
+]
+
+{ #category : 'views' }
 GtPdfsFeature >> gtStatusFor: aView [
 	<gtView>
 	^(GtPdfiViewSupport
 		properties: 
 			[
-			{'Section' -> section.
+			{'Chapter' -> section chapter.
+			'Section' -> section.
 			'Kind' -> self kindName}
 					, (statuses collect: [:each | each key sideName -> each value])]
 		on: aView
 		title: 'Status'
 		priority: 5)
-		question: 'In which section is this feature, how do the reader and the writer support it, and which code says so?';
+		question: 'In which chapter and section is this feature, how do the reader and the writer support it, and which code says so?';
 		yourself
 ]
 
@@ -178,6 +198,27 @@ GtPdfsFeature >> setSection: aSection [
 GtPdfsFeature >> setStatuses: aCollection [
 	"Side -> status pairs, in the order of the sides of the specification"
 	statuses := aCollection asArray
+]
+
+{ #category : 'accessing' }
+GtPdfsFeature >> sourceRows [
+	"Side, what the code gives and the code reference, for each source of my statuses and of their limitations"
+	^statuses flatCollect: 
+			[:each |
+			(each value sources collect: 
+					[:source |
+					
+					{each key.
+					each value label.
+					source}])
+				, (each value limitations flatCollect: 
+							[:limitation |
+							limitation sources collect: 
+									[:source |
+									
+									{each key.
+									'limit: ' , limitation text.
+									source}]])]
 ]
 
 { #category : 'accessing' }

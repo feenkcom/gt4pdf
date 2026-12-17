@@ -8,7 +8,8 @@ Class {
 		'number',
 		'title',
 		'features',
-		'notes'
+		'notes',
+		'chapter'
 	],
 	#category : 'GtPdfs-Model',
 	#package : 'GtPdfs-Model'
@@ -30,6 +31,11 @@ GtPdfsSection class >> number: aString title: aTitleString features: aCollection
 		title: aTitleString
 		features: aCollection
 		notes: aNoteCollection
+]
+
+{ #category : 'accessing' }
+GtPdfsSection >> chapter [
+	^chapter
 ]
 
 { #category : 'accessing' }
@@ -60,12 +66,27 @@ GtPdfsSection >> number [
 ]
 
 { #category : 'initialization' }
+GtPdfsSection >> setChapter: aChapter [
+	chapter := aChapter
+]
+
+{ #category : 'initialization' }
 GtPdfsSection >> setNumber: aString title: aTitleString features: aCollection notes: aNoteCollection [
 	number := aString.
 	title := aTitleString.
 	features := aCollection asArray.
 	notes := aNoteCollection asArray.
 	features do: [:each | each setSection: self]
+]
+
+{ #category : 'accessing' }
+GtPdfsSection >> sides [
+	^chapter sides
+]
+
+{ #category : 'accessing' }
+GtPdfsSection >> summaryParts [
+	^{self}
 ]
 
 { #category : 'accessing' }

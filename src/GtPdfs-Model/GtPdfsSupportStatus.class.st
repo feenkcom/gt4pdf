@@ -49,6 +49,22 @@ GtPdfsSupportStatus >> coloredLabel [
 ]
 
 { #category : 'views' }
+GtPdfsSupportStatus >> gtLimitationsFor: aView [
+	<gtView>
+	self limitations isEmpty ifTrue: [^aView empty].
+	^(aView columnedList)
+		title: 'Limitations';
+		question: 'What does this status leave out, and which code sets each limit?';
+		priority: 5;
+		items: [self limitations];
+		column: 'Limitation' text: [:each | each text];
+		column: 'Sources'
+			text: [:each | each sourcesText]
+			width: 300;
+		send: [:each | each]
+]
+
+{ #category : 'views' }
 GtPdfsSupportStatus >> gtSourcesFor: aView [
 	<gtView>
 	^(aView list)
