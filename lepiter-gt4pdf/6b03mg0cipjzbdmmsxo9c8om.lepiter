@@ -1,0 +1,261 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-19T00:01:37.086+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-19T00:01:37.086+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "5NxFXZTdCUy5Mx1AlIdolA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "The [GitHub wiki of gt4pdf](https://github.com/feenkcom/gt4pdf/wiki) shows the pages of this database and of the database gt4pdf Spec. It is generated from them by {{gtClass:LeGitHubWikiExport}}, of the package Lepiter-GitHubWiki. A change made in the wiki itself is lost when the wiki is generated again: change the Lepiter pages, then generate the wiki again."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-19T00:01:37.09+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-19T00:16:00.664+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "cv7EXUB4aEuNY00q5IM8bQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## How the pages are written\nThe start page of this database becomes the Home page of the wiki. Every other page goes to a folder named after its database, under a name made of the letters and digits of its title; the sidebar shows the table of contents of each database. A text snippet keeps its Markdown: a page link becomes a link to the wiki page, an annotation of a class or method of gt4pdf becomes a link to its file in the main branch of gt4pdf, and an example becomes its picture in the `images` folder. Pharo snippets become code blocks. What cannot be written as it is in Lepiter is listed in the Problems view of the export."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-19T00:01:37.091+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-19T00:16:00.672+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "p3QZlw6DKUya+mA9EQMAlw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "Below, the Summary of the export of a small database of two pages; its Pages, Problems, Sidebar and Files views show what the wiki receives."
+			},
+			{
+				"__type" : "exampleSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-19T00:01:37.092+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-19T00:01:37.092+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Ek5d+DsfyE+k/jk+cmAyGQ=="
+				},
+				"exampleSelector" : "export",
+				"previewHeight" : 300,
+				"previewShowSelector" : "gtSummaryFor:",
+				"exampleBehaviorName" : "LeGitHubWikiExportExamples",
+				"codeExpanded" : true,
+				"previewExpanded" : true,
+				"noCode" : true
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-19T00:01:37.096+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-19T00:16:00.674+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "bJdkb3epBEqKPrelkZtjPw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Generate the wiki again\n1. Commit and push the changes of gt4pdf first: the code links point to the main branch, at the lines of the local files.\n2. Clone `https://github.com/feenkcom/gt4pdf.wiki.git` with Iceberg, so that it is known as the repository gt4pdf.wiki.\n3. Run the snippet below. It renders the pictures of the examples and replaces only what it generates: `Home.md`, `_Sidebar.md`, `_Footer.md`, the folders of the databases and the `images` folder. It answers the export: its Problems view must be empty.\n4. In the folder of the wiki clone, commit every change, including removed files, and push: `git add --all`, `git commit -m \"Generate the wiki again\"`, `git push`.\n\nThe configuration is {{gtMethod:LeGitHubWikiExport class>>#gt4pdf}}. An agent follows the same steps, and checks that `(LeGitHubWikiExport gt4pdf export) problems` is empty before it commits."
+			},
+			{
+				"__type" : "pharoSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-19T00:01:37.098+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-19T00:01:37.098+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "mG4skrC/JU6mR1bV0qT74w=="
+				},
+				"code" : "LeGitHubWikiExport gt4pdf export"
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-19T00:01:17.013+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-19T00:01:17.013+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "The gt4pdf GitHub wiki"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "f6cf9c0b-6675-d84f-9048-ca510767f502"
+	}
+}

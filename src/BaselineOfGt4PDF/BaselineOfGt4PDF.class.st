@@ -48,6 +48,11 @@ BaselineOfGt4PDF >> baseline: spec [
 							requires: #('GtPdfw-Model' 'GtPdfw-Bloc' 'GtPdfw-Lepiter' 'GtPdfw-Tools' 'GtPdfi-Model' 'GtPdfi-Mutool')];
 				package: 'GtPdfs-Model'
 					with: [spec requires: #('GtPdfi-Model' 'GtPdfi-Mutool' 'GtPdfw-Model')];
+				package: 'Lepiter-GitHubWiki';
+				package: 'Lepiter-GitHubWiki-Examples'
+					with: [spec requires: #('Lepiter-GitHubWiki')];
 				package: 'GtPdfs-Examples'
-					with: [spec requires: #('GtPdfs-Model' 'GtPdfi-Examples' 'GtPdfw-Examples')]]
+					with: 
+						[spec
+							requires: #('GtPdfs-Model' 'GtPdfi-Examples' 'GtPdfw-Examples' 'Lepiter-GitHubWiki')]]
 ]

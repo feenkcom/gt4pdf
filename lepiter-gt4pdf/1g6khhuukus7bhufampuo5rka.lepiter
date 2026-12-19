@@ -1783,6 +1783,43 @@
 					"__type" : "textStyle"
 				},
 				"string" : "## Specification support\nWhich parts of the PDF specification the reader and the writer support, derived from the code, and which examples test them: [[PDF specification support]]"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-19T00:01:44.119+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-19T00:01:44.119+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "jSNwyFnRqkKl7LTNDs9rSQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## GitHub wiki\nThe pages of this database and of gt4pdf Spec are also on the GitHub wiki of gt4pdf; how to generate it again after a change: [[The gt4pdf GitHub wiki]]"
 			}
 		]
 	},
