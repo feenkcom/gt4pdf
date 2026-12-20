@@ -11,7 +11,8 @@ Class {
 		'folderName',
 		'markdown',
 		'images',
-		'problems'
+		'problems',
+		'previews'
 	],
 	#category : 'Lepiter-GitHubWiki',
 	#package : 'Lepiter-GitHubWiki'
@@ -32,10 +33,25 @@ LeGitHubWikiPage >> addImageOf: anExportResource [
 	image := LeGitHubWikiImage
 				page: self
 				resource: anExportResource
-				fileName: name , '-' , (images size + 1) printString , '.'
-						, anExportResource path extension.
+				fileName: (self nextImageFileName: anExportResource path extension).
 	images add: image.
 	^image
+]
+
+{ #category : 'writing' }
+LeGitHubWikiPage >> addImageOfFile: aFileReference [
+	| image |
+	image := LeGitHubWikiCellImage
+				page: self
+				file: aFileReference
+				fileName: (self nextImageFileName: aFileReference extension).
+	images add: image.
+	^image
+]
+
+{ #category : 'writing' }
+LeGitHubWikiPage >> addPreview: aWikiPreview [
+	previews add: aWikiPreview
 ]
 
 { #category : 'writing' }
@@ -58,7 +74,7 @@ LeGitHubWikiPage >> gtImagesFor: aView [
 		items: [images];
 		column: 'File' text: [:each | each relativePath];
 		column: 'State'
-			text: [:each | each resource state label]
+			text: [:each | each stateLabel]
 			width: 120
 ]
 
@@ -81,6 +97,18 @@ LeGitHubWikiPage >> gtMarkdownFor: aView [
 		question: 'Which Markdown does the wiki show for this page?';
 		priority: 10;
 		text: [markdown asRopedText glamorousCodeFont]
+]
+
+{ #category : 'views' }
+LeGitHubWikiPage >> gtPreviewsFor: aView [
+	<gtView>
+	^(aView columnedList)
+		title: 'Previews';
+		question: 'How is the preview of each example on this page exported?';
+		priority: 25;
+		items: [previews];
+		column: 'Example' text: [:each | each name];
+		column: 'Exported as' text: [:each | each exportedView description]
 ]
 
 { #category : 'views' }
@@ -115,6 +143,16 @@ LeGitHubWikiPage >> name [
 	^name
 ]
 
+{ #category : 'private' }
+LeGitHubWikiPage >> nextImageFileName: anExtension [
+	^name , '-' , (images size + 1) printString , '.' , anExtension
+]
+
+{ #category : 'accessing' }
+LeGitHubWikiPage >> previews [
+	^previews
+]
+
 { #category : 'printing' }
 LeGitHubWikiPage >> printOn: aStream [
 	aStream nextPutAll: self relativePath
@@ -141,7 +179,8 @@ LeGitHubWikiPage >> setLepiterPage: aLePage database: aLeDatabase name: aString 
 	folderName := aFolderName.
 	markdown := ''.
 	images := #().
-	problems := #()
+	problems := #().
+	previews := #()
 ]
 
 { #category : 'accessing' }
@@ -153,6 +192,7 @@ LeGitHubWikiPage >> title [
 LeGitHubWikiPage >> writeIn: anExport [
 	images := OrderedCollection new.
 	problems := OrderedCollection new.
+	previews := OrderedCollection new.
 	markdown := String streamContents: 
 					[:aStream |
 					lepiterPage acceptVisitor: (LeGitHubWikiPageWriter

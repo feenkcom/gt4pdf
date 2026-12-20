@@ -84,6 +84,21 @@ LeGitHubWikiPageWriter >> page [
 ]
 
 { #category : 'writing' }
+LeGitHubWikiPageWriter >> previewOf: anExampleResource alternativeText: aString [
+	| exportedView markdown |
+	exportedView := export exportedViewOf: anExampleResource.
+	markdown := exportedView acceptVisitor: (LeGitHubWikiViewWriter
+						pageWriter: self
+						resource: anExampleResource
+						alternativeText: aString).
+	page addPreview: (LeGitHubWikiPreview
+				name: aString
+				exportedView: exportedView
+				markdown: markdown).
+	^markdown
+]
+
+{ #category : 'writing' }
 LeGitHubWikiPageWriter >> resourcesOf: aSource [
 	^self context resources select: [:each | each source == aSource]
 ]
@@ -112,7 +127,7 @@ LeGitHubWikiPageWriter >> visitExportExampleSnippetResource: anExportResource [
 			[blocks
 				add: (self codeBlockOf: anExportResource sourceCode language: 'smalltalk')].
 	anExportResource wantsPreviewOutput
-		ifTrue: [blocks add: (self imageOf: anExportResource alternativeText: name)].
+		ifTrue: [blocks add: (self previewOf: anExportResource alternativeText: name)].
 	blocks ifEmpty: [page addProblem: 'Example not shown: ' , name].
 	^String lf , String lf join: blocks
 ]
@@ -134,7 +149,7 @@ LeGitHubWikiPageWriter >> visitExportTextSnippetExampleAnnotationResource: anExp
 	^anExportResource wantsLabelOutput
 		ifTrue: [self labelOf: anExportResource]
 		ifFalse: 
-			[String lf , (self imageOf: anExportResource
+			[String lf , (self previewOf: anExportResource
 						alternativeText: anExportResource annotation source)
 				, String lf]
 ]

@@ -107,7 +107,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-15T23:38:43.878+01:00"
+						"dateAndTimeString" : "2026-12-20T12:02:49.538+01:00"
 					}
 				},
 				"uid" : {
@@ -117,7 +117,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "LZW codes widen as the table of the decoder fills; `/EarlyChange` decides whether they widen one entry early. {{gtMethod:GtPdfiFilterExamples>>#lzwEarlyChange|label=#lzwEarlyChange}} encodes the same data with both settings; decoding with the wrong one fails."
+				"string" : "LZW codes widen as the table of the decoder fills; `/EarlyChange` decides whether they widen one entry early. {{gtMethod:GtPdfiFilterExamples>>#lzwEarlyChange|label=#selector}} encodes the same data with both settings; decoding with the wrong one fails."
 			},
 			{
 				"__type" : "textSnippet",

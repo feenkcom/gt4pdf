@@ -9,7 +9,11 @@ Class {
 		'directory',
 		'codeRepositories',
 		'pages',
-		'context'
+		'context',
+		'viewStrategy',
+		'viewLimits',
+		'exportedViews',
+		'cellFiles'
 	],
 	#category : 'Lepiter-GitHubWiki',
 	#package : 'Lepiter-GitHubWiki'
@@ -153,6 +157,26 @@ LeGitHubWikiExport >> export [
 		assembleResources;
 		writePages;
 		save
+]
+
+{ #category : 'configuration' }
+LeGitHubWikiExport >> exportViewsAsDeclared [
+	"The preview of an example is written as Markdown when its view declares it, or when it is a list, table, tree or text whose items are text; the other previews stay pictures"
+	viewStrategy := GtPhlowExportAsDeclared new
+]
+
+{ #category : 'previews' }
+LeGitHubWikiExport >> exportedViewOf: anExampleResource [
+	"Pages are written twice: both writings show the same exported view"
+	^exportedViews at: anExampleResource
+		ifAbsentPut: 
+			[(GtPhlowExportedViewBuilder strategy: viewStrategy limits: viewLimits)
+				exportedViewOf: (self previewViewOf: anExampleResource)]
+]
+
+{ #category : 'previews' }
+LeGitHubWikiExport >> fileOfCell: aPictureCell [
+	^cellFiles at: aPictureCell ifAbsentPut: [self renderCell: aPictureCell]
 ]
 
 { #category : 'private' }
@@ -337,10 +361,18 @@ LeGitHubWikiExport >> pages [
 	^pages
 ]
 
+{ #category : 'private' }
+LeGitHubWikiExport >> prepareContext [
+	"The exported views and the files of their cells belong to one export, like the resources of its context"
+	context := self newContext.
+	exportedViews := IdentityDictionary new.
+	cellFiles := IdentityDictionary new
+]
+
 { #category : 'exporting' }
 LeGitHubWikiExport >> preparePages [
 	| names home |
-	context := self newContext.
+	self prepareContext.
 	names := (self class reservedFileNames
 				collect: [:each | (each copyReplaceAll: '.md' with: '') asLowercase]) asSet.
 	home := self homeLepiterPage.
@@ -363,6 +395,20 @@ LeGitHubWikiExport >> preparePages [
 										folderName: (self folderNameOf: database)]]]
 ]
 
+{ #category : 'previews' }
+LeGitHubWikiExport >> previewViewOf: anExampleResource [
+	"A forward view runs the example only when a strategy reads the view, so never when previews are exported as pictures; the resources assembler renders the pictures"
+	^(GtPhlowView empty forward)
+		title: 'Preview';
+		object: [self returnValueOf: anExampleResource example];
+		view: anExampleResource previewShowSelector asSymbol
+]
+
+{ #category : 'accessing' }
+LeGitHubWikiExport >> previews [
+	^pages flatCollect: [:each | each previews]
+]
+
 { #category : 'printing' }
 LeGitHubWikiExport >> printOn: aStream [
 	aStream
@@ -376,6 +422,38 @@ LeGitHubWikiExport >> printOn: aStream [
 { #category : 'accessing' }
 LeGitHubWikiExport >> problems [
 	^pages flatCollect: [:each | each problems]
+]
+
+{ #category : 'previews' }
+LeGitHubWikiExport >> renderCell: aPictureCell [
+	"A cell that cannot be rendered has no file: its image is not rendered, and its page reports it"
+	| file |
+	file := context fileStore
+				nextFileReferenceTo: 'cells/' , (cellFiles size + 1) printString , '.png'.
+	file parent ensureCreateDirectory.
+	
+	[BlUseAsyncFeatures disableDuring: 
+			[| element |
+			element := aPictureCell asElement.
+			element forceLayout.
+			(BlExporter png)
+				scaled: LepiterConstants exportFigureScaleFactor;
+				background: Color white;
+				element: element;
+				fileName: file;
+				export]]
+			on: Error
+			do: [:anError | file ensureDelete].
+	^file
+]
+
+{ #category : 'previews' }
+LeGitHubWikiExport >> returnValueOf: aGtExample [
+	| example |
+	example := aGtExample asExampleWithResult.
+	^example ensureResult isSuccess
+		ifTrue: [example returnValue]
+		ifFalse: [self error: 'The example did not succeed']
 ]
 
 { #category : 'exporting' }
@@ -397,7 +475,9 @@ LeGitHubWikiExport >> setDatabases: aCollection directory: aFileReference codeRe
 	directory := aFileReference.
 	codeRepositories := aRepositoryCollection asArray.
 	pages := #().
-	context := self newContext
+	viewStrategy := GtPhlowExportAsPicture new.
+	viewLimits := GtPhlowExportLimits new.
+	self prepareContext
 ]
 
 { #category : 'navigation' }
@@ -424,8 +504,10 @@ LeGitHubWikiExport >> sidebar [
 
 { #category : 'views' }
 LeGitHubWikiExport >> summary [
-	| renderedImages |
+	| renderedImages dataPreviews |
 	renderedImages := self images select: [:each | each isRendered].
+	dataPreviews := self previews
+				reject: [:each | each exportedView isPicture].
 	^
 	{'Databases' -> 
 			{', ' join: (databases collect: [:each | each databaseName]).
@@ -440,6 +522,10 @@ LeGitHubWikiExport >> summary [
 			{renderedImages size printString , ' rendered of '
 				, self images size printString.
 			self images}.
+	'Previews' -> 
+			{dataPreviews size printString , ' as data of '
+				, self previews size printString.
+			self previews}.
 	'Problems' -> 
 			{self problems size printString.
 			self problems}.
@@ -459,6 +545,12 @@ LeGitHubWikiExport >> uniqueName: aName in: aSet [
 			candidate := aName , '-' , suffix printString].
 	aSet add: candidate asLowercase.
 	^candidate
+]
+
+{ #category : 'configuration' }
+LeGitHubWikiExport >> viewLimits: anExportLimits [
+	"How much of a view a preview written as Markdown shows at most"
+	viewLimits := anExportLimits
 ]
 
 { #category : 'private' }

@@ -55,7 +55,8 @@ GtPdfiColorOperation >> gtColorFor: aView [
 			text: [:each | each value componentsDescription]
 			width: 160;
 		column: 'Swatch' stencil: [:each | each value swatchElement];
-		send: [:each | each value]
+		send: [:each | each value];
+		exportAsDataWithPictures
 ]
 
 { #category : 'accessing' }

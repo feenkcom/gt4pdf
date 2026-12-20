@@ -10,17 +10,24 @@ Class {
 
 { #category : 'accessing' }
 LeGitHubWikiViewsExamples >> representatives [
-	| export pictures unresolved |
+	| export pictures unresolved cells |
 	export := LeGitHubWikiExportExamples new export.
 	pictures := LeGitHubWikiExportExamples new exampleImage.
 	unresolved := LeGitHubWikiExportExamples new unresolvedReferences.
+	cells := LeGitHubWikiPreviewExamples new tableWithPictureCells.
 	^
 	{export.
 	export pages first.
 	unresolved.
 	unresolved pages first.
 	pictures pages first images first.
-	export codeRepositories first}
+	export codeRepositories first.
+	cells pages first previews first.
+	cells pages first images first.
+	LeGitHubWikiCellImage
+		page: cells pages first
+		file: FileSystem memory root / 'missing.png'
+		fileName: 'missing.png'}
 ]
 
 { #category : 'accessing' }

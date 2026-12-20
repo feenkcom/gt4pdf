@@ -110,6 +110,28 @@ LeGitHubWikiExportExamples >> export [
 ]
 
 { #category : 'examples' }
+LeGitHubWikiExportExamples >> failingLabel [
+	"A label that starts with # is a message to the method, as in GT; a message the method does not understand gives the error as the label, and a problem"
+	<gtExample>
+	| export |
+	export := LeGitHubWikiExport
+				databases: 
+					{self databaseNamed: 'Labels'
+						pages: 
+							{self pageNamed: 'Start'
+								text: '{{gtMethod:Object>>#printString|label=#selector}} and {{gtMethod:Object>>#printString|label=#notALabelMessage}}.'}}
+				directory: FileSystem memory root
+				codeRepositories: #().
+	export export.
+	self assert: (export problems collect: [:each | each description]) asArray
+		equals: #('Label failed: Object>>#printString|label=#notALabelMessage').
+	self assert: export pages first markdown
+		equals: '`printString` and `Instance of RGMethodDefinition did not understand #notALabelMessage`.'
+				, String lf , String lf.
+	^export
+]
+
+{ #category : 'examples' }
 LeGitHubWikiExportExamples >> generatedFilesReplaced [
 	"The files of an earlier export are replaced; the git folder and files written by hand stay"
 	<gtExample>

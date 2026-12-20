@@ -133,7 +133,8 @@ GtPdfiPixelDiff >> gtCellsSideBySideFor: aView [
 		column: 'Differing pixels'
 			text: [:each | each pixelDifferences size printString]
 			width: 110;
-		column: 'Largest difference' text: [:each | each largestDelta printString]
+		column: 'Largest difference' text: [:each | each largestDelta printString];
+		exportAsDataWithPictures
 ]
 
 { #category : 'views' }

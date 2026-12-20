@@ -186,7 +186,8 @@ GtPdfiCellDiff >> gtPixelsFor: aView [
 		column: 'B value'
 			text: [:each | each hexB]
 			width: 80;
-		column: 'B - A' text: [:each | each deltaDescription]
+		column: 'B - A' text: [:each | each deltaDescription];
+		exportAsDataWithPictures
 ]
 
 { #category : 'views' }

@@ -23,6 +23,20 @@ LeGitHubWikiAnnotationWriter >> export [
 	^textWriter pageWriter export
 ]
 
+{ #category : 'private' }
+LeGitHubWikiAnnotationWriter >> labelOf: anAnnotation for: anObject [
+	"As GT labels the annotation: a label that starts with # is a message to the object; when the message fails, GT shows the error as the label, and the page reports it"
+	| text |
+	text := anAnnotation labelNode stringValue.
+	(text beginsWith: '#') ifFalse: [^text].
+	^[(anObject perform: text allButFirst trimBoth asSymbol) asString]
+		on: Error
+		do: 
+			[:anError |
+			self page addProblem: 'Label failed: ' , anAnnotation source.
+			anError printString]
+]
+
 { #category : 'accessing' }
 LeGitHubWikiAnnotationWriter >> page [
 	^textWriter pageWriter page
@@ -50,7 +64,7 @@ LeGitHubWikiAnnotationWriter >> visitClassAnnotation: anAnnotation [
 			[:aClass |
 			self export linkOfClass: aClass
 				code: (anAnnotation hasLabel
-						ifTrue: [(anAnnotation labelNode labelFor: aClass) asString]
+						ifTrue: [self labelOf: anAnnotation for: aClass]
 						ifFalse: [anAnnotation referencedClassName])]
 ]
 
@@ -77,7 +91,7 @@ LeGitHubWikiAnnotationWriter >> visitMethodAnnotation: anAnnotation [
 			[:aMethod |
 			self export linkOfMethod: aMethod compiledMethod
 				code: (anAnnotation hasLabel
-						ifTrue: [(anAnnotation labelNode labelFor: aMethod compiledMethod) asString]
+						ifTrue: [self labelOf: anAnnotation for: aMethod]
 						ifFalse: [anAnnotation nameNode source])]
 ]
 

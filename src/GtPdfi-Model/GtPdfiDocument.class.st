@@ -323,7 +323,8 @@ GtPdfiDocument >> gtPagesFor: aView [
 		column: 'Annotations'
 			text: [:each | each annotations size printString]
 			width: 90;
-		column: 'Page dump' text: [:each | each pageDump printString]
+		column: 'Page dump' text: [:each | each pageDump printString];
+		exportAsDataWithPictures
 ]
 
 { #category : 'views' }
