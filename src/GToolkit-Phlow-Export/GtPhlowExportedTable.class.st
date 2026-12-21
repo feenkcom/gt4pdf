@@ -1,5 +1,5 @@
 "
-I am the exported rows of a columned list, one cell per column, with the column titles and the number of rows the view has.
+I am the exported rows of a columned list, each a GtPhlowExportedRow, with the column titles and the number of rows the view has.
 "
 Class {
 	#name : 'GtPhlowExportedTable',
@@ -49,14 +49,15 @@ GtPhlowExportedTable >> gtContentFor: aView [
 				question: 'Which rows of the view are exported?';
 				priority: 10;
 				items: [rows].
-	columnTitles
-		doWithIndex: [:each :index | table column: each text: [:row | (row at: index) printString]].
+	columnTitles doWithIndex: 
+			[:each :index |
+			table column: each text: [:row | (row cells at: index) printString]].
 	^table
 ]
 
 { #category : 'testing' }
 GtPhlowExportedTable >> hasPictureCells [
-	^rows anySatisfy: [:row | row anySatisfy: [:cell | cell isPicture]]
+	^rows anySatisfy: [:each | each hasPictureCells]
 ]
 
 { #category : 'testing' }
@@ -66,7 +67,7 @@ GtPhlowExportedTable >> isTruncated [
 
 { #category : 'accessing' }
 GtPhlowExportedTable >> rows [
-	"Each row has one cell per column"
+	"One row per exported row of the view"
 	^rows
 ]
 

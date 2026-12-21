@@ -142,7 +142,7 @@ LeGitHubWikiViewWriter >> visitExportedTable: anExportedTable [
 						collect: [:each | self markdownOfText: each])
 				with: (anExportedTable columnTitles collect: [:each | '---']))
 					, (anExportedTable rows
-							collect: [:each | each collect: [:cell | self markdownOf: cell]])
+							collect: [:each | each cells collect: [:cell | self markdownOf: cell]])
 					do: [:each | self row: each on: aStream]
 					separatedBy: [aStream lf].
 			anExportedTable rows ifEmpty: [self note: 'No rows.' on: aStream].

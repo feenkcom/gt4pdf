@@ -145,22 +145,24 @@ GtPhlowExportedViewBuilder >> tableOf: aView [
 { #category : 'building' }
 GtPhlowExportedViewBuilder >> tableWithPicturesOf: aView [
 	"A column whose cells are text gives text cells, any other column picture cells"
-	| dataSource |
+	| dataSource titles |
 	dataSource := self dataSourceOf: aView.
+	titles := self columnTitlesOf: aView.
 	^GtPhlowExportedTable
-		columnTitles: (self columnTitlesOf: aView)
+		columnTitles: titles
 		rows: ((self nodesOf: dataSource) withIndexCollect: 
 					[:node :rowIndex |
-					aView columns asArray withIndexCollect: 
-							[:column :columnIndex |
-							column canBeForGtDeclarativeView
-								ifTrue: [(node nodeValue columnValues at: columnIndex) exportedCell]
-								ifFalse: 
-									[GtPhlowExportedPictureCell
-										column: column
-										rowObject: node targetObject
-										rowIndex: rowIndex
-										columnIndex: columnIndex]]])
+					GtPhlowExportedRow columnTitles: titles
+						cells: (aView columns asArray withIndexCollect: 
+									[:column :columnIndex |
+									column canBeForGtDeclarativeView
+										ifTrue: [(node nodeValue columnValues at: columnIndex) exportedCell]
+										ifFalse: 
+											[GtPhlowExportedPictureCell
+												column: column
+												rowObject: node targetObject
+												rowIndex: rowIndex
+												columnIndex: columnIndex]])])
 		totalCount: dataSource retrieveTotalItemsCount
 ]
 

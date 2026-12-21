@@ -96,7 +96,8 @@ GtPhlowExportExamples >> errorCell [
 	<gtExample>
 	| table |
 	table := self exportedViewOf: #gtFailingFor:.
-	self assert: (table rows collect: [:each | each last printString]) asArray
+	self
+		assert: (table rows collect: [:each | each cells last printString]) asArray
 		equals: #('10' 'error: ZeroDivide' '5').
 	^table
 ]
@@ -197,7 +198,7 @@ GtPhlowExportExamples >> pictureCell [
 	"A picture cell builds the element of its row as the list does, as wide as its column"
 	<gtExample>
 	| cell element |
-	cell := self tableWithPictures rows first last.
+	cell := self tableWithPictures rows first cells last.
 	self assert: cell rowObject key equals: 'red'.
 	element := cell asElement.
 	element forceLayout.
@@ -216,6 +217,19 @@ GtPhlowExportExamples >> pictureStrategy [
 				collect: [:each | builder exportedViewOf: (self viewOf: each)].
 	self assert: (pictures allSatisfy: [:each | each isPicture]).
 	^pictures
+]
+
+{ #category : 'examples' }
+GtPhlowExportExamples >> row [
+	"A row of a table has one cell per column and knows the titles of its columns"
+	<gtExample>
+	| row |
+	row := self tableWithPictures rows first.
+	self assert: row columnTitles equals: #('Name' 'Swatch').
+	self assert: (self stringsOf: row cells) equals: #('red' 'picture').
+	self assert: row hasPictureCells.
+	self assert: row printString equals: 'red · picture'.
+	^row
 ]
 
 { #category : 'examples' }
@@ -244,7 +258,7 @@ GtPhlowExportExamples >> table [
 	| table |
 	table := self exportedViewOf: #gtNumbersFor:.
 	self assert: table columnTitles equals: #('Number' 'Square').
-	self assert: (table rows collect: [:each | self stringsOf: each])
+	self assert: (table rows collect: [:each | self stringsOf: each cells])
 		equals: #(#('1' '1') #('2' '4') #('3' '9')).
 	self assert: table isTruncated not.
 	self assert: table hasPictureCells not.
@@ -258,7 +272,7 @@ GtPhlowExportExamples >> tableWithPictures [
 	| table |
 	table := self exportedViewOf: #gtSwatchesFor:.
 	self assert: table hasPictureCells.
-	self assert: (table rows collect: [:each | self stringsOf: each])
+	self assert: (table rows collect: [:each | self stringsOf: each cells])
 		equals: #(#('red' 'picture') #('green' 'picture')).
 	^table
 ]

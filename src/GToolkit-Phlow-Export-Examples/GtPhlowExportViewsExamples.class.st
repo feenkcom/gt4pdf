@@ -14,6 +14,7 @@ GtPhlowExportViewsExamples >> representatives [
 	examples := GtPhlowExportExamples new.
 	^
 	{examples table.
+	examples row.
 	examples list.
 	examples tree.
 	examples columnedTree.
