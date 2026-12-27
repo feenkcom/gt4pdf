@@ -32,10 +32,7 @@ BaselineOfGt4PDF >> baseline: spec [
 	^spec for: #common
 		do: 
 			[spec
-				package: 'GToolkit-Phlow-Export';
-				package: 'GToolkit-Phlow-Export-Examples'
-					with: [spec requires: #('GToolkit-Phlow-Export')];
-				package: 'GtPdfi-Model' with: [spec requires: #('GToolkit-Phlow-Export')];
+				package: 'GtPdfi-Model';
 				package: 'GtPdfi-Mutool' with: [spec requires: #('GtPdfi-Model')];
 				package: 'GtPdfi-Examples'
 					with: [spec requires: #('GtPdfi-Model' 'GtPdfi-Mutool')];
@@ -51,11 +48,9 @@ BaselineOfGt4PDF >> baseline: spec [
 							requires: #('GtPdfw-Model' 'GtPdfw-Bloc' 'GtPdfw-Lepiter' 'GtPdfw-Tools' 'GtPdfi-Model' 'GtPdfi-Mutool')];
 				package: 'GtPdfs-Model'
 					with: [spec requires: #('GtPdfi-Model' 'GtPdfi-Mutool' 'GtPdfw-Model')];
-				package: 'Lepiter-GitHubWiki'
-					with: [spec requires: #('GToolkit-Phlow-Export')];
+				package: 'Lepiter-GitHubWiki';
 				package: 'Lepiter-GitHubWiki-Examples'
-					with: 
-						[spec requires: #('Lepiter-GitHubWiki' 'GToolkit-Phlow-Export-Examples')];
+					with: [spec requires: #('Lepiter-GitHubWiki')];
 				package: 'GtPdfs-Examples'
 					with: 
 						[spec
