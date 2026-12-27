@@ -29,7 +29,7 @@ GtPdfwLepiterAppendixLinkRule >> printOn: aStream [
 
 { #category : 'querying' }
 GtPdfwLepiterAppendixLinkRule >> referenceOf: anAnnotationNode [
-	^anAnnotationNode acceptVisitor: self
+	^self acceptNode: anAnnotationNode
 ]
 
 { #category : 'visiting' }

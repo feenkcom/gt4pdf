@@ -11,6 +11,11 @@ Class {
 }
 
 { #category : 'visiting' }
+GtPdfwLepiterModelVisitor >> visit: aLeContent [
+	^aLeContent acceptVisitor: self
+]
+
+{ #category : 'visiting' }
 GtPdfwLepiterModelVisitor >> visitGitHubIssueSnippet: aLeSnippet [
 	"Not in TLeModelVisitor; the last row of the mapping"
 	self visitSnippet: aLeSnippet

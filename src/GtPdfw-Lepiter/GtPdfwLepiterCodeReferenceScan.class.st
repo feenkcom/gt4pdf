@@ -20,7 +20,7 @@ GtPdfwLepiterCodeReferenceScan class >> pages: aCollectionOfLePages [
 { #category : 'accessing' }
 GtPdfwLepiterCodeReferenceScan >> namesExistingCode [
 	"WRITER.md §W11.6: whether an annotation of the pages names a class or method that exists, so that the appendix has an entry"
-	pages do: [:each | each acceptVisitor: self].
+	pages do: [:each | self visit: each].
 	^annotationScan namesExistingCode
 ]
 

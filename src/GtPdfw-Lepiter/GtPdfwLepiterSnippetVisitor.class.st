@@ -45,7 +45,7 @@ GtPdfwLepiterSnippetVisitor >> addUnsupported: aString [
 { #category : 'building' }
 GtPdfwLepiterSnippetVisitor >> blocksOf: aLeSnippet [
 	"WRITER.md §W11.4: the snippet's own blocks; its children are visited by the build"
-	aLeSnippet acceptVisitor: self.
+	self visit: aLeSnippet.
 	^blocks asArray
 ]
 

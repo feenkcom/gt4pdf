@@ -123,7 +123,7 @@ GtPdfwLepiterTextVisitor >> convertLine: aLine [
 	base := (GtPdfwLepiterLineGroup ofKind: aLine kind) baseStyleIn: self.
 	aLine prefixText isEmpty
 		ifFalse: [runs add: (GtPdfwTextRun string: aLine prefixText style: base)].
-	aLine nodes do: [:each | each acceptVisitor: self]
+	self acceptNodes: aLine nodes
 ]
 
 { #category : 'building' }
@@ -215,9 +215,8 @@ GtPdfwLepiterTextVisitor >> runsOf: aCollectionOfNodes base: anInlineStyle [
 	runs := OrderedCollection new.
 	base := anInlineStyle.
 	^
-	[aCollectionOfNodes do: [:each | each acceptVisitor: self].
-	runs asArray]
-			ensure: 
+	[self acceptNodes: aCollectionOfNodes.
+	runs asArray] ensure: 
 				[runs := outerRuns.
 				base := outerBase]
 ]
