@@ -10,5 +10,5 @@ Class {
 
 { #category : 'exporting' }
 GtPhlowExportAsDataWithPictures >> exportedTableOf: aView builder: aBuilder [
-	^aBuilder tableWithPicturesOf: aView
+	^aBuilder exportedTableWithPictureCellsOf: aView
 ]

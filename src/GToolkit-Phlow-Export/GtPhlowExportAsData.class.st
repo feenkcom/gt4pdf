@@ -10,7 +10,7 @@ Class {
 
 { #category : 'exporting' }
 GtPhlowExportAsData >> exportedTableOf: aView builder: aBuilder [
-	^aBuilder tableOf: aView
+	^aBuilder exportedTextTableOf: aView
 ]
 
 { #category : 'exporting' }

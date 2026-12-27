@@ -34,7 +34,7 @@ GtPhlowExportedPicture >> gtContentFor: aView [
 		title: 'Content';
 		question: 'Which view is exported as a picture?';
 		priority: 10;
-		stencil: [view asElementDo: [:anElement | anElement]]
+		stencil: [view exportRenderingView asElementDo: [:anElement | anElement]]
 ]
 
 { #category : 'testing' }

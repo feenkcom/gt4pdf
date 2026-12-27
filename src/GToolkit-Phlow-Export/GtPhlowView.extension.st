@@ -20,12 +20,19 @@ GtPhlowView >> exportAsPicture [
 
 { #category : '*GToolkit-Phlow-Export' }
 GtPhlowView >> exportedDataWith: anExportStrategy builder: aBuilder [
-	^aBuilder pictureOf: self reason: 'not a list, table, tree or text view'
+	^aBuilder exportedPictureOf: self
+		reason: 'not a list, table, tree or text view'
 ]
 
 { #category : '*GToolkit-Phlow-Export' }
 GtPhlowView >> exportedViewAsDeclaredWith: aBuilder [
 	^self exportStrategy exportedViewOf: self builder: aBuilder
+]
+
+{ #category : '*GToolkit-Phlow-Export' }
+GtPhlowView >> exportRenderingView [
+	"The view that renders me when I am exported as a picture"
+	^self
 ]
 
 { #category : '*GToolkit-Phlow-Export' }

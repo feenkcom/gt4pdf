@@ -28,40 +28,114 @@ GtPhlowExportedViewBuilder >> columnTitlesOf: aView [
 ]
 
 { #category : 'building' }
-GtPhlowExportedViewBuilder >> columnedTreeOf: aView [
+GtPhlowExportedViewBuilder >> exportedColumnedTreeOf: aView [
 	^aView canBeGtDeclarativeView
 		ifTrue: 
-			[self fill: (GtPhlowExportedColumnedTree
+			[self fillTree: (GtPhlowExportedColumnedTree
 						columnTitles: (self columnTitlesOf: aView))
-				from: aView]
-		ifFalse: [self pictureOfElementsIn: aView]
+				withNodesOf: aView]
+		ifFalse: [self exportedPictureOfElementItemsIn: aView]
 ]
 
-{ #category : 'private' }
-GtPhlowExportedViewBuilder >> dataSourceOf: aView [
-	"The data source of Remote Phlow computes the items and their text as a remote GT shows them"
-	^aView asGtDeclarativeView phlowDataSource
+{ #category : 'building' }
+GtPhlowExportedViewBuilder >> exportedFailureOf: aView error: anError [
+	^self exportedFailureOf: aView errorMessage: anError description
+]
+
+{ #category : 'building' }
+GtPhlowExportedViewBuilder >> exportedFailureOf: aView errorMessage: aString [
+	^GtPhlowExportedFailure view: aView reason: 'error: ' , aString
+]
+
+{ #category : 'building' }
+GtPhlowExportedViewBuilder >> exportedListOf: aView [
+	^aView canBeGtDeclarativeView
+		ifTrue: 
+			[| dataSource |
+			dataSource := self phlowDataSourceOf: aView.
+			GtPhlowExportedList cells: ((self nodesWithinRowLimitOf: dataSource)
+						collect: [:each | each nodeValue exportedCell])
+				totalCount: dataSource retrieveTotalItemsCount]
+		ifFalse: [self exportedPictureOfElementItemsIn: aView]
+]
+
+{ #category : 'building' }
+GtPhlowExportedViewBuilder >> exportedPictureOf: aView reason: aString [
+	^GtPhlowExportedPicture view: aView reason: aString
+]
+
+{ #category : 'building' }
+GtPhlowExportedViewBuilder >> exportedPictureOfElementItemsIn: aView [
+	^self exportedPictureOf: aView reason: 'its items are elements, not text'
+]
+
+{ #category : 'building' }
+GtPhlowExportedViewBuilder >> exportedTableWithPictureCellsOf: aView [
+	"A column whose cells are text gives text cells, any other column picture cells"
+	| dataSource titles |
+	dataSource := self phlowDataSourceOf: aView.
+	titles := self columnTitlesOf: aView.
+	^GtPhlowExportedTable
+		columnTitles: titles
+		rows: ((self nodesWithinRowLimitOf: dataSource) withIndexCollect: 
+					[:node :rowIndex |
+					GtPhlowExportedRow columnTitles: titles
+						cells: (aView columns asArray withIndexCollect: 
+									[:column :columnIndex |
+									column exportsTextCells
+										ifTrue: [(node nodeValue columnValues at: columnIndex) exportedCell]
+										ifFalse: 
+											[GtPhlowExportedPictureCell
+												column: column
+												rowObject: node targetObject
+												rowIndex: rowIndex
+												columnIndex: columnIndex]])])
+		totalCount: dataSource retrieveTotalItemsCount
+]
+
+{ #category : 'building' }
+GtPhlowExportedViewBuilder >> exportedTextOf: aView [
+	| string |
+	string := (self phlowDataSourceOf: aView) computeText string.
+	^GtPhlowExportedText
+		string: (string first: (string size min: limits maximumTextSize))
+		totalSize: string size
+]
+
+{ #category : 'building' }
+GtPhlowExportedViewBuilder >> exportedTextTableOf: aView [
+	"Every column of a declarative view is text, so its table has only text cells"
+	^aView canBeGtDeclarativeView
+		ifTrue: [self exportedTableWithPictureCellsOf: aView]
+		ifFalse: [self exportedPictureOfElementItemsIn: aView]
+]
+
+{ #category : 'building' }
+GtPhlowExportedViewBuilder >> exportedTreeNodeOf: aDataNode [
+	"A node the view expands has its children already: it is shown open"
+	^GtPhlowExportedTreeNode cells: aDataNode nodeValue exportedCells
+		isExpanded: aDataNode hasChildNodesData
+]
+
+{ #category : 'building' }
+GtPhlowExportedViewBuilder >> exportedTreeOf: aView [
+	^self fillTree: GtPhlowExportedTree new withNodesOf: aView
 ]
 
 { #category : 'exporting' }
 GtPhlowExportedViewBuilder >> exportedViewOf: aView [
 	"A view that fails while it is read is shown as a picture, which shows the error as GT does"
 	^[strategy exportedViewOf: aView builder: self] on: Error
-		do: [:anError | self failureOf: aView error: anError]
+		do: [:anError | self exportedFailureOf: aView error: anError]
 ]
 
 { #category : 'building' }
-GtPhlowExportedViewBuilder >> failureOf: aView error: anError [
-	^GtPhlowExportedFailure view: aView reason: 'error: ' , anError description
-]
-
-{ #category : 'building' }
-GtPhlowExportedViewBuilder >> fill: anExportedTree from: aView [
+GtPhlowExportedViewBuilder >> fillTree: anExportedTree withNodesOf: aView [
 	"Level by level, so that a limit keeps the upper levels; nodes the view expands stay expanded"
 	| dataSource level depth nodeCount |
-	dataSource := self dataSourceOf: aView.
-	level := (self nodesOf: dataSource)
-				collect: [:each | each -> (self treeNodeOf: each)].
+	dataSource := self phlowDataSourceOf: aView.
+	level := (self nodesWithinRowLimitOf: dataSource)
+				collect: [:each | each -> (self exportedTreeNodeOf: each)].
 	level do: [:each | anExportedTree addRoot: each value].
 	nodeCount := level size.
 	dataSource retrieveTotalItemsCount > level size
@@ -82,7 +156,7 @@ GtPhlowExportedViewBuilder >> fill: anExportedTree from: aView [
 					shown do: 
 							[:child |
 							| node |
-							node := self treeNodeOf: child.
+							node := self exportedTreeNodeOf: child.
 							each value addChild: node.
 							nextLevel add: child -> node]].
 			level := nextLevel.
@@ -95,20 +169,8 @@ GtPhlowExportedViewBuilder >> limits [
 	^limits
 ]
 
-{ #category : 'building' }
-GtPhlowExportedViewBuilder >> listOf: aView [
-	^aView canBeGtDeclarativeView
-		ifTrue: 
-			[| dataSource |
-			dataSource := self dataSourceOf: aView.
-			GtPhlowExportedList cells: ((self nodesOf: dataSource)
-						collect: [:each | each nodeValue exportedCell])
-				totalCount: dataSource retrieveTotalItemsCount]
-		ifFalse: [self pictureOfElementsIn: aView]
-]
-
 { #category : 'private' }
-GtPhlowExportedViewBuilder >> nodesOf: aDataSource [
+GtPhlowExportedViewBuilder >> nodesWithinRowLimitOf: aDataSource [
 	| nodes |
 	nodes := OrderedCollection new.
 	aDataSource
@@ -118,71 +180,14 @@ GtPhlowExportedViewBuilder >> nodesOf: aDataSource [
 	^nodes asArray
 ]
 
-{ #category : 'building' }
-GtPhlowExportedViewBuilder >> pictureOf: aView reason: aString [
-	^GtPhlowExportedPicture view: aView reason: aString
-]
-
-{ #category : 'building' }
-GtPhlowExportedViewBuilder >> pictureOfElementsIn: aView [
-	^self pictureOf: aView reason: 'its items are elements, not text'
+{ #category : 'private' }
+GtPhlowExportedViewBuilder >> phlowDataSourceOf: aView [
+	"The data source of Remote Phlow computes the items and their text as a remote GT shows them"
+	^aView asGtDeclarativeView phlowDataSource
 ]
 
 { #category : 'initialization' }
 GtPhlowExportedViewBuilder >> setStrategy: anExportStrategy limits: anExportLimits [
 	strategy := anExportStrategy.
 	limits := anExportLimits
-]
-
-{ #category : 'building' }
-GtPhlowExportedViewBuilder >> tableOf: aView [
-	"Every column of a declarative view is text, so its table has only text cells"
-	^aView canBeGtDeclarativeView
-		ifTrue: [self tableWithPicturesOf: aView]
-		ifFalse: [self pictureOfElementsIn: aView]
-]
-
-{ #category : 'building' }
-GtPhlowExportedViewBuilder >> tableWithPicturesOf: aView [
-	"A column whose cells are text gives text cells, any other column picture cells"
-	| dataSource titles |
-	dataSource := self dataSourceOf: aView.
-	titles := self columnTitlesOf: aView.
-	^GtPhlowExportedTable
-		columnTitles: titles
-		rows: ((self nodesOf: dataSource) withIndexCollect: 
-					[:node :rowIndex |
-					GtPhlowExportedRow columnTitles: titles
-						cells: (aView columns asArray withIndexCollect: 
-									[:column :columnIndex |
-									column canBeForGtDeclarativeView
-										ifTrue: [(node nodeValue columnValues at: columnIndex) exportedCell]
-										ifFalse: 
-											[GtPhlowExportedPictureCell
-												column: column
-												rowObject: node targetObject
-												rowIndex: rowIndex
-												columnIndex: columnIndex]])])
-		totalCount: dataSource retrieveTotalItemsCount
-]
-
-{ #category : 'building' }
-GtPhlowExportedViewBuilder >> textOf: aView [
-	| string |
-	string := (self dataSourceOf: aView) computeText string.
-	^GtPhlowExportedText
-		string: (string first: (string size min: limits maximumTextSize))
-		totalSize: string size
-]
-
-{ #category : 'building' }
-GtPhlowExportedViewBuilder >> treeNodeOf: aDataNode [
-	"A node the view expands has its children already: it is shown open"
-	^GtPhlowExportedTreeNode cells: aDataNode nodeValue exportedCells
-		isExpanded: aDataNode hasChildNodesData
-]
-
-{ #category : 'building' }
-GtPhlowExportedViewBuilder >> treeOf: aView [
-	^self fill: GtPhlowExportedTree new from: aView
 ]

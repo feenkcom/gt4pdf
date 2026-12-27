@@ -10,5 +10,5 @@ Class {
 
 { #category : 'exporting' }
 GtPhlowExportAsPicture >> exportedViewOf: aView builder: aBuilder [
-	^aBuilder pictureOf: aView reason: 'exported as a picture'
+	^aBuilder exportedPictureOf: aView reason: 'exported as a picture'
 ]

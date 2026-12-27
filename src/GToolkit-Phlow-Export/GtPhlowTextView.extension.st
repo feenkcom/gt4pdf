@@ -2,5 +2,5 @@ Extension { #name : 'GtPhlowTextView' }
 
 { #category : '*GToolkit-Phlow-Export' }
 GtPhlowTextView >> exportedDataWith: anExportStrategy builder: aBuilder [
-	^aBuilder textOf: self
+	^aBuilder exportedTextOf: self
 ]
